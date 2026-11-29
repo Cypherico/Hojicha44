@@ -1,9 +1,9 @@
 HOJICHA44 / INSTAGRAM
 
 Upload each numbered folder's images in filename order and paste its
-caption.txt. The alt-text file follows the same order. Feed and ad images
-are 4:5, with 2160 × 2700 JPEGs for the revised technical and outline
-cards and 1080 × 1350 for the other cards. Story images are 1080 × 1920 (9:16).
+caption.txt (caption.md for 15). The alt-text file follows the same order
+where provided. Numbered feed cards are 2160 × 2700 (4:5). Story images
+are 1080 × 1920 (9:16).
 
 Suggested order
 01–04  Layout, schematic, PCB and the first case pass
@@ -12,6 +12,7 @@ Suggested order
 06–07  Colour studies and artisan cap
 08–10  Case outlines, current design and desk render
 11–14  Teardown, layout details, ZMK and dial behaviour
+15     Open by design
 
 If 02 and 03 run a day apart, use the “PCB tomorrow” card. If the timing
 changes, post the first two schematic cards. Schedule 08 the day before 09 to match its reveal text. Share renders as build

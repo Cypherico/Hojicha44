@@ -1,0 +1,7 @@
+CYPHERICO / ACTUATION
+Primary mark: warm clay #80583F
+Original background: oat #EDDCCA
+Reverse: cream #F3E9DA
+Typeface: Noto Serif Regular, outlined in SVG.
+SVGs are scalable and have no font dependencies. PNGs: 3000 px wide for logo, 2400 px for symbol. All assets transparent except logo-on-oat.
+For engraving, use black SVG and convert strokes to outlines if required by your fabrication software.
