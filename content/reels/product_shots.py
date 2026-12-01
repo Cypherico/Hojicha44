@@ -19,7 +19,7 @@ def save(scene, path):
     bpy.ops.render.render(write_still=True)
 
 
-def top_assets(parts, scene, output):
+def top_assets(parts, scene, output, *, nano_only=False):
     # Undo the studio splay and tent so CAD millimetres and pixels register.
     for side in ("L", "R"):
         pose = bpy.data.objects[f"pose_{side}"]
@@ -42,12 +42,15 @@ def top_assets(parts, scene, output):
         for group in parts[side].values():
             for obj in group:
                 obj.hide_render = True
-    for name in ("cover", "caps"):
+    for name in (("nano",) if nano_only else ("cover", "caps", "nano")):
         for obj in parts["L"][name]:
             obj.hide_render = False
         save(scene, output / f"{name}.png")
         for obj in parts["L"][name]:
             obj.hide_render = True
+
+    if nano_only:
+        return
 
     for group in parts["L"].values():
         for obj in group:
@@ -136,15 +139,15 @@ def main(args):
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.compression = 12
     args.output.mkdir(parents=True, exist_ok=True)
-    if args.shot == "top":
-        top_assets(parts, scene, args.output)
+    if args.shot in ("top", "nano"):
+        top_assets(parts, scene, args.output, nano_only=args.shot == "nano")
     else:
         lamp(parts, scene, args)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("shot", choices=("top", "lamp"))
+    parser.add_argument("shot", choices=("top", "nano", "lamp"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--width", type=int, default=1080)
     parser.add_argument("--samples", type=int, default=5)

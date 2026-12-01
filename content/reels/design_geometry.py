@@ -1,6 +1,7 @@
 """Extract the exact design geometry used in the Hojicha44 motion graphics."""
 
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import re
@@ -67,25 +68,46 @@ def openings():
               for solid in merged]
     assert counts == [18, 3, 1], counts
     return {"cap_footprints": caps, "centers": holes, "merged": [top_loops(s)[0] for s in merged],
-            "counts": counts,
-            "clearance": params.CAP_CLEAR, "cutters": [top_loops(c)[0][0] for c in cutters]}
+            "counts": counts, "cap_size": [width, height],
+            "radius": params.CAP_ROUND, "clearance": params.CAP_CLEAR}
 
 
 def routed_key():
     path = ROOT / "pcb/kicad/Hojicha44-Left.kicad_pcb"
     board = read_design(path)
     names = dict(re.findall(r'^\s*\(net (\d+) "([^"]+)"\)', board, re.M))
-    pads = committed_pads(path)
-    rows = [p for p in pads if p[0] in ("SW_L09", "D_L09") and p[7]]
+    pads_from_board = committed_pads(path)
+    rows = [p for p in pads_from_board if p[0] in ("SW_L09", "D_L09") and p[7]]
     nets = {p[7] for p in rows}
     tracks = []
     for ax, ay, bx, by, layer, net in re.findall(
             r'\(segment \(start ([-\d.]+) ([-\d.]+)\) \(end ([-\d.]+) ([-\d.]+)\)'
             r' \(width [-\d.]+\) \(layer "([FB])\.Cu"\) \(net (\d+)\)', board):
-        tracks.append([float(ax), -float(ay), float(bx), -float(by), layer, names.get(net, "")])
+        # read_design already returns the model's y-up coordinates.
+        tracks.append([float(ax), float(ay), float(bx), float(by), layer, names.get(net, "")])
     assert len(nets) == 3 and nets <= {track[-1] for track in tracks}, nets
-    return {"pads": [[p[0], p[1], p[2], -p[3], p[7]] for p in rows],
-            "nets": sorted(nets), "tracks": tracks}
+    # committed_pads reads KiCad storage coordinates, so flip its Y once.
+    pads = [[p[0], p[1], p[2], -p[3], p[7]] for p in rows]
+    for ref, pad, x, y, net in pads:
+        error = min(np.hypot(px - x, py - y) for a, b, c, d, _, name in tracks
+                    if name == net for px, py in ((a, b), (c, d)))
+        assert error < .001, (ref, pad, net, error)
+    tracks = [track for track in tracks if track[-1] in nets]
+    degree = Counter((x, y, net) for a, b, c, d, _, net in tracks
+                     for x, y in ((a, b), (c, d)))
+    junctions = {point for point, count in degree.items() if count != 2}
+    for _, _, x, y, _, _, _, net, *_ in pads_from_board:
+        if net in nets:
+            point = (round(x, 3), round(-y, 3), net)
+            if point in degree:
+                junctions.add(point)
+    for x, y, number in re.findall(
+            r'\(via \(at ([-\d.]+) ([-\d.]+)\)[^\n]*?\(net (\d+)\)', board):
+        point = (float(x), float(y), names.get(number))
+        if point in degree:
+            junctions.add(point)
+    assert {(x, y, net) for _, _, x, y, net in pads} <= junctions
+    return {"nodes": sorted(junctions), "nets": sorted(nets), "tracks": tracks}
 
 
 def main(output):
