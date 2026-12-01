@@ -1,6 +1,6 @@
 # Hojicha44 — Open by design
 
-One Instagram carousel for Cypherico. Upload `slide-01.png` through `slide-05.png` in order. Each image is 2160 × 2700 with an embedded sRGB profile. [Contact sheet](contact-sheet.png) · [Post caption](caption.md) · [Engineering evidence](evidence.md)
+One Instagram carousel for Cypherico. Upload `slide-01.png` through `slide-05.png` in order. Each image is 2160 × 3840 with an embedded sRGB profile. [Contact sheet](contact-sheet.png) · [Post caption](caption.md) · [Engineering evidence](evidence.md)
 
 The repository URL is in the caption. Use that same URL as the Instagram profile link when publishing if you want viewers to have a tappable destination.
 

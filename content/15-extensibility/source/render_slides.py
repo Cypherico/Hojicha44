@@ -1,4 +1,4 @@
-"""Rebuild the five 2160 × 2700 slides from the bundled production assets."""
+"""Rebuild the five 2160 × 3840 slides from the bundled production assets."""
 from functools import lru_cache
 from math import cos, radians, sin
 from pathlib import Path
@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
 OUTPUT = HERE.parent
 WIDTH, HEIGHT = 1080, 1350
+VERTICAL_HEIGHT = 1920
 DRAW_SCALE = 3
 EXPORT_SCALE = 2
 DARK, CLAY, BEIGE, CREAM = "#352D26", "#80583F", "#E8DFD1", "#F3E9DA"
@@ -29,6 +30,7 @@ def font(face, size):
 
 class Slide:
     def __init__(self, background=BEIGE):
+        self.background = background
         self.image = Image.new("RGB", (WIDTH * DRAW_SCALE, HEIGHT * DRAW_SCALE), background)
         self.draw = ImageDraw.Draw(self.image)
 
@@ -74,6 +76,10 @@ class Slide:
     def save(self, number):
         final = self.image.resize((WIDTH * EXPORT_SCALE, HEIGHT * EXPORT_SCALE),
                                   Image.Resampling.LANCZOS)
+        vertical = Image.new("RGB", (final.width, VERTICAL_HEIGHT * EXPORT_SCALE),
+                             self.background)
+        vertical.paste(final, (0, (vertical.height - final.height) // 2))
+        final = vertical
         final.save(OUTPUT / f"slide-{number:02}.png", icc_profile=ICC)
         return final
 
@@ -226,7 +232,7 @@ def community():
 
 
 def contact_sheet(slides):
-    thumb = (720, 900)
+    thumb = (540, 960)
     gap = 48
     sheet = Image.new("RGB", (len(slides) * (thumb[0] + gap) + gap, thumb[1] + 2 * gap),
                       "#CFC2B3")

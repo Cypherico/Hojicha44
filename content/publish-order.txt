@@ -2,7 +2,7 @@ HOJICHA44 / INSTAGRAM
 
 Upload each numbered folder's images in filename order and paste its
 caption.txt (caption.md for 15). The alt-text file follows the same order
-where provided. Numbered feed cards are 2160 × 2700 (4:5). Story images
+where provided. Numbered feed cards are 2160 × 3840 (9:16). Story images
 are 1080 × 1920 (9:16).
 
 Suggested order

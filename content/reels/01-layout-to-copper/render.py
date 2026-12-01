@@ -7,16 +7,19 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-import wave
 import xml.etree.ElementTree as ET
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
+from score import audio
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-FPS, SECONDS = 30, 20
-REVISIONS = (1, 2, 3, 4, 7)
+FPS, BODY = 30, 20
+TITLE, BLEND = 2.4, .6
+SECONDS = BODY + TITLE - BLEND
+REVISIONS = (1, 2, 4, 7)
 PAPER, INK, MUTED, CLAY = "#eee4d7", "#292820", "#65584c", "#8a462f"
 DARK, CREAM, COPPER = "#202e28", "#f3e7d3", "#edab76"
 RENDER = ROOT / "generated/renders/v0.5.4/pcb"
@@ -39,6 +42,12 @@ def clipped(x):
 def ease(x):
     x = clipped(x)
     return x * x * (3 - 2 * x)
+
+
+def mix(color, other, amount):
+    a = tuple(int(color[i:i+2], 16) for i in (1, 3, 5))
+    b = tuple(int(other[i:i+2], 16) for i in (1, 3, 5))
+    return tuple(round(x + (y-x)*clipped(amount)) for x, y in zip(a, b))
 
 
 def parse_svg(path):
@@ -136,18 +145,16 @@ def key_shapes(svg, kle):
             for label, poly, node in zip(labels, polygons, shapes)]
 
 
-def pair_keys(source, target):
-    # A key only travels when its archived legend, hand and proximity agree.
-    # Different keys and newly introduced encoders appear at their own positions.
+def pair_keys(source, target, max_distance):
     available = set(range(len(target)))
     pairs = []
     for label, shape, accent in source:
         origin = shape.mean(axis=0)
         candidates = [i for i in available if label and target[i][0] == label
                       and (target[i][1].mean(axis=0)[0] >= 0) == (origin[0] >= 0)
-                      and np.linalg.norm(target[i][1].mean(axis=0)-origin) <= 88]
+                      and np.linalg.norm(target[i][1].mean(axis=0)-origin) <= max_distance]
         if not candidates:
-            pairs.append((shape, origin+(shape-origin)*.02, accent, label == "Enc"))
+            pairs.append((shape, None, accent, label == "Enc"))
             continue
         i = min(candidates, key=lambda j: np.linalg.norm(target[j][1].mean(axis=0)-origin))
         available.remove(i)
@@ -155,16 +162,125 @@ def pair_keys(source, target):
         pairs.append((shape, final, accent or flag, label == "Enc"))
     for i in sorted(available):
         label, shape, accent = target[i]
-        origin = shape.mean(axis=0)
-        pairs.append((origin+(shape-origin)*.02, shape, accent, label == "Enc"))
+        pairs.append((None, shape, accent, label == "Enc"))
     return pairs
+
+
+def spaced_keys(pairs, phase):
+    travel = ease((phase-.23)/.54)
+    shapes, styles = [], []
+    for first, last, accent, encoder in pairs:
+        if last is None:
+            amount = 1 - ease(phase/.21)
+            shape = first
+        elif first is None:
+            amount = ease((phase-.79)/.21)
+            shape = last
+        else:
+            amount, shape = 1, first+(last-first)*travel
+        if amount <= .04:
+            continue
+        center = shape.mean(axis=0)
+        offsets = (shape-center)*amount
+        if encoder:
+            # The displayed dot is an inscribed circle. Use its enclosing square.
+            radius = min(np.ptp(offsets, axis=0))*.42
+            offsets = np.array([[-radius,-radius], [radius,-radius],
+                                [radius,radius], [-radius,radius]])
+        shapes.append((center, offsets))
+        styles.append((accent, encoder))
+
+    # Solve pairwise separation on the quadrilaterals' edge normals.
+    # Keep the key centres on their paths and reduce only caps in conflict.
+    centers = np.array([center for center, _ in shapes])
+    offsets = np.array([vertices for _, vertices in shapes])
+    caps = np.ones(len(shapes))
+    extent = np.max(np.abs(offsets), axis=1)
+    for i in range(len(shapes)):
+        delta = centers[i+1:]-centers[i]
+        adjacent = np.flatnonzero(np.all(np.abs(delta)<extent[i+1:]+extent[i]+1.5, axis=1))
+        for rel in adjacent:
+            j = i+1+rel
+            edges = np.concatenate((np.roll(offsets[i], -1, axis=0)-offsets[i],
+                                    np.roll(offsets[j], -1, axis=0)-offsets[j]))
+            axes = edges[:, ::-1] * (-1, 1)
+            size = np.linalg.norm(axes, axis=1)
+            axes = axes[size>1e-6]/size[size>1e-6, None]
+            separation = axes @ delta[rel]
+            axes = np.where(separation[:,None]<0, -axes, axes)
+            extent_sum = (offsets[i] @ axes.T).max(0) + (-offsets[j] @ axes.T).max(0)
+            ratio = max(0, np.max((np.abs(separation)-1.5)/np.maximum(extent_sum, 1e-6)))
+            caps[i], caps[j] = min(caps[i], ratio), min(caps[j], ratio)
+    return [(center+vertices*cap, *style) for (center, vertices), cap, style
+            in zip(shapes, caps, styles) if cap>.04]
+
+
+def footprint_masks(temp, board, kicad, scale, viewbox):
+    content = (ROOT / board).read_text()
+    tokens = re.compile(r'"(?:\\.|[^"\\])*"|[()]')
+    top_level = re.compile(r"^[ \t]*\((footprint|segment|via|zone|arc)\b", re.M)
+    common, groups = [], [[] for _ in range(8)]
+    last = 0
+    references = set()
+    for match in top_level.finditer(content):
+        if match.start() < last:
+            continue
+        common.append(content[last:match.start()])
+        depth = 0
+        for token in tokens.finditer(content, match.start()):
+            if token.group() == "(":
+                depth += 1
+            elif token.group() == ")":
+                depth -= 1
+                if depth == 0:
+                    last = token.end()
+                    break
+        if match[1] != "footprint":
+            continue
+        record = content[match.start():last]
+        reference = re.search(r'\(property "Reference" "([^"]+)"', record)[1]
+        at = re.search(r"\(at\s+([-.\d]+)\s+([-.\d]+)", record)
+        x, y = map(float, at.groups())
+        group = (6 if y > 15 else 7 if x > 103 else min(5, max(0, int((x+14)//19))))
+        assert reference not in references
+        references.add(reference)
+        groups[group].append(record)
+    assert sum(map(len, groups)) == len(references)
+    assert sum(bool(re.fullmatch(r"SW_L\d\d", name)) for name in references) == 22
+    common.append(content[last:])
+    header, tail = "".join(common).rsplit(")", 1)
+    collected = [[], []]
+    for index, records in enumerate(groups):
+        stage = temp / f"placement-{index}.kicad_pcb"
+        stage.write_text(header + "\n".join(records) + ")" + tail)
+        for position, layer in enumerate(("F.Cu", "F.Fab")):
+            svg = temp / f"placement-{index}-{layer}.svg"
+            options = ("--drill-shape-opt", "0") if layer == "F.Fab" else ()
+            run(kicad, "pcb", "export", "svg", "--mode-single", "--fit-page-to-board",
+                "--exclude-drawing-sheet", *options, "--layers", layer, "-o", str(svg), str(stage))
+            plot = parse_svg(svg)
+            assert plot.get("viewBox") == viewbox, (index, layer, plot.get("viewBox"), viewbox)
+            if layer == "F.Fab":
+                plot = filtered(plot, lambda element, _: element.get("class") != "stroked-text")
+            mask = export_mask(temp / f"complete-{index}-{layer}.png", plot, 1080*scale)
+            if layer == "F.Fab":
+                mask = mask.filter(ImageFilter.MaxFilter(2*scale+1))
+            collected[position].append(mask)
+    print(f"Placed {len(references)} complete KiCad footprint records in eight groups", flush=True)
+    result = []
+    for chunks in collected:
+        cumulative = [Image.new("L", chunks[0].size)]
+        for mask in chunks:
+            cumulative.append(ImageChops.lighter(cumulative[-1], mask))
+        result.append((cumulative,chunks))
+    return result
 
 
 def prepare(temp, scale, kicad):
     board = "pcb/kicad/Hojicha44-Left.kicad_pcb"
     run(kicad, "sch", "export", "svg", "-e", "-n", "-o", str(temp),
         "pcb/kicad/Hojicha44-Left.kicad_sch")
-    for layer in ("Edge.Cuts", "F.Cu", "B.Cu", "F.Fab"):
+    for layer in ("Edge.Cuts", "F.Cu", "B.Cu"):
         outline_options = ("--drill-shape-opt", "0") if layer in ("Edge.Cuts", "F.Fab") else ()
         run(kicad, "pcb", "export", "svg", "--mode-single", "--fit-page-to-board",
             "--exclude-drawing-sheet", *outline_options, "--layers", layer,
@@ -202,21 +318,7 @@ def prepare(temp, scale, kicad):
         return (element.tag == "path" and style.get("fill", "").strip() == "none"
                 and 0 < float(style.get("stroke-width", "0")) <= 0.65)
 
-    def placement_column(element):
-        x, y = artwork_center(element)
-        if y > 75:
-            return 6
-        if x > 117 and y < 66:
-            return 7
-        return min(5, max(0, int(x // 19)))
-
-    pads = staged_masks(temp, front,
-                        lambda e, s: -1 if is_trace(e, s) else placement_column(e),
-                        8, 1080*scale, "pad")
-    footprints = staged_masks(temp, parse_svg(temp / "F.Fab.svg"),
-                              lambda e, _s: -1 if e.get("class") == "stroked-text"
-                              else placement_column(e),
-                              8, 1080*scale, "footprint")
+    pads, footprints = footprint_masks(temp, board, kicad, scale, front.get("viewBox"))
     front_traces = export_mask(temp / "front-traces.png", filtered(front, is_trace), 1080 * scale)
     back_traces = export_mask(temp / "back-traces.png", filtered(back, is_trace), 1080 * scale)
     def trace_segments(root):
@@ -244,7 +346,8 @@ def prepare(temp, scale, kicad):
         kle = ROOT / f"layout/- FINAL/keyboard_layout_v{number}.json"
         run("node", "layout/generators/render_preview.mjs", str(kle), str(stem))
         layouts.append(key_shapes(stem.with_suffix(".svg"), kle))
-    layouts = [pair_keys(a, b) for a, b in zip(layouts, layouts[1:])]
+    layouts = [pair_keys(a, b, limit) for a, b, limit in
+               zip(layouts, layouts[1:], (88, 114, float("inf")))]
     photos = []
     for name in ("top", "populated-iso"):
         with Image.open(RENDER / f"Hojicha44-Left-{name}.png") as image:
@@ -343,13 +446,10 @@ class Reel:
             frame.paste(photo, (x,y), photo)
 
     def moving_layout(self, frame, local):
-        index = min(len(self.layouts)-1, int(local/.95))
-        progress = ease((local-index*.95-.24)/.43)
+        index = min(len(self.layouts)-1, int(local/1.2))
+        phase = clipped((local-index*1.2-.18)/.70)
         draw = ImageDraw.Draw(frame)
-        for first, last, accent, encoder in self.layouts[index]:
-            points = first+(last-first)*progress
-            if np.ptp(points[:,0]) < 4 or np.ptp(points[:,1]) < 4:
-                continue
+        for points, accent, encoder in spaced_keys(self.layouts[index], phase):
             screen = [((514+x)*self.scale, (940+y)*self.scale) for x,y in points]
             if encoder:
                 xs, ys = zip(*screen)
@@ -357,8 +457,8 @@ class Reel:
                              outline=PAPER, width=2*self.scale)
             else:
                 draw.polygon(screen, fill=("#c07455" if accent else "#506658"),
-                             outline=PAPER, width=2*self.scale)
-        revision = REVISIONS[index + int(progress >= .55)]
+                             outline=PAPER, width=3*self.scale)
+        revision = REVISIONS[index + int(phase >= .55)]
         self.text(frame, (76, 420), f"ARCHIVE  /  V{revision:02d}", 26, CLAY)
 
     def draw_routes(self, frame, center, width, progress, layer, color, mask):
@@ -386,7 +486,49 @@ class Reel:
         self.draw_routes(frame, center, width, front, 0, COPPER, self.front)
         self.group_placement(frame, self.pads, center, width, pad, "#eed5aa")
 
+    def intro(self, local):
+        frame = Image.new("RGB", self.size, DARK)
+        dots = ease(local/.4)
+        if dots:
+            draw = ImageDraw.Draw(frame)
+            color = mix(DARK, "#26362f", dots)
+            for x in range(82, 1010, 38):
+                for y in range(417, 1580, 38):
+                    draw.ellipse((x*self.scale, y*self.scale,
+                                  (x+2)*self.scale, (y+2)*self.scale), fill=color)
+
+        def appear(start, length, rise):
+            amount = ease((local-start)/length)
+            return amount, (1-amount)*rise
+
+        exit = 1 - ease((local-(TITLE-BLEND-.25))/.35)
+        for start, length, point, value, size, color, rise, family in (
+            (.10, .40, (76, 640), "HOJICHA44  /  DESIGN LOG 01", 28, COPPER, 14, "mono"),
+            (.20, .50, (70, 700), "Starting", 150, CREAM, 26, "serif"),
+            (.30, .50, (70, 870), "development", 150, CREAM, 26, "serif"),
+            (.80, .35, (76, 1148), "LAYOUT  /  SCHEMATIC  /  PCB", 27, "#a9b8ae", 12, "mono"),
+            (.90, .35, (76, 1660), "BUILD LOG  /  2026", 24, "#a9b8ae", 12, "mono"),
+        ):
+            amount, offset = appear(start, length, rise)
+            if amount and exit:
+                self.text(frame, (point[0], point[1]+offset), value, size,
+                          mix(DARK, color, amount*exit), family)
+        rule = ease((local-.65)/.35)
+        if rule and exit:
+            self.line(frame, [(76, 1105), (76+(440-76)*rule, 1105)],
+                      mix(DARK, COPPER, rule*exit), 3)
+        return frame
+
     def frame(self, t):
+        start = TITLE - BLEND
+        if t < start:
+            return self.intro(t)
+        body = self.scene(t-start)
+        if t < TITLE:
+            return Image.blend(self.intro(t), body, ease((t-start)/BLEND))
+        return body
+
+    def scene(self, t):
         dark = t >= 10.55
         frame = Image.new("RGB", self.size, DARK if dark else PAPER)
         if t < 2.65:
@@ -427,36 +569,6 @@ class Reel:
         return frame
 
 
-def audio(path):
-    rate = 48000
-    mix = np.zeros(rate * SECONDS, dtype=np.float64)
-    rng = np.random.default_rng(44)
-
-    def strike(at, hz, length, gain, noise=0):
-        n = int(rate * length)
-        t = np.arange(n) / rate
-        voice = (np.sin(2*np.pi*hz*t) + .32*np.sin(2*np.pi*hz*2.013*t)) * np.exp(-t/(length*.20))
-        voice += noise*rng.uniform(-1, 1, n)*np.exp(-t/.016)
-        voice *= np.minimum(t/.002, 1)
-        start = int(at*rate)
-        mix[start:start+n] += gain*voice
-
-    for at, hz in [(0,110), (2.65,165), (3.40,174), (4.33,196), (5.28,208), (6.18,220), (7.0,147),
-                   (10.55,98), (12.80,147), (14.7,196), (16,110), (17.07,164.81), (18.0,220), (19.45,261.63)]:
-        strike(at, hz, min(1.9, 19.99-at), .21 if at in (0,8.8,16) else .13, .32)
-    for at in (5.03,5.19,5.43,5.67,5.97,6.3,7.05,9.46,9.65,9.83,10.04,10.27,
-               10.55,10.89,11.25,11.8,12.1,12.35,12.54,12.74,12.95,13.12,13.32,13.51,
-               13.7,13.94,14.14,14.39,14.66,15.03):
-        strike(at, rng.uniform(340, 650), .16, .052, 1.5)
-    delayed = np.concatenate((np.zeros(480), mix[:-480]))
-    stereo = np.stack((mix*.88+delayed*.12,mix*.78+delayed*.22), axis=1)
-    fade = rate // 5
-    stereo[-fade:] *= np.linspace(1, 0, fade)[:, None]
-    with wave.open(str(path), "wb") as out:
-        out.setparams((2, 2, rate, len(mix), "NONE", "not compressed"))
-        out.writeframes((np.clip(stereo, -1, 1)*32767).astype("<i2").tobytes())
-
-
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--scale", type=int, choices=(1,2), default=2)
@@ -474,22 +586,22 @@ def main():
                 raise ValueError("Expected all 60 Blender frames")
         reel = Reel(prepare(temp, args.scale, args.kicad), args.scale, board_frames)
         if args.preview:
-            times = [1.2,3.02,3.5,4.45,5.43,6.39,7.7,9.2,10.8,11.6,12.9,15.7,18.3,19.7]
+            times = [.7,1.6,2.1,3.0,4.0,5.5,7.2,9.3,10.8,12.8,14.6,16.5,18.6,21.0]
             sheet = Image.new("RGB", (180*7, 320*2), PAPER)
             for i, t in enumerate(times):
                 sheet.paste(reel.frame(t).resize((180,320),RESAMPLE), (180*(i%7),320*(i//7)))
             sheet.save(args.output)
             return
-        audio(temp/"score.wav")
+        audio(temp/"score.wav", SECONDS)
         w,h = reel.size
         with subprocess.Popen(["ffmpeg","-hide_banner","-loglevel","warning","-y",
                                "-f","rawvideo","-pix_fmt","rgb24","-s",f"{w}x{h}","-r",str(FPS),
-                               "-i","pipe:0","-i",str(temp/"score.wav"),"-c:v","libx264",
+                               "-i","pipe:0","-i",str(temp/"score.wav"),"-c:v","libx264","-vf","setsar=1",
                                "-preset","veryfast","-crf","17","-pix_fmt","yuv420p",
                                "-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709",
                                "-c:a","aac","-b:a","192k","-movflags","+faststart",str(args.output)],
                               stdin=subprocess.PIPE) as ffmpeg:
-            for index in range(SECONDS*FPS):
+            for index in range(round(SECONDS*FPS)):
                 ffmpeg.stdin.write(reel.frame(index/FPS).tobytes())
                 if index % (FPS*2) == 0:
                     print(f"Rendered {index/FPS:.0f} seconds", flush=True)
