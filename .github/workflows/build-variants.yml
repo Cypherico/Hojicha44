@@ -4,7 +4,7 @@ name: Compile every keymap variant
 # (config/hojicha44.keymap) for both shields; the four advertised variants
 # were validated structurally (gen_keymap.py --check) but never by the ZMK
 # compiler. This workflow compiles each variant the same way a user runs
-# it: gen_keymap.py --use <variant> (exactly the spec/keymap.md swap), then
+# it: gen_keymap.py --use <variant> (exactly the software/keymap.md swap), then
 # a west build. The keymap file is SHARED by both shields (the halves
 # differ by overlay/role, both compiled in build.yml with the active
 # variant), so one shield per variant is sufficient to prove every keymap
@@ -33,15 +33,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
-      - name: Select variant (the spec/keymap.md swap, done for the compiler)
-        run: python3 config/gen_keymap.py --use ${{ matrix.variant }}
+      - name: Select variant (the software/keymap.md swap, done for the compiler)
+        run: python3 software/config/gen_keymap.py --use ${{ matrix.variant }}
 
       - name: Create build directory
         run: |
           echo "build_dir=$(mktemp -d)" >> $GITHUB_ENV
 
       # Same recipe as build-user-config.yml@v0.3: zephyr/module.yml at the
-      # repo root makes this tree a Zephyr module, so west init runs in an
+      # software directory makes it a Zephyr module, so west init runs in an
       # isolated temp dir and the module is passed via ZMK_EXTRA_MODULES.
       - name: Prepare variables
         shell: sh -x {0}
@@ -53,7 +53,7 @@ jobs:
       - name: Copy config files to isolated temporary directory
         run: |
           mkdir "${{ env.base_dir }}/config"
-          cp -R config/* "${{ env.base_dir }}/config/"
+          cp -R software/config/* "${{ env.base_dir }}/config/"
 
       - name: West Init
         working-directory: ${{ env.base_dir }}
@@ -73,7 +73,7 @@ jobs:
         run: |
           west build -s zmk/app -d "$build_dir" -b nice_nano_v2 -- \
             -DZMK_CONFIG="$base_dir/config" -DSHIELD=hojicha44_left \
-            -DZMK_EXTRA_MODULES="$GITHUB_WORKSPACE"
+            -DZMK_EXTRA_MODULES="$GITHUB_WORKSPACE/software"
 
       - name: Archive (${{ matrix.variant }})
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

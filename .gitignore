@@ -8,21 +8,21 @@ __pycache__/
 .ruff_cache/
 
 # Local work and build output
-/opencode/
+/archive/pcb-backups/
 /out/
-/pcb/kicad/export/
-/case/out*/
-!/case/out/
-/case/out/**
-!/case/out/*.step
+/hardware/pcb/kicad/export/
+/hardware/case/out*/
+!/hardware/case/out/
+/hardware/case/out/**
+!/hardware/case/out/*.step
 
 # Keep the canonical layout inputs consumed by PCB, plate, and CI.
-/layout/generated/**
-!/layout/generated/v2/
-!/layout/generated/v2/points/
-!/layout/generated/v2/points/points.yaml
-!/layout/generated/v2/outlines/
-!/layout/generated/v2/outlines/board.dxf
+/hardware/layout/generated/**
+!/hardware/layout/generated/v2/
+!/hardware/layout/generated/v2/points/
+!/hardware/layout/generated/v2/points/points.yaml
+!/hardware/layout/generated/v2/outlines/
+!/hardware/layout/generated/v2/outlines/board.dxf
 
 # KiCad local state and reports. Keep reports inside versioned PCB releases.
 *.kicad_prl
@@ -30,15 +30,11 @@ __pycache__/
 .backup/
 *.rpt
 
-# Versioned releases, print records, and renders belong in Git.
-/generated/*
-!/generated/release/
-!/generated/release/**
-!/generated/print/
-!/generated/renders/
-!/generated/renders/**
-/generated/renders/assets/
-
+# Preserve release reports and versioned renders, ignore local render assets.
+!/hardware/pcb/releases/**/*.rpt
+/marketing/renders/output/*
+!/marketing/renders/output/v*/
+!/marketing/renders/output/v*/env/
 # Keep these last so they also apply inside versioned output directories.
 .DS_Store
 ._*

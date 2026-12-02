@@ -1,34 +1,48 @@
 # Hojicha44
 
-A low-profile wireless split keyboard with 44 keys, two knobs, and a gasket-mounted plate.
+**A low-profile wireless split built around the feel and sound of typing.**
 
-![Concept render of the two Hojicha44 halves with cream keycaps and a rotary knob on each side](generated/renders/v0.5.4/bright/hero.png)
+The Corne makes a strong case for a compact, column-staggered split. The Sofle makes one for rotary controls and more keys within reach. For Hojicha44, we wanted a 44-key layout with four keys along each thumb’s arc, a knob on each half, and a gasket-mounted switch plate designed with acoustics in mind. Those choices shaped the layout, the electronics, and the enclosure together.
 
-Set each half where your hands naturally land. The staggered columns follow your fingers, and four keys along each thumb’s arc put everyday controls within reach. Turn either knob for volume, scrolling, or track control, depending on the active layer. Push either one to mute.
+[![Hojicha44 in cream with warm accents, showing the two staggered halves and their rotary knobs](marketing/renders/output/v0.5.4/previews/hero-bright.webp)](marketing/renders/output/v0.5.4/bright/hero.png)
 
-[Find the v0.5.4 build files](pcb/MANUFACTURING.md) · [See the keymap](spec/keymap.md) · [Explore the v0.5.4 assembly](generated/renders/v0.5.4/bright/exploded.png) · [See all v0.5.4 renders](generated/renders/v0.5.4/README.md)
+## Sound starts at the mount
 
-## What’s inside
+Each half suspends a polycarbonate switch plate on PORON pads. The pads are intended to limit the vibration that travels from the plate into the shell, and the plate material and gasket preload give us ways to tune how a keystroke feels and sounds. A magnetic cover provides access to the stack. The acoustic result still needs to be evaluated on a physical first article.
 
-- **Low-profile Choc v1 switches.** Hotswap sockets let you change the switches without soldering.
-- **A floating polycarbonate plate.** PORON pads cradle the switch plate, and magnets hold each removable cover in place.
-- **A wireless split.** Two nice!nano v2 controllers run ZMK and link the halves over Bluetooth. Connect to your computer over Bluetooth or plug into the left half for USB.
-- **Familiar QWERTY with thumb layers.** Tap home-row keys for letters and hold them for modifiers. The thumb layers bring numbers, symbols, function keys, and navigation into reach. Choose a macOS or Windows/Linux keymap and put Space under either thumb.
+<p>
+  <a href="marketing/renders/output/v0.5.4/bright/exploded.png"><img src="marketing/renders/output/v0.5.4/previews/exploded-bright.webp" width="49%" alt="Exploded render showing the switch plate and PCB between the magnetic cover and lower shell"></a>
+  <a href="marketing/renders/output/v0.5.4/dark/hero.png"><img src="marketing/renders/output/v0.5.4/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
+</p>
 
-## Build one
+## Forty-four keys and two knobs
 
-**v0.5.4 is the engineering sample.** Use the matching PCB, plate and case files from this tree. The diodes sit on the underside, so the switch plate can be through-cut from flat polycarbonate. The published v0.5.2 case can obstruct larger USB-C plugs at the low end of the socket stack. Build one pair and work through the first-article checks before ordering a batch. The PCB has a routed relief behind each debug jack so the plug boot can seat.
+The staggered columns follow the fingers, and the four-key thumb arcs keep layer changes and frequent controls close. The base layer keeps QWERTY familiar. The thumb layers bring numbers, symbols, navigation, and media controls into reach. Both knobs turn for volume, scroll, or track control by layer, and press to mute. Each half runs ZMK on a nice!nano v2, with Choc v1 hotswap sockets and a Bluetooth link between the halves.
 
-[Parts list](spec/bom.md) · [Fabrication guide](pcb/MANUFACTURING.md) · [First-article checklist](spec/first-article.md)
+<p>
+  <a href="marketing/renders/output/v0.5.4/bright/top.png"><img src="marketing/renders/output/v0.5.4/previews/top-bright.webp" width="49%" alt="Top view of the 44-key layout, showing the column stagger and four keys on each thumb arc"></a>
+  <a href="marketing/renders/output/v0.5.4/play/bright/hero.png"><img src="marketing/renders/output/v0.5.4/previews/hero-play.webp" width="49%" alt="Play colorway with colored keycaps highlighting the thumb keys and outer columns"></a>
+</p>
 
-### v0.5.4 PCB, underside
+[Explore the keymap](software/keymap.md) · [Browse the render gallery](marketing/renders/output/v0.5.4/README.md)
 
-![Current left PCB underside showing the 22 matrix diodes on the bottom side](generated/renders/v0.5.4/pcb/Hojicha44-Left-bottom.png)
+## Parametric design, with agents in the loop
 
-[Left top](generated/renders/v0.5.4/pcb/Hojicha44-Left-top.png) · [Left bottom](generated/renders/v0.5.4/pcb/Hojicha44-Left-bottom.png) · [Right top](generated/renders/v0.5.4/pcb/Hojicha44-Right-top.png) · [Right bottom](generated/renders/v0.5.4/pcb/Hojicha44-Right-bottom.png)
+The [Ergogen layout](hardware/layout/ergogen/config.yaml) defines the switch positions and board outline. Those exports feed the PCB and plate generators. The [CadQuery case](hardware/case/) uses the plate geometry and shared stack dimensions for the gasket seats, enclosure, and port clearances. The [layout specification](hardware/spec/layout.yaml) also drives all four ZMK keymap variants.
 
-The design files are available for anyone who wants to inspect or adapt the board. [KiCad projects](pcb/kicad/) · [Ergogen layout](layout/ergogen/config.yaml) · [Case design](case/)
+Coding agents helped develop generators, explore design variants, and write checks for assumptions such as mirrored geometry, drill alignment, and component fit. The repository keeps the specifications, generators, and checks alongside the outputs so a design change can be traced and reviewed across CAD, copper, and firmware.
+
+## Project files
+
+| Area | What’s there |
+| --- | --- |
+| [Hardware](hardware/) | Ergogen layout, KiCad projects, plate and case CAD, and engineering specifications |
+| [Software](software/) | ZMK shield, firmware configuration, and keymap variants |
+| [Marketing](marketing/) | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries |
+| [Project archive](archive/) | Development roadmap, research notes, layout studies, and campaign drafts |
+
+**v0.5.4 is the engineering sample.** Fabrication references and the physical qualification checklist are available in the [manufacturing notes](hardware/pcb/MANUFACTURING.md) and [first-article checklist](hardware/spec/first-article.md).
 
 ## License
 
-Unless a file or directory says otherwise, original Hojicha44 hardware design files in this repository are distributed under the [Prusa Open Community License v1.1 (OCL)](LICENSE), with no add-on conditions. Third-party files and components retain their own licenses; see their accompanying notices.
+Unless a file or directory says otherwise, the original Hojicha44 hardware design files are distributed under the [Prusa Open Community License v1.1 (OCL)](LICENSE), with no add-on conditions. Third-party files and components retain their own licenses.

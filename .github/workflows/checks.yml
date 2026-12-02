@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: npm test
-      - run: python3 pcb/make_release.py --check
+      - run: python3 hardware/pcb/make_release.py --check
 
   plate_gates:
     name: Plate geometry gates (stdlib only)
@@ -46,7 +46,7 @@ jobs:
           python-version: "3.12"
       # --check runs every build gate and writes nothing (outside the
       # W1/W2 footprint windows, which are vendored in-repo first)
-      - run: python3 plate/gen_plate.py --check
+      - run: python3 hardware/plate/gen_plate.py --check
 
   board_gates:
     name: PCB board gates (stdlib only)
@@ -63,8 +63,8 @@ jobs:
           python-version: "3.12"
       # run against the COMMITTED boards — same gates as `npm test`'s
       # W1 python probe, without needing KiCad
-      - run: python3 pcb/generators/check_board.py
-      - run: python3 pcb/generators/audit_silk.py
+      - run: python3 hardware/pcb/generators/check_board.py
+      - run: python3 hardware/pcb/generators/audit_silk.py
 
   case_gates:
     name: Case geometry gates (CadQuery)
@@ -81,35 +81,36 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      # pinned in case/requirements.txt; OCP wheels are big but cacheable
-      - run: pip install -r case/requirements.txt
+          cache-dependency-path: hardware/case/requirements.txt
+      # pinned in hardware/case/requirements.txt; OCP wheels are big but cacheable
+      - run: pip install -r hardware/case/requirements.txt
       # Build the current CAD separately from the recorded fabrication set.
       - run: echo "CASE_OUT=$RUNNER_TEMP/hojicha-case" >> "$GITHUB_ENV"
-      - run: python3 case/gen_case.py
+      - run: python3 hardware/case/gen_case.py
       # M6 (multi-model review): the ring cover was committed ungated —
       # its pad-press / single-solid / passage gates must run in CI too
-      - run: python3 case/gen_cover.py
-      - run: python3 case/probe_bores.py
+      - run: python3 hardware/case/gen_cover.py
+      - run: python3 hardware/case/probe_bores.py
       - name: Check recorded fabrication STEPs
         run: |
-          python3 case/check_case_exports.py "$CASE_OUT"
-          CASE_OUT="$GITHUB_WORKSPACE/case/out" python3 case/probe_bores.py
+          python3 hardware/case/check_case_exports.py "$CASE_OUT"
+          CASE_OUT="$GITHUB_WORKSPACE/hardware/case/out" python3 hardware/case/probe_bores.py
       # H-7 left/right mirror gate — was manual-only (MANUFACTURING);
       # the negative control (0.5mm Right translation) must still fail
       # whenever the gate is touched
-      - run: python3 case/mirror_gate.py
+      - run: python3 hardware/case/mirror_gate.py
       - name: Check component fit on recorded fabrication STEPs
         env:
-          CASE_OUT: ${{ github.workspace }}/case/out
+          CASE_OUT: ${{ github.workspace }}/hardware/case/out
         run: |
           jst="$RUNNER_TEMP/jst-ph.step"
           curl --fail --location --retry 3 --output "$jst" \
             'https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.6/Connector_JST.3dshapes/JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal.step'
           printf '%s  %s\n' 5343f72b9fe095ba999c44c2d42c2045032162dd11066bd4d36865caf3d1fba2 "$jst" | sha256sum --check
-          python3 case/check_component_fit.py "$jst" --switch-lead-mm 3.25
+          python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 3.25
           stock_log="$RUNNER_TEMP/hojicha-stock-switch.log"
           status=0
-          python3 case/check_component_fit.py "$jst" --switch-lead-mm 5.00 > "$stock_log" || status=$?
+          python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 5.00 > "$stock_log" || status=$?
           cat "$stock_log"
           test "$status" -eq 1
           for half in Left Right; do
