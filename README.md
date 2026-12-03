@@ -19,7 +19,7 @@ Each half suspends a polycarbonate switch plate on PORON pads. While such gasket
   <a href="media/renders/output/v0.5.4/dark/hero.png"><img src="media/renders/output/v0.5.4/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
 </p>
 
-[Browse the render gallery](media/renders/output/v0.5.4/README.md)
+[Render gallery](media/renders/output/v0.5.4/README.md)
 
 ## Layout and firmware
 
@@ -34,7 +34,7 @@ Each half runs ZMK on a nice!nano v2, with Choc v1 hotswap sockets and a Bluetoo
   <a href="media/content/01-layout/03-keymap.jpg"><img src="media/renders/output/v0.5.4/previews/base-keymap.webp" width="49%" alt="Rendered macOS base keymap with left-thumb Space, showing Hojicha44’s column stagger and thumb arcs"></a>
 </p>
 
-[Explore the keymap](firmware/keymap.md)
+[Keymap](firmware/keymap.md)
 
 ## Design and development
 
@@ -46,12 +46,12 @@ Coding agents helped develop generators, explore design variants, and write chec
 
 ## Project files
 
-| Area                        | What’s there                                                                       |
-| --------------------------- | ---------------------------------------------------------------------------------- |
-| [Hardware](hardware/)       | Ergogen layout, KiCad projects, plate and case CAD, and engineering specifications |
-| [Firmware](firmware/)       | ZMK shield, firmware configuration, and keymap variants                            |
-| [Media](media/)             | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
-| [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                   |
+| Area                                 | What’s there                                                                       |
+| ------------------------------------ | ---------------------------------------------------------------------------------- |
+| [Hardware](hardware/)                | Ergogen layout, KiCad projects, plate and case CAD, and engineering specifications |
+| [Firmware](firmware/)                | ZMK shield, firmware configuration, and keymap variants                            |
+| [Media](media/)                      | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
+| [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                            |
 
 **v0.5.4 is the engineering sample.** Fabrication references and the physical qualification checklist are available in the [manufacturing notes](hardware/pcb/MANUFACTURING.md) and [first-article checklist](hardware/spec/first-article.md).
 
