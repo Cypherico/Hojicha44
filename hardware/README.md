@@ -8,4 +8,6 @@
 | [Case](case/) | CadQuery enclosure, STEP exports, and print records |
 | [Specifications](spec/) | Electronics, key layout, mechanical stack, BOM, and first-article checks |
 
+See the [engineering decision records](decisions/README.md) for rationale and the [changelog](../CHANGELOG.md) for previous revisions.
+
 For the v0.5.4 engineering sample, use the [fabrication notes](pcb/MANUFACTURING.md) and [first-article checklist](spec/first-article.md).

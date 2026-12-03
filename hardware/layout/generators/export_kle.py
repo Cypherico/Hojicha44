@@ -41,8 +41,8 @@ def R3(x):
 
 # Ergogen key name -> KLE label. Left-hand legends, keycap convention
 # (shifted symbol on the first line, base below).  Labels show BASE-layer
-# + shift only; the per-layer keymap of record is software/keymap.md + the
-# generated keymaps (software/config/gen_keymap.py) — a KLE label is a render aid,
+# + shift only; the per-layer keymap of record is firmware/keymap.md + the
+# generated keymaps (firmware/config/gen_keymap.py) — a KLE label is a render aid,
 # never the binding.
 LAB = {
     "matrix_outer_bottom": "Z",

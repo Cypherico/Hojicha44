@@ -131,7 +131,7 @@ sys.exit(rc)
 
 // 5. ZMK structure: map RC count, span + offset coverage, BLE-only
 //    transport, diode-direction set — no toolchain needed.  The KEYMAP
-//    CONTENT is validated by software/config/gen_keymap.py's own gate (regenerate
+//    CONTENT is validated by firmware/config/gen_keymap.py's own gate (regenerate
 //    + compare + structural checks): the keymap files are GENERATED from
 //    hardware/spec/layout.yaml, and one source of the rules beats a JS copy that
 //    drifted into a 3-layer/PLACEHOLDER world (M3.3 rework).
@@ -142,7 +142,7 @@ try {
     .split("\n")
     .filter((l) => !l.trim().startsWith("#") && !l.trim().startsWith("//"))
     .join("\n");
-  const dtsi = strip(d("software/boards/shields/hojicha44/hojicha44.dtsi"));
+  const dtsi = strip(d("firmware/boards/shields/hojicha44/hojicha44.dtsi"));
   const transform = /default_transform:\s*transform\s*\{([^}]+)\}/.exec(dtsi)[1];
   const cols = parseInt(/columns\s*=\s*<(\d+)>/.exec(transform)[1], 10);
   const rows = parseInt(/rows\s*=\s*<(\d+)>/.exec(transform)[1], 10);
@@ -156,7 +156,7 @@ try {
   const have = (r, c) => rcs.some(([a, b]) => a === r && b === c);
   // all 4 variants + the active one must match hardware/spec/layout.yaml; a
   // legend edit without regenerating (or vice versa) fails here.
-  execFileSync("python3", [path.join(REPO, "software/config/gen_keymap.py"), "--check"],
+  execFileSync("python3", [path.join(REPO, "firmware/config/gen_keymap.py"), "--check"],
     { stdio: "inherit", cwd: REPO });
   const problems = [];
   for (const [r, c] of rcs) {
@@ -165,7 +165,7 @@ try {
       break;
     }
   }
-  const rovl = strip(d("software/boards/shields/hojicha44/hojicha44_right.overlay"));
+  const rovl = strip(d("firmware/boards/shields/hojicha44/hojicha44_right.overlay"));
   const off = /col-offset\s*=\s*<(\d+)>/.exec(rovl);
   if (!off) {
     problems.push("right overlay missing col-offset");
@@ -181,12 +181,12 @@ try {
       if (!have(3, c + +off[1])) problems.push(`RC(3,${c + +off[1]}) missing from map`);
     }
   }
-  for (const f of ["software/boards/shields/hojicha44/hojicha44_left.overlay",
-    "software/boards/shields/hojicha44/hojicha44_right.overlay",
-    "software/boards/shields/hojicha44/hojicha44.dtsi"]) {
+  for (const f of ["firmware/boards/shields/hojicha44/hojicha44_left.overlay",
+    "firmware/boards/shields/hojicha44/hojicha44_right.overlay",
+    "firmware/boards/shields/hojicha44/hojicha44.dtsi"]) {
     if (/wired-split|wired_split/.test(strip(d(f)))) problems.push(`${f} still enables wired split`);
   }
-  const conf = strip(d("software/config/hojicha44.conf"));
+  const conf = strip(d("firmware/config/hojicha44.conf"));
   if (/SPLIT_WIRED/.test(conf)) problems.push("conf still sets SPLIT_WIRED");
   if (!/CONFIG_ZMK_BLE=y/.test(conf)) problems.push("conf missing BLE");
   // the VALUE matters, not just the presence: a flipped diode-direction

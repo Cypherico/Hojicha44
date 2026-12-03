@@ -16,6 +16,6 @@ jobs:
     # Pinned to the v0.3 tag's commit (tags can move; review 2026-10-24).
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@edf5c0814fd3ea202e43aad2d68fd32e882a518c
     with:
-      build_matrix_path: software/build.yaml
-      config_path: software/config
+      build_matrix_path: firmware/build.yaml
+      config_path: firmware/config
       archive_name: hojicha44-firmwares

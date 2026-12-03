@@ -1,0 +1,18 @@
+# Hojicha44 CI build matrix: one firmware per half (left = central).
+# Board is the ZMK upstream nice!nano v2, classic name, and the reusable
+# workflow and west.yml are pinned to the same v0.3 COMMIT (matched pair —
+# the @main workflow carries a compat diagnostic this tree predates).
+# Shared keymap (config/hojicha44.keymap) serves both shields, Corne-style.
+---
+
+include:
+  - board: nice_nano_v2
+    shield: hojicha44_left
+    cmake-args: -DZMK_EXTRA_MODULES="${GITHUB_WORKSPACE}/firmware"
+  - board: nice_nano_v2
+    shield: hojicha44_right
+    cmake-args: -DZMK_EXTRA_MODULES="${GITHUB_WORKSPACE}/firmware"
+  # Clear persistent BLE settings on either controller during recovery.
+  - board: nice_nano_v2
+    shield: settings_reset
+    cmake-args: -DZMK_EXTRA_MODULES="${GITHUB_WORKSPACE}/firmware"

@@ -67,24 +67,24 @@ def board_commit():
     if not commits:
         return next(iter(history("")), "unknown")
 
-    latest = commits[0]
-    if len(commits) == 1:
-        # The directory move preserved the v0.5.4 board inputs. The only
-        # generator edit changed Git and backup paths. The spec changes
-        # updated references to the relocated source files.
-        # Match the exact relocated inputs before accepting the old stamp.
+    def fingerprint(commit):
         tree = subprocess.check_output(
-            ["git", "ls-tree", "-r", latest, "--", *("hardware/" + path for path in paths)],
+            ["git", "ls-tree", "-r", commit, "--", *("hardware/" + path for path in paths)],
             cwd=root,
         )
         excluded_paths = {("hardware/" + path).encode() for path in excluded}
         inputs = b"".join(line for line in tree.splitlines(keepends=True)
                           if line.rstrip(b"\n").split(b"\t", 1)[1] not in excluded_paths)
-        if hashlib.sha256(inputs).hexdigest() == (
-            "38c95941db9c7a845aca10a7af64ec0bccb36429d705ed43fabc2a1ea7e81590"
-        ):
-            return "3f83c4c98c2580dde804fd0a837b95bbc5afdbcd"
-    return latest
+        return hashlib.sha256(inputs).hexdigest()
+
+    # The move and the editorial spec cleanup preserved the fabrication
+    # inputs. Keep the v0.5.4 stamp only for those exact trees, in sequence.
+    migration = "38c95941db9c7a845aca10a7af64ec0bccb36429d705ed43fabc2a1ea7e81590"
+    documentation = "cb1b2d0eacd5992f9e3ce8518be213d493a0b2a8f025a9ab8aa1a6e9b9793a43"
+    snapshots = [migration] if len(commits) == 1 else [documentation, migration]
+    if all(fingerprint(commit) == expected for commit, expected in zip(commits, snapshots)):
+        return "3f83c4c98c2580dde804fd0a837b95bbc5afdbcd"
+    return commits[0]
 
 
 def git_info():

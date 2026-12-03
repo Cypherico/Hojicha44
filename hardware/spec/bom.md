@@ -37,14 +37,14 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 | 1 | Würth WS-SLTV 450301014042 | SPDT, pin 1 is common, 300mA switching rating. Trim the three soldered leads to a finished projection of at most 3.25mm below the PCB top. |
 | 1 | 301230 LiPo cell (see below) | with protection PCM + JST-PH 2.0mm pigtail |
 
-## Case (rev-1 plate + gaskets, per half ×2)
+## Case and gaskets (per half)
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | Switch plate, **1.2mm** | Through-cut OUTLINE and CUTOUT from the plate DXF. Use PORON as a punch template. Verify switch clip retention on a same-material coupon. |
+| 1 | Switch plate, **1.2mm** | Through-cut the `OUTLINE` and `CUTOUT` layers. Use `PORON` as a punch template. Verify switch clip retention on a same-material coupon. |
 | 8 of each thickness | PORON 4701-30, 320 kg/m³ sample candidate, 7×4mm pads | Target **3.0mm** bottom and **1.5mm** top. Candidate stock is **3.18 mm** and **1.57 mm** nominal. Check total thickness including adhesive and qualify fit and preload before adopting it. |
-| 8 | N52 disc magnet Ø4×2mm, axially magnetized | TUB pockets, Ø4.3×2.2mm, face up flush at the lip plane. |
-| 8 | N52 disc magnet Ø4×0.5mm, axially magnetized | COVER pockets, Ø4.3×0.7mm, face down flush at the lip plane. Verify pull force on the assembled first article. |
+| 8 | N52 disc magnet Ø4×2mm, axially magnetized | Tub pockets, Ø4.3×2.2mm, face up flush at the lip plane. |
+| 8 | N52 disc magnet Ø4×0.5mm, axially magnetized | Cover pockets, Ø4.3×0.7mm, face down flush at the lip plane. Verify pull force on the assembled first article. |
 
 ## Cell selection and qualification
 
@@ -53,8 +53,7 @@ other part is identified by exact `MPN` text — no guessed vendor links.
   exact pack manufacturer, part number and revision, PCM details,
   allowed charging limits and maximum insulated dimensions, including
   the seam and wire exit, before connecting a cell. [nice!nano FAQ](https://nicekeyboards.com/docs/nice-nano/faq/)
-- Hard requirements any cell must meet: 301230 size (302030 does NOT fit —
-  20mm fouls the socket pins), 3.7V, ≥100mAh, protection PCM (reject any
+- Hard requirements any cell must meet: 301230 size (12mm nominal width between the socket rows), 3.7V, ≥100mAh, protection PCM (reject any
   unprotected pouch on arrival), JST-PH 2.0mm pigtail with red=pack+.
 - Pack+ (red) → PPTC fuse → switch common, pack− (black) → GND; charges
   only with the switch ON. Measure DC voltage at the disconnected pack
@@ -62,42 +61,23 @@ other part is identified by exact `MPN` text — no guessed vendor links.
   must be positive relative to pin 2. Follow the
   [first-article polarity check](first-article.md#2-bare-board-dmm-before-soldering-modules).
 - Select the exact series PPTC in the pack-positive lead and record its
-  ratings, trip curve and installed placement. The earlier generic
-  0.5–1A hold range was a placeholder. Qualify the pack PCM and charging
+  ratings, trip curve and installed placement. Qualify the pack PCM and charging
   limits independently of the harness fuse.
 - First-article DMM checks (both halves): RAW↔B+ short, GND↔B− short,
   RAW↔VCC open; charge-ON orange LED.
-- Charge-ON labeling: mark the case at each half "charge only when ON"
+- Charge-ON labeling: mark the case at each half "charge only when on"
   (switch upstream of RAW — OFF does nothing); first-article verifies the
-  orange LED lights with switch ON and stays dark with OFF.
+  orange LED lights with the switch on and stays dark with it off.
 
-## Fab limits — confirm with the chosen fab BEFORE ordering
+## Fabrication
 
-- Confirm minima/cost for this 2-layer 1.6mm stackup: 0.25mm track /
-  0.2mm clearance / 0.30-drill-in-0.65-pad signal vias + 0.50-in-1.00
-  power vias, plus routed-slot rules for rev-2 flex
-  cuts (typically >=1mm). Do not order until the fab accepts the
-  Gerber/drill pack against these limits.
+The [manufacturing guide](../pcb/MANUFACTURING.md) lists the PCB quote
+settings, drill sizes, and CAM checks.
 
 ## Not parts (fab features)
 
 3× fiducials + 2× 3.2mm NPTH tooling holes per half, placed by the
 generator. Gasket mounting uses no PCB holes.
-
-## Fab note
-
-Each half is ~150×115mm — over the 100×100mm value tier at JLCPCB/PCBWay,
-so price both tiers (and panel-by-2 quotes) before ordering. Design-vs-fab
-limits, checked 2026-10-14 against JLCPCB's published 1–2 layer
-capabilities (PCBWay comparable — recheck its page if you use them):
-0.25mm tracks (min 0.10), 0.2mm clearance (min 0.10), 0.3/0.65mm signal
-vias + 0.5/1.0mm power vias (min drill 0.3 this tier, annular ≥0.15;
-ours = 0.30 drill in 0.65 pad → annular 0.175 — JLC-verified 2026-10; the
-old "0.15/0.25" line quoted the KiCad template, not the boards),
-150×115mm halves (2-layer max 670×600), 1.6mm/0.3 drill = 5.3:1 aspect
-(max 8:1). Use tab routing for the concave profile. Review the
-v0.5.4 copper-to-profile measurements and slot requirements with the
-fabricator. [PCB order guide](../pcb/BOM_ORDER.md)
 
 Use the measured maximum insulated pack thickness and the minimum clear
 height under the fully seated module to establish the stack budget.

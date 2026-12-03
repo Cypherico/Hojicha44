@@ -1,30 +1,12 @@
-# Compliance — Hojicha44 (status: DECIDED for the pilot market, per-market paths recorded)
+# Hojicha44 compliance research
 
-Date: 2026-10-21. Source: research memo `archive/research-open-items-2026-10-21.md` + the
-primary regulator/vendor sources cited there. Numbers marked
-**[UNVERIFIED]** were not confirmed from a primary source in that pass.
+The engineering sample is for personal builds. Australia and New Zealand
+are the proposed first markets if the project moves to public supply.
+See the [distribution decision](../decisions/README.md#distribution).
 
-The keyboard is a battery-powered Bluetooth LE (2.4 GHz) device: one
-nice!nano v2 per half, USB-C, a 301230 LiPo per half.
-That makes it a **short-range (SRD) intentional radiator** in every market
-we might ship to.
-
----
-
-## 1. DECISION — pilot market
-
-**Distribution status (2026-10-24): personal builds only.** No sale or
-supply of units is planned for v0.5.0; the product-level obligations
-below (RCM label, user manual with §15.21 text, EESS registration,
-UN 38.3 per cell batch) become live only if that changes. Note the
-module-grant nuance: installing the nice!nano myself is fine, but
-INSTRUCTING an end-user to install it is a compliance act — another
-reason this stays a self-build (review §8).
-
-Australia and New Zealand are the intended first markets if the project
-moves to public supply. Finished-device classification and the evidence
-for the actual module are open. Use a separate label once the market
-and applicable requirements are established.
+This reference records research from October 2026. Confirm the applicable
+rules and evidence for the actual module and finished device before public
+supply. Items marked **[Unverified]** were not confirmed in that research.
 
 ## 2. Australia / New Zealand — the path
 
@@ -102,7 +84,7 @@ Two independent regimes, one mark:
   integration conditions, finished-device requirements and the label
   and manual wording before supplying units in the US.
 - Indicative cost: SDoC test ≈ USD 1,500–3,000 per model, 2–3 weeks;
-  certification ≈ USD 4,000–8,000, 4–8 weeks. **[UNVERIFIED: no
+  certification ≈ USD 4,000–8,000, 4–8 weeks. **[Unverified: no
   primary price list retrieved.]**
 
 ## 4. European Union — the path (if/when units go to the EU)
@@ -126,7 +108,7 @@ Two independent regimes, one mark:
   confirm how it applies to the finished product.
 - Indicative cost: RED self-declaration with a lab report EUR
   2,000–5,000, 3–5 weeks; with a Notified Body add EUR 5,000–15,000,
-  4–8 weeks. **[UNVERIFIED: no primary quote retrieved.]**
+  4–8 weeks. **[Unverified: no primary quote retrieved.]**
 
 ## 5. What is inherited vs. what is owed (all markets)
 

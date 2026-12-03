@@ -32,9 +32,9 @@ __pycache__/
 
 # Preserve release reports and versioned renders, ignore local render assets.
 !/hardware/pcb/releases/**/*.rpt
-/marketing/renders/output/*
-!/marketing/renders/output/v*/
-!/marketing/renders/output/v*/env/
+/media/renders/output/*
+!/media/renders/output/v*/
+!/media/renders/output/v*/env/
 # Keep these last so they also apply inside versioned output directories.
 .DS_Store
 ._*
