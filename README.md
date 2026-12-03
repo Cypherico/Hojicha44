@@ -1,8 +1,10 @@
 # Hojicha44
 
-**A low-profile wireless split built around a gasket-mount 44-key layout.**
+https://hojicha44.vercel.app/
 
-While the Corne makes a strong case for a compact, column-staggered split, the Sofle for rotary controls and more keys within reach, the Lily for simplicity, none quite fully combine a balanced layout with encoders, plus a sound/feel-focused gasket mount. For Hojicha44, I wanted to combine the best of each while adding my own mounting: a 44-key layout with four keys along each thumb’s arc, a knob on each half, and a gasket-mounted switch plate designed with acoustics in mind.
+**A low-profile wireless split built around a gasket-mounted 44-key layout.**
+
+While the Corne makes a strong case for a compact, column-staggered split, the Sofle for rotary controls and more keys within reach, and the Lily for simplicity, none quite fully combine a balanced layout with encoders, plus a sound/feel-focused gasket mount. For Hojicha44, I wanted to combine the best of each while adding my own mounting: a 44-key layout with four keys along each thumb’s arc, a knob on each half, and a gasket-mounted switch plate designed with acoustics in mind.
 
 This is still a work-in-progress, but the design has been checked thoroughly enough to share. Sound and feel are yet to be fully tuned!
 
@@ -17,6 +19,8 @@ Each half suspends a polycarbonate switch plate on PORON pads. While such gasket
   <a href="media/renders/output/v0.5.4/dark/hero.png"><img src="media/renders/output/v0.5.4/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
 </p>
 
+[Browse the render gallery](media/renders/output/v0.5.4/README.md)
+
 ## Layout and firmware
 
 Hojicha44 is designed as a columnar layout - largely the most ergonomic for most people - and the four-key thumb curves - ensuring easy reach.
@@ -27,12 +31,12 @@ Each half runs ZMK on a nice!nano v2, with Choc v1 hotswap sockets and a Bluetoo
 
 <p>
   <a href="media/renders/output/v0.5.4/bright/top.png"><img src="media/renders/output/v0.5.4/previews/top-bright.webp" width="49%" alt="Top view of the 44-key layout, showing the column stagger and four keys on each thumb arc"></a>
-  <a href="media/renders/output/v0.5.4/play/bright/hero.png"><img src="media/renders/output/v0.5.4/previews/hero-play.webp" width="49%" alt="Play colorway with colored keycaps highlighting the thumb keys and outer columns"></a>
+  <a href="firmware/keymap.md"><img src="firmware/images/base-keymap.svg" width="49%" alt="macOS base keymap with left-thumb Space, showing both halves and the L1 and L2 thumb keys"></a>
 </p>
 
-[Explore the keymap](firmware/keymap.md) · [Browse the render gallery](media/renders/output/v0.5.4/README.md)
+[Explore the keymap](firmware/keymap.md)
 
-## Parametric design, with agents in the loop
+## Design and development
 
 The entire project is designed to be parametric and agent-driven.
 
@@ -46,8 +50,8 @@ Coding agents helped develop generators, explore design variants, and write chec
 | --------------------------- | ---------------------------------------------------------------------------------- |
 | [Hardware](hardware/)       | Ergogen layout, KiCad projects, plate and case CAD, and engineering specifications |
 | [Firmware](firmware/)       | ZMK shield, firmware configuration, and keymap variants                            |
-| [Media](media/)     | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
-| [Project archive](archive/) | Development roadmap, research notes, and layout studies           |
+| [Media](media/)             | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
+| [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                   |
 
 **v0.5.4 is the engineering sample.** Fabrication references and the physical qualification checklist are available in the [manufacturing notes](hardware/pcb/MANUFACTURING.md) and [first-article checklist](hardware/spec/first-article.md).
 
@@ -56,3 +60,5 @@ Coding agents helped develop generators, explore design variants, and write chec
 ## License
 
 Unless a file or directory says otherwise, the original Hojicha44 hardware design files are distributed under the [CERN Open Hardware Licence Version 2 – Strongly Reciprocal (CERN-OHL-S-2.0)](LICENSE). Third-party files and components retain their own licenses.
+
+Original hardware generation and validation tooling is licensed under the [MIT License](TOOLING-LICENSE). The npm package is private, and its dependencies retain their own licenses.

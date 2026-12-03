@@ -1,4 +1,4 @@
-# Hojicha44 marketing
+# Media and design assets
 
 - [The logo folder](logo/) contains the Cypherico marks, colour variants, and brand notes.
 - [Instagram posts, carousels, and captions](content/) are grouped by subject and sequence.

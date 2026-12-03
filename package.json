@@ -8,7 +8,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "private": true,
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "ergogen": "^4.2.1"
