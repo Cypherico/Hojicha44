@@ -31,7 +31,7 @@ Each half runs ZMK on a nice!nano v2, with Choc v1 hotswap sockets and a Bluetoo
 
 <p>
   <a href="media/renders/output/v0.5.4/bright/top.png"><img src="media/renders/output/v0.5.4/previews/top-bright.webp" width="49%" alt="Top view of the 44-key layout, showing the column stagger and four keys on each thumb arc"></a>
-  <a href="firmware/keymap.md"><img src="firmware/images/base-keymap.svg" width="49%" alt="macOS base keymap with left-thumb Space, showing both halves and the L1 and L2 thumb keys"></a>
+  <a href="media/content/01-layout/03-keymap.jpg"><img src="media/content/01-layout/03-keymap.jpg" width="35%" alt="Rendered macOS base keymap with left-thumb Space, showing Hojicha44’s column stagger and thumb arcs"></a>
 </p>
 
 [Explore the keymap](firmware/keymap.md)
