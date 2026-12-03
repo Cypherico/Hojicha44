@@ -1,21 +1,44 @@
+name: Build ZMK firmware
+
 on: [push, pull_request, workflow_dispatch]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# Least privilege on the caller: the reusable workflow's own steps use
-# its implicit github.token for checkout/artifact upload (no secrets are
-# referenced by build-user-config.yml@v0.3, so nothing to inherit).
 permissions:
   contents: read
 
 jobs:
-  firmware_build:
-    name: Build the ZMK firmware
-    # Pinned to the v0.3 tag's commit (tags can move; review 2026-10-24).
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@edf5c0814fd3ea202e43aad2d68fd32e882a518c
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.targets.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Read firmware targets
+        id: targets
+        run: echo "matrix=$(yq -oj -I0 firmware/build.yaml)" >> "$GITHUB_OUTPUT"
+
+  firmware:
+    needs: matrix
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.targets) }}
+    uses: ./.github/workflows/zmk-build.yml
     with:
-      build_matrix_path: firmware/build.yaml
-      config_path: firmware/config
-      archive_name: hojicha44-firmwares
+      board: ${{ matrix.board }}
+      shield: ${{ matrix.shield }}
+      artifact: firmware-${{ matrix.shield }}-${{ matrix.board }}
+      binary: ${{ matrix.shield }}-${{ matrix.board }}-zmk
+
+  archive:
+    needs: firmware
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge firmware files
+        uses: actions/upload-artifact/merge@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hojicha44-firmwares
+          pattern: firmware-*
+          delete-merged: true

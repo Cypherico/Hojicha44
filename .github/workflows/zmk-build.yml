@@ -1,0 +1,74 @@
+name: Build one ZMK image
+
+on:
+  workflow_call:
+    inputs:
+      board:
+        required: true
+        type: string
+      shield:
+        required: true
+        type: string
+      variant:
+        default: ""
+        type: string
+      artifact:
+        required: true
+        type: string
+      binary:
+        default: zmk
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:stable@sha256:edb1c953438c6f720ddb79c3762f3972013b7fbbaf4fff3592fc869983e7afc5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Select keymap variant
+        if: inputs.variant != ''
+        env:
+          KEYMAP_VARIANT: ${{ inputs.variant }}
+        run: python3 firmware/config/gen_keymap.py --use "$KEYMAP_VARIANT"
+
+      - name: Prepare isolated West workspace
+        run: |
+          workspace=$(mktemp -d)
+          cp -R firmware/config "$workspace/config"
+          echo "WEST_WORKSPACE=$workspace" >> "$GITHUB_ENV"
+
+      - name: Fetch pinned ZMK dependencies
+        working-directory: ${{ env.WEST_WORKSPACE }}
+        run: |
+          west init -l config
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+
+      - name: Build firmware
+        working-directory: ${{ env.WEST_WORKSPACE }}
+        env:
+          ZMK_BOARD: ${{ inputs.board }}
+          ZMK_SHIELD: ${{ inputs.shield }}
+        run: |
+          west build -s zmk/app -d build -b "$ZMK_BOARD" -- \
+            -DZMK_CONFIG="$WEST_WORKSPACE/config" -DSHIELD="$ZMK_SHIELD" \
+            -DZMK_EXTRA_MODULES="$GITHUB_WORKSPACE/firmware"
+
+      - name: Name firmware binary
+        env:
+          BINARY_NAME: ${{ inputs.binary }}
+        run: |
+          mkdir "$WEST_WORKSPACE/artifacts"
+          cp "$WEST_WORKSPACE/build/zephyr/zmk.uf2" "$WEST_WORKSPACE/artifacts/$BINARY_NAME.uf2"
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ inputs.artifact }}
+          path: ${{ env.WEST_WORKSPACE }}/artifacts/*.uf2
+          if-no-files-found: error
