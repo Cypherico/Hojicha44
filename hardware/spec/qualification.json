@@ -1,0 +1,13 @@
+{
+  "candidate": "v0.6.2",
+  "first_article_fabrication": "blocked",
+  "controlled_powered_bringup": "blocked",
+  "pilot": "blocked",
+  "public_distribution": "blocked",
+  "blockers": {
+    "first_article_fabrication": ["CAD-01", "BAT-01", "BAT-02", "MEC-02", "MEC-05", "MEC-06", "ELEC-01"],
+    "controlled_powered_bringup": ["BAT-01", "BAT-02", "BAT-03", "BAT-04", "ELEC-01"],
+    "pilot": ["MEC-03", "MEC-04", "MEC-05", "MEC-06", "FW-02", "FW-03", "FW-04", "REL-01"],
+    "public_distribution": ["BAT-03", "ELEC-02", "COM-01", "REL-01"]
+  }
+}

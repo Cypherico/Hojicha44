@@ -41,38 +41,19 @@ Two independent regimes, one mark:
   | Company Identifier — Adopter / Contributing Adopter | $1,250 |
   | Company Identifier — Associate | $0 |
 
-  - The Product Qualification Fee (the old "Declaration Fee", renamed)
-    is charged **once per design**; further products on the same
-    unmodified design are added to the existing listing for free
-    (SIG quick-start guide). Our keyboard is an **Unmodified Design**
-    — Nordic's qualified nRF52840 + ZMK, referenced by QDID/Design
-    Number, with no change to the Bluetooth implementation — so it
-    takes the **listing/declaration path with no new RF testing**.
-  - **The arithmetic, for this kit specifically:** one design, listed
-    once. Adopter = $0 membership + $12,000 + $1,250 identifier =
-    **$13,250 total**. Associate = $11,250/yr + $6,000 = **$17,250**
-    and buys a discount you would not use (it also pays 50% off
-    *every* future qualification, which only pays off if a second
-    design is qualified in the same year). So **the free Adopter tier
-    is the right choice for this project** — the money is in the
-    one-off qualification, not the membership.
-  - **Scope, and why this may not bite at all:** the SIG's own FAQ
-    says "every company **selling, branding, manufacturing, or
-    representing a product as its own** must pay a Product
-    Qualification Fee", and separately that to **"market a product
-    that implements Bluetooth technology and/or uses any of the
-    Bluetooth trademarks (including the word 'Bluetooth')"** you must
-    be a member AND complete the qualification. So a self-built
-    keyboard that is never sold, never branded as a product and never
-    uses the word "Bluetooth" (name it "Hojicha44", not "Hojicha44
-    Bluetooth") has **no SIG obligation**; SIG membership is also open
-    to **companies, not individuals** (an individual would need a
-    sole-trader/company entity). For a **non-commercial pilot this is
-    $0 of work**; it becomes a real line item the moment a unit is
-    sold or branded.
-  - Action: confirm the Nordic-design listing path with a Bluetooth
-    qualification consultant **before** any unit is sold (not before
-    the board order), and get the entity question answered first.
+  - The table records the SIG schedule effective 1 March 2026. An Adopter
+    qualification fee and Company Identifier are separate line items. Confirm
+    whether either applies to the actual product and applicant. No universal
+    USD 13,250 fee or existing-design listing route has been established.
+  - Obtain the exact controller and firmware design references and confirm the
+    route for the finished keyboard with the SIG. A module approval alone
+    leaves final-device radio, EMC and supplier obligations open.
+  - Personal experiments, controlled bring-up and public supply have
+    separate gates. Review the actual transaction, markets, labeling and
+    battery transport arrangements before sending units to others.
+
+  [Current SIG fee schedule](https://www.bluetooth.com/fee-schedule/) ·
+  [ACMA supplier guidance](https://www.acma.gov.au/know-what-you-must-do)
 
 ## 3. United States — the path (if/when units go to the US)
 

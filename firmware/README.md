@@ -17,3 +17,11 @@ The suffixes in `mac_right` and `win_right` select the Space thumb.
 The left controller remains central in each supported variant.
 The debug jack is fitted on both boards. Connect or disconnect it only
 with both battery switches off and both USB cables unplugged.
+
+### Experimental sleep builds
+
+The verified default leaves deep sleep disabled. For a separate bench
+build, add `-DEXTRA_CONF_FILE=<absolute path to firmware/experimental/sleep.conf>`
+to the CMake arguments for each half in a fresh build directory. Use the
+same variant on both halves and apply the
+[first-article wake checklist](../hardware/spec/first-article.md).

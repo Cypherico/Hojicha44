@@ -28,8 +28,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - run: npm test
-      - run: python3 hardware/pcb/make_release.py --check
+      - run: python3 hardware/release_candidate.py --static
 
   plate_gates:
     name: Plate geometry gates (stdlib only)
@@ -95,6 +94,7 @@ jobs:
         run: |
           python3 hardware/case/check_case_exports.py "$CASE_OUT"
           python3 hardware/case/export_case_stls.py --check
+          python3 tests/case_stl_checks.py
           CASE_OUT="$GITHUB_WORKSPACE/hardware/case/out" python3 hardware/case/probe_bores.py
       # H-7 left/right mirror gate — was manual-only (MANUFACTURING);
       # the negative control (0.5mm Right translation) must still fail

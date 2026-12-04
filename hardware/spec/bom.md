@@ -25,7 +25,7 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 |---|---|---|
 | 21 | Kailh PG1350 (Choc v1) switches | top side, seat into sockets — PG1350 names the family/series; builder chooses the exact feel/variant as a kit part (e.g. linear/tactile/clicky) — any PG1350 Choc v1 fits |
 | 21 | KLP Lamé Normal Tilted, Choc stem and Choc size | Reference printed keycap, 42 per split before spares. MBK Choc v1 PBT is an alternative to qualify separately. |
-| 21 | Kailh Choc v1 hotswap sockets | SMD bottom (pads part of footprint) |
+| 21 | Kailh CPG135001S30 Choc v1 hotswap sockets | SMD bottom, hand solder for the default diode-only PCBA configuration |
 | 1 | nice!nano v2 module | socketed, USB end to board notch |
 | 2 | machine-pin 12-position SIP strips, 2.54mm pitch | rows 15.24mm apart. Measure **4.5–5.0mm** from carrier PCB top to the underside of the fully mated module. Qualify this spacing, contact engagement and the largest insulated pack. The Mill-Max 315-43-112-41-003000 socket housing is 1.80mm high. |
 | 1 | **Alps EC11E15244G1** rotary encoder with push | Reference part for PCB, firmware and clearance checks. Qualify any alternate on the first article. |
@@ -35,7 +35,7 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 | 1 | Kapton (polyimide) tape, ≥10mm wide | cell sandwich: pouch face + nano underside before the cell goes in |
 | 1 | JST S2B-PH-K-S + PHR-2 housing + 2× SPH-002T-P0.5S crimps | battery connector set, side-entry |
 | 1 | Würth WS-SLTV 450301014042 | SPDT, pin 1 is common, 300mA switching rating. Trim the three soldered leads to a finished projection of at most 3.25mm below the PCB top. |
-| 1 | 301230 LiPo cell (see below) | with protection PCM + JST-PH 2.0mm pigtail |
+| 1 | Battery pack, selection on hold | See selection and qualification below. |
 
 ## Case and gaskets (per half)
 
@@ -68,8 +68,10 @@ current, qualify a documented charger change before connecting it.
   exact pack manufacturer, part number and revision, PCM details,
   allowed charging limits and maximum insulated dimensions, including
   the seam and wire exit, before connecting a cell. [nice!nano FAQ](https://nicekeyboards.com/docs/nice-nano/faq/)
-- Hard requirements any cell must meet: 301230 size (12mm nominal width between the socket rows), 3.7V, ≥100mAh, protection PCM (reject any
-  unprotected pouch on arrival), JST-PH 2.0mm pigtail with red=pack+.
+- Require a protected single-cell pack and a keyed, polarity-verified JST-PH
+  harness. Select capacity against measured endurance, charging limits
+  and the validated insulated envelope. The nominal size code alone is
+  insufficient to approve a pack.
 - Pack+ (red) → PPTC fuse → switch common, pack− (black) → GND; charges
   only with the switch ON. Measure DC voltage at the disconnected pack
   pigtail before connecting it. The contact mating with PCB JST pin 1
@@ -80,9 +82,9 @@ current, qualify a documented charger change before connecting it.
   limits independently of the harness fuse.
 - First-article DMM checks (both halves): RAW↔B+ short, GND↔B− short,
   RAW↔VCC open; charge-ON orange LED.
-- Charge-ON labeling: mark the case at each half "charge only when on"
-  (switch upstream of RAW — OFF does nothing); first-article verifies the
-  orange LED lights with the switch on and stays dark with it off.
+- Hold the case charging legend until the first article verifies charge
+  current in both switch positions with USB attached. Use measured pack
+  current as evidence, with the indicator LED as a secondary observation.
 
 ## Fabrication
 

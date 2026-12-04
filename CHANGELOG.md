@@ -2,6 +2,17 @@
 
 Release numbers refer to fabrication sets. Earlier CAD development is summarized below.
 
+## v0.6.2 — engineering review, fabrication hold
+
+- Added separate purchasing, manual assembly, and diode-only SMT BOMs.
+  Exported matching diode placement and stencil files for both halves.
+- Updated STL verification to compare geometry independently of binary facet
+  order and cached normals. Added a Choc retention coupon.
+- Explicitly disabled right-side UART0. Added a separate experimental sleep
+  configuration, while keeping the default firmware configuration.
+- Recorded open battery, encoder and first-article issues in the
+  [engineering remediation report](hardware/spec/remediation-v0.6.2.md).
+
 ## v0.6.1 — engineering candidate remediation
 
 - Rebuilt the case print meshes and render assets against the 42-key

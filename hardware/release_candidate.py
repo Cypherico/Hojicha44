@@ -61,7 +61,8 @@ def verify_uf2(path):
 
 def tracked_sources():
     names = subprocess.check_output(
-        ["git", "ls-files", "-z", "--", "hardware", "firmware", "media/renders", "package-lock.json"],
+        ["git", "ls-files", "-z", "--", "hardware", "firmware", "media/renders", "tests", ".github/workflows", "package.json",
+         "package-lock.json"],
         cwd=ROOT).decode().split("\0")
     return [Path(name) for name in names if name and not name.startswith((
         "hardware/pcb/releases/", "hardware/case/print/", "media/renders/output/"))]
@@ -69,15 +70,33 @@ def tracked_sources():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--firmware", required=True, type=Path)
-    parser.add_argument("--firmware-build-log", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--case-build", required=True, type=Path)
+    parser.add_argument("--review-bundle", action="store_true",
+                        help="package verified fabrication and firmware for review, without presentation renders")
+    parser.add_argument("--static", action="store_true", help="verify committed fabrication manifests only")
+    parser.add_argument("--firmware", type=Path)
+    parser.add_argument("--firmware-build-log", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--case-build", type=Path)
     args = parser.parse_args()
     from pcb import make_release  # imported via this script's hardware directory
 
-    subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=ROOT, check=True)
     tag = "v" + make_release.spec_version()
+    qualification = json.loads((ROOT / "hardware/spec/qualification.json").read_text())
+    if qualification.get("candidate") != tag:
+        raise ValueError("qualification status is for a different release")
+    for gate, blockers in qualification["blockers"].items():
+        if blockers and qualification.get(gate) != "blocked":
+            raise ValueError(f"{gate}: open blockers require blocked qualification status")
+    if args.static:
+        for command in (["npm", "test"],
+                        [sys.executable, "hardware/pcb/make_release.py", "--check"],
+                        [sys.executable, "tests/release_checks.py"]):
+            subprocess.run(command, cwd=ROOT, check=True)
+        print(f"{tag}: static fabrication and qualification metadata checks passed")
+        return
+    if not all((args.firmware, args.firmware_build_log, args.output, args.case_build)):
+        parser.error("full verification requires --firmware, --firmware-build-log, --output and --case-build")
+    subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=ROOT, check=True)
     case = ROOT / "hardware/case/out"
     assets = ROOT / "media/renders/output/assets"
     renders = ROOT / "media/renders/output" / tag
@@ -89,51 +108,61 @@ def main():
         [sys.executable, "hardware/pcb/make_release.py", "--check"],
         [sys.executable, "hardware/pcb/generators/check_board.py"],
         [sys.executable, "hardware/pcb/generators/check_netlist.py"],
+        [sys.executable, "hardware/pcb/generators/audit_silk.py"],
         [sys.executable, "hardware/plate/gen_plate.py", "--check"],
         [sys.executable, "hardware/case/export_case_stls.py", "--check"],
         [sys.executable, "hardware/case/check_case_exports.py", str(args.case_build.resolve())],
-        [sys.executable, "media/renders/manifest.py", str(renders), "--check"],
     ):
         subprocess.run(command, cwd=ROOT, check=True)
-    verify(assets, case)
-    provenance = json.loads((assets / "PROVENANCE.json").read_text())
-    canonical = provenance["sources"]
-    for name, digest in provenance["case_steps"].items():
-        if digest != canonical[name]:
-            raise ValueError(f"{name}: conflicting case source provenance")
-    for half, digest in provenance["boards"].items():
-        if digest != canonical[f"hardware/pcb/kicad/Hojicha44-{half}.kicad_pcb"]:
-            raise ValueError(f"{half}: conflicting board source provenance")
+    render_tools = None
+    if not args.review_bundle:
+        subprocess.run([sys.executable, "media/renders/manifest.py", str(renders), "--check"],
+                       cwd=ROOT, check=True)
+        verify(assets, case)
+        provenance = json.loads((assets / "PROVENANCE.json").read_text())
+        canonical = provenance["sources"]
+        for name, digest in provenance["case_steps"].items():
+            if digest != canonical[name]:
+                raise ValueError(f"{name}: conflicting case source provenance")
+        for half, digest in provenance["boards"].items():
+            if digest != canonical[f"hardware/pcb/kicad/Hojicha44-{half}.kicad_pcb"]:
+                raise ValueError(f"{half}: conflicting board source provenance")
+        render_tools = {
+            **provenance["tools"],
+            "blender": json.loads((renders / "MANIFEST.json").read_text())["renderer"],
+        }
     pcb_files = [line.split()[1] for line in print_manifest.read_text().splitlines()
                  if line and not line.startswith("#")]
     files = {name: ROOT / name for name in pcb_files}
     files[str(print_manifest.relative_to(ROOT))] = print_manifest
     for name in ("hardware/layout/fit-sheet-a3.svg", "hardware/spec/first-article.md",
                  "hardware/pcb/MANUFACTURING.md", "hardware/pcb/BOM_ORDER.md",
-                 f"hardware/spec/verification-{tag}.md",
+                 f"hardware/spec/remediation-{tag}.md", "hardware/spec/qualification.json",
+                 "hardware/plate/coupons/choc-v1.dxf", "hardware/spec/compliance.md",
                  "hardware/spec/case.md", "hardware/spec/bom.md", "media/renders/README.md",
                  "LICENSE", "TOOLING-LICENSE"):
         files[name] = ROOT / name
     for path in sorted(pcb.rglob("*")):
         if path.is_file():
             files[str(path.relative_to(ROOT))] = path
-    files[str((renders / "MANIFEST.json").relative_to(ROOT))] = renders / "MANIFEST.json"
-    files[str((renders / "README.md").relative_to(ROOT))] = renders / "README.md"
-    for name in RENDER_OUTPUTS:
-        file = renders / name
-        expected = (1960, 1400) if name.startswith("pcb/") else (3200, 2000)
-        with file.open("rb") as stream:
-            header = stream.read(24)
-        if header[:16] != b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" or struct.unpack(
-                ">II", header[16:24]) != expected:
-            raise ValueError(f"{file}: wrong format or size")
-        files[str(file.relative_to(ROOT))] = file
-    for name in PREVIEW_OUTPUTS:
-        file = renders / name
-        files[str(file.relative_to(ROOT))] = file
-    for name in (*provenance["artifacts"], "PROVENANCE.json"):
-        path = assets / name
-        files[str(path.relative_to(ROOT))] = path
+    if not args.review_bundle:
+        files[str((renders / "MANIFEST.json").relative_to(ROOT))] = renders / "MANIFEST.json"
+        files[str((renders / "README.md").relative_to(ROOT))] = renders / "README.md"
+        for name in RENDER_OUTPUTS:
+            file = renders / name
+            expected = (1960, 1400) if name.startswith("pcb/") else (3200, 2000)
+            with file.open("rb") as stream:
+                header = stream.read(24)
+            if header[:16] != b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" or struct.unpack(
+                    ">II", header[16:24]) != expected:
+                raise ValueError(f"{file}: wrong format or size")
+            files[str(file.relative_to(ROOT))] = file
+        for name in PREVIEW_OUTPUTS:
+            file = renders / name
+            files[str(file.relative_to(ROOT))] = file
+        for name in (*provenance["artifacts"], "PROVENANCE.json"):
+            path = assets / name
+            files[str(path.relative_to(ROOT))] = path
     recorded = {}
     for line in (args.firmware / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split()
@@ -162,6 +191,10 @@ def main():
         if shield.startswith("hojicha44_"):
             central = "CONFIG_ZMK_SPLIT_ROLE_CENTRAL=y" in config
             usb = "CONFIG_ZMK_USB=y" in config
+            serial = re.search(r"\buart0:\s+(?:[\w-]+:\s+)*uart@[\da-f]+\s*\{([^}]+)\}",
+                               (build / "zephyr.dts").read_text())
+            if not serial or 'status = "disabled";' not in serial[1]:
+                raise ValueError(f"{candidate}: UART0 is not disabled")
             if (central != shield.endswith("_left") or usb != central
                     or "CONFIG_ZMK_SPLIT_BLE=y" not in config):
                 raise ValueError(f"{candidate}: incorrect split role or host transport settings")
@@ -187,13 +220,13 @@ def main():
         firmware_tools[tool] = match[1]
     manifest = {
         "version": tag,
-        "status": "engineering candidate; physical first article required",
+        "qualification": qualification,
+        "status": ("engineering review bundle; fabrication/power holds apply"
+                   if args.review_bundle else "engineering candidate; qualification status applies"),
+        "scope": "fabrication and firmware review" if args.review_bundle else "full artifact verification",
         "pcb_source_commit": make_release.board_commit(),
         "source_sha256": sources,
-        "render_toolchain": {
-            **provenance["tools"],
-            "blender": json.loads((renders / "MANIFEST.json").read_text())["renderer"],
-        },
+        "render_toolchain": render_tools,
         "firmware_toolchain": firmware_tools,
         "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"],
                                                     cwd=ROOT, text=True).strip(),

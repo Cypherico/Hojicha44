@@ -1,9 +1,10 @@
 # Manufacturing order guide
 
-Use the 42-key v0.6.1 [parts list](BOM_ORDER.md) with the matched [PCB release](releases/v0.6.1/) and [plate and case set](../case/print/v0.6.1/MANIFEST.txt). Order coupons and one engineering-sample pair first. Complete
-the [first-article checklist](../spec/first-article.md) before ordering the pilot
-batch. The [v0.5.4 PCB export](releases/v0.5.4/) belongs to the previous 44-key
-revision.
+The v0.6.2 [PCB package](releases/v0.6.2/), [ordering list](BOM_ORDER.md)
+and [case and plate manifest](../case/print/v0.6.2/MANIFEST.txt) are
+engineering review files. The [qualification register](../spec/remediation-v0.6.2.md)
+blocks a complete keyboard order. Order only separately scoped test coupons
+while those blockers remain open. Published v0.6.1 and earlier files are historical.
 
 ## PCB fabrication
 
@@ -36,7 +37,18 @@ Review both drill layers and the routed profile before approval:
 
 Hand-solder the underside diodes and hotswap sockets, then fit the through-hole parts and controller headers in the [checklist order](../spec/first-article.md#3-assembly-order-both-halves). The Choc switches plug into the sockets.
 
-For diode-only assembly, submit the bottom-side `pos-smt.csv` and a BOM with 21 diodes per half. Confirm orientation and omit the socket apertures from the stencil. If the assembler fits sockets, list 21 Kailh CPG135001S30 per half at `SW_L00–SW_L20` or `SW_R00–SW_R20`. The schematic BOM lists the plug-in switches at those references.
+For diode-only assembly, submit `bom-smt.csv`, `pos-smt.csv` and
+`Hojicha44-<half>-diodes-only-B_Paste.gbr`. Use the board outline from
+the same half as a stencil boundary. Select the diode-only stencil by
+name. The raw `*-B_Paste.gbp` represents full-board KiCad pad data and
+includes socket apertures. It is not an assembly stencil for this order.
+
+Use `bom-purchasing.csv` for board components and `bom-manual.csv` for
+post-SMT operations. The Choc switch and its CPG135001S30 socket share a
+reference for traceability and are separate buying lines. Hand-solder
+the sockets. Leave the optional TRRS debug jacks unpopulated by default.
+The schematic `bom.csv` and full `pos.csv` are engineering records.
+Automated socket assembly is outside this configuration.
 
 ## Case and plate
 

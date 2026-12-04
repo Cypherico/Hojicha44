@@ -10,7 +10,7 @@ This is still a work-in-progress, but the design has been checked thoroughly eno
 
 [![Both halves of the Hojicha44 prototype with low rotary knobs and three thumb keys per side](media/renders/output/low-profile-prototype/both-halves.webp)](media/renders/output/low-profile-prototype/both-halves.webp)
 
-The latest prototype lowers the encoder knobs and uses a shallow bevel along the three-key thumb cluster. [See the knob and thumb cluster up close](media/renders/output/low-profile-prototype/knob-and-thumb-detail.webp). The lower knob uses a shortened shaft and still needs a physical fit check. The fabrication links below are for v0.6.1.
+The **experimental mechanical prototype** lowers the encoder knobs and uses a shallow bevel along the three-key thumb cluster. [See the knob and thumb cluster up close](media/renders/output/low-profile-prototype/knob-and-thumb-detail.webp). The lower knob uses a shortened shaft and still needs a physical fit check. The v0.6.2 review candidate retains the stock encoder shaft and the recorded v0.6.1 enclosure geometry.
 
 ## Gasket mount
 
@@ -52,7 +52,16 @@ Coding agents helped develop generators, explore design variants, and write chec
 | [Media](media/)                      | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
 | [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                            |
 
-**v0.6.1 is the 42-key engineering candidate.** The v0.5.4 engineering sample used 44 keys. Fabrication references and the physical qualification checklist are available in the [manufacturing notes](hardware/pcb/MANUFACTURING.md) and [first-article checklist](hardware/spec/first-article.md).
+**v0.6.2 engineering review candidate.** Hojicha44 retains its original
+name from the 44-key design. The current board has 42 physical switches
+plus two encoder presses.
+
+[PCB fabrication and assembly files](hardware/pcb/releases/v0.6.2/) ·
+[Case print manifest](hardware/case/print/v0.6.2/MANIFEST.txt) ·
+[Plate files](hardware/plate/) · [Ordering BOM](hardware/pcb/BOM_ORDER.md) ·
+[Assembly and first-article checklist](hardware/spec/first-article.md) ·
+[Firmware build guide](firmware/README.md) ·
+[Qualification status](hardware/spec/remediation-v0.6.2.md)
 
 [Engineering decisions](hardware/decisions/README.md) · [Changelog](CHANGELOG.md)
 

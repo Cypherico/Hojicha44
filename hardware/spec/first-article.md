@@ -356,3 +356,31 @@ Record the build revision and measured results. Resolve any failed check before 
   with both cases closed, people in normal typing position, battery fitted,
   and the modules at their installed offsets. Compare with open cases and
   keep the build on hold if intended use shows missed or delayed input.
+
+## v0.6.2 qualification record
+
+The [remediation register](remediation-v0.6.2.md) controls the current hold.
+A coupon is an independent experiment. Start with unloaded and unpowered
+samples. Obtain sign-off on the applicable gates before assembling or
+energizing a complete keyboard.
+
+Record the date, operator, exact artifact hashes, PCB and printed-part lots,
+component part numbers, sample ID and half, tool calibration, temperature,
+raw measurements and pass/fail. Repeat on both handed halves and capture
+the worst observation. Photograph the assembly and keep raw force, current,
+timing and sound records with the result. When a limit is still open, record
+the result as characterization and keep the corresponding gate closed.
+
+| Test and fixture | Procedure and acceptance | Failure response |
+| --- | --- | --- |
+| Battery enclosure, nonconductive gauge, calipers | Start with a dummy at the supplier's maximum wrapped, protected and insulated size. Include the seam, wire exit and required expansion allowance. Sweep the full travel about measured equilibrium and verify that installation and removal leave the pouch free of pressure, abrasion, exposed leads and pinched wires. | Rework cell selection, insulation or the socket and harness envelope before fitting a cell. |
+| Charger and switch, battery simulator and current meter | With a current-limited simulator at verified JST polarity, record both switch states for USB on/off at the selected pack's simulated low, nominal and CV voltages. Verify that actual current, terminal voltage and isolation agree with the selected module and pack limits before using a real pack. Record temperature in subsequent supervised charging. | Stop if any limit is exceeded or an OFF path carries unexpected charge. Review charger hardware, polarity protection and connector wiring. |
+| Encoder seating and input, calipers, scope, force gauge and event logger | Dry-fit on the encoder footprint coupon and record shoulder-to-PCB seating. Characterize A/B active current and idle level, verify the selected contact-load specification and count 30 events per full revolution in both directions, slow, fast and with reversals. Log push events and repeat through service cycles. | Correct mounting slots or contact-load design before installing it on a keyboard PCB. |
+| Power switch, straightedge and depth gauge | Inspect all three soldered leads under magnification. Measure from the PCB top to the lowest lead or solder point, maximum 3.25 mm. Confirm 1.00 mm after 0.40 mm downward travel in the finished stack. | Remove excess projection, then inspect solder quality and repeat the travel test. |
+| Magnetic cover, force gauge and fixed tub | Record pull at centre and at each corner with and without the plate. Measure part and recess depth, face separation and polarity. Require ≥14.7 N loaded straight pull, and no lift during typing, plug extraction or normal handling. Repeat after a recorded opening-cycle plan. | Review magnet thickness/spacing, pocket floors, adhesive, seating and restoring load together. |
+| Gasket stack, displacement indicator and force gauge | Measure pad and adhesive thickness, preload and equilibrium. Sweep at least ±0.40 mm or to the first stop, centrally and at end thumbs. Record loading/unloading curves and recovery after dwell, hard contacts, cover lift and residual set. | Adjust gasket grade/preload or stop and enclosure clearances. Repeat magnet tests. |
+| Choc plate coupon, thickness gauge and force gauge | Cut [the coupon](../plate/coupons/choc-v1.dxf) in the intended process and stock. Holes left to right are 13.9, 14.0, 14.1 and 14.2 mm. Record finished opening, corner radius, measured plate thickness ≤1.25 mm, insertion and pull-out force. Require flush seating, positive clip engagement and no lift, housing damage or permanent play after repeated removal. | Select a measured successful opening within the qualified supplier process, or revise the plate geometry. |
+| USB-C, calipers and continuity/HID logger | Check the modeled 12.35 × 6.50 mm candidate overmold against actual plugs. Check seating and signals at both travel limits with the cover fitted. Require no plug-to-case contact, unintended load or disconnect during the sweep. | Narrow the supported envelope or revise the USB liner and repeat bore checks. |
+| Wireless and runtime, event logger and two hosts | With the assembled pair, log every physical input against all intended OS and Space-thumb maps. Include holds, typing rolls, layer release, Adjust, profiles, USB/BLE switching, settings reset, deliberate split dropout and reconnection. Record distance, orientation, reconnect time and missed/duplicate events. Require zero incorrect events per scripted sequence. Set range and latency targets from the intended use before declaring a pass. | Identify hardware, antenna, firmware or USB dependency before rerunning the sequence. |
+| Sleep and current, regulated supply and current logger | Log each half during active typing, idle, reconnection and any experimental deep sleep, with USB connected and disconnected as applicable. Confirm recovery from wake on each half and asymmetric depletion. Record missed first keys and encoder ticks. Estimate run time from measured duty-cycle current and usable pack capacity. | Keep deep sleep out of the default until wake and reconnection meet the agreed targets. |
+| Acoustics and servicing, microphone and force gauge | Record near, centre and thumb keys with fixed caps, switches, desk surface, microphone geometry and cable routing. Compare unplugged and cable-connected modes. Track buzz, bottoming, permanent set, clip/socket retention and adhesive movement across a prescribed cycle count. | Isolate the noisy or worn part. Rerun relevant fit, force and retention checks after a change. |
