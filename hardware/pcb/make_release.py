@@ -53,7 +53,8 @@ def board_commit():
         "layout/generated/v2/points/points.yaml",
         "layout/generated/v2/outlines/board.dxf",
     )
-    excluded = ("pcb/generators/audit_silk.py", "pcb/generators/check_board.py")
+    excluded = ("pcb/generators/audit_silk.py", "pcb/generators/check_board.py",
+                "pcb/generators/check_netlist.py")
 
     def history(prefix):
         return subprocess.check_output(
