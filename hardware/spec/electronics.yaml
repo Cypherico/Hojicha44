@@ -85,8 +85,8 @@ encoder_per_half:
     # status: provisional — these two go to MCU A0/A1
   push: dedicated GPIO D16  # status: fixed — gpio-keys + uicr overlay drafted
   pullups: nRF52840 internal pull-ups via ZMK (no external resistors/caps)
-    # status: fixed — acceptable for prototype scan rates; add RC filtering
-    # only if encoder noise shows up in testing.
+    # Release blocker ELEC-01: internal pull-ups cannot provide the Alps
+    # minimum 1 mA resistive phase load. This circuit is for review only.
 
 split_connector:
   part: PJ-320A TRRS 3.5mm 4-pole, THT  # status: fixed (keebio-tested part)
