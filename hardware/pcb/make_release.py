@@ -224,7 +224,7 @@ def export_half(half, outdir):
     if not smt_placements_match(half, smt):
         sys.exit(f"release cut refused: {half} must have 21 bottom-side SMT diodes")
     with open(os.path.join(outdir, "pos-smt.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=rows[0].keys())
+        w = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
         w.writeheader()
         w.writerows(smt)
     from check_board import release_drills
