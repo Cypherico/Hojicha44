@@ -4,12 +4,12 @@
 //
 // Usage (from repo root):
 //   node hardware/layout/generators/render_preview.mjs [kle.json] [out stem]
-// Defaults: archive/Layout iterations/keyboard_layout_v2.json -> hardware/layout/generated/v2/preview
+// Defaults: hardware/layout/generated/v2/keyboard_layout.json -> hardware/layout/generated/v2/preview
 import { execFileSync } from 'child_process';
 import fs from 'fs';
 import os from 'os';
 
-const klePath = process.argv[2] || 'archive/Layout iterations/keyboard_layout_v2.json';
+const klePath = process.argv[2] || 'hardware/layout/generated/v2/keyboard_layout.json';
 const outStem = process.argv[3] || 'hardware/layout/generated/v2/keymap';
 const raw = JSON.parse(fs.readFileSync(klePath, 'utf8'));
 
@@ -48,7 +48,7 @@ const rot = (px, py, cx, cy, deg) => {
 for (const k of keys) {
   k.cx = k.r ? k.rx : k.x + k.w / 2;
   k.cy = k.r ? k.ry : k.y + k.h / 2;
-  const hw = k.w / 2, hh = k.h / 2;
+  const hw = k.w * 9 / 19, hh = k.h * 9 / 19;
   k.corners = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]]
     .map(([dx, dy]) => rot(k.cx + dx, k.cy + dy, k.cx, k.cy, k.r || 0));
 }
@@ -82,7 +82,7 @@ for (const k of keys) {
   if (!k.prim) continue;
   const cx = X(k.cx), cy = Y(k.cy);
   const safe = s => esc(s).slice(0, 24);
-  svg += `<text x="${cx.toFixed(1)}" y="${(cy - (k.sub ? S * 0.08 : 0)).toFixed(1)}" font-size="${Math.round(S * 0.30)}" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" fill="#1a1a1e">${safe(k.prim)}</text>`;
+  svg += `<text x="${cx.toFixed(1)}" y="${(cy - (k.sub ? S * 0.08 : 0)).toFixed(1)}" font-size="${Math.round(S * Math.min(0.30, 1.45 / k.prim.length))}" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" fill="#1a1a1e">${safe(k.prim)}</text>`;
   if (k.sub) svg += `<text x="${cx.toFixed(1)}" y="${(cy + S * 0.22).toFixed(1)}" font-size="${Math.round(S * 0.15)}" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" fill="#1a1a1e">${safe(k.sub)}</text>`;
 }
 svg += '</svg>';
@@ -112,7 +112,7 @@ for (const k of keys) {
   if (!k.prim) continue;
   const cx = X(k.cx), cy = Y(k.cy);
   const safe = s => (s.startsWith('@') ? '(at)' + s.slice(1) : s).slice(0, 24);
-  const ps1 = Math.round(S * 0.30);
+  const ps1 = Math.round(S * Math.min(0.30, 1.45 / k.prim.length));
   args.push('-pointsize', String(ps1),
     '-annotate', `+${Math.round(cx - textW(k.prim, ps1) / 2)}+${Math.round(cy + ps1 * 0.35 - (k.sub ? S * 0.08 : 0))}`, safe(k.prim));
   if (k.sub) {

@@ -103,7 +103,7 @@ L1_SENSOR = "&dial_scroll"
 
 # ---- L2 (raise): rows in matrix order, outer-to-inner on both halves ----
 L2_ROWS = [
-    ["&none", "&bt BT_SEL 0", "&bt BT_SEL 1", "&bt BT_SEL 2",
+    ["&kp ESC", "&bt BT_SEL 0", "&bt BT_SEL 1", "&bt BT_SEL 2",
      "&bt BT_SEL 3", "&bt BT_SEL 4",
      "&kp PSCRN", "&kp INS", "&kp CLCK", "&kp HOME", "&kp END", "&none"],
     ["&kp C_MUTE", "&kp C_PREV", "&kp C_PP", "&kp C_NEXT",
@@ -190,8 +190,8 @@ def load_spec():
     tl = _list_block(th, "thumbs")
     tleft = tl["left"]
     tright = tl["right"]
-    assert len(tleft) == 4 and len(tright) == 4, (tleft, tright)
-    assert tleft[3] == "Space" and tright[0] == "Enter", \
+    assert len(tleft) == 3 and len(tright) == 3, (tleft, tright)
+    assert tleft[2] == "Space" and tright[0] == "Enter", \
         "thumbs: the spec's canonical order must be the left-space variant"
     return left, right, variants, md.group(1), tleft, tright
 
@@ -218,16 +218,16 @@ def half_rows(cols, half):
 
 
 def hold_trigger_positions(hand):
-    """The OTHER hand's 22 keymap positions (0-45, row-major).
+    """The OTHER hand's 21 keymap positions (0-45, row-major).
 
-    Left hand: rows 0-2 cols 0-5 (0-5, 12-17, 24-29) + left thumbs 36-39.
-    Right: 6-11, 18-23, 30-35 + right thumbs 42-45.
+    Left hand: rows 0-2 cols 0-5 (0-5, 12-17, 24-29) + left thumbs 36-38.
+    Right: 6-11, 18-23, 30-35 + right thumbs 42-44.
     """
     if hand == "left":   # triggers for the LEFT mods = right-hand keys
         return [p for r in range(3) for p in range(6 + 12 * r, 12 + 12 * r)] \
-            + [42, 43, 44, 45]
+            + [42, 43, 44]
     return [p for r in range(3) for p in range(12 * r, 6 + 12 * r)] \
-        + [36, 37, 38, 39]
+        + [36, 37, 38]
 
 
 def base_layer(variant, lrows, rrows, tleft, tright):
@@ -247,10 +247,10 @@ def base_layer(variant, lrows, rrows, tleft, tright):
     # thumbs: the spec lists left west->east (outer->inner = position
     # order) but right west->east is INNER->outer, so the right half's
     # position order is the reverse of the spec list.
-    thumbs = [legend_binding(t) for t in tleft] + ["&none", "&none"] \
-        + [legend_binding(t) for t in reversed(tright)]
+    thumbs = [legend_binding(t) for t in tleft] + ["&none"] * 3 \
+        + [legend_binding(t) for t in reversed(tright)] + ["&none"]
     if variant["space"] == "right":
-        # swap Space and Enter between the two innermost thumbs (39 <-> 45)
+        # swap Space and Enter between the two innermost thumbs (38 <-> 44)
         assert "&kp SPACE" in thumbs and "&kp RET" in thumbs, thumbs
         i, j = thumbs.index("&kp SPACE"), thumbs.index("&kp RET")
         thumbs[i], thumbs[j] = thumbs[j], thumbs[i]
@@ -258,7 +258,7 @@ def base_layer(variant, lrows, rrows, tleft, tright):
 
 
 def thumbs_transparent():
-    return ["&trans"] * 4 + ["&none", "&none"] + ["&trans"] * 4
+    return ["&trans"] * 3 + ["&none"] * 3 + ["&trans"] * 3 + ["&none"]
 
 
 def adjust_layer():
@@ -398,8 +398,8 @@ def generate(variant, lrows, rrows, tleft, tright):
 # The transform order the generator ASSUMES (audit-verified against
 # gpio-map.md and the PCB column contract: left scan cols 0-5 physical
 # outer->inner; the right half is mirrored at col-offset 6, so scan col 6
-# is physical outer too; thumbs RC(3,0..3) left outer->inner, RC(3,4)/(3,5)
-# the two ghost matrix slots, RC(3,6..9) right thumbs). Pinned so a hand
+# is physical outer too; thumbs RC(3,0..2) left outer->inner, RC(3,6..8) right
+# outer->inner. RC(3,3..5) and RC(3,9) are unpopulated). Pinned so a hand
 # reorder/renumber of the dtsi map fails the gate instead of silently
 # relabeling every key under it.
 CANON_MAP_ORDER = (
@@ -494,14 +494,11 @@ def validate(text, variant, lrows, rrows, tleft, tright):
     # plain keys stay plain: G at 16, H at 22 (miryoku leaves them free)
     if toks[16] != "&kp G" or toks[22] != "&kp H":
         bad.append(f"G/H drifted: {toks[16]!r} {toks[22]!r}")
-    # every thumb slot is exactly the designed binding — no slot is left
-    # unchecked (Esc L1 Tab Space|Enter / ghost gap gap / Del L2 Backspace
-    # Enter|Space at positions 36-45)
-    thumb_want = ["&kp ESC", "&mo 1", "&kp TAB", None,
-                  "&none", "&none", "&kp DEL", "&mo 2", "&kp BSPC", None]
     left_space = variant["space"] == "left"
-    thumb_want[3] = "&kp SPACE" if left_space else "&kp RET"
-    thumb_want[9] = "&kp RET" if left_space else "&kp SPACE"
+    left_primary, right_primary = ("SPACE", "RET") if left_space else ("RET", "SPACE")
+    thumb_want = ["&mo 1", "&kp TAB", f"&kp {left_primary}",
+                  "&none", "&none", "&none", "&mo 2", "&kp BSPC",
+                  f"&kp {right_primary}", "&none"]
     for pos, w in zip(range(36, 46), thumb_want):
         if w is not None and toks[pos] != w:
             bad.append(f"thumb position {pos}: {toks[pos]!r} != {w!r}")

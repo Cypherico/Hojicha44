@@ -115,8 +115,8 @@ def choc_drill_findings(half, drill):
 
 def smt_placements_match(half, rows):
     return (
-        {r.get("Ref") for r in rows} == {f"D_{half[0]}{i:02d}" for i in range(22)}
-        and len(rows) == 22
+        {r.get("Ref") for r in rows} == {f"D_{half[0]}{i:02d}" for i in range(21)}
+        and len(rows) == 21
         and all(r.get("Package") == "D_SOD-123" and r.get("Side") == "bottom" for r in rows)
     )
 
@@ -221,7 +221,7 @@ def export_half(half, outdir):
         rows = list(csv.DictReader(f))
     smt = [r for r in rows if r.get("Package", "") == "D_SOD-123"]
     if not smt_placements_match(half, smt):
-        sys.exit(f"release cut refused: {half} must have 22 bottom-side SMT diodes")
+        sys.exit(f"release cut refused: {half} must have 21 bottom-side SMT diodes")
     with open(os.path.join(outdir, "pos-smt.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=rows[0].keys())
         w.writeheader()
@@ -358,7 +358,7 @@ def verify_release(reldir, with_manifest=True):
             with open(smt_path, newline="") as f:
                 smt = list(csv.DictReader(f))
             if not smt_placements_match(half, smt):
-                bad.append(f"{half}: pos-smt.csv must list all 22 bottom-side diodes")
+                bad.append(f"{half}: pos-smt.csv must list all 21 bottom-side diodes")
         from check_board import release_drills
 
         try:

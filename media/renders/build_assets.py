@@ -262,8 +262,7 @@ def cutouts_json(dst):
 
     Each item: center (x, y), bbox (w, h) and `angle` = longest-edge
     direction folded to (-45, 45]. For the 18 axis-aligned finger holes
-    angle=0; the four thumb holes carry the real fan angle (0.5/13.5/
-    27.5/41.5 deg) and the scene rotates those caps with the holes. The
+    angle=0; the three thumb holes carry the real fan angles (13.5/27.5/41.5 deg) and the scene rotates those caps with the holes. The
     scene asserts that every switch footprint lands on one of these
     centers (<= 0.05 mm) before rendering."""
     import ezdxf

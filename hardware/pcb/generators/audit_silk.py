@@ -27,7 +27,7 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PCB_DIR = os.path.join(REPO, "pcb", "kicad")
-AXIS = 145.75
+AXIS = 159.75
 TOL = 0.08
 
 

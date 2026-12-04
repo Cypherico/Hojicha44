@@ -6,7 +6,7 @@ geometry, never hand-drawn):
 
   outline  = nominal Ergogen perimeter with its USB notch. The PCB's
              local TRRS scallop is inside the plate's existing W2 window.
-  cutouts  = 22x 14.0mm-square Choc PG1350 squares (CUTOUT constant) at
+  cutouts  = 21x 14.0mm-square Choc PG1350 squares (CUTOUT constant) at
               instances/rotations
   encoder  = 16.2x12.4mm window (instance rot 0, body axis-aligned):
              clears the encoder's 14.95x11.70 terminal-block envelope
@@ -523,7 +523,7 @@ def build_half(tag):
 
     sw = sorted((r, v[1], v[2], v[3]) for r, v in inst.items()
                 if CHOC_RE.match(r))
-    assert len(sw) == 22, f'{tag}: want 22 switches, got {len(sw)}'
+    assert len(sw) == 21, f'{tag}: want 21 switches, got {len(sw)}'
     enc = [(r, v[1], v[2], v[3]) for r, v in inst.items()
            if re.match(r'ENC_[LR]1$', r)]
     assert len(enc) == 1, f'{tag}: want 1 encoder, got {enc}'
@@ -845,7 +845,7 @@ def build_half(tag):
     # tab retune could park a pocket on the flick channel — today's
     # placement clears it by the case-side SAT margin only).
     # Mirror-exact (6-review audit 2026-10-20): the right half derives
-    # from the LEFT literals over the shared axis x -> 291.5 - x (pwrsw
+    # from the LEFT literals over the shared axis x -> 319.5 - x (pwrsw
     # was already hand-mirrored; usb/trrs carried a +0.5 drafting drift
     # that skewed only the right keep-zones). The case PORTS anchors
     # (case/params.py PORTS — the single source of truth for both
@@ -859,7 +859,7 @@ def build_half(tag):
     if tag == 'Left':
         port_rects = [rect_poly(*r) for r in L_rects]
     else:
-        port_rects = [rect_poly(291.5 - x2, y1, 291.5 - x1, y2)
+        port_rects = [rect_poly(319.5 - x2, y1, 319.5 - x1, y2)
                       for (x1, y1, x2, y2) in L_rects]
     # Cross-module drift guard: the keep-rects above must contain the
     # case's port anchors (case/params.py PORTS is the single source of
@@ -1366,7 +1366,7 @@ def main():
             continue
         if not check_only:
             emit(tag, OUT_DIR, res)
-        print(f'{tag}: 22 cutouts + enc {ENC_W}x{ENC_H} + {len(res["wins"])} '
+        print(f'{tag}: 21 cutouts + enc {ENC_W}x{ENC_H} + {len(res["wins"])} '
               f'windows + {len(res["tabs"])} gasket tabs — CLEAN')
         ew = res['enc_web']
         print(f'{tag}: encoder web — cutouts {ew["cutouts"]:.2f}, '

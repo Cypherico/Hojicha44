@@ -585,7 +585,7 @@ def build_keyboard(args):
         sys.path.append(REPO)
     from hardware.case.params import KNOB_COVER_GAP, PORTS, PWRSW_ACTUATOR_REST
 
-    # Share the four source meshes across all 44 switch positions.
+    # Share the four source meshes across all 42 switch positions.
     choc_glb_path = os.path.join(ASSETS, "parts", "choc.glb")
     if not os.path.exists(choc_glb_path):
         sys.exit("[scene] ABORT missing assets/parts/choc.glb — "
@@ -728,22 +728,22 @@ def build_keyboard(args):
             d = math.hypot(c["x"] - p["x"], c["y"] - p["y"])
             worst = max(worst, d)
             holes[p["ref"]] = c
-        if len(sw) != 22 or worst > 0.05:
+        if len(sw) != 21 or worst > 0.05:
             sys.exit(f"[scene] ABORT {half}: registration {worst:.3f} mm "
                      f"over {len(sw)} switches")
         # every switch hole must also be hit exactly once (no shared holes)
         used = {(c["x"], c["y"]) for c in holes.values()}
-        if len(used) != 22:
+        if len(used) != 21:
             sys.exit(f"[scene] ABORT {half}: {len(used)} distinct holes "
-                     "for 22 switch footprints")
-        print(f"[scene] {half}: REGISTRATION 22/22 switch footprints on "
+                     "for 21 switch footprints")
+        print(f"[scene] {half}: REGISTRATION 21/21 switch footprints on "
               f"plate holes, worst {worst:.4f} mm", flush=True)
 
         # ---- cap variant map: thumbs by position, homing on the INNER
         # index home key (G/H), one column inboard of the F/J stagger peak.
         cols = {}
         for p in sw:
-            if p["y"] < -10.0:
+            if int(p["ref"][-2:]) >= 18:
                 continue
             cols.setdefault(round(p["x"], 1), []).append(p)
         if len(cols) != 6:
@@ -759,7 +759,7 @@ def build_keyboard(args):
         # ---- caps (KLP Lamé; user review: the flat Saddle field read
         # as "basically inline with case" — switch to the TALL Tilted
         # family, cap tops ~11.1mm abs, ~5.9mm proud of the cover.
-        # Round 4 review: the four THUMBS wore the low KLP "Thumb"
+        # Round 4 review: the thumb keys wore the low KLP "Thumb"
         # profile and read as sunken below the rim ("case seems taller
         # than the keys, hard to press inside the case holes") — the
         # KLP families share the foot, so thumbs now wear the same tall
@@ -957,7 +957,7 @@ def build_keyboard(args):
     # tented 5° about that edge (the hinge edge stays on the desk, so
     # nothing sinks below the floor) and pushed 7mm further out — the
     # classic Sofle/Corne product-shot wing. Pure render transform: the
-    # committed case files still build the assembled 2.8mm-seam layout.
+    # case files retain their nominal split spacing.
     # round-5 review: 7mm + 4 deg pushed the halves out of frame
     # ("can't see most of the left board") — halve the horizontal
     # spread, keep the tent (that is the "angled away" that reads)
@@ -1210,7 +1210,7 @@ def add_tenting_feet(parts, desk_z, colourway="bright"):
         transform = tub.parent.matrix_world @ tub.matrix_parent_inverse
         inverse = tub.matrix_world.inverted()
         normal = transform.to_3x3() @ Vector((0, 0, 1))
-        x = 125.5 if half == "L" else 291.5 - 125.5
+        x = 125.5 if half == "L" else 319.5 - 125.5
         origin = transform @ Vector((x * SCALE, -32 * SCALE, -0.02))
         hit, point, _, _ = tub.ray_cast(inverse @ origin, inverse.to_3x3() @ normal)
         if not hit:

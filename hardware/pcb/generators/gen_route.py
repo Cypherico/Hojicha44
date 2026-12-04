@@ -4,7 +4,7 @@
 Strategy (2-layer, no pours, dual-layer A* throughout, vias wherever
 routable — POWER width 0.5 for battery nets, 0.25 signal, exact per-class
 clearance + quantization margin):
-  * Anode links first (22/half, local bottom-side SW.2 to D.2).
+  * Anode links first (21/half, local bottom-side SW.2 to D.2).
   * COL rails: matrix SW.1 pads chained in y order; thumb + MCU pins tap
     into the finished rail (interleaving the MCU pin forced 100mm+ jumps).
   * GND and connector stubs reserve their corridors.
@@ -31,7 +31,7 @@ GRID = 0.25
 MARGIN = 0.15  # quantization slop: segments between free cell centres still
 # graze pad corners (r5 at 0.10 left 0.025mm grazes: ROW2/COL4 on F vs diode
 # pad2). Carve uses the same margin so THT pin escape stays open.
-ROUTER_VERSION = 16  # bump when routing behavior changes: stale generator
+ROUTER_VERSION = 17  # bump when routing behavior changes: stale generator
 # copper from older revisions is dropped (it would dangle/short); GUI-added
 # copper is preserved only within the same revision.
 W = {"s": 0.25, "p": 0.5}
@@ -723,7 +723,7 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
 
 
     # ---- anode links: SW.2 -> D.2, both on the underside.
-    for idx in range(22):
+    for idx in range(21):
         sref, dref = f"SW_{tag}{idx:02d}", f"D_{tag}{idx:02d}"
         spa, apa = P(sref, "2"), P(dref, "2")
         snet = [p[6] for p in board.pads if p[7] == sref and p[9] == "2"][0]
@@ -738,9 +738,9 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
     for c in range(6):
         net = f"/COL{c}_{tag}"
         main, taps = [], []
-        for idx in range(22):
+        for idx in range(21):
             r, cc = divmod(idx, 6)
-            if r == 3 and cc >= 4:
+            if r == 3 and cc >= 3:
                 continue
             if cc != c:
                 continue
@@ -791,12 +791,14 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         connect(net, a, b)
 
     # ---- ROW rails: finger-row D.1 pads in x order; thumb row chained.
-    for r in range(4):
+    # Reserve the right bottom-row path before routing the other row rails.
+    row_order = (2, 0, 1, 3) if tag == "R" else range(4)
+    for r in row_order:
         net = f"/ROW{r}_{tag}"
         main, taps = [], []
-        for idx in range(22):
+        for idx in range(21):
             rr, cc = divmod(idx, 6)
-            if rr == 3 and cc >= 4:
+            if rr == 3 and cc >= 3:
                 continue
             if rr != r:
                 continue

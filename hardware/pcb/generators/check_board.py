@@ -41,7 +41,7 @@ builders that produced it (fix.md §5.1 items 3-5):
     just the 28 waived refs.
  9. diode cathode tick: every D_* footprint carries exactly one F.SilkS
     tick bar at the local (-2.45) cathode mark and none of the stock
-    SOD-123 cathode graphics — the tick is the ONLY polarity mark on 44
+    SOD-123 cathode graphics — the tick is the ONLY polarity mark on 42
     diodes, and CI never runs the builder that creates it.
 10. silk-to-edge: no F.SilkS graphics nearer the board edge than the
     floor below (measured floor 0.24 = the TRRS jack outline silk, whose
@@ -738,7 +738,7 @@ def _check_design(tag, pts, path, txt):
     print(f"  artifact drift {tag}: {len(cpads)} committed pads, "
           f"{len(unmatched)} unmatched vs model")
 
-    # 9. diode cathode tick: the ONLY polarity mark on 44 diodes. Each
+    # 9. diode cathode tick: the ONLY polarity mark on 42 diodes. Each
     #    D_* footprint must carry exactly one B.SilkS tick bar at the
     #    local cathode mark, and no stock cathode graphics (the SOD-123
     #    silk is stripped so the tick can take its place).
@@ -960,10 +960,10 @@ def frame_residuals(t12, t10, cutouts):
     release drill coordinates; cutouts are plate DXF CUTOUT polygons.
     """
     findings = []
-    if len(t12) != 22:
-        findings.append(f"release has {len(t12)} T12 holes, want 22")
-    if len(t10) != 44:
-        findings.append(f"release has {len(t10)} T10 holes, want 44")
+    if len(t12) != 21:
+        findings.append(f"release has {len(t12)} T12 holes, want 21")
+    if len(t10) != 42:
+        findings.append(f"release has {len(t10)} T10 holes, want 42")
     candidates = [cutout_poly(p) for layer, p in cutouts
                   if layer == "CUTOUT" and len(p) >= 4]
     candidates = [p for p in candidates
@@ -1219,7 +1219,7 @@ def cathode_ticks(lines):
     The tick must sit at the CATHODE end: pad 1 (cathode) is at local
     x=-1.65, so the mark is at local x=-2.45.  The old test compared
     |x| against |TICK_LOCAL_X|, so a tick drawn at +2.45 (the ANODE
-    side) passed -- and the tick is the ONLY polarity mark on 44
+    side) passed -- and the tick is the ONLY polarity mark on 42
     hand-soldered diodes.  The sign is required.  (The y ENDPOINTS may
     be in either order: the frame convention mirrors the footprint's
     local y, which reverses them.)
@@ -1234,7 +1234,7 @@ def cathode_ticks(lines):
 def tick_selftest():
     """Negative control for the cathode-tick matcher.
 
-    The tick is the only polarity mark on 44 hand-soldered diodes, so
+    The tick is the only polarity mark on 42 hand-soldered diodes, so
     the matcher must reject a tick drawn on the ANODE side (+2.45) and
     must still accept the real one.
     """
@@ -1288,7 +1288,7 @@ def frame_selftest(reldir=None):
         if len(mirrored) < 10:
             bad.append(f"self-test {tag}: Y-negated drill only produced "
                        f"{len(mirrored)} findings; expected the centre test "
-                       f"to reject most/all 22 switches")
+                       f"to reject most/all 21 switches")
         # outline negative control: the USB notch floor must pass on the
         # release and fail when the Gerber segments are Y-negated.
         ux, uy, _ = pts["usb" if tag == "L" else "mirror_usb"]

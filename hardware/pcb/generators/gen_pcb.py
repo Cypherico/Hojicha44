@@ -36,7 +36,7 @@ POINTS = os.path.join(REPO, "layout", "generated", "v2", "points", "points.yaml"
 BOARD_DXF = os.path.join(REPO, "layout", "generated", "v2", "outlines", "board.dxf")
 PROJECT = {"L": "Hojicha44-Left", "R": "Hojicha44-Right"}
 HALVES = ("L", "R")
-MIRROR_AXIS = 145.75  # (x_left + x_mirror)/2 for every ergogen pair
+MIRROR_AXIS = 159.75  # (x_left + x_mirror)/2 for every ergogen pair
 
 KICAD_CLI = os.environ.get(
     "KICAD_CLI",
@@ -60,7 +60,7 @@ FP_SRC = {
 
 COLS = ["outer", "pinky", "ring", "middle", "index", "inner"]
 ROW_OF_R = {0: "top", 1: "home", 2: "bottom"}
-THUMBS = ["t_ctrl", "t_cmd", "t_l1", "t_space"]
+THUMBS = ["t_cmd", "t_l1", "t_space"]
 
 # 3D-model overrides, applied at embed: the footprint keeps its stock
 # geometry (pads/silk/courtyard untouched — DRC sees the same copper),
@@ -107,15 +107,15 @@ def load_points():
             r"^([A-Za-z0-9_]+):\n  x: ([-\d.]+)\n  'y': ([-\d.]+)\n  r: ([-\d.]+)",
             t, re.M):
         out[m.group(1)] = (float(m.group(2)), float(m.group(3)), float(m.group(4)))
-    assert len(out) >= 60, f"points: {len(out)} entries, want >= 60"
+    assert len(out) >= 58, f"points: {len(out)} entries, want >= 58"
     return out
 
 
 def key_points(pts, tag):
-    """22 (idx, point_name, x, y, rot) in schematic idx order.
+    """21 (idx, point_name, x, y, rot) in schematic idx order.
 
     Schematic idx: r0c0..r0c5 (0-5, top row), r1 (6-11, home), r2 (12-17,
-    bottom), thumbs R3C0-3 (18-21, west->east). Right half uses the already-
+    bottom), thumbs R3C0–C2 (18–20, outer to inner). Right half uses the already-
     mirrored mirror_* coordinates with their given rotations.
     """
     pre = "" if tag == "L" else "mirror_"
@@ -131,7 +131,7 @@ def key_points(pts, tag):
         name = f"{pre}thumbs_{th}_cluster"
         x, y, rot = pts[name]
         out.append((idx, name, x, y, rot))
-    assert len(out) == 22
+    assert len(out) == 21
     return out
 
 
@@ -282,7 +282,7 @@ def outline_segments(side, *, relieve_trrs=True):
 def trrs_edge_relief(side, segments):
     """Route a mirrored scallop behind the PJ-320A mating face."""
     direction = 1 if side == "L" else -1
-    mouth_x = 134.55 if side == "L" else 156.95
+    mouth_x = 134.55 if side == "L" else 2 * MIRROR_AXIS - 134.55
     low, high = -27.25, -16.75
     floor = mouth_x - 0.50 * direction
     radius = 0.80
@@ -1284,8 +1284,8 @@ def build_placements(tag, pts, pin_net):
     # pin_net only holds refs that own nets; power symbols own none. The
     # schematic-placement cross-check lives in gen_schematic; here assert the
     # 49 expected schematic footprints are present.
-    want = {f"SW_{tag}{i:02d}" for i in range(22)} | \
-        {f"D_{tag}{i:02d}" for i in range(22)} | \
+    want = {f"SW_{tag}{i:02d}" for i in range(21)} | \
+        {f"D_{tag}{i:02d}" for i in range(21)} | \
         {f"U_{tag}1", f"ENC_{tag}1", f"J_{tag}1", f"J_{tag}2", f"SW_{tag}PWR1"}
     assert placed_refs == want, \
         f"placement refs drift: {sorted(placed_refs ^ want)}"
@@ -1324,7 +1324,8 @@ def build_board(tag, pts):
     # y-negated storage frame; the copper signatures are design-frame, so
     # convert before extraction.  The final board is reflected at the write
     # boundary (see frame.py) — every builder above stays in design frame.
-    track = git_track_text(path)
+    hand_copper = parse_hand_manifest(tag)
+    track = git_track_text(path) if hand_copper else None
     if track is not None:
         track = frame.to_design(track)
     label = "HEAD:" + os.path.relpath(path, os.path.dirname(REPO))
@@ -1343,6 +1344,10 @@ def build_board(tag, pts):
     body = []
     for kind, lib, name, ref, value, x, y, rot, hide, fab, strip, pn in placements:
         src = placement_source(kind, lib, name)
+        if kind == "SW" and ref.endswith(("19", "20")):
+            # The relocated thumb switch outlines intersect the jack's mask
+            # or the PCB rim. Keep their fabrication outlines and pad geometry.
+            src = strip_layer_graphics(strip_layer_graphics(src, "F.SilkS"), "B.SilkS")
         if kind == "PWR":
             # M3: the switch moved +4.3 inboard; the stock left-justified
             # 8-char ref string now pronounces past the body end. Shift it
@@ -1395,7 +1400,7 @@ def build_board(tag, pts):
     # preserve set no longer depends on reproducing its output, so the
     # plan is a pure function of (netlist, placements, manifest).
     import collections
-    want = collections.Counter(parse_hand_manifest(tag))
+    want = collections.Counter(hand_copper)
     got = collections.Counter()
     kept, dropped = [], []
     n2c = {c: n for c, n in nets}
@@ -1492,7 +1497,7 @@ def drc(tag):
     # Retain the design-frame DRC convention. Reflection preserves the
     # electrical distances, but KiCad's footprint comparison uses local
     # coordinates. The Choc switches have native geometry in the storage
-    # board, so all 22 are expected to differ in this copy. check_board
+    # board, so all 21 are expected to differ in this copy. check_board
     # validates their pads and the release validates the exported drills.
     stem = os.path.join(PCB_DIR, f".{PROJECT[tag]}-drc-design")
     tmp = stem + ".kicad_pcb"
@@ -1534,13 +1539,13 @@ def drc(tag):
 def w1_want(tag, *, native_choc=False, native_jst=False):
     """Exact library comparison exceptions for the design-frame DRC copy.
 
-    The corrected board has all 22 Choc footprints reflected in that copy.
+    The corrected board has all 21 Choc footprints reflected in that copy.
     Old release reports only list the four thumb switches. check_board
     independently verifies the pad content of the footprints.
     """
-    switch_ids = range(22) if native_choc else range(18, 22)
+    switch_ids = range(21) if native_choc else range(18, 21)
     return (
-        {("D_SOD-123", f"D_{tag}{i:02d}") for i in range(22)}
+        {("D_SOD-123", f"D_{tag}{i:02d}") for i in range(21)}
         | {("SW_Hotswap_Kailh_Choc_V1_1.00u", f"SW_{tag}{i:02d}")
            for i in switch_ids}
         | {("Socket_Strips_2x12_P2.54mm_NiceNano", f"U_{tag}1"),

@@ -96,7 +96,7 @@ def read_outline(path):
 
 
 def read_cutouts(path):
-    """(cx, cy, angle_deg) of the 22 square switch CUTOUT loops.
+    """(cx, cy, angle_deg) of the 21 square switch CUTOUT loops.
 
     Every switch hole in the plate is a 14x14 square (the thumb cluster
     holes are the same square, rotated), so a CUTOUT loop with 5
@@ -138,8 +138,8 @@ def read_cutouts(path):
             i = j + 2
             continue
         i += 1
-    if len(holes) != 22:
-        raise RuntimeError(f"{path}: {len(holes)} switch CUTOUTs, want 22")
+    if len(holes) != 21:
+        raise RuntimeError(f"{path}: {len(holes)} switch CUTOUTs, want 21")
     return holes
 
 

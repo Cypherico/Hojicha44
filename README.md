@@ -2,9 +2,9 @@
 
 https://hojicha44.vercel.app/
 
-**A low-profile wireless split built around a gasket-mounted 44-key layout.**
+**A low-profile wireless split built around a gasket-mounted 42-key layout.**
 
-While the Corne makes a strong case for a compact, column-staggered split, the Sofle for rotary controls and more keys within reach, and the Lily for simplicity, none quite fully combine a balanced layout with encoders, plus a sound/feel-focused gasket mount. For Hojicha44, I wanted to combine the best of each while adding my own mounting: a 44-key layout with four keys along each thumb’s arc, a knob on each half, and a gasket-mounted switch plate designed with acoustics in mind.
+While the Corne makes a strong case for a compact, column-staggered split, the Sofle for rotary controls and more keys within reach, and the Lily for simplicity, none quite fully combine a balanced layout with encoders, plus a sound/feel-focused gasket mount. For Hojicha44, I wanted to combine the best of each while adding my own mounting: a 42-key layout with three keys along each thumb’s arc, a knob on each half, and a gasket-mounted switch plate designed with acoustics in mind.
 
 This is still a work-in-progress, but the design has been checked thoroughly enough to share. Sound and feel are yet to be fully tuned!
 
@@ -19,20 +19,17 @@ Each half suspends a polycarbonate switch plate on PORON pads. While such gasket
   <a href="media/renders/output/v0.5.4/dark/hero.png"><img src="media/renders/output/v0.5.4/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
 </p>
 
-[Render gallery](media/renders/output/v0.5.4/README.md)
+[v0.5.4 render gallery for the previous 44-key revision](media/renders/output/v0.5.4/README.md)
 
 ## Layout and firmware
 
-Hojicha44 is designed as a columnar layout - largely the most ergonomic for most people - and the four-key thumb curves - ensuring easy reach.
+Hojicha44 has a 42-key column-staggered layout with three thumb keys per half. The layer keys sit beneath the innermost finger columns.
 
 The base layer keeps QWERTY familiar; the thumb layers then bring numbers, symbols, navigation, and media controls into reach via ZMK layers. Both knobs turn for volume, scroll, or track control by layer, and press to mute. I also included home-row mods (though, with a higher learning curve, these are optional).
 
 Each half runs ZMK on a nice!nano v2, with Choc v1 hotswap sockets and a Bluetooth link between the halves. Wired connection, both between halves and to host, is also supported.
 
-<p>
-  <a href="media/renders/output/v0.5.4/bright/top.png"><img src="media/renders/output/v0.5.4/previews/top-bright.webp" width="49%" alt="Top view of the 44-key layout, showing the column stagger and four keys on each thumb arc"></a>
-  <a href="media/content/01-layout/03-keymap.jpg"><img src="media/renders/output/v0.5.4/previews/base-keymap.webp" width="49%" alt="Rendered macOS base keymap with left-thumb Space, showing Hojicha44’s column stagger and thumb arcs"></a>
-</p>
+![Top view of the 42-key layout](hardware/layout/generated/v2/keymap.png)
 
 [Keymap](firmware/keymap.md)
 
@@ -53,7 +50,7 @@ Coding agents helped develop generators, explore design variants, and write chec
 | [Media](media/)                      | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
 | [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                            |
 
-**v0.5.4 is the engineering sample.** Fabrication references and the physical qualification checklist are available in the [manufacturing notes](hardware/pcb/MANUFACTURING.md) and [first-article checklist](hardware/spec/first-article.md).
+**v0.6.0 is the 42-key engineering candidate.** The v0.5.4 engineering sample used 44 keys. Fabrication references and the physical qualification checklist are available in the [manufacturing notes](hardware/pcb/MANUFACTURING.md) and [first-article checklist](hardware/spec/first-article.md).
 
 [Engineering decisions](hardware/decisions/README.md) · [Changelog](CHANGELOG.md)
 

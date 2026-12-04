@@ -1,6 +1,6 @@
 # Case and plate specification
 
-The [plate generator](../plate/gen_plate.py) derives the switch plate from the placed PCB. The DXFs are the cut files, the SVGs are previews, and the `lands.json` files locate the gasket tabs. Use the files listed in the [v0.5.4 print manifest](../case/print/v0.5.4/MANIFEST.txt) for the first article.
+The [plate generator](../plate/gen_plate.py) derives the switch plate from the placed PCB. The DXFs are the cut files, the SVGs are previews, and the `lands.json` files locate the gasket tabs. Use fabrication files from the same revision for the first article.
 
 ## Gasket suspension
 
@@ -29,7 +29,7 @@ Use 1.2 mm polycarbonate as the reference plate. The generator also checks web l
 
 ## Plate openings
 
-- **Switches.** Use 22 × 14.0 mm square cutouts per half. The 13.8 mm switch body has nominal 0.10 mm clearance per side and the 15.0 mm clips overlap the edges by 0.50 mm per side. The lower clip band is z = 0.9–1.3 mm and the switch ears sit at z = 2.20 mm. Verify a plate thickness of at most 1.25 mm and confirm that switches seat and retain on the [first-article coupon](first-article.md#1-paper-fit-test-before-ordering-the-batch).
+- **Switches.** Use 21 × 14.0 mm square cutouts per half. The 13.8 mm switch body has nominal 0.10 mm clearance per side and the 15.0 mm clips overlap the edges by 0.50 mm per side. The lower clip band is z = 0.9–1.3 mm and the switch ears sit at z = 2.20 mm. Verify a plate thickness of at most 1.25 mm and confirm that switches seat and retain on the [first-article coupon](first-article.md#1-paper-fit-test-before-ordering-the-batch).
 - **Encoder.** The 16.2 × 12.4 mm window clears the modeled 14.95 × 11.70 mm terminal-block envelope at plate height. The plate generator checks at least 0.20 mm clearance per side. Measure the actual terminal blocks and check the knob against the cover at full press and the nearest cap through a full turn.
 - **Component windows.** Provide clearance for the power-switch strip and the controller, cell, USB, and JST region. If the debug jack is fitted, its opening and channel must clear the plug to the split-gap edge.
 

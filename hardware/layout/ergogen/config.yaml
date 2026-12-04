@@ -22,13 +22,13 @@ points:
       columns:
         outer:
           key:
-            stagger: -8
+            stagger: -12.5
         pinky:
           key:
-            stagger: 4
+            stagger: 5.5
         ring:
           key:
-            stagger: 5
+            stagger: 8
         middle:
           key:
             stagger: 7
@@ -61,31 +61,24 @@ points:
         ref: matrix_middle_bottom
         shift: [0.6, -25.5]
       columns:
-        t_ctrl:
-          key:
-            rotate: 0.5
-            shift: [0, 0]
-            function: Ctrl
-            mirror:
-              function: Shift
         t_cmd:
           key:
             rotate: -13.5
-            shift: [2.7, -2.5]
-            function: Cmd
-            mirror:
-              function: Opt
-        t_l1:
-          key:
-            rotate: -27.5
-            shift: [4.4, -10.2]
+            shift: [37.4, -10.5]
             function: L1
             mirror:
               function: L2
+        t_l1:
+          key:
+            rotate: -27.5
+            shift: [39.1, -18.2]
+            function: Tab
+            mirror:
+              function: Backspace
         t_space:
           key:
             rotate: -41.5
-            shift: [4.6, -22.6]
+            shift: [39.3, -30.6]
             function: Space
             mirror:
               function: Enter
@@ -159,14 +152,8 @@ points:
         shift: [35.5, -21]
   mirror:
     ref: matrix_inner_top
-    # SPLIT WIDTH (the one line that re-spaces the whole right half — every
-    # mirror_* point, both outlines and all downstream renders move together).
-    # 4.5kx leaves only 2.5-4.4mm between the two board edges at the
-    # encoder/TRRS height: a facing TRRS pair needs ~6mm of plug engagement
-    # per side, so the jacks cannot both seat, and 2.5mm is a marginal fab web.
-    # +16mm gives an 18.5mm worst-case inner gap. Left-half geometry is
-    # untouched; only the right half translates. Revert by deleting the "+ 16".
-    distance: 4.5kx + 16
+    # Allow separate case walls around the two innermost thumb keys.
+    distance: 4.5kx + 44
 
 outlines:
   board:
@@ -204,11 +191,15 @@ outlines:
           shift: [9.15, -17.45]
         - ref: encoder
           shift: [14.0, 0.0]
+        - ref: encoder
+          shift: [12.5, -25.0]
+        - ref: encoder
+          shift: [26.0, -36.0]
         - ref: thumbs_t_space_cluster
           shift: [12.7, 0.78]
         - ref: thumbs_t_space_cluster
           shift: [0.78, -12.7]
-        - ref: thumbs_t_ctrl_cluster
+        - ref: thumbs_t_cmd_cluster
           shift: [-8.92, -9.08]
         - ref: matrix_outer_bottom
           shift: [9.5, -9.5]
@@ -240,11 +231,15 @@ outlines:
           shift: [9.15, -17.45]
         - ref: mirror_encoder
           shift: [14.0, 0.0]
+        - ref: mirror_encoder
+          shift: [12.5, -25.0]
+        - ref: mirror_encoder
+          shift: [26.0, -36.0]
         - ref: mirror_thumbs_t_space_cluster
           shift: [12.7, 0.78]
         - ref: mirror_thumbs_t_space_cluster
           shift: [0.78, -12.7]
-        - ref: mirror_thumbs_t_ctrl_cluster
+        - ref: mirror_thumbs_t_cmd_cluster
           shift: [-8.92, -9.08]
         - ref: mirror_matrix_outer_bottom
           shift: [9.5, -9.5]

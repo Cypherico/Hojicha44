@@ -3,7 +3,7 @@
 
 Layout-phase generator: Ergogen is the source of truth
 (`hardware/layout/ergogen/config.yaml`), this script re-derives
-`archive/Layout iterations/keyboard_layout_v2.json` from
+`hardware/layout/generated/v2/keyboard_layout.json` from
 `hardware/layout/generated/v2/points/points.yaml` so the two can never drift apart.
 
 Usage (from repo root):
@@ -14,7 +14,7 @@ Usage (from repo root):
 (requires node + project node_modules) and asserts every key lands
 within 0.01u of the Ergogen coordinates.
 
-Do NOT hand-edit keyboard_layout_v2.json. Change the Ergogen config
+Do NOT hand-edit keyboard_layout.json. Change the Ergogen config
 and/or hardware/spec/layout.yaml, regenerate Ergogen output, re-run this script.
 KLE v1 (archive/Layout iterations/keyboard_layout_v1.json) is the archived
 row-staggered starting sketch and is intentionally left untouched.
@@ -27,7 +27,7 @@ import sys
 
 REPO = Path(__file__).resolve().parents[3]
 PTS = REPO / "hardware/layout/generated/v2/points/points.yaml"
-OUT = REPO / "archive/Layout iterations/keyboard_layout_v2.json"
+OUT = REPO / "hardware/layout/generated/v2/keyboard_layout.json"
 
 U = 19.0  # mm per KLE unit (MX pitch)
 # KLE x/y are the TOP-LEFT corner; Ergogen points are CENTERS.
@@ -63,7 +63,6 @@ LAB = {
     "matrix_inner_bottom": "_\n-",     # base -, shift _ (L1 repeats -)
     "matrix_inner_home": "{\n[",       # base [, shift {
     "matrix_inner_top": "~\n`",
-    "thumbs_t_ctrl_cluster": "Esc",      # west->east on the left half
     "thumbs_t_cmd_cluster": "L1",
     "thumbs_t_l1_cluster": "Tab",
     "thumbs_t_space_cluster": "Space",
@@ -74,7 +73,7 @@ LAB = {
 MLAB = {
     "Enc": "Enc",
     "Space": "Enter", "L1": "L2",
-    "Tab": "Backspace", "Esc": "Delete",
+    "Tab": "Backspace",
     "_\n-": "\"\n'", "{\n[": "}\n]", "~\n`": "|\n\\",
     "Q": "P", "A": ":\n;", "Z": "?\n/",
     "W": "O", "S": "L", "X": ">\n.",
@@ -148,10 +147,10 @@ def main():
     # the first item of a row). Offsets are relative to each key's own
     # pivot because rx/ry teleport the KLE cursor before x/y apply.
     tseq = [
-        "thumbs_t_ctrl_cluster", "thumbs_t_cmd_cluster",
+        "thumbs_t_cmd_cluster",
         "thumbs_t_l1_cluster", "thumbs_t_space_cluster",
         "mirror_thumbs_t_space_cluster", "mirror_thumbs_t_l1_cluster",
-        "mirror_thumbs_t_cmd_cluster", "mirror_thumbs_t_ctrl_cluster",
+        "mirror_thumbs_t_cmd_cluster",
         "encoder", "mirror_encoder",
     ]
     # All keys are 1u: the KLE rect starts at its top edge, so

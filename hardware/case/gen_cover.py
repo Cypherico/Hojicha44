@@ -52,7 +52,7 @@ def rrect(w, h, r, cx, cy, ang, z0, z1):
 def drop_scrap(solid):
     """Keep the largest solid, drop tiny enclosed scraps.
 
-    The union of 22 staggered cap cutters (and the neighbouring windows)
+    The union of 21 staggered cap cutters (and the neighbouring windows)
     can enclose small material regions between footprints. Those
     regions are separate solids after the cut; if exported they would be
     loose pieces in the print. Dropping them makes them VOID — the key
@@ -154,7 +154,7 @@ def build_cover(tag):
     pad_centers = [(o[0] + u[0] * 2.0, o[1] + u[1] * 2.0)
                    for t in lands["tabs"]
                    for (o, u, v) in [G.tab_frame(t)]]
-    holes = G.read_cutouts(dxf)            # 22 switch centres + angles
+    holes = G.read_cutouts(dxf)            # 21 switch centres + angles
 
     z0, z1 = P.TOP_LIP_Z, P.TOP_LIP_Z + P.COVER_T
     solid = G.prism(skin, z0, z1)

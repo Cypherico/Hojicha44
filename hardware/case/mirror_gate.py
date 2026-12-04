@@ -10,7 +10,7 @@ case tub/cover are CadQuery solids, so their pointwise check lives here
 Both halves are generated from independently parsed artifacts, so a
 0.07mm sample-phase drift can hide in the plate tabs or a port bore even
 when the source outline is symmetric.  This gate mirrors the Left solid
-about the shared x=145.75 axis, then takes a two-sided max vertex
+about the shared x=159.75 axis, then takes a two-sided max vertex
 distance to the Right solid.  A 0.5mm translation of the Right solid is
 the negative control; the tolerance is 0.05mm (H-7).
 """

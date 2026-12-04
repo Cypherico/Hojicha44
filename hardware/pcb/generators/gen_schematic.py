@@ -18,7 +18,7 @@ build_half). Wiring ring2 would join both LiPos through the cable into the
 charger MOSFETs and damage the boards, so there is no VBAT_SHARED net.
 
 Matrix per half: 4 rows x 6 cols, COL2ROW (col -> switch -> diode A -> diode K
--> row). R0-R2 x C0-C5 fingers, R3 x C0-C3 thumbs, R3C4-C5 unplaced spares.
+-> row). R0-R2 x C0-C5 fingers, R3 x C0-C3 thumbs, R3C3-C5 unplaced spares.
 Encoder push is a dedicated GPIO (D16), not matrix.
 """
 import os
@@ -468,7 +468,7 @@ def build_half(s, tag, nets, ox):
     STUB = 10.16  # label stubs (room for pin number + label side by side)
     oy = 120.65            # matrix top = 95 x 1.27
     oxm = ox + 38.1        # matrix left = 30 x 1.27
-    s.text(f'{"LEFT" if tag == "L" else "RIGHT"} HALF — 22 keys + EC11',
+    s.text(f'{"LEFT" if tag == "L" else "RIGHT"} HALF — 21 keys + EC11',
            ox + 25.4, 292.1)  # bottom margin: top is crowded, bottom is free
 
     # --- MCU ---
@@ -483,12 +483,12 @@ def build_half(s, tag, nets, ox):
             s.wire(tx, ty, ex, ty)
             s.label(nets[num], ex, ty)
 
-    # --- matrix: 22 keys ---
+    # --- matrix: 21 keys ---
     idx = 0
     for r in range(4):
         for c in range(6):
-            if r == 3 and c >= 4:
-                continue  # R3C4-C5 spares, unplaced
+            if r == 3 and c >= 3:
+                continue  # R3C3-C5 spares, unplaced
             kx, ky = r2(oxm + c * P), r2(oy + r * P)
             s.place("SW_Push", f"SW_{tag}{idx:02d}", f"K{idx:02d}",
                     "Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u",
@@ -507,11 +507,11 @@ def build_half(s, tag, nets, ox):
             s.wire(kx2, ky2, kx2, ky2 + 6.35)
             s.junction(kx2, ky2 + 6.35)  # meets row rail
             idx += 1
-    assert idx == 22, idx
+    assert idx == 21, idx
     for c in range(6):  # column rails + labels
         cx = r2(oxm + c * P - 5.08)
         y0 = oy
-        y3 = r2(oy + (2 if (c >= 4) else 3) * P)  # short rows have no R3 key
+        y3 = r2(oy + (2 if (c >= 3) else 3) * P)  # short rows have no R3 key
         s.wire(cx, y0, cx, y3)
         s.wire(cx, y0 - 6.35, cx, y0)
         s.junction(cx, y0)
@@ -809,7 +809,7 @@ def audit(sch_path, offs, tag):
             continue
         assert len(named[r]) == 1, \
             f"audit: net {sorted(pins)} labels={named.get(r)}"
-    assert anon == 23, f"audit: {anon} anon segments, want 22 switches+1 battery"
+    assert anon == 22, f"audit: {anon} anon segments, want 21 switches+1 battery"
     popis = {}
     for r, pins in nets.items():
         if r not in named:  # lone no-connect (asserted above)
@@ -826,10 +826,10 @@ def audit(sch_path, offs, tag):
     # this half's jack + the crossed MCU pin; the cable joins the two sheets.
     for r in range(3):
         expect(f"ROW{r}_{tag}", 7)
-    expect(f"ROW3_{tag}", 5)
-    for c in range(4):
+    expect(f"ROW3_{tag}", 4)
+    for c in range(3):
         expect(f"COL{c}_{tag}", 5)
-    for c in (4, 5):
+    for c in (3, 4, 5):
         expect(f"COL{c}_{tag}", 4)
     for pre in ("ENC_A", "ENC_B", "ENC_SW"):
         expect(f"{pre}_{tag}", 2)
@@ -1067,8 +1067,8 @@ def build_half_project(tag):
     placed_diode_fps = re.findall(
         r'\(symbol \(lib_id "Diode:[^"]+"\).*?'
         r'\(property "Footprint" "([^"]+)"', sch_text, re.S)
-    assert len(placed_diode_fps) == 22, \
-        f"want 22 placed diodes, got {len(placed_diode_fps)}"
+    assert len(placed_diode_fps) == 21, \
+        f"want 21 placed diodes, got {len(placed_diode_fps)}"
     assert set(placed_diode_fps) == {"Diode_SMD:D_SOD-123"}, \
         f"diode footprint drift: {set(placed_diode_fps)}"
     assert sch_text.count('(lib_id "power:PWR_FLAG")') == 1, \
@@ -1084,7 +1084,7 @@ def build_half_project(tag):
     for other in set(HALVES) - {tag}:
         assert not re.search(rf'"Reference" "[^"]*_{other}\d', sch_text), \
             f"sheet {tag} carries half-{other} references"
-    print("  guards OK: 22x SOD-123, 1x PWR_FLAG, no VBAT_SHARED")
+    print("  guards OK: 21x SOD-123, 1x PWR_FLAG, no VBAT_SHARED")
     audit(path, s.offs, tag)
     return s
 

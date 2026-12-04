@@ -1,7 +1,7 @@
 # Electronics specification (source of truth for schematic/PCB).
 # Statuses: fixed | provisional | candidate | measured | undecided.
 
-version: 0.5.4
+version: 0.6.0
 status: provisional
   # Pending physical qualification. See hardware/decisions/README.md for rationale.
 
@@ -56,8 +56,8 @@ power:
 
 matrix_per_half:
   rows: 4                          # R0-R2 fingers, R3 thumbs
-  cols: 6                          # C0-C5 finger columns; thumbs on C0-C3
-  used: 22                         # 18 + 4 thumbs; R3C4-C5 NC (spare)
+  cols: 6                          # C0-C5 finger columns; thumbs on C0-C2
+  used: 21                         # 18 + 3 thumbs; R3C3-C5 NC (spare)
   pitch: 19.00                     # measured column pitch in placed boards
     # (12 column-adjacent pairs at 19.00mm exactly); nominal MX is 19.05
     # but the layout and boards use 19.00 — documented as-measured, not as-nominal
@@ -106,7 +106,7 @@ split_connector:
       # only TX/RX/GND. 4-pole jack kept for cable compatibility.
     sleeve: GND
   plug_type: Right-angle 3.5mm TRRS service cable
-    # Jack mouths are 22.40 mm apart in the nominal assembly. Qualify
+    # Jack mouths are 50.40 mm apart in the nominal assembly. Qualify
     # actual plug insertion, hood shape, orientation and bend on both halves.
   hotplug: plug TRRS before switching either half ON, with USB unplugged from both
     # Disconnect both USB cables as well as switching off both batteries.
@@ -190,9 +190,9 @@ schematic:
     VCC3V3, A3, A2, D10 per half, as isolated_pin_label). Spares stay labeled
     (future use + UICR) — no_connect markers deliberately not applied.
     Enforced by check_erc_report() via SPARE_LABELS in gen_schematic.py.
-  audit: generator union-find checks 22 named nets / 82 named pins per sheet
+  audit: generator union-find checks 22 named nets / 80 named pins per sheet
     (+23 anon switch-diode / battery series segments + 2 NCs per sheet)
-  guards: per sheet — 22x D_SOD-123 (stock DO-41 must never leak), exactly
+  guards: per sheet — 21x D_SOD-123 (stock DO-41 must never leak), exactly
     1x PWR_FLAG, no VBAT_SHARED net, exactly 1x guarded column-major MCU
     socket, and no foreign-half refs; title-block rev derives from spec
     version (MAJOR.MINOR) so the sheet cannot drift from this file
@@ -200,8 +200,8 @@ schematic:
 pcb:
   files: >-
     one placed .kicad_pcb per project, generated (never hand-edited):
-    `python3 hardware/pcb/generators/gen_pcb.py` — 54 footprints / 47 nets per half
-    (22 switches + 22 diodes + MCU + encoder + TRRS + JST + PWR + 3 fiducials
+    `python3 hardware/pcb/generators/gen_pcb.py` — 52 footprints / 47 nets per half
+    (21 switches + 21 diodes + MCU + encoder + TRRS + JST + PWR + 3 fiducials
     + 2 tooling holes) from points/points.yaml, outline from
     outlines/board.dxf, nets from the per-half netlist export. Routed by the
     deterministic router (hardware/pcb/generators/gen_route.py, dual-layer A*); GUI
@@ -250,7 +250,7 @@ mechanical:
     - TRRS T/R1/S continuity checked against PJ-320A datasheet terminals 2-5
     - Choc v1 hotswap in the vendored orientation — switch on top (F.Cu cutout +
       F.Fab/F.SilkS), socket soldered beneath (B.Cu pads + B.Fab/B.SilkS
-      body). Sockets must not hang off the back of the PCB; all 44 SOD-123
+      body). Sockets must not hang off the back of the PCB; all 42 SOD-123
       diodes are SMD on the underside outside the bottom socket courtyards
     - WS-SLTV pad 1 (middle) is the common per the Würth drawing — guarded
       by check_pwr_footprint(); first article confirms which slider end is on

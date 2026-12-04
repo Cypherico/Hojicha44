@@ -1,6 +1,6 @@
 # Hojicha44 — first-article checklist (hands + parts required)
 
-Use the v0.5.4 PCB, plate and case files together. Confirm connector
+Use matching PCB, plate and case files from a single revision. Confirm connector
 seating, cable fit and switch lead clearance on the first pair.
 
 Use actual-size prints for the fit checks. Verify that adjacent key centers
@@ -18,7 +18,7 @@ See the [case specification](case.md) for the stack and clearances.
   engineering sample passes. Allow spares for assembly and replacement:
   20 PCBs (10 halves + 10 spares), 20 plates, 12–15
   cases (3–4 printed spares per design). Ten assembled halves use
-  220 switches, 220 hotswap sockets and 220 diodes before spares.
+  210 switches, 210 hotswap sockets and 210 diodes before spares.
   Allow 12–14 cells, 80 tub magnets and 80 cover magnets plus spares,
   12 modules, and 20 polyfuses.
 - [ ] **Measure the finished underside before ordering the case.** The
@@ -99,7 +99,7 @@ the pilot quantities.
   ordering a batch. [Alps drawing 2](https://tech.alpsalpine.com/cms.media/product_catalog_ec_01_ec11e_en_611f078659.pdf)
 - [ ] If TRRS is retained, compare the revised drilling at 1:1 with the
   actual jack and verify each contact with an inserted plug. At the nominal
-  22.40mm face-to-face spacing, check both mating depths, boot fit in the
+  50.40mm face-to-face spacing, check both mating depths, boot fit in the
   10.5mm open bays, and cable routing.
 - [ ] Remove the magnetic cover and test mating and unplugging the battery
   harness. If needed, lift the suspended assembly for access. Refit
@@ -134,7 +134,7 @@ the pilot quantities.
 
 ## 3. Assembly order (both halves)
 
-- [ ] Fit 22 SOD-123 diodes per half on the underside. Match the band
+- [ ] Fit 21 SOD-123 diodes per half on the underside. Match the band
   on each diode to its bottom silkscreen tick and verify the cathode
   connects to its row. Inspect solder and clearance before fitting sockets.
 - [ ] Measure the installed socket stack before inserting the cell.
@@ -169,7 +169,7 @@ the pilot quantities.
 - [ ] Antenna end: 5mm copper-free respected, no case material within 3mm.
   Case shell near the antenna end must be plastic/wood — no metal, no
   carbon fibre (both detune/kill 2.4GHz).
-- [ ] **Underside clearance.** Inspect all 22 diodes beside the hotswap
+- [ ] **Underside clearance.** Inspect all 21 diodes beside the hotswap
   sockets on each half. The PCB must clear the tub during a firm press.
   If using optional case foam, cut it away around the diodes and sockets.
   Verify the foam stays off those parts and does not limit gasket motion.
@@ -215,7 +215,7 @@ the pilot quantities.
   must measure <1Ω each. RING2 must remain open on both ends.
 - [ ] Inspect solder, mask and edge registration at the USB notch
   shoulders and TRRS reliefs. Compare the physical boards with the
-  v0.5.4 CAM preview. On printed covers, inspect the TRRS relief for
+  matching-revision CAM preview. On printed covers, inspect the TRRS relief for
   cracking or permanent distortion after cable mating.
 - [ ] ×2 Encoder: spin both directions + push click register; knob
   clears the cover rim and the nearest cap through full rotation +
@@ -288,9 +288,9 @@ Home-row mods (all 8 home positions A S D F / ; L K J):
 - [ ] Double-tap-hold a letter (quick-tap-ms): it repeats the letter,
   not the modifier.
 Layers and chord:
-- [ ] Left mid-outer thumb hold = L1: digits 1–0 in QWERTY order; the
+- [ ] Left outermost thumb hold = L1: digits 1–0 in QWERTY order; the
   shifted symbols row; F1–F12 sanity (F1/F10).
-- [ ] Right mid-outer thumb hold = L2: arrows as an inverted-T
+- [ ] Right outermost thumb hold = L2: arrows as an inverted-T
   (↑ above ↓), PgUp/PgDn/Home/End/Ins/PrtSc/Caps, media cluster, BT
   select 0 (pair ring must not leave the host — cancel with one press).
 - [ ] L1+L2 chord → Adjust: `&bootloader` reachable at W — before pressing,

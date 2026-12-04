@@ -84,7 +84,7 @@ def sw_instances(pcb_path):
         r = re.search(r'\(property "Reference" "(SW_[LR]\d+)"', ln)
         if r and fp and at and 'Hotswap' in libref:
             out.append((r.group(1),) + at)
-    assert len(out) == 22, f'want 22 sockets, got {len(out)}'
+    assert len(out) == 21, f'want 21 sockets, got {len(out)}'
     return out
 
 

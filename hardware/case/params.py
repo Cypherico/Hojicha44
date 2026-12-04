@@ -68,8 +68,8 @@ CASE_OUTSET = 8.2   # wall over tab tip = 8.2 - TAB_L - RIM_CLEAR = 2.7
 SKIN_MIN = 1.0      # min material between any pocket corner and the skin
 SKIN_STEP = 1.0     # ring resample step for the outer skin (folds gone;
                     # verified crossing-free at 1.0/0.6/0.4)
-MIRROR_AX = 145.75  # shared left/right mirror axis: RIGHT = 2 * MIRROR_AX
-                    # - LEFT in frame coordinates (291.5 - x). Every
+MIRROR_AX = 159.75  # shared left/right mirror axis: RIGHT = 2 * MIRROR_AX
+                    # - LEFT in frame coordinates (319.5 - x). Every
                     # per-half constant below is asserted or derived with
                     # this (6-review audit 2026-10-20: asymmetric
                     # derivations produced 6/7 magnet stations and +0.5mm
@@ -211,22 +211,22 @@ MAG_MIN_STATIONS = 8   # retention gate on station count (audit: the doc
 # trrs  = jack MOUTH centres derived from the layout trrs anchor
 #         (130.5/-22) via the PCB placement chain: anchor ± 2.05
 #         (gen_pcb.py TRRS rot-90 dX) + physical mouth at native y=-2.0
-#         -> 134.55 (L) / 156.95 (R), rounded.
+#         -> 134.55 (L) / 184.95 (R), rounded.
 # pwrsw = switch x with the north-rim reference y, 7 mm outboard of the
 #         PCB footprint. The lower tub reserves its historical strip.
 # Slots are explicit rects whose outer extent is measured to actually
 # breach the skin.
 # The trrs pair is mirror-exact to 0.01 (the 2026-10-21 audit found the
 # 1-decimal rounding had broken the mirror by 0.1mm: 134.6 <-> 156.9,
-# not 157.0 — the derived pair is 134.55 / 156.95).
+# not 157.0 — the derived pair is 134.55 / 184.95).
 PORTS = {"Left": {"usb": (118.0, 49.95), "trrs": (134.55, -22.0),
                   "pwrsw": (104.3, 58.0)},
-         "Right": {"usb": (173.5, 49.95), "trrs": (156.95, -22.0),
-                   "pwrsw": (187.2, 58.0)}}
+         "Right": {"usb": (201.5, 49.95), "trrs": (184.95, -22.0),
+                   "pwrsw": (215.2, 58.0)}}
 
 # Reserved strip in the lower tub. The switch is accessed from the lid,
 # so moving its actuator does not move the existing gasket/magnet keepout.
-PWRSW_TUB_KEEPOUT_X = {"Left": 106.3, "Right": 185.2}
+PWRSW_TUB_KEEPOUT_X = {"Left": 106.3, "Right": 213.2}
 
 # ---- ring cover (v3.5: flush bezel ring on the lip) ----
 # The underside presses the top Poron at TOP_LIP_Z. The flat top stays
@@ -302,7 +302,7 @@ SLOT_BREACH_MARGIN = 1.0   # extra travel past the skin along the face
 ANT_R_MM = 5.0
 ANT_CASE_CLEAR = 3.0   # "no case material within 3mm" (electronics.yaml)
 ANTENNA_L = (118.0, 15.55)
-ANTENNA_R = (173.5, 15.55)
+ANTENNA_R = (201.5, 15.55)
 
 # ---- internals carried over ----
 RIM_CLEAR = 0.5   # plate-to-wall clearance (spec/case.md stack table)

@@ -68,7 +68,7 @@ def diode_floor_clearance(tub, pins, side):
     radius = math.hypot(3.95 / 2, 1.80 / 2) + math.sqrt(2) * travel
     bottom = -params.PCB_THICK_MAX - height - travel
     gaps = []
-    for idx in range(22):
+    for idx in range(21):
         x, y = pins[f"D_{side}{idx:02d}", "1"]
         x2, y2 = pins[f"D_{side}{idx:02d}", "2"]
         gauge = cq.Solid.makeCylinder(radius, height + 2 * travel,

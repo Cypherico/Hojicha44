@@ -2,6 +2,15 @@
 
 Release numbers refer to fabrication sets. Earlier CAD development is summarized below.
 
+## v0.6.0 — 42-key engineering candidate
+
+- Lowered the outermost finger columns 4.5 mm and the adjacent columns 3 mm.
+- Reduced the thumb cluster to three keys per half, with L1 and L2
+  aligned beneath minus and apostrophe. Escape and Delete are on L2.
+- Increased the nominal split width to clear the case walls at the inner
+  thumb keys. Updated the 21-switch-per-half matrix while retaining the
+  controller GPIO assignments and both encoder presses.
+
 ## v0.5.4 — engineering sample
 
 - Moved the matrix diodes to the underside so the 1.2 mm plate can be through-cut. Checked diode and socket clearance through gasket travel.

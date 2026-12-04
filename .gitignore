@@ -19,6 +19,9 @@ __pycache__/
 # Keep the canonical layout inputs consumed by PCB, plate, and CI.
 /hardware/layout/generated/**
 !/hardware/layout/generated/v2/
+!/hardware/layout/generated/v2/keyboard_layout.json
+!/hardware/layout/generated/v2/keymap.png
+!/hardware/layout/generated/v2/keymap.svg
 !/hardware/layout/generated/v2/points/
 !/hardware/layout/generated/v2/points/points.yaml
 !/hardware/layout/generated/v2/outlines/

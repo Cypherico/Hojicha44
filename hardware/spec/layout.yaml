@@ -5,10 +5,10 @@ version: 0.9.3
 status: provisional  # awaiting a printed fit test
 
 key_count:
-  total: 44
-  per_side: 22
+  total: 42
+  per_side: 21
   matrix: 18        # 6 columns x 3 rows, MX 19 mm pitch
-  thumbs: 4
+  thumbs: 3
   number_row: false # status: fixed — numbers/symbols live on L1
 
 matrix:
@@ -16,24 +16,24 @@ matrix:
   rows: [top, home, bottom]
   splay: 0                  # status: fixed — parallel columns
   stagger:                  # status: provisional — mm offsets, outer sits low
-    outer: -8
-    pinky: 4
-    ring: 5
+    outer: -12.5
+    pinky: 5.5
+    ring: 8
     middle: 7
     index: -3
     inner: -6
 
 thumbs:
-  # West-to-east on each half. All four keys are 1u, on a 91.2mm radius
-  # with about 13.9 degrees between positions and at least 1mm cap clearance.
-  left: [Esc, L1, Tab, Space]
-  right: [Enter, Backspace, L2, Delete]
+  # West-to-east on each half. Layer holds align with the innermost columns.
+  left: [L1, Tab, Space]
+  right: [Enter, Backspace, L2]
   notes:
-    - Layer holds sit on the mid-outer thumbs. L1 and L2 together activate Adjust.
+    - L1 and L2 together activate Adjust.
+    - Esc and Delete are on L2.
     - The Space variant swaps only the two innermost thumb actions.
 
 encoder:
-  per_side: 1 # status: fixed — one EC11 per half (54 footprints/half incl. it)
+  per_side: 1 # status: fixed — one EC11 per half (52 footprints/half incl. it)
   position: south of the inner column, clear of the MCU zone at top-inner
   plate_cutout: 16.2 x 12.4mm chamfered window centered on the shaft
   footprint: Ergogen stock rotary (EC11)
@@ -57,20 +57,13 @@ non-key anchors:  # PCB-phase mechanical envelope (status: fixed; see config)
   pwrsw:  WS-SLTV slide switch on the north edge, west of the USB notch;
     outline `_pwrsw` (13x5), case slot over the actuator
   trrs: >-
-    PJ-320A at the inner (gap-facing) edge, outline `_trrs` (17x7) centred
-    on the `trrs` anchor. Measured on placed boards with J_L1 at
-    (122.45,-22) rot 90 and J_R1 at (169.05,-22) rot 270 (CW-positive) —
-    plastic mouths at L 134.55 and R 156.95 for 22.40mm mouth-to-mouth,
-    each 0.99mm recessed behind its board edge (edges L 135.54 and R
-    155.96 for 20.42mm edge-to-edge). Silk tops at 21.40mm, still 0.49mm
-    recessed. The jack is through-hole, with the pin row inboard.
+    PJ-320A points into the split gap. Jack centres are (122.45,-22) and
+    (197.05,-22), with plastic mouths at x=134.55 and x=184.95.
+    Each jack is through-hole, with the pin row inboard.
 
 split_width:
-  mirror_distance: 4.5kx + 16
-  inner_gap_at_encoder: 18.50mm between the two board edges
-  inner_gap_at_trrs: >-
-    20.42mm between board edges at y=-22 and 22.40mm between jack mouths.
-    Verify both right-angle boots on the first article.
+  mirror_distance: 4.5kx + 44
+  trrs_mouth_gap: 50.40mm in the design frame
   battery_antenna_overlap: >-
     The pack sits above the carrier and below the module. Preserve the
     copper keepout and verify BLE range with the pack and cover fitted.

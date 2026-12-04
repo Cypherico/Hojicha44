@@ -2,7 +2,7 @@
  * Hojicha44 shared devicetree — compiled by CI against zmkfirmware/zmk
  * v0.3.0 (board nice_nano_v2, see .github/workflows/build.yml).
  *
- * Covers both halves: 4x6 matrix (R3C4-C5 unpopulated), EC11 on A0/A1 with
+ * Covers both halves: 4x6 matrix (R3C3-C5 unpopulated), EC11 on A0/A1 with
  * push on D16, NFC pins as GPIO. Per-half differences (UART only — see
  * hojicha44_{left,right}.overlay) live in the half overlays. The board
  * file provides vbatt/VDDH sensing (chosen zmk,battery is set there, so

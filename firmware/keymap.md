@@ -52,7 +52,7 @@ order), `R*` on the right (; L K J).
 Q W E R T  ~`    |  |\  Y U I O P
 A S D F G  [{     |  ]}  H J K L ;
 Z X C V B  -      |  '   N M , . /
-Esc  L1  Tab  Space    |    Enter  Bksp  L2  Del
+L1  Tab  Space         |    Enter  Bksp  L2
 ```
 All rows use physical left-to-right order. A/S/D/F and J/K/L/;
 tap for their letters or semicolon and hold for their variant's modifiers.
@@ -63,24 +63,17 @@ tap for their letters or semicolon and hold for their variant's modifiers.
   include backtick and tilde. The left inner-bottom is minus and the
   right inner-bottom is apostrophe. Use Shift for the shifted symbols.
 
-### Thumbs — measured placement
+### Thumb keys
 
-Thumb-joint circle R = 91.2 mm; the four keys sit ~13.9° apart: the
-innermost keys are the arc's ends (21° off neutral = strained to hold,
-fine to tap), the middle two are 6.66°/7.25° off neutral (comfortable).
-Therefore the rare keys take the extremes, the **holds** take the
-comfortable mids, the frequent primaries take the inner palm-side:
+| Left, outer to inner | Right, outer to inner |
+|----------------------|-----------------------|
+| **L1 hold**          | **L2 hold**            |
+| Tab                  | Backspace             |
+| Space / Enter        | Enter / Space         |
 
-| left (outer→inner) | right (outer→inner) | why |
-|--------------------|---------------------|-----|
-| Esc                | Delete              | rare + recoverable = outermost |
-| **L1 hold**        | **L2 hold**         | long holds want low strain |
-| Tab                | Backspace           | adjacent to the primary thumb keys |
-| Space / Enter*     | Enter / Space*      | Space on the palm-side inner |
-
-(*left/right per the space-hand variant: left-space is the spec's
-canonical order; right-space swaps Space↔Enter between the two
-innermost positions, everything else fixed.)
+L1 sits beneath minus and L2 beneath apostrophe. The Space-hand variants
+swap the innermost thumb actions. Hold L2 and press Q for Esc. Delete is
+on the navigation layer.
 
 ## 3. Home-row mods — ZMK's "timeless" recipe
 
@@ -93,7 +86,7 @@ hml/hmr: zmk,behavior-hold-tap
   tapping-term-ms = 280        high: the positional triggers decide, not the timer
   quick-tap-ms = 175           tap-then-hold auto-repeats the letter
   bindings = <&kp>, <&kp>
-  hold-trigger-key-positions = <the other hand's 22 positions>
+  hold-trigger-key-positions = <the other hand's 21 positions>
   hold-trigger-on-release      lets same-hand mod+key combos still work
 ```
 
@@ -115,7 +108,7 @@ How it resolves:
 - typist rolls like "the quick": require-prior-idle keeps zoom-mid-roll
   taps as taps even past 150 ms.
 
-The trigger position lists are computed (the other hand's 22 of 48
+The trigger position lists are computed (the other hand's 21 of 48
 positions, row-major interleaved), not hand-typed — the gate asserts
 them against the layout.
 
@@ -134,7 +127,7 @@ their unshifted counterparts. The encoder sends vertical HID mouse-wheel events.
 ## 5. L2 (raise, layer 2) — navigation, media, BT
 
 ```
-    ·    P0  P1  P2  P3  P4 |   ·   End  Home  Caps  Ins  PrtSc
+  Esc    P0  P1  P2  P3  P4 |   ·   End  Home  Caps  Ins  PrtSc
  MUTE  PREV PLAY/PAUSE NEXT V+ V- |   ·    ·    ·     ↑     ·    PgUp
  UNDO  CUT   COPY PAST  ·  · |  Bksp Del   ←     ↓     →    PgDn
  thumbs: transparent; L2 encoder = prev/next track
