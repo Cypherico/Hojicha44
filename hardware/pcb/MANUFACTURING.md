@@ -1,7 +1,6 @@
 # Manufacturing order guide
 
-Use the 42-key v0.6.0 [parts list](BOM_ORDER.md) with a matched PCB, plate
-and case set. Order coupons and one engineering-sample pair first. Complete
+Use the 42-key v0.6.0 [parts list](BOM_ORDER.md) with the matched [PCB release](releases/v0.6.0/) and [plate and case set](../case/print/v0.6.0/MANIFEST.txt). Order coupons and one engineering-sample pair first. Complete
 the [first-article checklist](../spec/first-article.md) before ordering the pilot
 batch. The [v0.5.4 PCB export](releases/v0.5.4/) belongs to the previous 44-key
 revision.
@@ -23,7 +22,7 @@ Upload each half as a separate design. Include its nine Gerber layers, Gerber jo
 | Electrical test | Full flying-probe test |
 | Special options | No gold fingers, castellations, edge plating, blind slots, UL marking, or humidity card |
 
-Each half is about 163.4 × 119.1 mm. Confirm quantities, availability, and pricing in the live quote. The smallest signal via is a 0.30 mm drill in a 0.65 mm pad. The minimum trace and spacing are 0.25 mm and 0.20 mm.
+Each half is about 163.4 × 122.6 mm. Confirm quantities, availability, and pricing in the live quote. The smallest signal via is a 0.30 mm drill in a 0.65 mm pad. The minimum trace and spacing are 0.25 mm and 0.20 mm.
 
 Review both drill layers and the routed profile before approval:
 
@@ -31,7 +30,7 @@ Review both drill layers and the routed profile before approval:
 - Confirm the USB-C and TRRS reliefs and verify tab placement.
 - Add this note to the order: **Concave outline. Tab-route only. No V-cut or V-score.**
 
-[PCB views](../../media/renders/output/v0.5.4/README.md#pcb) · [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) · [Production file approval](https://jlcpcb.com/help/article/how-to-confirm-the-production-file)
+[PCB views](../../media/renders/output/v0.6.0/README.md#pcb) · [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) · [Production file approval](https://jlcpcb.com/help/article/how-to-confirm-the-production-file)
 
 ## Assembly
 

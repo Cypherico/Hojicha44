@@ -75,6 +75,8 @@ def max_distance(pts, shape):
 
 def check(kind):
     left, right = load(kind, "Left"), load(kind, "Right")
+    split_gap = right.BoundingBox().xmin - left.BoundingBox().xmax
+    print(f"  {kind}: horizontal split gap {split_gap:.3f}mm", flush=True)
     lm = mirror(left)
     pl, pr = points(lm), points(right)
     if not pl or not pr:
@@ -86,6 +88,8 @@ def check(kind):
           f"L->R {d1:.4f}mm, R->L {d2:.4f}mm, max {d:.4f}mm "
           f"(limit {TOL:.2f})", flush=True)
     bad = []
+    if split_gap <= 0:
+        bad.append(f"{kind}: case halves do not clear in the split direction")
     if d > TOL:
         bad.append(f"{kind}: mirror residual {d:.4f}mm > {TOL:.2f}mm")
     # Negative control: the same metric must detect a 0.5mm translation.

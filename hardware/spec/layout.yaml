@@ -25,6 +25,7 @@ matrix:
 
 thumbs:
   # West-to-east on each half. Layer holds align with the innermost columns.
+  # Relative to v0.5.4, the retained thumb arc moves 15.7 mm inward and 8 mm down.
   left: [L1, Tab, Space]
   right: [Enter, Backspace, L2]
   notes:
@@ -64,6 +65,7 @@ non-key anchors:  # PCB-phase mechanical envelope (status: fixed; see config)
 split_width:
   mirror_distance: 4.5kx + 44
   trrs_mouth_gap: 50.40mm in the design frame
+  case_gap: 4.27mm between the case solids in the design frame
   battery_antenna_overlap: >-
     The pack sits above the carrier and below the module. Preserve the
     copper keepout and verify BLE range with the pack and cover fitted.

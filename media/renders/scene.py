@@ -51,7 +51,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ASSETS = os.environ.get("H44_RENDER_ASSETS",
                         os.path.join(REPO, "media", "renders", "output", "assets"))
-OUTROOT = os.path.join(REPO, "media", "renders", "output", "v0.5.4")
+OUTROOT = os.path.join(REPO, "media", "renders", "output", "v0.6.0")
 
 SCALE = 0.001            # design-frame mm -> Blender meters
 PCB_TOP_IN_STEP = 1.60   # substrate top inside the kicad-cli STEP
@@ -475,6 +475,8 @@ def render_to(cam, path, res, samples, device="metal", pp=False):
             print("  (GPU setup unavailable, CPU render):", e)
     else:
         sc.cycles.device = "CPU"
+    sc.cycles.denoising_use_gpu = sc.cycles.device == "GPU"
+
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.image_settings.file_format = "PNG"
     sc.render.filepath = path

@@ -8,18 +8,18 @@ While the Corne makes a strong case for a compact, column-staggered split, the S
 
 This is still a work-in-progress, but the design has been checked thoroughly enough to share. Sound and feel are yet to be fully tuned!
 
-[![Hojicha44 in cream with warm accents, showing the two staggered halves and their rotary knobs](media/renders/output/v0.5.4/previews/hero-bright.webp)](media/renders/output/v0.5.4/bright/hero.png)
+[![Hojicha44 in cream with warm accents, showing the two staggered halves and their rotary knobs](media/renders/output/v0.6.0/previews/hero-bright.webp)](media/renders/output/v0.6.0/bright/hero.png)
 
 ## Gasket mount
 
 Each half suspends a polycarbonate switch plate on PORON pads. While such gasket mounts are common in full enthusiast mechanical keyboards, they are quite seldom found in split keyboards, something I aimed to change. The pads are intended to limit the vibration that travels from the plate into the shell thereby fostering a deeper, cleaner sound signature, while the plate material and gasket preload give me ways to tune how a keystroke feels and sounds, allowing me to create the 'cloud-like' cushion so sought after. A magnetic cover provides access to the stack.
 
 <p>
-  <a href="media/renders/output/v0.5.4/bright/exploded.png"><img src="media/renders/output/v0.5.4/previews/exploded-bright.webp" width="49%" alt="Exploded render showing the switch plate and PCB between the magnetic cover and lower shell"></a>
-  <a href="media/renders/output/v0.5.4/dark/hero.png"><img src="media/renders/output/v0.5.4/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
+  <a href="media/renders/output/v0.6.0/bright/exploded.png"><img src="media/renders/output/v0.6.0/previews/exploded-bright.webp" width="49%" alt="Exploded render showing the switch plate and PCB between the magnetic cover and lower shell"></a>
+  <a href="media/renders/output/v0.6.0/dark/hero.png"><img src="media/renders/output/v0.6.0/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
 </p>
 
-[v0.5.4 render gallery for the previous 44-key revision](media/renders/output/v0.5.4/README.md)
+[v0.6.0 render gallery](media/renders/output/v0.6.0/README.md)
 
 ## Layout and firmware
 

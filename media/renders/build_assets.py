@@ -9,7 +9,7 @@ committed).
 Outputs:
   assets/board/Hojicha44-{L,R}.glb     PCB assembly, named nodes (kicad-cli
                                        STEP export -> OCCT CAF -> glTF)
-  assets/plate/Hojicha44-{L,R}.glb     v0.5.4 plate solid extruded from the
+  assets/plate/Hojicha44-{L,R}.glb     plate solid extruded from the
                                        tracked DXF (OUTLINE + CUTOUT through;
                                        underside diode reliefs removed)
   assets/case/Hojicha44-{half}-{piece}.glb  tessellated from the case STEPs
@@ -182,7 +182,7 @@ def step_to_named_glb(step_path, glb_path, tess_tol=0.12, weld=False):
 # ------------------------------------------------------------- plate -> glb
 
 def plate_glb(half, glb_path):
-    """Extrude the v0.5.4 DXF: OUTLINE 1.2mm and CUTOUT through.
+    """Extrude the plate DXF: OUTLINE 1.2mm and CUTOUT through.
     The diode relief pockets were removed; PORON is a punch template."""
     import ezdxf
     import cadquery as cq
@@ -212,7 +212,7 @@ def plate_glb(half, glb_path):
             reliefs.append(pts)
     assert outline, "no OUTLINE polyline"
     assert not reliefs, (
-        f"{half} v0.5.4 plate DXF must not contain diode RELIEF pockets")
+        f"{half} plate DXF must not contain diode RELIEF pockets")
     plate = (cq.Workplane("XY")
              .polyline(outline).close()
              .extrude(1.2))

@@ -3,8 +3,8 @@
 Use matching PCB, plate and case files from a single revision. Confirm connector
 seating, cable fit and switch lead clearance on the first pair.
 
-Use actual-size prints for the fit checks. Verify that adjacent key centers
-are 19.00 mm apart. Compare the PCB fit sheet with the plate DXF for switch
+Use actual-size prints for the fit checks. Verify the 19.00 mm horizontal finger-column pitch and the 19.00 mm
+vertical pitch within each finger column. Compare the PCB fit sheet with the plate DXF for switch
 and encoder clearance.
 
 For self-printing the case, use 100%-infill PETG with at least four

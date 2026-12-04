@@ -4,11 +4,11 @@ Keep selected README images in Git. For future published sets, attach the
 full-resolution images as release assets so they stay available without
 adding their full size to each clone.
 
-## Current v0.5.4 renders
+## Current v0.6.0 renders
 
-The [v0.5.4 gallery](output/v0.5.4/README.md) indexes all studio,
+The [v0.6.0 gallery](output/v0.6.0/README.md) indexes all studio,
 environment, play, artisan and PCB views. The presentation PNGs are
-4800 × 3000. The six KiCad PNGs are 1960 × 1400 and show the top, underside
+3200 × 2000. The six KiCad PNGs are 1960 × 1400 and show the top, underside
 and populated isometric view of each board.
 
 The nice!nano USB end follows the socket orientation on both halves.
@@ -24,17 +24,17 @@ default local asset cache is `media/renders/output/assets/`.
 hardware/case/.venv/bin/python media/renders/build_assets.py
 blender -b --python-exit-code 1 --python media/renders/scene.py -- \
   --colourway bright --setups bright --shots hero,exploded,orbit,top \
-  --stack-colors --res 4800x3000 --samples 16
+  --stack-colors --res 3200x2000 --samples 16
 blender -b --python-exit-code 1 --python media/renders/scene.py -- \
-  --colourway dark --setups dark --shots hero,orbit,top --res 4800x3000 --samples 16
+  --colourway dark --setups dark --shots hero,orbit,top --res 3200x2000 --samples 16
 blender -b --python-exit-code 1 --python media/renders/scene.py -- \
-  --colourway play --setups bright --shots hero --res 4800x3000 --samples 24 \
-  --out media/renders/output/v0.5.4/play
+  --colourway play --setups bright --shots hero --res 3200x2000 --samples 24 \
+  --out media/renders/output/v0.6.0/play
 blender -b --python-exit-code 1 --python media/renders/scene.py -- \
-  --colourway artisan --setups bright --shots artisan --res 4800x3000 --samples 24 \
-  --out media/renders/output/v0.5.4/artisan
+  --colourway artisan --setups bright --shots artisan --res 3200x2000 --samples 24 \
+  --out media/renders/output/v0.6.0/artisan
 blender -b --python-exit-code 1 --python media/renders/scene_env.py -- \
-  --shots mat --res 4800x3000 --samples 32
+  --shots mat --res 3200x2000 --samples 32
 python3 media/renders/render_pcb.py all
 ```
 

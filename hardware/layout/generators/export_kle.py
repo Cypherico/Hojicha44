@@ -111,11 +111,13 @@ def main():
         return (p["x"] / U + X0, Y0 - p["y"] / U, -p.get("r", 0))
 
     rows = []
+    order = []
     cur_y = 0.0
     first_row = True
     for r in ROWS:
         seq = ["matrix_%s_%s" % (c, r) for c in LCOLS]
         seq += ["mirror_matrix_%s_%s" % (c, r) for c in reversed(LCOLS)]
+        order.extend(seq)
         items, prev_x = [], None
         for i, name in enumerate(seq):
             right = name.startswith("mirror_")
@@ -153,6 +155,7 @@ def main():
         "mirror_thumbs_t_cmd_cluster",
         "encoder", "mirror_encoder",
     ]
+    order.extend(tseq)
     # All keys are 1u: the KLE rect starts at its top edge, so
     # pivot/offset use 0.5. (A taller key would need h/2 here.)
     heights = {}
@@ -180,14 +183,24 @@ def main():
     print("wrote %s: %d rows, %d keys" % (OUT, len(rows), n))
 
     if "--check" in sys.argv:
-        node = (
-            "const kls=require('kle-serial');"
-            "const fs=require('fs');"
-            "const raw=JSON.parse(fs.readFileSync('%s','utf8'));"
-            "const kb=kls.Serial.deserialize(raw);"
-            "console.log('kle-serial keys: '+kb.keys.length);" % OUT
+        node = """
+const {Serial} = require('kle-serial');
+const fs = require('node:fs');
+const keys = Serial.deserialize(JSON.parse(fs.readFileSync(process.argv[1], 'utf8'))).keys;
+console.log(JSON.stringify(keys.map(({x, y, rotation_angle}) => [x, y, rotation_angle])));
+"""
+        result = subprocess.run(
+            ["node", "-e", node, str(OUT)], cwd=REPO, check=True,
+            capture_output=True, text=True,
         )
-        subprocess.run(["node", "-e", node], cwd=REPO, check=True)
+        actual = json.loads(result.stdout)
+        assert len(actual) == len(order), (len(actual), len(order))
+        for name, (x, y, angle) in zip(order, actual):
+            expected_x, expected_y, expected_angle = Ku(d[name])
+            assert abs(x - expected_x) <= 0.01 and abs(y - expected_y) <= 0.01, name
+            assert abs(angle - expected_angle) <= 0.01, name
+        print(f"KLE geometry verified for {len(order) - 2} switches and two encoders")
+
 
 
 if __name__ == "__main__":
