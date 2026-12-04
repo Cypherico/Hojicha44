@@ -214,7 +214,7 @@ def paste_flashes(path):
     ref = None
     with open(path) as stream:
         lines = [line.strip() for line in stream]
-    for required in ("%TF.FileFunction,Paste,Bot*%", "%FSLAX46Y46*%", "%MOMM*", "%LPD*%"):
+    for required in ("%TF.FileFunction,Paste,Bot*%", "%FSLAX46Y46*%", "%MOMM*%", "%LPD*%"):
         if required not in lines:
             raise ValueError(f"{path}: unexpected stencil coordinate system or layer")
     for line in lines:

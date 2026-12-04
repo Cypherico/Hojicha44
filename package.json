@@ -14,5 +14,8 @@
   "dependencies": {
     "ergogen": "^4.2.1",
     "js-yaml": "^3.15.2"
+  },
+  "overrides": {
+    "makerjs": "0.19.2"
   }
 }
