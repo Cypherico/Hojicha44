@@ -31,6 +31,8 @@ SPEC = os.path.join(REPO, "spec", "electronics.yaml")
 PCB_DIR = os.path.join(REPO, "pcb", "kicad")
 LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Paste,B.Paste,Edge.Cuts"
 BOM_FIELDS = "Reference,Value,Footprint,MPN,Datasheet,QUANTITY"
+SMT_DIODE_MPN = "1N4148W-7-F"
+SMT_DIODE_DATASHEET = "https://www.diodes.com/datasheet/download/1N4148W.pdf"
 
 KICAD_CLI = (
     shutil.which("kicad-cli")
@@ -239,7 +241,9 @@ def assembly_package(half, outdir, pcb, placements):
     directory = Path(outdir)
     with open(directory / "bom.csv", newline="") as stream:
         bom = list(csv.DictReader(stream))
-    machine = [row for row in bom if row["Reference"] in refs]
+    machine = [{**row, "MPN": SMT_DIODE_MPN, "Datasheet": SMT_DIODE_DATASHEET}
+               for row in bom if row["Reference"] in refs]
+    machine_by_ref = {row["Reference"]: row for row in machine}
     write_csv(directory / "bom-smt.csv", machine)
     purchasing = []
     for row in bom:
@@ -249,8 +253,10 @@ def assembly_package(half, outdir, pcb, placements):
                                "MPN": "CPG135001S30", "Assembly": "Hand"})
             purchasing.append({**row, "Value": "Choc v1 plug-in switch",
                                "Assembly": "Plug-in"})
+        elif ref in refs:
+            purchasing.append({**machine_by_ref[ref], "Assembly": "SMT"})
         else:
-            purchasing.append({**row, "Assembly": "SMT" if ref in refs else
+            purchasing.append({**row, "Assembly":
                                "Optional debug" if ref == f"J_{half[0]}1" else "Hand"})
     write_csv(directory / "bom-purchasing.csv", purchasing)
     write_csv(directory / "bom-manual.csv", [r for r in purchasing if r["Assembly"] != "SMT"])
@@ -278,7 +284,7 @@ def assembly_package(half, outdir, pcb, placements):
 
 
 def assembly_findings(half, directory, placements, pcb_path):
-    from check_board import committed_pads
+    from check_board import board_instances, committed_pads, pos_findings
     from pathlib import Path
 
     directory = Path(directory)
@@ -288,9 +294,15 @@ def assembly_findings(half, directory, placements, pcb_path):
                 return list(csv.DictReader(stream))
 
         refs = {row["Ref"] for row in placements}
+        all_placements = csv_rows("pos.csv")
+        if placements != [row for row in all_placements if row["Ref"] in refs]:
+            return ["SMT placement is not the exact documented subset of pos.csv"]
+        full_board = Path(pcb_path).read_text()
+        if findings := pos_findings(all_placements, board_instances(frame.to_design(full_board))):
+            return findings
         bom = csv_rows("bom-smt.csv")
         if (len(bom) != 21 or {r["Reference"] for r in bom} != refs
-                or any(r["MPN"] != "1N4148W" or r["QUANTITY"] != "1" for r in bom)):
+                or any(r["MPN"] != SMT_DIODE_MPN or r["QUANTITY"] != "1" for r in bom)):
             return ["diode-only BOM disagrees with SMT placements or diode MPN"]
         purchasing = csv_rows("bom-purchasing.csv")
         manual = csv_rows("bom-manual.csv")
@@ -451,6 +463,8 @@ def verify_release(reldir, with_manifest=True):
     if with_manifest and not lines:
         return ["MANIFEST.txt missing or empty"]
     if with_manifest:
+        if manifest_value(lines, "spec version") != spec_version():
+            bad.append("manifest version differs from electronics specification")
         tops = sorted(os.listdir(reldir))
         if tops != ["Left", "MANIFEST.txt", "Right"]:
             bad.append(f"unexpected release top-level: {tops} (clean-cut only)")
