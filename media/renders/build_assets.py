@@ -13,9 +13,9 @@ Outputs:
                                        tracked DXF (OUTLINE + CUTOUT through;
                                        underside diode reliefs removed)
   assets/case/Hojicha44-{half}-{piece}.glb  tessellated from the case STEPs
-  assets/parts/{saddle,saddle_tilted,saddle_homing,normal_tilted,thumb}.glb
+  assets/parts/klp_*.glb
                                        KLP Lame keycaps (pinned download)
-  assets/parts/knob.glb                procedural EC11 knob (13x13, knurl)
+  assets/parts/knob.glb                procedural stock-shaft knob (16.8 × 9.2 mm)
   assets/parts/screw.glb               procedural M2 pan-head
   assets/placements.json               every footprint (ref,x,y,rot) parsed
                                        from the COMMITTED boards and converted
@@ -29,7 +29,8 @@ import re
 import subprocess
 import sys
 import hashlib
-from shutil import copy2, which as _which
+from pathlib import Path
+from shutil import which as _which
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.environ.get("H44_RENDER_ASSETS",
@@ -297,6 +298,10 @@ def cutouts_json(dst):
             items.append({"x": r2(cx), "y": r2(cy),
                           "w": r2(max(p[0] for p in pts)
                                   - min(p[0] for p in pts)),
+                          "switch": abs(best_len - 14.0) <= 0.03
+                          and abs(abs(sum(pts[i][0] * pts[(i+1) % len(pts)][1]
+                                          - pts[(i+1) % len(pts)][0] * pts[i][1]
+                                          for i in range(len(pts)))) / 2 - 196) < 0.5,
                           "h": r2(max(p[1] for p in pts)
                                   - min(p[1] for p in pts)),
                           "angle": r2(ang)})
@@ -309,18 +314,7 @@ def cutouts_json(dst):
 # ------------------------------------------------------------- knob + screw
 
 def knob_glb(glb_path):
-    """EC11 knob, low-profile edition (user review 2026-10-24: "after you
-    find a shorter shafted encoder, add a knob to it — not too tall, not
-    too thin, not too fat"; the previous 13x13 sat high on the 20mm
-    shaft and read as visually too tall). Sized for the short-shaft
-    EC11-class BOM primary:
-      - OD 16.8, height 9.2: the scene positions the skirt above the
-        cover with clearance for the EC11's full push travel
-      - 18 vertical grip ridges (0.9 grooves on the OD, 0.45 deep)
-      - 0.5 chamfer at the skirt base, 1.0 chamfer on the crown
-      - z=0 is the skirt bottom, centred on the shaft axis
-      - D-bore not modelled (hidden inside the skirt)
-    """
+    """Reference knob for the stock 6 mm D shaft, in millimetres."""
     import math
     import cadquery as cq
     import trimesh
@@ -333,6 +327,9 @@ def knob_glb(glb_path):
             cq.Workplane("XY")
             .center(8.4 * math.cos(a), 8.4 * math.sin(a))
             .circle(0.45).extrude(9.2))
+    # Blind 6.15 mm shaft bore and radial M3 set-screw pilot on the flat.
+    knob = knob.cut(cq.Workplane("XY").circle(3.075).extrude(7.6))
+    knob = knob.cut(cq.Solid.makeCylinder(1.25, 8.5, (0, 0, 4.0), (1, 0, 0)))
     verts, faces = [], []
     from OCP.TopExp import TopExp_Explorer
     from OCP.TopAbs import TopAbs_FACE
@@ -724,6 +721,8 @@ def placements_json(dst):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    if any(Path(OUT).iterdir()):
+        raise ValueError(f"{OUT}: build into an empty asset directory")
     for sub in ("board", "plate", "case", "parts"):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
 
@@ -761,29 +760,18 @@ def main():
                   f"y {bb[0][1]:.1f}..{bb[1][1]:.1f} z {bb[0][2]:.1f}..{bb[1][2]:.1f}")
 
     print("== 5. keycaps (KLP Lame, pinned download) -> glb")
-    cached_parts = os.environ.get("H44_KEYCAP_MESHES")
-    if cached_parts:
-        provenance_path = os.path.join(os.path.dirname(cached_parts), "PROVENANCE.json")
-        with open(provenance_path) as f:
-            pinned_commit = json.load(f)["keycaps"]["pinned_commit"]
-    else:
-        with open(os.path.join(KEYCAP_DIR, "PINNED_SOURCE.txt")) as f:
-            pinned_commit = f.read().strip()
-    for v in ("Saddle", "Saddle_Tilted", "Saddle_Homing", "Normal",
-              "Normal_Homing", "Normal_Tilted",
-              "Thumb"):
-        dst = os.path.join(OUT, "parts", f"klp_{v.lower()}.glb")
-        if cached_parts:
-            src = os.path.join(cached_parts, os.path.basename(dst))
-            if os.path.realpath(src) != os.path.realpath(dst):
-                copy2(src, dst)
-            elif not os.path.isfile(src):
-                sys.exit(f"missing cached keycap mesh {src}")
-            continue
-        src = os.path.join(KEYCAP_DIR, f"klp_{v}.step")
-        if not os.path.exists(src):
-            sys.exit(f"missing keycap source {src} — run the fetch step")
-        step_to_named_glb(src, dst, tess_tol=0.012, weld=True)
+    keycaps = Path(KEYCAP_DIR)
+    pinned_commit = (keycaps / "PINNED_SOURCE.txt").read_text().strip()
+    checksums = Path(__file__).with_name("keycaps.sha256")
+    keycap_inputs = {}
+    for line in checksums.read_text().splitlines():
+        expected, name = line.split()
+        src = keycaps / name
+        if sha256(src) != expected:
+            raise ValueError(f"keycap source checksum mismatch: {src}")
+        keycap_inputs[name] = expected
+        dst = os.path.join(OUT, "parts", name.lower().replace(".step", ".glb"))
+        step_to_named_glb(str(src), dst, tess_tol=0.012, weld=True)
 
     print("== 6. knob + screw (procedural)")
     knob_glb(os.path.join(OUT, "parts", "knob.glb"))
@@ -798,8 +786,12 @@ def main():
     placements_json(os.path.join(OUT, "placements.json"))
     cutouts_json(os.path.join(OUT, "cutouts.json"))
 
+    from asset_gate import asset_hashes, check_registration, source_hashes
+    check_registration(Path(OUT))
     print("== 8. provenance")
     prov = {
+        "sources": source_hashes(Path(case_dir)),
+        "artifacts": asset_hashes(Path(OUT)),
         "case_steps": case_steps,
         "boards": {
             half: sha256(os.path.join(REPO, "hardware", "pcb", "kicad", f"Hojicha44-{half}.kicad_pcb"))
@@ -809,9 +801,7 @@ def main():
             "project": "braindefender/KLP-Lame-Keycaps",
             "license": "CC-BY-SA-4.0 (attribution required)",
             "pinned_commit": pinned_commit,
-            "files": [f"klp_{v}.step" for v in ("Saddle", "Saddle_Tilted",
-                      "Saddle_Homing", "Normal", "Normal_Homing",
-                      "Normal_Tilted", "Thumb")],
+            "source_sha256": keycap_inputs,
         },
         "tools": {
             "kicad_cli": subprocess.run([KICAD_CLI, "version"],

@@ -15,6 +15,7 @@ __pycache__/
 !/hardware/case/out/
 /hardware/case/out/**
 !/hardware/case/out/*.step
+!/hardware/case/out/*.stl
 
 # Keep the canonical layout inputs consumed by PCB, plate, and CI.
 /hardware/layout/generated/**

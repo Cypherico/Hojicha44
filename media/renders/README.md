@@ -4,9 +4,9 @@ Keep selected README images in Git. For future published sets, attach the
 full-resolution images as release assets so they stay available without
 adding their full size to each clone.
 
-## Current v0.6.0 renders
+## Current v0.6.1 renders
 
-The [v0.6.0 gallery](output/v0.6.0/README.md) indexes all studio,
+The [v0.6.1 gallery](output/v0.6.1/README.md) indexes all studio,
 environment, play, artisan and PCB views. The presentation PNGs are
 3200 × 2000. The six KiCad PNGs are 1960 × 1400 and show the top, underside
 and populated isometric view of each board.
@@ -15,28 +15,24 @@ The nice!nano USB end follows the socket orientation on both halves.
 The exploded view shows the two sets of PORON pads and the through-cut
 plate. Optional acoustic foam is a builder choice and has no release drawing.
 
-Rebuild from the repository root. Fetch the pinned keycaps with
-`bash media/renders/fetch_keycaps.sh`, or set `H44_KEYCAP_MESHES` to the
-`parts/` directory of an asset pack with keycap provenance. The
-default local asset cache is `media/renders/output/assets/`.
+From the repository root, provision Python 3.12 with the pinned
+[render dependencies](requirements-molab.txt), KiCad 10.0.6 with its stock
+models, and Blender 5.3.0. Build from the checksum-verified keycap STEP
+sources. Use an empty directory for the asset pack.
 
 ```sh
+export H44_RENDER_ASSETS="$(mktemp -d)"
+bash media/renders/fetch_keycaps.sh
 hardware/case/.venv/bin/python media/renders/build_assets.py
-blender -b --python-exit-code 1 --python media/renders/scene.py -- \
-  --colourway bright --setups bright --shots hero,exploded,orbit,top \
-  --stack-colors --res 3200x2000 --samples 16
-blender -b --python-exit-code 1 --python media/renders/scene.py -- \
-  --colourway dark --setups dark --shots hero,orbit,top --res 3200x2000 --samples 16
-blender -b --python-exit-code 1 --python media/renders/scene.py -- \
-  --colourway play --setups bright --shots hero --res 3200x2000 --samples 24 \
-  --out media/renders/output/v0.6.0/play
-blender -b --python-exit-code 1 --python media/renders/scene.py -- \
-  --colourway artisan --setups bright --shots artisan --res 3200x2000 --samples 24 \
-  --out media/renders/output/v0.6.0/artisan
-blender -b --python-exit-code 1 --python media/renders/scene_env.py -- \
-  --shots mat --res 3200x2000 --samples 32
-python3 media/renders/render_pcb.py all
+bash media/renders/render_candidate.sh
+python3 media/renders/manifest.py media/renders/output/v0.6.1 --check
+blender -b --python-exit-code 1 --python media/renders/check_cap_fit.py
 ```
+
+Unset `H44_RENDER_ASSETS` to use the installed cache at
+`media/renders/output/assets/`. Install only a freshly verified pack
+to that path. KiCad STEP export may vary in record ordering or
+metadata across runs. The provenance records the exact files used.
 
 ## Pipeline notes
 
@@ -53,8 +49,9 @@ python3 media/renders/render_pcb.py all
 
 [KLP Lamé](https://github.com/braindefender/KLP-Lame-Keycaps) by Nikita Shirokov
 (braindefender), CC BY-SA 4.0. The Choc stem and Choc size sources are pinned
-to commit `8e4b89b484cafe3bcaced6b459a4e29660991a40`. The current set uses
-Saddle, Saddle Homing and Thumb variants.
+to commit `8e4b89b484cafe3bcaced6b459a4e29660991a40`. The reference uses Choc-size Normal Tilted on all 42 keys. Rotated thumbs follow the plate openings. MBK PBT caps are a compatible candidate subject to a separate fit check. Only the artisan presentation replaces one cap.
+
+The render uses the full stock EC11E15244G1 shaft and a Ø16.8 × 9.2 mm candidate knob. Its skirt sits at 17.34 mm above the PCB, with 7.2 mm shaft engagement. The desk mat scene depicts BLE operation. [Alps encoder drawing](https://tech.alpsalpine.com/e/products/detail/EC11E15244G1/)
 
 ## Hosted notebook prerequisites
 

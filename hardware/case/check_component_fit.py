@@ -4,7 +4,7 @@
 Pass the KiCad JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal.step as the first
 argument. CASE_OUT selects the tub and cover STEP directory. The stock
 switch has 5.00 mm nominal leads. Use --switch-lead-mm to check a finished
-lead length measured from the PCB top. Dimensions are in millimetres.
+lead and solder projection from the PCB top. Dimensions are in millimetres.
 """
 import argparse
 import math
@@ -188,7 +188,11 @@ def check_half(half, header_model, lead_length):
         clearances.append(clearance)
         print(f"{half} switch pin {pin}: {volume:.3f} mm³ tub overlap, "
               f"{clearance:.3f} mm clearance")
-    return (jack_handedness_ok and max(volumes) < 1e-6 and fits
+    finished_lead_ok = lead_length <= params.POWER_LEAD_MAX
+    if not finished_lead_ok:
+        print(f"{half} lead and solder projection {lead_length:.2f} mm exceeds "
+              f"the finished limit of {params.POWER_LEAD_MAX:.2f} mm")
+    return (finished_lead_ok and jack_handedness_ok and max(volumes) < 1e-6 and fits
             and diode_gap >= params.FLOOR_CLEAR - 1e-5
             and min(clearances) >= params.FLOOR_CLEAR + params.POWER_Z_TRAVEL - 1e-5)
 

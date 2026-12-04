@@ -586,6 +586,12 @@ def _(CFG, KICAD_CLI, KICAD_ENV, PATCHES, REPO, VENV_BIN, VENV_PY, WORK,
     fp = ""
     for rel in ("hardware/pcb/kicad/Hojicha44-Left.kicad_pcb",
                 "hardware/pcb/kicad/Hojicha44-Right.kicad_pcb",
+                "media/renders/asset_gate.py",
+                "media/renders/build_assets.py",
+                "media/renders/keycaps.sha256",
+                "hardware/spec/layout.yaml",
+                "hardware/layout/generated/v2/points/points.yaml",
+                "hardware/layout/ergogen/config.yaml",
                 "hardware/plate/Hojicha44-Left-plate.dxf",
                 "hardware/plate/Hojicha44-Right-plate.dxf",
                 "hardware/case/out/Hojicha44-Left-tub.step",
@@ -602,18 +608,22 @@ def _(CFG, KICAD_CLI, KICAD_ENV, PATCHES, REPO, VENV_BIN, VENV_PY, WORK,
         "case/Hojicha44-Right-tub.glb", "case/Hojicha44-Right-cover.glb",
         "parts/choc.glb", "parts/nano.glb", "parts/knob.glb", "parts/artisan.glb",
         "parts/klp_normal_tilted.glb", "parts/klp_saddle.glb",
-        "placements.json", "cutouts.json",
+        "placements.json", "cutouts.json", "PROVENANCE.json",
     ]
     have_all = all((assets / e).exists() for e in expected)
     fresh = st.get("assets_fp") == fp
 
     if have_all and fresh and not CFG["rebuild_assets"]:
-        print("  assets present, fingerprint matches — skipping",
-              flush=True)
-        ASSETS_OK = "reused"
-        mo.md("**Assets reused** — fingerprint matches the committed "
-              "boards/plate/case.")
-        return (ASSETS_OK,)
+        checked = subprocess.run(
+            [str(VENV_PY), "-c",
+             "from pathlib import Path; from asset_gate import verify; "
+             "verify(Path('output/assets'), Path('../../hardware/case/out'))"],
+            cwd=str(REPO / "media/renders"), capture_output=True, text=True)
+        if checked.returncode == 0:
+            ASSETS_OK = "reused"
+            mo.md("**Assets reused** — the fabrication source and mesh hashes match.")
+            return (ASSETS_OK,)
+        print("  cache provenance changed; rebuilding", flush=True)
 
     print("  building assets (10-25 min total) ...", flush=True)
 
@@ -639,18 +649,12 @@ def _(CFG, KICAD_CLI, KICAD_ENV, PATCHES, REPO, VENV_BIN, VENV_PY, WORK,
     env.update(KICAD_ENV)
     env["PATH"] = str(VENV_BIN) + os.pathsep + env.get("PATH", "")
 
-    # 2. case generators (the thin-top recipe from media/renders/README.md)
-    for script in ("hardware/case/gen_case.py", "hardware/case/gen_cover.py"):
-        print(f"  {script} ...", flush=True)
-        r = subprocess.run([str(VENV_PY), script], cwd=str(REPO),
-                           env=env, capture_output=True, text=True,
-                           timeout=3600)
-        if r.returncode != 0:
-            raise RuntimeError(f"{script} failed:\n"
-                               + ((r.stdout or "")
-                                  + (r.stderr or ""))[-2500:])
-        print("   " + (r.stdout or "")[-500:].replace("\n", "\n   "),
-              flush=True)
+    # Rebuild from the committed fabrication solids and verified cap STEPs.
+    import shutil
+    import tempfile
+    staging = tempfile.TemporaryDirectory(dir=assets.parent, prefix=".asset-build-")
+    env["H44_RENDER_ASSETS"] = staging.name
+    env["CASE_OUT"] = str(REPO / "hardware/case/out")
 
     # 3. build_assets (board STEP -> glb, plate, knob, choc, artisan...)
     print("  media/renders/build_assets.py (the long one) ...", flush=True)
@@ -664,10 +668,14 @@ def _(CFG, KICAD_CLI, KICAD_ENV, PATCHES, REPO, VENV_BIN, VENV_PY, WORK,
     print("   " + (r.stdout or "")[-1200:].replace("\n", "\n   "),
           flush=True)
 
-    miss = [e for e in expected if not (assets / e).exists()]
+    miss = [e for e in expected if not (Path(staging.name) / e).exists()]
     if miss:
         raise RuntimeError(f"asset build incomplete, missing: {miss}")
 
+    if assets.exists():
+        shutil.rmtree(assets)
+    shutil.move(staging.name, assets)
+    staging.cleanup()
     st["assets_fp"] = fp
     state_p.write_text(json.dumps(st, indent=1))
     ASSETS_OK = "built"

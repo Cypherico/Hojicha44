@@ -1,10 +1,6 @@
 /*
- * Hojicha44 RIGHT half overlay — the split peripheral. BLE-only: no USB
- * HID on the right (the central talks to the host), and the TRRS jack is
- * wired debug-only on the LEFT, so the right half leaves uart0 DISABLED
- * (board default) and defines no pinctrl — the board's uart0_default
- * pins are already the proven TX=P0.06/RX=P0.08 map if it is ever
- * re-enabled for debugging.
+ * The default right half is the BLE peripheral.
+ * Both PCBs have a debug jack. The stock firmware disables UART on both.
  */
 #include "hojicha44.dtsi"
 

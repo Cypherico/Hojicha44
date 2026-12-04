@@ -52,3 +52,38 @@ Use eight paired stations per half. Calculate the left stations once and check t
 Use Ø4.3 × 2.2 mm tub pockets for Ø4 × 2 mm discs and Ø4.3 × 0.7 mm cover pockets for Ø4 × 0.5 mm discs. Seat both faces flush with 0.2 mm nominal adhesive depth. Dry-check polarity before gluing. Verify pad contact, free key travel, and at least 14.7 N straight pull on each assembled half.
 
 See the [engineering decisions](../decisions/README.md) for the rationale and [case CAD guide](../case/README.md) for the verification commands.
+
+## v0.6.1 tolerance and retention review
+
+With ideal 1.50/3.00 mm pads and no adhesive correction, ±0.40 mm suspension
+travel spans 6.7–60% compression on the upper pads and 1.7–28.3% on the
+lower pads. The candidate 1.57/3.18 mm stock would start at 36.3% and
+19.8% before adhesive. The Rogers catalogue gives force at 25% deflection,
+so it cannot establish force or compression set at the upper extreme. Pad
+thickness, adhesive on each face, pocket depth and plate thickness enter the
+fit calculation. Measure force versus displacement with the actual stack
+before accepting this travel range. [Rogers 4701-30](https://www.rogerscorp.com/elastomeric-material-solutions/poron-industrial-polyurethanes/poron-4701-30)
+
+A 14.7 N loaded straight-pull target needs more than 1.84 N per magnet pair
+if the eight pairs share the load uniformly. The gasket restoring force adds
+to that requirement. The 0.20 mm pocket depth allowance behind each magnet
+permits adhesive while targeting flush faces. Measure face recession and
+pocket depth, record polarity and use the loaded straight-pull and corner
+peel procedure in the first-article checklist. The drawings provide no
+measured magnet force against the specified 0.5 mm mating discs.
+
+As a scale check, 35 kPa across eight 7 × 4 mm pads represents 7.84 N
+of gasket force. If that force reaches the cover, a 14.7 N loaded pull
+requires about 22.5 N from the magnet array, or 2.82 N per pair under
+uniform loading. This example uses the manufacturer's 25% reference
+stress for one grade and thickness. The actual preload and attraction at
+the measured magnet gap still need to be measured together.
+
+For the switch hole coupon, compute the minimum side clearance from
+half the difference between the smallest measured opening and the
+largest measured housing. A nominal 14.00 mm opening at −0.10 mm
+cutting error provides 0.05 mm per side against a nominal 13.80 mm
+housing, before housing variation and corner radius. A nominal 1.20 mm
+plate has only 0.05 mm above nominal before the 1.25 mm clip limit.
+Measure the finished stock rather than assigning this margin to the
+supplier without data.

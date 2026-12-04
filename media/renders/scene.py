@@ -27,9 +27,8 @@ STACK (z=0 is the PCB top; thin-top round):
                                            thumbs wear the same family)
   top cover plate          3.20..5.20     (flat, no-indent; 0.4 chamfer
                                            on the outer-rim top edges)
-  encoder = short-shaft EC11-class (tip 13.5, two-tone) under a low
-  fluted alu knob (OD 16.8, H 9.2, crown ~15.3, skirt rim+0.9 so the
-  0.8mm max push travel can never hit the cover)
+  encoder = stock-shaft EC11E15244G1 under a 16.8 × 9.2 mm knob
+  with a blind bore and 7.2 mm shaft engagement.
 
 COLOURWAY (round 4: "make it less bland"): warm-bone satin PBT caps,
 mid-grey matte PLA case, near-black waxy POM plate, machined-metal knob
@@ -51,7 +50,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ASSETS = os.environ.get("H44_RENDER_ASSETS",
                         os.path.join(REPO, "media", "renders", "output", "assets"))
-OUTROOT = os.path.join(REPO, "media", "renders", "output", "v0.6.0")
+OUTROOT = os.path.join(REPO, "media", "renders", "output", "v0.6.1")
 
 SCALE = 0.001            # design-frame mm -> Blender meters
 PCB_TOP_IN_STEP = 1.60   # substrate top inside the kicad-cli STEP
@@ -509,13 +508,6 @@ def materialize_ports(encoder, jack, half, metal_body, shaft, plastic, terminals
     encoder.data.materials.append(shaft)
     encoder.data.materials.append(plastic)
     xform = encoder.matrix_world
-    inverse = xform.inverted()
-    for v in encoder.data.vertices:
-        pos = xform @ v.co
-        if pos.z > 13.5 * SCALE:
-            pos.z = 13.5 * SCALE
-            v.co = inverse @ pos
-    encoder.data.update()
     for face in encoder.data.polygons:
         pos = xform @ face.center
         normal = xform.to_3x3() @ face.normal
@@ -579,13 +571,18 @@ def materialize_ports(encoder, jack, half, metal_body, shaft, plastic, terminals
 
 def build_keyboard(args):
     """Assemble both halves at their posed positions: boards, plates,
-    cases, caps, gaskets, nano proxies, truncated encoders, knobs and
+    cases, caps, gaskets, nano proxies, stock-shaft encoders, knobs and
     the presentation-pose empties. Returns (parts, all_objs); every
     object is parented to pose_L/pose_R. Shared by the studio scene and
     the desk-environment scene (scene_env.py)."""
     if REPO not in sys.path:
         sys.path.append(REPO)
-    from hardware.case.params import KNOB_COVER_GAP, PORTS, PWRSW_ACTUATOR_REST
+    from hardware.case.params import PORTS, PWRSW_ACTUATOR_REST
+
+    from pathlib import Path
+    from asset_gate import verify
+    case_dir = Path(os.environ.get("CASE_OUT", os.path.join(REPO, "hardware/case/out")))
+    verify(Path(ASSETS), case_dir)
 
     # Share the four source meshes across all 42 switch positions.
     choc_glb_path = os.path.join(ASSETS, "parts", "choc.glb")
@@ -741,33 +738,7 @@ def build_keyboard(args):
         print(f"[scene] {half}: REGISTRATION 21/21 switch footprints on "
               f"plate holes, worst {worst:.4f} mm", flush=True)
 
-        # ---- cap variant map: thumbs by position, homing on the INNER
-        # index home key (G/H), one column inboard of the F/J stagger peak.
-        cols = {}
-        for p in sw:
-            if int(p["ref"][-2:]) >= 18:
-                continue
-            cols.setdefault(round(p["x"], 1), []).append(p)
-        if len(cols) != 6:
-            sys.exit(f"[scene] ABORT {half}: {len(cols)} finger columns")
-        peak_x = max(cols, key=lambda x: max(q["y"] for q in cols[x]))
-        inboard = [x for x in cols
-                   if (x > peak_x if half == "Left" else x < peak_x)]
-        index_x = max(inboard, key=lambda x: max(q["y"] for q in cols[x]))
-        home = sorted(cols[index_x], key=lambda q: q["y"])[1]
-        print(f"[scene] {half}: inner index column x={index_x:.1f}, "
-              f"homing key ({home['x']:.1f},{home['y']:.1f})", flush=True)
-
-        # ---- caps (KLP Lamé; user review: the flat Saddle field read
-        # as "basically inline with case" — switch to the TALL Tilted
-        # family, cap tops ~11.1mm abs, ~5.9mm proud of the cover.
-        # Round 4 review: the thumb keys wore the low KLP "Thumb"
-        # profile and read as sunken below the rim ("case seems taller
-        # than the keys, hard to press inside the case holes") — the
-        # KLP families share the foot, so thumbs now wear the same tall
-        # Normal_Tilted as the fingers (Sofle/Lily/Corne thumb clusters
-        # sit at full cap height too). The tilted family has no homing
-        # variant; homing keys wear the same cap.
+        # Reference configuration: Normal Tilted across both halves.
         for p in sw:
             c = holes[p["ref"]]
             variant = "normal_tilted"
@@ -898,16 +869,27 @@ def build_keyboard(args):
             materialize_ports(enc, jack, half, m_enc_body, m_enc_shaft,
                               nano_materials["socket"], nano_materials["shell"]))
 
-        # Locate the knob by the original shaft geometry, before shortening it.
+        # Locate the knob at the axis of the stock shaft.
         shaft = [enc.matrix_world @ v.co for v in enc.data.vertices
-                 if (enc.matrix_world @ v.co).z > 0.0113]
-        kx = (min(v.x for v in shaft) + max(v.x for v in shaft)) / 2
-        ky = (min(v.y for v in shaft) + max(v.y for v in shaft)) / 2
+                 if (enc.matrix_world @ v.co).z > 0.021]
+        circular = [enc.matrix_world @ v.co for v in enc.data.vertices
+                    if 0.0082 < (enc.matrix_world @ v.co).z < 0.0115]
+        kx = (min(v.x for v in circular) + max(v.x for v in circular)) / 2
+        ky = (min(v.y for v in circular) + max(v.y for v in circular)) / 2
+        if abs(max(v.x for v in circular) - min(v.x for v in circular) - 0.007) > 0.0001:
+            raise RuntimeError(f"{half}: encoder axis must come from the 7 mm cylindrical bushing")
         _, knob_roots, knob_objs = import_glb(
             os.path.join(ASSETS, "parts", "knob.glb"), f"knob_{h}")
+        shaft_tip = max(v.z for v in shaft)
+        knob_base = shaft_tip - 7.2 * SCALE
+        # The encoder and knob move together at full press and gasket travel.
         cover_top = bbox_mm(parts[h]["cover"])[1][2]
+        if knob_base - cover_top < 1.2 * SCALE:
+            raise RuntimeError(f"{half}: encoder knob lacks clearance for full press and gasket travel")
+        print(f"[scene] {half} stock shaft tip {shaft_tip / SCALE:.2f} mm, "
+              f"knob skirt {knob_base / SCALE:.2f} mm")
         for knob in knob_roots:
-            knob.location = (kx, ky, cover_top + KNOB_COVER_GAP * SCALE)
+            knob.location = (kx, ky, knob_base)
         assign(knob_objs, m_knob)
         parts[h]["knob"] = knob_objs
         if "exploded" in args.shots.split(","):

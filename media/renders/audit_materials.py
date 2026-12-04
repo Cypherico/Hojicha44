@@ -7,16 +7,13 @@ Run: blender --background --python media/renders/audit_materials.py -- --scene p
      blender --background --python media/renders/audit_materials.py -- --scene env
      (--colourway dark --shots any also fine; shots are not rendered)
 """
+import argparse
 import bpy
 import sys
 import os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scene as S          # noqa: E402
-
-
-class _A:
-    pass
 
 
 def _mat_census():
@@ -56,30 +53,24 @@ def _mat_census():
 
 
 def main():
-    args = _A()
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    scene = "env" if "env" in argv else "product"
-    args.palette = args.hide_cover = args.hide_case = args.hide_plate \
-        = args.stack_colors = args.framecheck = False
-    args.colourway = ("dark" if "dark" in argv else
-                      ("play" if "play" in argv else "bright"))
-    S.init_scene()
-    if scene == "env":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scene", choices=("env", "product"), default="product")
+    opts, scene_args = parser.parse_known_args(argv)
+    sys.argv = [sys.argv[0], "--", *scene_args, "--framecheck"]
+    if opts.scene == "env":
         import scene_env
-        # framecheck builds the whole env scene and returns before
-        # any render — the audit can then walk its materials
-        if "--framecheck" not in argv:
-            sys.argv = [sys.argv[0]] + argv + ["--framecheck"]
         scene_env.main()
     else:
-        S.build_keyboard(args)
-        S.apply_colourway(bpy.data.objects.get("parts") and
-                          {"L": {}, "R": {}} or {}, args.colourway) \
-            if False else None
+        args = S.parse_args()
+        args.shots = ""
+        S.init_scene()
+        parts, _ = S.build_keyboard(args)
+        S.apply_colourway(parts, args.colourway)
     rows = _mat_census()
     flat = [r for r in rows if not r["bump"] or not r["var"]]
     ok = len(rows) - len(flat)
-    print(f"[audit] {scene}: {len(rows)} materials with a principled "
+    print(f"[audit] {opts.scene}: {len(rows)} materials with a principled "
           f"BSDF, {ok} detailed (bump + variation), {len(flat)} flat")
     for r in sorted(flat, key=lambda r: -r["users"]):
         print(f"[audit] FLAT  {r['name']:28s} users={r['users']:3d} "

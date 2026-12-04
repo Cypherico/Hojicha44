@@ -1,6 +1,6 @@
 # Hojicha44 shot list
 
-See the [render guide](README.md) for commands and the [v0.6.0 gallery](output/v0.6.0/README.md) for delivered views.
+See the [render guide](README.md) for commands and the [v0.6.1 gallery](output/v0.6.1/README.md) for delivered views.
 
 | Set | Views | Direction |
 |---|---|---|

@@ -9,7 +9,7 @@ Two cameras over the SAME posed keyboard build_keyboard() assembles:
         lamp (a real light in a real shade), walnut desk, plastered
         wall + baseboard
   mat   a close product photograph over woven cloth and honed stone, with a
-        short braided TRRS link and molded right-angle plugs
+        wireless keyboard on its own
 
 Each environment adds space between the mirrored halves. In the compact
 mat scene, the case edges and tenting feet rest on the fabric.
@@ -889,101 +889,6 @@ def closeup_weave():
     return mat
 
 
-def mat_link(parts, mat_top):
-    """Seat compact plugs in the real case bores and dress the link on cloth."""
-    from mathutils import Vector
-
-    from hardware.case.params import TRRS_BAY_W
-
-    ends = []
-    rubber = S.pbr("mat_plug_rubber", (0.034, 0.036, 0.035), rough=0.58)
-    S.studio_grain(rubber, frequency=3500, relief=0.000013, roughness=(0.53, 0.64))
-    metal = S.pbr("mat_plug_collar", (0.38, 0.37, 0.32), rough=0.36, metal=0.88)
-    for half in ("L", "R"):
-        jack = parts[half]["jack"][0]
-        tub = next(obj for obj in parts[half]["tub"] if obj.type == "MESH")
-        pose = tub.parent.matrix_world @ tub.matrix_parent_inverse
-        mouth = jack.matrix_world @ Vector(jack["bore_center"])
-        axis = (jack.matrix_world.to_3x3() @ Vector(jack["bore_outward"])).normalized()
-        back = (pose.to_3x3() @ Vector((0, 1, 0))).normalized()
-        inverse = tub.matrix_world.inverted()
-        direction = inverse.to_3x3() @ -axis
-        # Interpolate the wall at the middle of the jack bay from solid
-        # surfaces on either side of the opening.
-        wall_depths = []
-        rim_offset = (TRRS_BAY_W / 2 + 0.8) * S.SCALE
-        for offset in (-rim_offset, rim_offset):
-            origin = mouth + axis * 0.04 + back * offset
-            hit, point, _, _ = tub.ray_cast(inverse @ origin, direction)
-            if not hit:
-                raise RuntimeError(f"Could not locate the {half} TRRS sidewall")
-            wall_depths.append((tub.matrix_world @ point - mouth).dot(axis))
-        wall_depth = sum(wall_depths) / 2
-        wall = mouth + axis * wall_depth
-        # The sleeve bears on the jack face inside the open bay. The
-        # overmold starts inside the rim and exits on the same axis.
-        pin = mouth - axis * 0.0015
-        cyl(f"mat_contact_{half}", pin, 0.00175, 0.0032, metal,
-            track_to=pin + axis)
-        sleeve = mouth + axis * 0.00065
-        cyl(f"mat_collar_{half}", sleeve, 0.00230, 0.0013, metal,
-            track_to=sleeve + axis)
-        neck_length = wall_depth - 0.00115
-        neck = mouth + axis * (0.0012 + neck_length / 2)
-        cyl(f"mat_plug_nose_{half}", neck, 0.00250, neck_length,
-            rubber, track_to=neck + axis)
-        bend_r = 0.005
-        start = wall
-        corner = start + axis * 0.002
-        end_bend = corner + (axis + back) * bend_r
-        exit_point = end_bend + back * 0.0046
-        boot = cable(f"mat_elbow_{half}", [start, corner, end_bend, exit_point],
-                     0.00275, rubber)
-        # A circular quarter-turn joins the two straight runs tangentially.
-        arc_handle = 4/3 * math.tan(math.pi / 8) * bend_r
-        handles = ((axis, 0.0007, 0.0007, 1.03),
-                   (axis, 0.0007, arc_handle, 1.03),
-                   (back, arc_handle, 0.0015, 1.0),
-                   (back, 0.0015, 0.0015, 0.74))
-        for point, (tangent, before, after, width) in zip(
-                boot.data.splines[0].bezier_points, handles):
-            point.handle_left_type = point.handle_right_type = "FREE"
-            point.handle_left = point.co - tangent * before
-            point.handle_right = point.co + tangent * after
-            point.radius = width
-        boot.data.use_fill_caps = True
-        for i in range(3):
-            ridge = exit_point + back * (i * 0.0013 - 0.0032)
-            cyl(f"mat_relief_{half}_{i}", ridge, 0.00315 - i * 0.00012,
-                0.00058, rubber, track_to=ridge + back)
-        ends.append((exit_point, back))
-
-    (left, left_back), (right, right_back) = ends
-    radius = 0.0019
-    # Both low controls sit on the cloth and have horizontal tangents.
-    center = (left + right) / 2
-    rest_z = mat_top + radius + 0.00010
-    rest_l = Vector((left.x + 0.011, center.y + 0.030, rest_z))
-    rest_mid = Vector((center.x - 0.016, center.y + 0.049, rest_z))
-    rest_r = Vector((right.x - 0.008, center.y + 0.032, rest_z))
-    rise = Vector((0.72, 0.69, 0)).normalized()
-    fall = Vector((0.70, -0.72, 0)).normalized()
-    forward = Vector((1, 0, 0))
-    braid = EM.proc_cable_braid("mat_cable_braid")
-    braid_bsdf = braid.node_tree.nodes["Principled BSDF"]
-    braid_bsdf.inputs["Coat Weight"].default_value = 0.0
-    braid_bsdf.inputs["Specular IOR Level"].default_value = 0.25
-    lead = cable("mat_braided_link", [left, rest_l, rest_mid, rest_r, right], radius, braid)
-    for point, tangent, reach in zip(lead.data.splines[0].bezier_points,
-                                     (left_back, rise, forward, fall, -right_back),
-                                     (0.010, 0.009, 0.014, 0.010, 0.009)):
-        point.handle_left_type = point.handle_right_type = "FREE"
-        point.handle_left = point.co - tangent * reach
-        point.handle_right = point.co + tangent * reach
-    lead.data.use_fill_caps = True
-    lead.data.resolution_u = 48
-
-
 def mat_worktop(cx, cy, height):
     """Lightly mottled, honed limestone with shallow mineral grain."""
     mat = S.pbr("mat_limestone", (0.139, 0.128, 0.113), rough=0.67)
@@ -1127,7 +1032,6 @@ def render_mat(args, res):
     stitch.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.26
     ES.build_closeup_mat((cx, cy + 0.016, desk_z), 0.54, 0.268, fabric, stitch)
     mat_worktop(cx, cy, desk_z)
-    mat_link(parts, top)
     add_mat_pencil(cx, cy, desk_z)
     if args.colourway == "bright":
         caps = mat_finish("mat_warm_pbt", (0.30, 0.281, 0.247), (0.48, 0.64),

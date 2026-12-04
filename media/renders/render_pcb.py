@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hojicha44 renders — the one canonical set. Pictures only.
 
-Per half, exactly three files in media/renders/output/v0.6.0/pcb/:
+Per half, exactly three files in media/renders/output/v0.6.1/pcb/:
   Hojicha44-{half}-top.png       bare board, orthographic top
   Hojicha44-{half}-bottom.png    bare board, orthographic bottom
   Hojicha44-{half}-populated-iso.png  iso with everything
@@ -41,7 +41,7 @@ import urllib.request
 REPO = str(Path(__file__).resolve().parents[2])
 PCB_DIR = os.path.join(REPO, "hardware", "pcb", "kicad")
 EXPORT_DIR = os.environ.get(
-    "H44_PCB_RENDER_OUT", os.path.join(REPO, "media", "renders", "output", "v0.6.0", "pcb"))
+    "H44_PCB_RENDER_OUT", os.path.join(REPO, "media", "renders", "output", "v0.6.1", "pcb"))
 
 MODEL_URL = ("https://raw.githubusercontent.com/koktoh/keyswitch_model"
              "/1202f1e3970c3af55983df804e3b1fe13fc28c30/choc/v1/KiCad/red.wrl")

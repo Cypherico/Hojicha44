@@ -1,1 +1,2 @@
 cadquery==2.5.2
+trimesh==5.1.1

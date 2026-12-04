@@ -1,6 +1,6 @@
 # Manufacturing order guide
 
-Use the 42-key v0.6.0 [parts list](BOM_ORDER.md) with the matched [PCB release](releases/v0.6.0/) and [plate and case set](../case/print/v0.6.0/MANIFEST.txt). Order coupons and one engineering-sample pair first. Complete
+Use the 42-key v0.6.1 [parts list](BOM_ORDER.md) with the matched [PCB release](releases/v0.6.1/) and [plate and case set](../case/print/v0.6.1/MANIFEST.txt). Order coupons and one engineering-sample pair first. Complete
 the [first-article checklist](../spec/first-article.md) before ordering the pilot
 batch. The [v0.5.4 PCB export](releases/v0.5.4/) belongs to the previous 44-key
 revision.
@@ -30,7 +30,7 @@ Review both drill layers and the routed profile before approval:
 - Confirm the USB-C and TRRS reliefs and verify tab placement.
 - Add this note to the order: **Concave outline. Tab-route only. No V-cut or V-score.**
 
-[PCB views](../../media/renders/output/v0.6.0/README.md#pcb) · [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) · [Production file approval](https://jlcpcb.com/help/article/how-to-confirm-the-production-file)
+[PCB views](../../media/renders/output/v0.6.1/README.md#pcb) · [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) · [Production file approval](https://jlcpcb.com/help/article/how-to-confirm-the-production-file)
 
 ## Assembly
 
@@ -40,7 +40,7 @@ For diode-only assembly, submit the bottom-side `pos-smt.csv` and a BOM with 21 
 
 ## Case and plate
 
-- Quote the tub and cover in MJF PA12. The v0.6.0 CAD volumes are approximately 60.5 cm³ per tub and 26.8 cm³ per cover.
+- Quote the tub and cover in MJF PA12. The v0.6.1 CAD volumes are approximately 60.5 cm³ per tub and 26.8 cm³ per cover.
 - Through-cut `OUTLINE` and `CUTOUT` from 1.2 mm polycarbonate plate stock. Use `PORON` as a pad template. Verify Choc clip retention and the 16.2 × 12.4 mm encoder window on supplier coupons. See the [case specification](../spec/case.md) for material options.
 - Buy axially magnetized N52 discs separately. Use Ø4 × 2 mm for the tub and Ø4 × 0.5 mm for the cover. Qualify the installed pull force and polarity on the sample.
 

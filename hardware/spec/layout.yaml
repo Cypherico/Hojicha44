@@ -34,7 +34,7 @@ thumbs:
     - The Space variant swaps only the two innermost thumb actions.
 
 encoder:
-  per_side: 1 # status: fixed — one EC11 per half (52 footprints/half incl. it)
+  per_side: 1 # status: fixed — one EC11 per half (50 placement entries / 52 PCB footprints per half)
   position: south of the inner column, clear of the MCU zone at top-inner
   plate_cutout: 16.2 x 12.4mm chamfered window centered on the shaft
   footprint: Ergogen stock rotary (EC11)

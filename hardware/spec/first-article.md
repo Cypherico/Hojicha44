@@ -3,7 +3,7 @@
 Use matching PCB, plate and case files from a single revision. Confirm connector
 seating, cable fit and switch lead clearance on the first pair.
 
-Use actual-size prints for the fit checks. Verify the 19.00 mm horizontal finger-column pitch and the 19.00 mm
+Print the [A3 fit sheet](../layout/fit-sheet-a3.svg) at 100% and measure its 100 mm calibration line. Use actual-size prints for the fit checks. Verify the 19.00 mm horizontal finger-column pitch and the 19.00 mm
 vertical pitch within each finger column. Compare the PCB fit sheet with the plate DXF for switch
 and encoder clearance.
 
@@ -47,11 +47,13 @@ the pilot quantities.
       -o "out/fit/Hojicha44-$half-fit.svg" "hardware/pcb/kicad/Hojicha44-$half.kicad_pcb"
   done
   ```
-- [ ] **Switch coupon.** Have the plate supplier cut 13.8, 14.0, 14.2,
-  and 15.0 mm square holes in the intended 1.2 mm polycarbonate.
+- [ ] **Switch coupon.** Have the plate supplier cut 13.9, 14.0, 14.1,
+  and 14.2 mm square holes in the intended 1.2 mm polycarbonate.
   Verify the measured thickness is at most 1.25 mm. The nominal 14.0 mm
   opening must accept the switch, seat its ears flush, and retain the
-  clip without rocking or lifting.
+  clip without rocking or lifting. Measure opening size, inside corner radius,
+  plate thickness, and insertion, extraction and pull-out forces for several
+  switches per opening. Record supplier tolerance and wear after repeated removal.
 - [ ] **Encoder coupon.** Check that the installed EC11E passes freely
   through the 16.2 × 12.4 mm window. Measure the terminal-block envelope
   at 1.0 and 1.5 mm above the PCB and record the fit.
@@ -316,3 +318,41 @@ Layers and chord:
 - [ ] Record the underside and antenna checks from assembly and power-on.
 
 Record the build revision and measured results. Resolve any failed check before approving the pilot.
+
+## v0.6.1 qualification records
+
+- Record the exact keycap, encoder, magnet, pad, adhesive and protected battery
+  part numbers. The render reference is Choc stem KLP Lamé Normal Tilted.
+  Repeat key travel checks with any substitute.
+- Measure the unloaded and closed stack at every tab and plot force against
+  displacement on both halves. Include adhesive thickness and measured pad
+  thickness. Sweep 0.40 mm in each vertical direction and press the outer thumb
+  keys off-centre. Record any lift, hard contact, permanent set, plate twist
+  or failure to return. Repeat with the closed cover after a dwell under load.
+- Measure cover straight pull on each assembled half, with the tub fixed
+  and a central pull fixture. Require at least 14.7 N with the gaskets fitted.
+  Repeat from each corner, recording peak peel load and release displacement.
+  Any cover lift during typing, plugging or normal handling blocks the pilot.
+- Install the stock 20 mm EC11E15244G1 shaft and check the 7.2 mm knob
+  engagement at its set screw. Turn through 360° at rest and full press with
+  neighbouring caps both up and depressed. Verify the push returns at both
+  ends of suspension travel and the shaft has no perceptible slip.
+- Confirm the cell manufacturer's charge limit at the minimum permitted
+  charging temperature against measured 100 mA-mode current. Keep boost
+  open. Check that both USB ports can charge with the corresponding switch
+  on, that switch-off isolates the battery, and that cable/USB disconnects
+  leave the expected operating mode. Check charger cutoff and pack temperature.
+- Verify battery space with the actual wrapped pack, PCM, leads and insulating
+  barrier. Document the supplier's maximum dimensions and required expansion
+  allowance. Inspect for solder contact and wire pinching after controller and
+  battery removal and refit. Check switch replacement without disturbing the PCB.
+- For each OS and thumb variant, log 42 physical key events and both encoder
+  pushes, clockwise and counter-clockwise across multiple full rotations.
+  Require one event per detent, then repeat quickly and with direction
+  changes. Check both thumb layers, transparent bindings, home-row holds,
+  rolls and shortcuts. Test USB HID, battery reporting and settings reset.
+- Test assembled BLE split and host pairing, host switching, sleep, wake
+  and reconnection. Record host, firmware, latency, dropouts and achieved range
+  with both cases closed, people in normal typing position, battery fitted,
+  and the modules at their installed offsets. Compare with open cases and
+  keep the build on hold if intended use shows missed or delayed input.

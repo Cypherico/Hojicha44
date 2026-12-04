@@ -24,12 +24,12 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 | Qty | Part | Notes |
 |---|---|---|
 | 21 | Kailh PG1350 (Choc v1) switches | top side, seat into sockets — PG1350 names the family/series; builder chooses the exact feel/variant as a kit part (e.g. linear/tactile/clicky) — any PG1350 Choc v1 fits |
-| 21 | MBK Choc v1 keycaps (PBT) | one per switch; 42 for the split before spares — order rows in `hardware/pcb/BOM_ORDER.md` §D |
+| 21 | KLP Lamé Normal Tilted, Choc stem and Choc size | Reference printed keycap, 42 per split before spares. MBK Choc v1 PBT is an alternative to qualify separately. |
 | 21 | Kailh Choc v1 hotswap sockets | SMD bottom (pads part of footprint) |
 | 1 | nice!nano v2 module | socketed, USB end to board notch |
 | 2 | machine-pin 12-position SIP strips, 2.54mm pitch | rows 15.24mm apart. Measure **4.5–5.0mm** from carrier PCB top to the underside of the fully mated module. Qualify this spacing, contact engagement and the largest insulated pack. The Mill-Max 315-43-112-41-003000 socket housing is 1.80mm high. |
 | 1 | **Alps EC11E15244G1** rotary encoder with push | Reference part for PCB, firmware and clearance checks. Qualify any alternate on the first article. |
-| 1 | Knob matched to the qualified encoder shaft | Verify the bore, skirt clearance at full press, and sweep past the nearest cap. The low render knob was sized for a shorter shaft. |
+| 1 | Knob matched to the qualified encoder shaft | Verify the bore, skirt clearance at full press, and sweep past the nearest cap. The v0.6.1 reference is Ø16.8 × 9.2 mm, with a Ø6.15 × 7.6 mm blind bore, radial M3 set screw and 7.2 mm engagement on the stock shaft. Align the set screw with the flat and qualify fit before buying a batch. |
 | 1 if retained | XKB PJ-320A TRRS 3.5mm | Debug option. Leave unpopulated for a wireless-only build. |
 | 1 per split if retained | Short, straight-through 4-pole TRRS cable, right-angle at both ends | Qualify the exposed shaft, required insertion depth, both boots and cable bend against the revised assembly. |
 | 1 | Kapton (polyimide) tape, ≥10mm wide | cell sandwich: pouch face + nano underside before the cell goes in |
@@ -48,6 +48,21 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 
 ## Cell selection and qualification
 
+The exact cell is still a procurement and qualification hold. The
+301230 code gives a nominal package size. For example, one
+[DNK 301230 datasheet](https://www.fpbattery.com/wp-content/uploads/2023/10/301230-3.7V-75mAh-Specification.pdf)
+limits a 75 mAh cell to 0.5C (37.5 mA), below the 100 mA setting.
+Reject packs without a manufacturer limit that covers the measured
+current and operating temperature. If a selected pack requires less
+current, qualify a documented charger change before connecting it.
+
+- The VCELL VP301230 is an electrically plausible comparison part. Its
+  published 110 mAh pack allows up to 110 mA charge at 0–45 °C, but the
+  published PCM-equipped envelope is 3.2 × 12.5 × 32.5 mm and the harness
+  is unspecified. This length exceeds the current 31 mm reference zone
+  by 1.5 mm. The width consumes the full 12.5 mm reference width before
+  insulation and expansion. Keep it out of the approved BOM until the
+  packaging issue is resolved. [VCELL VP301230](https://www.vcellpower-battery.com/3.7v/3-7v-110mah-301230-mini-lipo-battery-with-connector.html)
 - The kriscables, KEEBD and Typeractive 301230 listings are candidates.
   The nice!nano's nominal 100mA is 0.91C for a 110mAh pack. Obtain the
   exact pack manufacturer, part number and revision, PCM details,

@@ -94,6 +94,7 @@ jobs:
       - name: Check recorded fabrication STEPs
         run: |
           python3 hardware/case/check_case_exports.py "$CASE_OUT"
+          python3 hardware/case/export_case_stls.py --check
           CASE_OUT="$GITHUB_WORKSPACE/hardware/case/out" python3 hardware/case/probe_bores.py
       # H-7 left/right mirror gate — was manual-only (MANUFACTURING);
       # the negative control (0.5mm Right translation) must still fail

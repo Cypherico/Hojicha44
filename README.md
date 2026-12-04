@@ -8,18 +8,18 @@ While the Corne makes a strong case for a compact, column-staggered split, the S
 
 This is still a work-in-progress, but the design has been checked thoroughly enough to share. Sound and feel are yet to be fully tuned!
 
-[![Hojicha44 in cream with warm accents, showing the two staggered halves and their rotary knobs](media/renders/output/v0.6.0/previews/hero-bright.webp)](media/renders/output/v0.6.0/bright/hero.png)
+[![Hojicha44 in cream with warm accents, showing the two staggered halves and their rotary knobs](media/renders/output/v0.6.1/previews/hero-bright.webp)](media/renders/output/v0.6.1/bright/hero.png)
 
 ## Gasket mount
 
 Each half suspends a polycarbonate switch plate on PORON pads. While such gasket mounts are common in full enthusiast mechanical keyboards, they are quite seldom found in split keyboards, something I aimed to change. The pads are intended to limit the vibration that travels from the plate into the shell thereby fostering a deeper, cleaner sound signature, while the plate material and gasket preload give me ways to tune how a keystroke feels and sounds, allowing me to create the 'cloud-like' cushion so sought after. A magnetic cover provides access to the stack.
 
 <p>
-  <a href="media/renders/output/v0.6.0/bright/exploded.png"><img src="media/renders/output/v0.6.0/previews/exploded-bright.webp" width="49%" alt="Exploded render showing the switch plate and PCB between the magnetic cover and lower shell"></a>
-  <a href="media/renders/output/v0.6.0/dark/hero.png"><img src="media/renders/output/v0.6.0/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
+  <a href="media/renders/output/v0.6.1/bright/exploded.png"><img src="media/renders/output/v0.6.1/previews/exploded-bright.webp" width="49%" alt="Exploded render showing the switch plate and PCB between the magnetic cover and lower shell"></a>
+  <a href="media/renders/output/v0.6.1/dark/hero.png"><img src="media/renders/output/v0.6.1/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
 </p>
 
-[v0.6.0 render gallery](media/renders/output/v0.6.0/README.md)
+[v0.6.1 render gallery](media/renders/output/v0.6.1/README.md)
 
 ## Layout and firmware
 
@@ -27,7 +27,7 @@ Hojicha44 has a 42-key column-staggered layout with three thumb keys per half. T
 
 The base layer keeps QWERTY familiar; the thumb layers then bring numbers, symbols, navigation, and media controls into reach via ZMK layers. Both knobs turn for volume, scroll, or track control by layer, and press to mute. I also included home-row mods (though, with a higher learning curve, these are optional).
 
-Each half runs ZMK on a nice!nano v2, with Choc v1 hotswap sockets and a Bluetooth link between the halves. Wired connection, both between halves and to host, is also supported.
+Each half runs ZMK on a nice!nano v2, with Choc v1 hotswap sockets and a Bluetooth link between the halves. The central half also supports USB HID. The TRRS jacks are reserved for bench debugging. Stock firmware leaves UART disabled on both halves.
 
 ![Top view of the 42-key layout](hardware/layout/generated/v2/keymap.png)
 
@@ -50,7 +50,7 @@ Coding agents helped develop generators, explore design variants, and write chec
 | [Media](media/)                      | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
 | [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                            |
 
-**v0.6.0 is the 42-key engineering candidate.** The v0.5.4 engineering sample used 44 keys. Fabrication references and the physical qualification checklist are available in the [manufacturing notes](hardware/pcb/MANUFACTURING.md) and [first-article checklist](hardware/spec/first-article.md).
+**v0.6.1 is the 42-key engineering candidate.** The v0.5.4 engineering sample used 44 keys. Fabrication references and the physical qualification checklist are available in the [manufacturing notes](hardware/pcb/MANUFACTURING.md) and [first-article checklist](hardware/spec/first-article.md).
 
 [Engineering decisions](hardware/decisions/README.md) · [Changelog](CHANGELOG.md)
 

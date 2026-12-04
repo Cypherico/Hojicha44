@@ -226,6 +226,7 @@ try {
     return parseFloat(m[1]);
   };
   try {
+    const problems = [];
     const gap = rd("hardware/plate/gen_plate.py", /^GAP = ([\d.]+)/m);
     const pt = rd("hardware/plate/gen_plate.py", /^PLATE_THICK = ([\d.]+)/m);
     const under = rd("hardware/case/params.py", /^PLATE_UNDER = ([\d.]+)/m);
@@ -249,7 +250,6 @@ try {
     const antC = rd("hardware/case/params.py", /^ANT_R_MM = ([\d.]+)/m);
     const mag = rd("hardware/case/params.py", /^MAG_DIA = ([\d.]+)/m);
     const band = rd("hardware/case/params.py", /^MAG_STATION_BAND = ([\d.]+)/m);
-    const problems = [];
     if (tabwP !== tabwC)
       problems.push(`TAB_W ${tabwP} (plate) != ${tabwC} (case params)`);
     if (tablP !== tablC)
@@ -293,7 +293,8 @@ try {
     `hardware/plate/Hojicha44-${half}-plate.dxf`,
     `hardware/plate/Hojicha44-${half}-plate.svg`,
     `hardware/plate/Hojicha44-${half}-lands.json`,
-    ...["tub", "cover"].map((part) => `hardware/case/out/Hojicha44-${half}-${part}.step`),
+    ...["tub", "cover"].flatMap((part) => ["step", "stl"].map(
+      (format) => `hardware/case/out/Hojicha44-${half}-${part}.${format}`)),
   ]));
   for (const line of txt.split("\n")) {
     if (!line.trim() || line.startsWith("#")) continue;
@@ -326,7 +327,7 @@ try {
   if (problems.length)
     fail("print-manifest", problems.slice(0, 4).join("; "));
   else ok(`print-manifest (${verifiedPlate} tracked plate files + ` +
-    `${verifiedCase} tracked case solids verified against the order record)`);
+    `${verifiedCase} tracked case files verified against the order record)`);
 } catch (e) {
   fail("print-manifest", e.message);
 }

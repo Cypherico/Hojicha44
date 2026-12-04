@@ -1,14 +1,14 @@
 # Hojicha44 case CAD
 
 Each half has a tub and cover derived from the PCB and plate geometry.
-`hardware/case/out/` holds the v0.6.0 engineering candidate, with a lined
+`hardware/case/out/` holds the v0.6.1 engineering candidate, with a lined
 USB-C channel, a separate power-switch recess and a lowered thumb lip.
 
 ## Layout
 
 - `params.py` — every dimension with its spec source. Change here.
 - `gen_case.py` — tub generator + self-checks. Outputs to `hardware/case/out/`
-  (STEP files are tracked and STL meshes are local. Use
+  (STEP and checked STL files are tracked. Use
   `CASE_OUT=hardware/case/out-dev` for scratch builds).
 - `gen_cover.py` generates the cover using the tub's port, gasket and magnet positions.
 - `probe_bores.py` checks the port profiles and the floor beneath them.
@@ -44,7 +44,7 @@ orderable STEPs using the SHA-256-verified KiCad 10.0.6 JST model.
 
 - Units mm. Frame = KiCad board frame (same as `lands.json` / plate DXF).
 - z = 0 is the PCB top surface. Plate underside +1.00, plate top +2.20
-  (1.2mm plate, 1.00mm gap). The v0.6.0 STEP volumes per half are
+  (1.2mm plate, 1.00mm gap). The v0.6.1 STEP volumes per half are
   approximately **60.5 cm³** for the tub and **26.8 cm³** for the cover.
 
 ## Checking a current case build
@@ -58,11 +58,10 @@ hardware/case/.venv/bin/python hardware/case/probe_bores.py
 hardware/case/.venv/bin/python hardware/case/mirror_gate.py
 ```
 
-For a v0.6.0 first article, use the matched PCB, plate, and case files
-listed in the [print manifest](print/v0.6.0/MANIFEST.txt).
+For a v0.6.1 first article, use the matched PCB, plate, and case files
+listed in the [print manifest](print/v0.6.1/MANIFEST.txt).
 The static job verifies the order files' hashes. The case job compares
-a fresh build with the four orderable STEPs and probes both sets. STL
-meshes can be generated locally for slicers.
+a fresh build with the four orderable STEPs and probes both sets. Run `export_case_stls.py --check` to verify the slicer meshes against their STEP inputs.
 
 See the [case specification](../spec/case.md) for dimensions and the
 [changelog](../../CHANGELOG.md) for earlier revisions.

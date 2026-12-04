@@ -2,7 +2,17 @@
 
 Release numbers refer to fabrication sets. Earlier CAD development is summarized below.
 
-## v0.6.0 — 42-key engineering candidate
+## v0.6.1 — engineering candidate remediation
+
+- Rebuilt the case print meshes and render assets against the 42-key
+  fabrication geometry. Added checks for source provenance, assembly
+  registration, current STL tessellation and candidate archive contents.
+- Kept the stock encoder shaft and modeled a mating reference knob.
+  Documented the keycap reference, both debug jacks and BLE split operation.
+- Added an actual-size ergonomic fit sheet and first-article checks for
+  stack travel, plate retention, magnets, charging and input behavior.
+
+## v0.6.0 — historical 42-key engineering candidate
 
 - Lowered the outermost finger columns 4.5 mm and the adjacent columns 3 mm.
 - Reduced the thumb cluster to three keys per half, with L1 and L2
@@ -24,7 +34,7 @@ Release numbers refer to fabrication sets. Earlier CAD development is summarized
 
 ## v0.5.2
 
-- Published matched case and render records for the earlier geometry. The recorded case can obstruct the modeled USB-C envelope at the low end of the socket stack. Use the v0.5.4 set for first-article orders.
+- Published matched case and render records for the earlier geometry. The recorded case can obstruct the modeled USB-C envelope at the low end of the socket stack. The v0.5.4 engineering sample superseded that geometry. Use matching files from the current candidate for new qualification.
 
 ## v0.5.1 and earlier
 

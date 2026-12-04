@@ -1,52 +1,54 @@
 #!/usr/bin/env python3
-"""Write media/renders/output/v0.5.0/MANIFEST.json: every rendered PNG with its
-sha256, plus the tool versions and the pinned keycap source — the renders'
-reproduction contract."""
-import hashlib
+"""Record the candidate's exact render outputs and their fabrication inputs."""
+import argparse
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(REPO, "media", "renders", "output", "v0.5.0")
+from asset_gate import ROOT, hashes, verify
+
+sys.path.insert(0, str(ROOT / "hardware"))
+from release_candidate import PREVIEW_OUTPUTS, RENDER_OUTPUTS
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+def render_inputs(assets):
+    source_files = [path.relative_to(ROOT) for path in (ROOT / "media/renders").glob("*.py")]
+    source_files.extend(Path(name) for name in (
+        "hardware/case/params.py", "media/renders/render_candidate.sh",
+        "media/renders/build_previews.sh",
+        "hardware/layout/generated/v2/keymap.png",
+        "hardware/plate/Hojicha44-Left-lands.json",
+        "hardware/plate/Hojicha44-Right-lands.json",
+    ))
+    return {
+        "scripts_and_placement_sources": hashes(ROOT, source_files),
+        "asset_provenance": hashes(assets, [Path("PROVENANCE.json")])["PROVENANCE.json"],
+    }
 
 
 def main():
-    files = {}
-    for root, _dirs, names in os.walk(OUT):
-        for n in sorted(names):
-            if n.lower().endswith(".png"):
-                p = os.path.join(root, n)
-                files[os.path.relpath(p, OUT)] = sha256(p)
-    prov_path = os.path.join(REPO, "media", "renders", "output", "assets",
-                             "PROVENANCE.json")
-    prov = json.load(open(prov_path)) if os.path.exists(prov_path) else {}
-    try:
-        bl = subprocess.run(["/opt/homebrew/bin/blender", "--version"],
-                            capture_output=True, text=True).stdout.split("\n")[0]
-    except Exception:
-        bl = "unknown"
-    manifest = {
-        "release": "hardware/pcb/releases/v0.5.0 (boards @8eef566357b8)",
-        "renderer": bl,
-        "keycaps": prov.get("keycaps", {}),
-        "cad_tools": prov.get("tools", {}),
-        "renders": files,
-        "note": "regenerate: media/renders/README.md; assets tree is derived "
-                "(gitignored), final PNGs are committed",
-    }
-    with open(os.path.join(OUT, "MANIFEST.json"), "w") as f:
-        json.dump(manifest, f, indent=1)
-    print(f"manifest: {len(files)} renders hashed")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--assets", type=Path,
+                        default=Path(os.environ.get("H44_RENDER_ASSETS",
+                                                  ROOT / "media/renders/output/assets")))
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    verify(args.assets, ROOT / "hardware/case/out")
+    inputs = render_inputs(args.assets)
+    renders = hashes(args.output, map(Path, RENDER_OUTPUTS + PREVIEW_OUTPUTS))
+    stamp = args.output / "MANIFEST.json"
+    if args.check:
+        data = json.loads(stamp.read_text())
+        if data["inputs"] != inputs or data["renders"] != renders:
+            raise ValueError("render source or output hashes have changed")
+        return
+    blender = subprocess.check_output([os.environ.get("H44_BLENDER", "blender"), "--version"],
+                                      text=True).splitlines()[0]
+    stamp.write_text(json.dumps({"renderer": blender, "inputs": inputs, "renders": renders},
+                               indent=2) + "\n")
 
 
 if __name__ == "__main__":

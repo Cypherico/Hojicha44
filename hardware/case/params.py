@@ -233,7 +233,6 @@ PWRSW_TUB_KEEPOUT_X = {"Left": 106.3, "Right": 213.2}
 # below the raised caps. USB-C and TRRS plug envelopes cross the top
 # plane, and the underside recesses clear the bodies behind them.
 COVER_T = 3.20          # 3.20..6.40, including the roofs over the recesses
-KNOB_COVER_GAP = 0.90  # includes the full encoder push travel
 # ---- top-cover openings (thin top plate, gen_cover.py) ----
 # The cover is no longer a bare rim ring: it also spans the key field,
 # so it hides the plate/switch bodies between caps and covers the

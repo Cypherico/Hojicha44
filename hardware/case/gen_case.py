@@ -1083,7 +1083,8 @@ def main():
         step = os.path.join(OUT_DIR, f"Hojicha44-{tag}-tub.step")
         stl = os.path.join(OUT_DIR, f"Hojicha44-{tag}-tub.stl")
         cq.exporters.export(cq.Workplane(obj=solid), step)
-        cq.exporters.export(cq.Workplane(obj=solid), stl)
+        from export_case_stls import export_and_check
+        export_and_check(step, stl)
         assert os.path.getsize(step) > 100000, f"{tag}: STEP suspiciously small"
         assert os.path.getsize(stl) > 100000, f"{tag}: STL suspiciously small"
         print(f"{tag}: tub -> {os.path.basename(step)} "
