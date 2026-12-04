@@ -493,6 +493,10 @@ def cut_release(reldir, ver, bhead, tree_stamp):
     board_hash = {
         half: sha256(os.path.join(PCB_DIR, f"Hojicha44-{half}.kicad_pcb"))
         for half in ("Left", "Right")}
+    from gen_pcb import w1_want
+    waiver_counts = ", ".join(
+        f"{half} {len(w1_want(half[0], native_choc=True, native_jst=True))}"
+        for half in ("Left", "Right"))
     lines = [
         "Hojicha44 release manifest",
         f"spec version: {ver}",
@@ -507,7 +511,7 @@ def cut_release(reldir, ver, bhead, tree_stamp):
         # hand-edited board could ride along under a clean commit stamp)
         f"board sha256: Left {board_hash['Left']}  Right {board_hash['Right']}",
         "ERC: 0 errors + 5 documented spare warnings/half (check_erc_report gate)",
-        "DRC: 0 non-waived (exact W1 set of 47/half asserted); "
+        f"DRC: 0 non-waived (exact W1 set asserted: {waiver_counts}); "
         "unconnected NOT waived; PTH/NPTH-in-courtyard = error",
         "reports: ERC on the exported schematic; DRC on the design-frame "
         "reflection of the exported y-negated board (same physical "

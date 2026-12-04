@@ -1,7 +1,7 @@
 # Electronics specification (source of truth for schematic/PCB).
 # Statuses: fixed | provisional | candidate | measured | undecided.
 
-version: 0.6.0
+version: 0.6.1
 status: provisional
   # Pending physical qualification. See hardware/decisions/README.md for rationale.
 
@@ -200,7 +200,7 @@ schematic:
 pcb:
   files: >-
     one placed .kicad_pcb per project, generated (never hand-edited):
-    `python3 hardware/pcb/generators/gen_pcb.py` — 52 footprints / 47 nets per half
+    `python3 hardware/pcb/generators/gen_pcb.py` — 52 footprints / 46 named nets per half (50 placement entries)
     (21 switches + 21 diodes + MCU + encoder + TRRS + JST + PWR + 3 fiducials
     + 2 tooling holes) from points/points.yaml, outline from
     outlines/board.dxf, nets from the per-half netlist export. Routed by the
