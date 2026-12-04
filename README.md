@@ -8,20 +8,20 @@ While the Corne makes a strong case for a compact, column-staggered split, the S
 
 This is still a work-in-progress, but the design has been checked thoroughly enough to share. Sound and feel are yet to be fully tuned!
 
-[![Both halves of the Hojicha44 prototype with low rotary knobs and three thumb keys per side](media/renders/output/low-profile-prototype/both-halves.webp)](media/renders/output/low-profile-prototype/both-halves.webp)
+[![Hojicha44 v0.6.2 studio render with three thumb keys and a rotary encoder per half](media/renders/output/v0.6.2/previews/hero-bright.webp)](media/renders/output/v0.6.2/bright/hero.png)
 
-The **experimental mechanical prototype** lowers the encoder knobs and uses a shallow bevel along the three-key thumb cluster. [See the knob and thumb cluster up close](media/renders/output/low-profile-prototype/knob-and-thumb-detail.webp). The lower knob uses a shortened shaft and still needs a physical fit check. The v0.6.2 review candidate retains the stock encoder shaft and the recorded v0.6.1 enclosure geometry.
+The v0.6.2 engineering candidate uses the stock encoder shaft. The [lower-profile encoder and thumb bevel prototype](media/renders/output/low-profile-prototype/knob-and-thumb-detail.webp) is experimental and still needs a physical fit check.
 
 ## Gasket mount
 
 Each half suspends a polycarbonate switch plate on PORON pads. While such gasket mounts are common in full enthusiast mechanical keyboards, they are quite seldom found in split keyboards, something I aimed to change. The pads are intended to limit the vibration that travels from the plate into the shell thereby fostering a deeper, cleaner sound signature, while the plate material and gasket preload give me ways to tune how a keystroke feels and sounds, allowing me to create the 'cloud-like' cushion so sought after. A magnetic cover provides access to the stack.
 
 <p>
-  <a href="media/renders/output/v0.6.1/bright/exploded.png"><img src="media/renders/output/v0.6.1/previews/exploded-bright.webp" width="49%" alt="Exploded render showing the switch plate and PCB between the magnetic cover and lower shell"></a>
-  <a href="media/renders/output/v0.6.1/dark/hero.png"><img src="media/renders/output/v0.6.1/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
+  <a href="media/renders/output/v0.6.2/bright/exploded.png"><img src="media/renders/output/v0.6.2/previews/exploded-bright.webp" width="49%" alt="Exploded render showing the switch plate and PCB between the magnetic cover and lower shell"></a>
+  <a href="media/renders/output/v0.6.2/dark/hero.png"><img src="media/renders/output/v0.6.2/previews/hero-dark.webp" width="49%" alt="Dark-finish studio render of both assembled halves"></a>
 </p>
 
-[v0.6.1 render gallery](media/renders/output/v0.6.1/README.md)
+[v0.6.2 render gallery](media/renders/output/v0.6.2/README.md)
 
 ## Layout and firmware
 

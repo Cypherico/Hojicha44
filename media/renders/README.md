@@ -4,9 +4,9 @@ Keep selected README images in Git. For future published sets, attach the
 full-resolution images as release assets so they stay available without
 adding their full size to each clone.
 
-## Current v0.6.1 renders
+## Current v0.6.2 renders
 
-The [v0.6.1 gallery](output/v0.6.1/README.md) indexes all studio,
+The [v0.6.2 gallery](output/v0.6.2/README.md) indexes all studio,
 environment, play, artisan and PCB views. The presentation PNGs are
 3200 × 2000. The six KiCad PNGs are 1960 × 1400 and show the top, underside
 and populated isometric view of each board.
@@ -24,8 +24,8 @@ sources. Use an empty directory for the asset pack.
 export H44_RENDER_ASSETS="$(mktemp -d)"
 bash media/renders/fetch_keycaps.sh
 hardware/case/.venv/bin/python media/renders/build_assets.py
-bash media/renders/render_candidate.sh
-python3 media/renders/manifest.py media/renders/output/v0.6.1 --check
+bash media/renders/render_candidate.sh media/renders/output/v0.6.2
+python3 media/renders/manifest.py media/renders/output/v0.6.2 --check
 blender -b --python-exit-code 1 --python media/renders/check_cap_fit.py
 ```
 
