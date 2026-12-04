@@ -60,3 +60,31 @@ baseline firmware workflows 47316982112 and 47316982193 passed;
 CAD verification failed as recorded above. Baseline npm audit found two
 moderate advisories (one indirect dependency finding). The local
 qualification status does not depend on appearance renders.
+
+The final review checks ran from a clean detached worktree with
+`npm ci --ignore-scripts`. npm audit reported zero vulnerabilities.
+The static gate and its four negative controls passed. Board, netlist,
+silkscreen and plate checks passed on both halves. The two schematics
+matched all 122 checked PCB pin/net assignments per half. The 50 placement
+rows count excludes two tooling features present in the PCB footprint count.
+
+All four stored meshes passed STEP correspondence checks. Fresh STEP solids
+matched the recorded solids within 0.01 mm³. The fit check passed at the
+3.25 mm finished lead limit and rejected stock leads with approximately
+0.099 mm³ overlap per lead. The check covers its defined models and probe
+envelopes. Full tolerance-stack and live battery fit remain open.
+
+All eight default variant images and the reset image compiled with the
+pinned ZMK checkout and Arm GNU 13.2.1. The eight resolved devicetrees
+disable UART0. Both experimental sleep images separately resolved
+`CONFIG_ZMK_SLEEP=y` and a 900000 ms idle timeout. Compilation still emits
+upstream EC11 qualifier, linker RWX and settings-reset warnings. No physical
+input, wake or charge test was performed.
+
+Run `python3 hardware/release_candidate.py --static` for the committed
+fabrication and status checks. For a local review archive, run
+`hardware/release_candidate.py --review-bundle` with the documented
+case build directory, firmware output directory, build log and output ZIP
+arguments. The ZIP records its exact source commit and each packaged
+artifact hash. This mode omits presentation renders. The full artifact
+gate still requires a versioned render receipt and current render assets.
