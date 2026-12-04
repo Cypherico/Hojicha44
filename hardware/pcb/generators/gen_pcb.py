@@ -1212,7 +1212,7 @@ def check_copper(tag, copper, placements, code_name, pts, dangle_items=None):
 # ---------------------------------------------------------------- build
 
 def build_placements(tag, pts, pin_net):
-    """49 schematic placements + fiducials + tooling (no file I/O)."""
+    """47 schematic placements + fiducials + tooling (no file I/O)."""
     placements = []
 
     keys = key_points(pts, tag)
@@ -1283,7 +1283,7 @@ def build_placements(tag, pts, pin_net):
     placed_refs = {p[3] for p in placements}
     # pin_net only holds refs that own nets; power symbols own none. The
     # schematic-placement cross-check lives in gen_schematic; here assert the
-    # 49 expected schematic footprints are present.
+    # 47 expected schematic footprints are present.
     want = {f"SW_{tag}{i:02d}" for i in range(21)} | \
         {f"D_{tag}{i:02d}" for i in range(21)} | \
         {f"U_{tag}1", f"ENC_{tag}1", f"J_{tag}1", f"J_{tag}2", f"SW_{tag}PWR1"}
@@ -1540,7 +1540,7 @@ def w1_want(tag, *, native_choc=False, native_jst=False):
     """Exact library comparison exceptions for the design-frame DRC copy.
 
     The corrected board has all 21 Choc footprints reflected in that copy.
-    Old release reports only list the four thumb switches. check_board
+    Older design-frame runs only reflected the thumb switches. check_board
     independently verifies the pad content of the footprints.
     """
     switch_ids = range(21) if native_choc else range(18, 21)

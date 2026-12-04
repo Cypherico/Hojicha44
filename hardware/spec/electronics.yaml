@@ -191,7 +191,7 @@ schematic:
     (future use + UICR) — no_connect markers deliberately not applied.
     Enforced by check_erc_report() via SPARE_LABELS in gen_schematic.py.
   audit: generator union-find checks 22 named nets / 80 named pins per sheet
-    (+23 anon switch-diode / battery series segments + 2 NCs per sheet)
+    (+22 anon switch-diode / battery series segments + 2 NCs per sheet)
   guards: per sheet — 21x D_SOD-123 (stock DO-41 must never leak), exactly
     1x PWR_FLAG, no VBAT_SHARED net, exactly 1x guarded column-major MCU
     socket, and no foreign-half refs; title-block rev derives from spec
@@ -212,7 +212,7 @@ pcb:
     via containment, the antenna-keepout re-measure, the TRRS crossover
     pin-map, W1 pad-content equality vs the vendored stock, and a
     silk-to-edge clearance floor) + DRC clean modulo documented waiver W1
-    (rotated-part lib_footprint_mismatch quirk, exact 47 asserted per half, each
+    (rotated-part lib_footprint_mismatch quirk, exact 45 asserted per half, each
     waived ref's pads content-checked) / W2 predicate armed but
     0 on routed boards (Choc B.SilkS-vs-own-pad2 vendor marginality). gen_schematic.py never clobbers a placed board.
   stackup: 2-layer, 1.6mm, ENIG or HASL lead-free  # status: provisional
