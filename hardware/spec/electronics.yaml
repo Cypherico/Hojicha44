@@ -1,7 +1,7 @@
 # Electronics specification (source of truth for schematic/PCB).
 # Statuses: fixed | provisional | candidate | measured | undecided.
 
-version: 0.6.1
+version: 0.6.2
 status: provisional
   # Pending physical qualification. See hardware/decisions/README.md for rationale.
 

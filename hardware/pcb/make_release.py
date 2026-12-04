@@ -197,6 +197,126 @@ def normalize_job(path, version):
         f.write("\n")
 
 
+def write_csv(path, rows):
+    with open(path, "w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=rows[0].keys(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def diode_stencil(half):
+    return f"Hojicha44-{half}-diodes-only-B_Paste.gbr"
+
+
+def paste_flashes(path):
+    """Read the simple positive, component-attributed KiCad paste plot."""
+    flashes = {}
+    ref = None
+    with open(path) as stream:
+        lines = [line.strip() for line in stream]
+    for required in ("%TF.FileFunction,Paste,Bot*%", "%FSLAX46Y46*%", "%MOMM*", "%LPD*%"):
+        if required not in lines:
+            raise ValueError(f"{path}: unexpected stencil coordinate system or layer")
+    for line in lines:
+        if match := re.fullmatch(r"%TO.C,([^*]+)\*%", line):
+            ref = match[1]
+        elif line == "%TD*%":
+            ref = None
+        elif match := re.fullmatch(r"X(-?\d+)Y(-?\d+)D03\*", line):
+            if ref is None:
+                raise ValueError(f"{path}: unidentified paste aperture")
+            flashes.setdefault(ref, []).append(tuple(int(v) for v in match.groups()))
+        elif line == "%LPC*%" or re.search(r"D0[13]\*$|^G3[67]\*", line):
+            raise ValueError(f"{path}: unsupported paste operation {line}")
+    return flashes
+
+
+def assembly_package(half, outdir, pcb, placements):
+    from audit_silk import split_top
+    from pathlib import Path
+
+    refs = {row["Ref"] for row in placements}
+    directory = Path(outdir)
+    with open(directory / "bom.csv", newline="") as stream:
+        bom = list(csv.DictReader(stream))
+    machine = [row for row in bom if row["Reference"] in refs]
+    write_csv(directory / "bom-smt.csv", machine)
+    purchasing = []
+    for row in bom:
+        ref = row["Reference"]
+        if re.fullmatch(r"SW_[LR]\d{2}", ref):
+            purchasing.append({**row, "Value": "Choc v1 hotswap socket",
+                               "MPN": "CPG135001S30", "Assembly": "Hand"})
+            purchasing.append({**row, "Value": "Choc v1 plug-in switch",
+                               "Assembly": "Plug-in"})
+        else:
+            purchasing.append({**row, "Assembly": "SMT" if ref in refs else
+                               "Optional debug" if ref == f"J_{half[0]}1" else "Hand"})
+    write_csv(directory / "bom-purchasing.csv", purchasing)
+    write_csv(directory / "bom-manual.csv", [r for r in purchasing if r["Assembly"] != "SMT"])
+
+    # Plot a separate stencil from a disposable board containing the same
+    # coordinate frame and diode footprints. The production board is untouched.
+    board = Path(pcb)
+    items = split_top(board.read_text())
+    with tempfile.TemporaryDirectory() as tmp:
+        scratch = Path(tmp) / board.name
+        requested = ["(" + "kicad_pcb"]
+        for key, block in items:
+            if key in {"version", "generator", "generator_version", "general", "paper",
+                       "layers", "setup", "net", "title_block"}:
+                requested.append(block)
+            if key == "footprint" and re.search(r'\(property "Reference" "([^"]+)"', block)[1] in refs:
+                requested.append(block)
+        scratch.write_text("\n".join(requested) + "\n)\n")
+        output = Path(tmp) / "plot"
+        output.mkdir()
+        subprocess.run([KICAD_CLI, "pcb", "export", "gerbers", "-l", "B.Paste",
+                        "-o", str(output) + "/", str(scratch)],
+                       check=True, capture_output=True)
+        shutil.copyfile(next(output.glob("*.gbp")), directory / diode_stencil(half))
+
+
+def assembly_findings(half, directory, placements, pcb_path):
+    from check_board import committed_pads
+    from pathlib import Path
+
+    directory = Path(directory)
+    try:
+        def csv_rows(name):
+            with open(directory / name, newline="") as stream:
+                return list(csv.DictReader(stream))
+
+        refs = {row["Ref"] for row in placements}
+        bom = csv_rows("bom-smt.csv")
+        if (len(bom) != 21 or {r["Reference"] for r in bom} != refs
+                or any(r["MPN"] != "1N4148W" or r["QUANTITY"] != "1" for r in bom)):
+            return ["diode-only BOM disagrees with SMT placements or diode MPN"]
+        purchasing = csv_rows("bom-purchasing.csv")
+        manual = csv_rows("bom-manual.csv")
+        if manual != [r for r in purchasing if r["Assembly"] != "SMT"]:
+            return ["manual list disagrees with purchasing BOM"]
+        sockets = {r["Reference"] for r in manual if r["MPN"] == "CPG135001S30"}
+        if sockets != {f"SW_{half[0]}{i:02d}" for i in range(21)}:
+            return ["incorrect hand-assembled socket reference set"]
+        flashes = paste_flashes(directory / diode_stencil(half))
+        raw = paste_flashes(directory / f"Hojicha44-{half}-B_Paste.gbp")
+        if set(flashes) != refs or any(len(v) != 2 or sorted(v) != sorted(raw.get(ref, ()))
+                                      for ref, v in flashes.items()):
+            return ["diode stencil does not contain exactly the released diode pad flashes"]
+        expected = {}
+        for ref, pad, x, y, *rest in committed_pads(pcb_path):
+            if ref in refs and pad in {"1", "2"}:
+                expected.setdefault(ref, []).append((round(x * 1e6), round(-y * 1e6)))
+        if any(len(expected.get(ref, ())) != 2 or
+               any(min(math.dist(center, actual) for actual in flashes[ref]) > 50
+                   for center in expected[ref]) for ref in refs):
+            return ["diode stencil flash does not register with the PCB pad"]
+    except (OSError, KeyError, ValueError) as error:
+        return [f"assembly package: {error}"]
+    return []
+
+
 def export_half(half, outdir):
     pcb = os.path.join(PCB_DIR, f"Hojicha44-{half}.kicad_pcb")
     sch = os.path.join(PCB_DIR, f"Hojicha44-{half}.kicad_sch")
@@ -227,6 +347,8 @@ def export_half(half, outdir):
         w = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
         w.writeheader()
         w.writerows(smt)
+    if tuple(map(int, spec_version().split("."))) >= (0, 6, 2):
+        assembly_package(half, outdir, pcb, smt)
     from check_board import release_drills
 
     drills = release_drills(outdir, half)
@@ -360,6 +482,9 @@ def verify_release(reldir, with_manifest=True):
                 smt = list(csv.DictReader(f))
             if not smt_placements_match(half, smt):
                 bad.append(f"{half}: pos-smt.csv must list all 21 bottom-side diodes")
+            if tuple(map(int, spec_version().split("."))) >= (0, 6, 2):
+                pcb = os.path.join(PCB_DIR, f"Hojicha44-{half}.kicad_pcb")
+                bad.extend(f"{half}: {finding}" for finding in assembly_findings(half, d, smt, pcb))
         from check_board import release_drills
 
         try:
