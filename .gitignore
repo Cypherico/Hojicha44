@@ -39,6 +39,7 @@ __pycache__/
 /media/renders/output/*
 !/media/renders/output/v*/
 !/media/renders/output/v*/env/
+!/media/renders/output/low-profile-prototype/
 # Keep these last so they also apply inside versioned output directories.
 .DS_Store
 ._*

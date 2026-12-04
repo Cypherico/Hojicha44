@@ -8,7 +8,9 @@ While the Corne makes a strong case for a compact, column-staggered split, the S
 
 This is still a work-in-progress, but the design has been checked thoroughly enough to share. Sound and feel are yet to be fully tuned!
 
-[![Hojicha44 in cream with warm accents, showing the two staggered halves and their rotary knobs](media/renders/output/v0.6.1/previews/hero-bright.webp)](media/renders/output/v0.6.1/bright/hero.png)
+[![Both halves of the Hojicha44 prototype with low rotary knobs and three thumb keys per side](media/renders/output/low-profile-prototype/both-halves.webp)](media/renders/output/low-profile-prototype/both-halves.webp)
+
+The latest prototype lowers the encoder knobs and uses a shallow bevel along the three-key thumb cluster. [See the knob and thumb cluster up close](media/renders/output/low-profile-prototype/knob-and-thumb-detail.webp). The lower knob uses a shortened shaft and still needs a physical fit check. The fabrication links below are for v0.6.1.
 
 ## Gasket mount
 
