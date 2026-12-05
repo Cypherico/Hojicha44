@@ -14,7 +14,8 @@ thickness cubed, so the thinner floor would retain about 56% of the
 existing nominal stiffness. This is a screening calculation. Keep the
 recorded floor geometry until a revised floor can be verified for
 deflection and minimum as-built thickness, or the overhead intrusion
-can be moved out of the battery footprint.
+can be moved out of the battery footprint. See the
+[246502 and 246497 fit results](battery-fit-246502-246497.md) for wider packs.
 
 The [plate generator](../plate/gen_plate.py) derives the switch plate from the placed PCB. The DXFs are the cut files, the SVGs are previews, and the `lands.json` files locate the gasket tabs. Use fabrication files from the same revision for the first article.
 
