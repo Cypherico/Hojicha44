@@ -69,15 +69,18 @@ jobs:
     name: Fresh KiCad generation and fabrication
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    container:
-      image: ghcr.io/kicad/kicad:10.0.6-amd64-full@sha256:269c61b625c12f817f0ca1d7d1a23c30843118993090f5af0039f487f03b666d
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
-      - run: kicad-cli version
-      - run: python3 hardware/pcb/make_release.py --check
-      - run: python3 tests/fresh_kicad_checks.py /usr/share/kicad
+      - name: Verify recorded package and regenerate in pinned KiCad
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp \
+            --volume "$PWD:/workspace" --workdir /workspace --entrypoint /bin/bash \
+            ghcr.io/kicad/kicad:10.0.6-amd64-full@sha256:269c61b625c12f817f0ca1d7d1a23c30843118993090f5af0039f487f03b666d \
+            -ec 'test "$(kicad-cli version)" = 10.0.6
+                 python3 hardware/pcb/make_release.py --check
+                 python3 -u tests/fresh_kicad_checks.py /usr/share/kicad'
 
   case_gates:
     name: Case geometry gates (CadQuery)
