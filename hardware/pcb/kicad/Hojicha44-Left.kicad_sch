@@ -2,11 +2,11 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "1698f553-1f45-4e2b-b8ac-19fb440253ad")
+	(uuid "cde22609-56f5-4c88-be20-40dbfea892e3")
 	(paper "A2")
 	(title_block
 		(title "Hojicha44 Hojicha44-Left")
-		(date "2026-12-04")
+		(date "2026-12-05")
 		(rev "0.6")
 		(company "BitPeppr")
 	)
@@ -619,6 +619,1055 @@
 				(at 3.81 0 180)
 				(length 2.54)
 				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:Fuse"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "F"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fuse"
+			(at -1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*Fuse*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Fuse_0_1"
+			(rectangle
+				(start -0.762 -2.54)
+				(end 0.762 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Fuse_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Transistor_FET:Q_PMOS_GSD"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_PMOS_GSD"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "P-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "transistor PMOS P-MOS P-MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Q_PMOS_GSD_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 -0.381) (xy 3.683 -0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_PMOS_GSD_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Transistor_FET:Q_NMOS_GSD"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_NMOS_GSD"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Q_NMOS_GSD_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_NMOS_GSD_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1269,7 +2318,7 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Connector:Conn_01x02_Socket"
+(symbol "Connector:Conn_01x03_Socket"
 		(pin_names
 			(offset 1.016)
 			(hide yes)
@@ -1280,7 +2329,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J"
-			(at 0 2.54 0)
+			(at 0 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1289,7 +2338,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x02_Socket"
+		(property "Value" "Conn_01x03_Socket"
 			(at 0 -5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1321,7 +2370,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated"
+		(property "Description" "Generic connector, single row, 01x03, script generated"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1364,7 +2413,19 @@
 				)
 			)
 		)
-		(symbol "Conn_01x02_Socket_1_1"
+		(symbol "Conn_01x03_Socket_1_1"
+			(polyline
+				(pts
+					(xy -1.27 2.54) (xy -0.508 2.54)
+				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
 			(polyline
 				(pts
 					(xy -1.27 0) (xy -0.508 0)
@@ -1381,6 +2442,18 @@
 				(pts
 					(xy -1.27 -2.54) (xy -0.508 -2.54)
 				)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 2.032)
+				(mid -0.5058 2.54)
+				(end 0 3.048)
 				(stroke
 					(width 0.1524)
 					(type default)
@@ -1414,7 +2487,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 0 0)
+				(at -5.08 2.54 0)
 				(length 3.81)
 				(name "Pin_1"
 					(effects
@@ -1432,7 +2505,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 -2.54 0)
+				(at -5.08 0 0)
 				(length 3.81)
 				(name "Pin_2"
 					(effects
@@ -1442,6 +2515,24 @@
 					)
 				)
 				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1962,10 +3053,10 @@
 		)
 	)
 	(embedded_fonts no)
-	(text "LEFT HALF — 21 keys + EC11" (at 25.4 292.1 0) (uuid "2ccecb40-07ab-409d-83e3-fe9cfabd9a06") (effects (font (size 3.0 3.0) bold) (justify left)))
+	(text "LEFT HALF — 21 keys + Elma E33" (at 25.4 292.1 0) (uuid "6f0635b4-2da1-42e3-8f09-47767060c8de") (effects (font (size 3.0 3.0) bold) (justify left)))
 	(symbol (lib_id "Hojicha44:nice_nano") (at 86.36 48.26 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "5894b64e-cce2-408b-a1d3-40f501663573")
+		(uuid "2e13d02f-0447-4776-8d13-846c0ce4ee9e")
 	(property "Reference" "U_L1" (at 86.36 7.62 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "nice!nano v2" (at 86.36 3.62 0)
@@ -1976,90 +3067,90 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "nice!nano v2" (at 86.36 -8.38 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "73877c07-6930-44e5-9aa1-873291715d1e"))
-		(pin "2" (uuid "ae8a53ac-9e93-44e5-9afc-7aa7b2b826f0"))
-		(pin "3" (uuid "2a0afa13-93ac-4f8e-be5c-dac8d406ca71"))
-		(pin "4" (uuid "4df9e6c9-25e7-4df9-a43a-ed19924c9147"))
-		(pin "5" (uuid "1c62b854-b2d1-4b7c-8945-21e45912f600"))
-		(pin "6" (uuid "653b50de-bca4-479f-b370-f3bc2d8f251c"))
-		(pin "7" (uuid "f1128066-b57a-4691-9619-686d700f60bc"))
-		(pin "8" (uuid "8582188f-02db-45bd-b4af-3df703792a05"))
-		(pin "9" (uuid "ff9da8ab-f31c-4494-8a55-a07ea0b80d14"))
-		(pin "10" (uuid "467267b2-1147-4c06-9bca-51e205438afc"))
-		(pin "11" (uuid "9675c746-c0d4-4f9d-91ee-6e7fb33437af"))
-		(pin "12" (uuid "38570abf-3cb0-4584-b212-2fc607e6fc78"))
-		(pin "13" (uuid "4917be6a-9971-4980-ab15-4df18589ab3e"))
-		(pin "14" (uuid "6f68d97a-5694-4872-b515-bf0e64174a70"))
-		(pin "15" (uuid "97db674b-b0ff-48e1-8659-d42d068ea76a"))
-		(pin "16" (uuid "24f02137-74c5-41b3-8a37-f04e797de324"))
-		(pin "17" (uuid "73a640dd-34ee-4bdd-bbbc-322e72139ee6"))
-		(pin "18" (uuid "c70173c0-e98e-4bda-bfbb-5e5b0e001157"))
-		(pin "19" (uuid "0356cee5-3bf7-4e02-8337-cfb303e10b89"))
-		(pin "20" (uuid "0c3396cf-39e4-4a16-8e3b-a07c820bcca5"))
-		(pin "21" (uuid "52f3e2dc-cb3e-4d3b-82e7-ebfc4ab137ac"))
-		(pin "22" (uuid "c9f2c0ea-653e-4529-8730-eaff5449da52"))
-		(pin "23" (uuid "5c98bda0-1be0-4945-9a47-279f1bfe627e"))
-		(pin "24" (uuid "6cafae91-37b4-49c4-8a47-47bc88fe67d8"))
+		(pin "1" (uuid "c844bd6b-b550-4daf-bc52-066ef6af297c"))
+		(pin "2" (uuid "20c4c559-6d94-4ee2-92b7-a3b54f7818d0"))
+		(pin "3" (uuid "ff09c3f0-0529-48c6-ace8-d64455a4f4c4"))
+		(pin "4" (uuid "a549fbe9-e790-4749-a93a-2b3cd103d3f0"))
+		(pin "5" (uuid "972f5a01-f841-4773-895a-957ada15bdda"))
+		(pin "6" (uuid "2c280437-8453-4c12-90bc-8393bc162fa4"))
+		(pin "7" (uuid "f9c967e2-665d-48f9-936d-bc757b547dea"))
+		(pin "8" (uuid "d87540c1-893b-46c6-a177-efbfab0afafd"))
+		(pin "9" (uuid "813a128d-8156-4d55-9c2f-5533b109ceb2"))
+		(pin "10" (uuid "a38a2143-0b2c-4b01-8ae8-25d2421d5ea3"))
+		(pin "11" (uuid "18fa6ef2-1e31-4cd9-9ed9-24d05461a7be"))
+		(pin "12" (uuid "e991afc5-6e14-48f3-8e48-8b1c749c3ff1"))
+		(pin "13" (uuid "08427062-8bb2-402a-b2af-a9431f879e7a"))
+		(pin "14" (uuid "396948e7-7f58-47c5-a786-928f61d45d4d"))
+		(pin "15" (uuid "b678223f-96ca-4f09-a4cd-6d7f2ae9a57d"))
+		(pin "16" (uuid "d63c2560-ec23-4baa-960c-cda7c2b32bf2"))
+		(pin "17" (uuid "676156b6-b174-4c69-a299-6bbb65158045"))
+		(pin "18" (uuid "c214bb44-84e0-42e8-9ba5-ef156df85361"))
+		(pin "19" (uuid "752ff7a5-e9bc-4d6a-96a8-a2df29dd413a"))
+		(pin "20" (uuid "c7f79c27-5bc5-432a-8232-d796904c64db"))
+		(pin "21" (uuid "098316de-b640-4a35-a028-57246fb7a708"))
+		(pin "22" (uuid "994f4a21-e17e-4129-8382-8f0c522504a1"))
+		(pin "23" (uuid "80ebb76e-bad3-4298-a6c3-4c81596f18ed"))
+		(pin "24" (uuid "578191e4-f48a-431c-bfef-510de1ef13b7"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "U_L1")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 73.66 20.32) (xy 63.5 20.32)) (stroke (width 0) (type default)) (uuid "a3a02fa2-1862-47df-ac1f-de3d3b40882d"))
-	(label "TRRS_T" (at 63.5 20.32 0) (fields_autoplaced yes) (uuid "3ccb378f-92a5-4a9e-b919-b5d19a4d2335") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 25.4) (xy 63.5 25.4)) (stroke (width 0) (type default)) (uuid "6c7c991b-04c0-466e-b772-e3626314c71a"))
-	(label "TRRS_R1" (at 63.5 25.4 0) (fields_autoplaced yes) (uuid "9fa62068-feeb-473c-b53c-851647f867e0") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 30.48) (xy 63.5 30.48)) (stroke (width 0) (type default)) (uuid "be0b7d24-a3cf-42b2-9d40-6c6386903729"))
-	(label "GND" (at 63.5 30.48 0) (fields_autoplaced yes) (uuid "328fc97b-67d0-4b8e-84c6-6d6646cd4054") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 35.56) (xy 63.5 35.56)) (stroke (width 0) (type default)) (uuid "c31015a8-d597-431f-bcca-4acfbd65435f"))
-	(label "GND" (at 63.5 35.56 0) (fields_autoplaced yes) (uuid "69a01bfa-734b-400d-a1a9-1706003ebd36") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 40.64) (xy 63.5 40.64)) (stroke (width 0) (type default)) (uuid "85427e5b-c2ae-4eb5-9c09-b479deb6c5bf"))
-	(label "COL2_L" (at 63.5 40.64 0) (fields_autoplaced yes) (uuid "9a27f175-b9bc-4d69-bc05-21d33600b952") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 45.72) (xy 63.5 45.72)) (stroke (width 0) (type default)) (uuid "128ec755-fd21-4517-8961-4338938d9108"))
-	(label "COL3_L" (at 63.5 45.72 0) (fields_autoplaced yes) (uuid "7f9a5994-ef0b-43ee-bd0b-5881cfef288d") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 50.8) (xy 63.5 50.8)) (stroke (width 0) (type default)) (uuid "06128fdb-1c1d-45d9-b8c6-6a83796e8413"))
-	(label "ROW0_L" (at 63.5 50.8 0) (fields_autoplaced yes) (uuid "27e6c7cb-9794-42c1-8378-984e11ac1e5f") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 55.88) (xy 63.5 55.88)) (stroke (width 0) (type default)) (uuid "242589d5-90f9-407f-8046-2f663f584eb6"))
-	(label "ROW1_L" (at 63.5 55.88 0) (fields_autoplaced yes) (uuid "3ae130ba-4d5d-4639-b5d2-4a3ca6483a8c") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 60.96) (xy 63.5 60.96)) (stroke (width 0) (type default)) (uuid "d381c9a4-00d7-4ecd-9148-c602ecdcebd6"))
-	(label "ROW2_L" (at 63.5 60.96 0) (fields_autoplaced yes) (uuid "2f1f428f-2042-4910-b54d-22c63859beaf") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 66.04) (xy 63.5 66.04)) (stroke (width 0) (type default)) (uuid "0fe8440b-ecab-4d08-a644-aee46455f89b"))
-	(label "ROW3_L" (at 63.5 66.04 0) (fields_autoplaced yes) (uuid "b294e5dc-0725-4519-9ac7-ae3b430d2a7b") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 71.12) (xy 63.5 71.12)) (stroke (width 0) (type default)) (uuid "1e963862-0414-4c64-bfd7-208fc18495e0"))
-	(label "COL0_L" (at 63.5 71.12 0) (fields_autoplaced yes) (uuid "e24945e9-b061-4226-bc1d-21eef299c236") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 73.66 76.2) (xy 63.5 76.2)) (stroke (width 0) (type default)) (uuid "41112377-9b39-4c4c-bfe0-d6c0fb9fa81f"))
-	(label "COL1_L" (at 63.5 76.2 0) (fields_autoplaced yes) (uuid "10175a5e-93e6-48ea-bf9c-8a7091b68c3a") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 20.32) (xy 109.22 20.32)) (stroke (width 0) (type default)) (uuid "ff8c140b-63ca-47a7-9dc1-08e0214b6cb5"))
-	(label "D10_L" (at 109.22 20.32 0) (fields_autoplaced yes) (uuid "be43ba85-91f4-4786-a998-43269d43f137") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 25.4) (xy 109.22 25.4)) (stroke (width 0) (type default)) (uuid "6e28d7de-3ad3-482d-aab6-a475a06b3f5b"))
-	(label "ENC_SW_L" (at 109.22 25.4 0) (fields_autoplaced yes) (uuid "e0008d90-b9f7-40b3-a511-06ab27d629b5") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 30.48) (xy 109.22 30.48)) (stroke (width 0) (type default)) (uuid "a5da36e4-b5ac-4b4a-94d2-0faa02b4585b"))
-	(label "COL4_L" (at 109.22 30.48 0) (fields_autoplaced yes) (uuid "7df1f9b8-32ca-43ac-9155-2f44d69a2800") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 35.56) (xy 109.22 35.56)) (stroke (width 0) (type default)) (uuid "d4a446bf-0d8d-44de-a114-537175dea497"))
-	(label "COL5_L" (at 109.22 35.56 0) (fields_autoplaced yes) (uuid "388c7b19-eae8-449a-bcd3-015b1d2fb621") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 40.64) (xy 109.22 40.64)) (stroke (width 0) (type default)) (uuid "154352a2-ce55-4794-9d06-3fc48014d1a4"))
-	(label "ENC_A_L" (at 109.22 40.64 0) (fields_autoplaced yes) (uuid "12ec13d3-d954-4480-aa82-2f838a72542b") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 45.72) (xy 109.22 45.72)) (stroke (width 0) (type default)) (uuid "fd7d26bd-9ef0-4b85-8ae6-a2c8f63849ba"))
-	(label "ENC_B_L" (at 109.22 45.72 0) (fields_autoplaced yes) (uuid "96bb5fde-15e1-49f8-b846-1f98c6bfe068") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 50.8) (xy 109.22 50.8)) (stroke (width 0) (type default)) (uuid "f46d836a-ba05-46c2-9611-345e89fdb817"))
-	(label "A2_L" (at 109.22 50.8 0) (fields_autoplaced yes) (uuid "d1f1627a-b394-42a5-bc6c-d3b254c7cf2c") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 55.88) (xy 109.22 55.88)) (stroke (width 0) (type default)) (uuid "320185c5-eae4-4aab-b0f1-2383aebf0d7b"))
-	(label "A3_L" (at 109.22 55.88 0) (fields_autoplaced yes) (uuid "f810a098-308b-4e7b-a373-d677c09acee6") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 60.96) (xy 109.22 60.96)) (stroke (width 0) (type default)) (uuid "43c3932f-7cdc-49c7-9d7f-6a64a606a802"))
-	(label "VCC3V3_L" (at 109.22 60.96 0) (fields_autoplaced yes) (uuid "0f32611d-05eb-4921-8ec9-6ff4e38328a8") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 66.04) (xy 109.22 66.04)) (stroke (width 0) (type default)) (uuid "b67eb0cd-fa6f-4029-b172-f2ec5ef308be"))
-	(label "RST_L" (at 109.22 66.04 0) (fields_autoplaced yes) (uuid "da339eba-695b-4d06-a55a-66031a1d8903") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 71.12) (xy 109.22 71.12)) (stroke (width 0) (type default)) (uuid "6099d182-7391-4e4d-8cbc-6684769bddd5"))
-	(label "GND" (at 109.22 71.12 0) (fields_autoplaced yes) (uuid "1674eaa9-6c3c-4c14-94a7-e3653dac470f") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 99.06 76.2) (xy 109.22 76.2)) (stroke (width 0) (type default)) (uuid "377e73bd-0623-455e-a49c-8a027e145bd4"))
-	(label "VBAT_SW_L" (at 109.22 76.2 0) (fields_autoplaced yes) (uuid "ad1b51b3-b33f-46cc-a507-3aa517afaa22") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 20.32) (xy 63.5 20.32)) (stroke (width 0) (type default)) (uuid "f739495a-abb6-4175-ae58-c3a2fa189571"))
+	(label "TRRS_T" (at 63.5 20.32 0) (fields_autoplaced yes) (uuid "ac391ca0-9dd7-4810-816c-526c2c0a037f") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 25.4) (xy 63.5 25.4)) (stroke (width 0) (type default)) (uuid "ac2d4382-0f8b-4967-b6a2-3b259b68ff1f"))
+	(label "TRRS_R1" (at 63.5 25.4 0) (fields_autoplaced yes) (uuid "a53da357-fe45-4a0f-9ddd-8e927b9911b3") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 30.48) (xy 63.5 30.48)) (stroke (width 0) (type default)) (uuid "deecb80f-5b1e-4e40-857b-9c5cbe781a21"))
+	(label "GND" (at 63.5 30.48 0) (fields_autoplaced yes) (uuid "99933b6c-f46e-49e7-ad72-fd51b455e746") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 35.56) (xy 63.5 35.56)) (stroke (width 0) (type default)) (uuid "8d221be2-18df-4e1b-a43b-18dd544753cb"))
+	(label "GND" (at 63.5 35.56 0) (fields_autoplaced yes) (uuid "de4e1b66-6143-44f3-839b-d50154fa02a6") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 40.64) (xy 63.5 40.64)) (stroke (width 0) (type default)) (uuid "f75873c0-50b4-4930-a11a-a48552b1dfca"))
+	(label "COL2_L" (at 63.5 40.64 0) (fields_autoplaced yes) (uuid "c46c76c3-ead6-4aa5-b6b3-254f94106e16") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 45.72) (xy 63.5 45.72)) (stroke (width 0) (type default)) (uuid "2d176283-98e0-4eb3-b674-d3aba45cf19a"))
+	(label "COL3_L" (at 63.5 45.72 0) (fields_autoplaced yes) (uuid "e20728ae-cd72-4791-a3a5-2aafed4b0786") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 50.8) (xy 63.5 50.8)) (stroke (width 0) (type default)) (uuid "037d6e4d-bf0f-4010-888d-1a82a7fe75bd"))
+	(label "ROW0_L" (at 63.5 50.8 0) (fields_autoplaced yes) (uuid "bd098f41-1f1d-437b-9273-e6e2383afc47") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 55.88) (xy 63.5 55.88)) (stroke (width 0) (type default)) (uuid "3efe9c46-a40c-425d-a5ab-9c63274dbf76"))
+	(label "ROW1_L" (at 63.5 55.88 0) (fields_autoplaced yes) (uuid "5f341001-5938-4f67-be51-4803fee32054") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 60.96) (xy 63.5 60.96)) (stroke (width 0) (type default)) (uuid "78eebe7a-e03f-4a98-9b30-48b30d41247e"))
+	(label "ROW2_L" (at 63.5 60.96 0) (fields_autoplaced yes) (uuid "526aa046-3ce0-4a04-99e1-c89c8f7a8e55") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 66.04) (xy 63.5 66.04)) (stroke (width 0) (type default)) (uuid "b81999ae-0789-47b5-a036-8cbe84028420"))
+	(label "ROW3_L" (at 63.5 66.04 0) (fields_autoplaced yes) (uuid "363004cb-5b4a-4765-bddb-427711b00b52") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 71.12) (xy 63.5 71.12)) (stroke (width 0) (type default)) (uuid "f35e82ca-32ed-4b91-b91b-c4a02b0048ac"))
+	(label "COL0_L" (at 63.5 71.12 0) (fields_autoplaced yes) (uuid "9502161b-6019-4ce5-8480-4c485f76cd7a") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 73.66 76.2) (xy 63.5 76.2)) (stroke (width 0) (type default)) (uuid "df3d07c6-5f86-41cf-81bb-d1a6af1dd2d7"))
+	(label "COL1_L" (at 63.5 76.2 0) (fields_autoplaced yes) (uuid "8c2b20df-6030-43a4-a8b2-4012b1babd12") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 20.32) (xy 109.22 20.32)) (stroke (width 0) (type default)) (uuid "94cbda6d-572f-44fb-bce0-5ef5e3291723"))
+	(label "D10_L" (at 109.22 20.32 0) (fields_autoplaced yes) (uuid "34bd69c1-fec7-4e5d-8319-138ed3d77d93") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 25.4) (xy 109.22 25.4)) (stroke (width 0) (type default)) (uuid "e4348652-065f-4696-a4eb-555eb34ce1e2"))
+	(label "ENC_SW_L" (at 109.22 25.4 0) (fields_autoplaced yes) (uuid "2911a999-a2d8-40d3-8ff2-3eeb8bcae808") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 30.48) (xy 109.22 30.48)) (stroke (width 0) (type default)) (uuid "ec5e33e6-20ab-40d6-9418-01ca3bdd0978"))
+	(label "COL4_L" (at 109.22 30.48 0) (fields_autoplaced yes) (uuid "3384ad9b-cfe2-40d2-b032-1bfd4ebf6b15") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 35.56) (xy 109.22 35.56)) (stroke (width 0) (type default)) (uuid "9bb5ccfe-dfb4-42c6-bbbe-c8c20fa03b8e"))
+	(label "COL5_L" (at 109.22 35.56 0) (fields_autoplaced yes) (uuid "13f64d60-fd11-4ae1-b2af-933ba8e4485c") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 40.64) (xy 109.22 40.64)) (stroke (width 0) (type default)) (uuid "b28aae02-b582-4134-814c-d7a9c71ab40d"))
+	(label "ENC_A_L" (at 109.22 40.64 0) (fields_autoplaced yes) (uuid "790f3d14-fb73-43b6-9f5d-a06991ce2e7d") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 45.72) (xy 109.22 45.72)) (stroke (width 0) (type default)) (uuid "f91170db-21ad-452f-adb9-582d01244632"))
+	(label "ENC_B_L" (at 109.22 45.72 0) (fields_autoplaced yes) (uuid "2f91343c-71d7-4247-8f7a-92b3704d9fc1") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 50.8) (xy 109.22 50.8)) (stroke (width 0) (type default)) (uuid "bfcd1add-d3ff-4347-a5cc-e2a7804c38c5"))
+	(label "A2_L" (at 109.22 50.8 0) (fields_autoplaced yes) (uuid "062fd6ed-f36c-4bbe-9395-e08cfc9a92cc") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 55.88) (xy 109.22 55.88)) (stroke (width 0) (type default)) (uuid "d94541ca-17cf-4aa8-998d-bfab7f1776cc"))
+	(label "A3_L" (at 109.22 55.88 0) (fields_autoplaced yes) (uuid "7673e090-6074-4d75-9f43-5a2b55114afa") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 60.96) (xy 109.22 60.96)) (stroke (width 0) (type default)) (uuid "69b1763c-812f-49bf-85b2-27e590902fa3"))
+	(label "VCC3V3_L" (at 109.22 60.96 0) (fields_autoplaced yes) (uuid "e7a0e3a6-928b-4e44-a2de-7be7e7b6726f") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 66.04) (xy 109.22 66.04)) (stroke (width 0) (type default)) (uuid "dc59f82b-8209-4bef-ae4e-7f7f2dce4b05"))
+	(label "RST_L" (at 109.22 66.04 0) (fields_autoplaced yes) (uuid "73fda3bf-3ab0-4266-9096-b5667aa5d02e") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 71.12) (xy 109.22 71.12)) (stroke (width 0) (type default)) (uuid "cd61340b-ed93-42df-807b-d0013079cbdc"))
+	(label "GND" (at 109.22 71.12 0) (fields_autoplaced yes) (uuid "2233903c-dcc8-4eaf-a192-e271557eec85") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 99.06 76.2) (xy 109.22 76.2)) (stroke (width 0) (type default)) (uuid "7e484df3-38db-4dd8-aa84-faf16fd2392f"))
+	(label "VBAT_SW_L" (at 109.22 76.2 0) (fields_autoplaced yes) (uuid "5112a058-5ccc-43c3-a103-0ff704779a79") (effects (font (size 1.27 1.27)) (justify left)))
 	(symbol (lib_id "Switch:SW_Push") (at 38.1 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "c7f1cc56-ffbb-42ae-b689-f2c2576710b3")
+		(uuid "6594fd1f-911a-484e-a34e-668bb1e85493")
 	(property "Reference" "SW_L00" (at 38.1 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K00" (at 38.1 106.49 0)
@@ -2070,21 +3161,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 38.1 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "3d0d5b7a-5c52-411b-aded-a2bc0f209dde"))
-		(pin "2" (uuid "6a400954-46f4-4bd6-b806-79f030ce6054"))
+		(pin "1" (uuid "e73622e7-0a3b-4f73-b85f-4880722ce53c"))
+		(pin "2" (uuid "886937fd-ed1e-4f70-aad6-11ba627fd31f"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L00")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 33.02 120.65) (diameter 0) (color 0 0 0 0) (uuid "38eb4ba9-67e7-4a19-9c92-16b2ab586923"))
+	(junction (at 33.02 120.65) (diameter 0) (color 0 0 0 0) (uuid "7f95daeb-58ba-4efc-978a-f1d03f35e033"))
 	(symbol (lib_id "Diode:1N4001") (at 45.72 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "8da7c51f-3808-4f45-b457-0a9a19910690")
+		(uuid "e574fc64-b1c9-40dd-8682-a0118630a529")
 	(property "Reference" "D_L00" (at 45.72 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 45.72 106.49 0)
@@ -2095,23 +3186,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 45.72 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "fd3cb214-c3d3-436e-b916-1d969e069495"))
-		(pin "2" (uuid "47c75ae3-8c8c-426a-81d9-8bcbd1e1df63"))
+		(pin "1" (uuid "5304dee5-61be-4d7a-b9f6-ca3b0f705144"))
+		(pin "2" (uuid "b12fd021-2b92-47d4-9fce-c1d2ad218c18"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L00")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 43.18 120.65) (xy 49.53 120.65)) (stroke (width 0) (type default)) (uuid "29b7f709-881d-4746-b4d0-8d4c0ed2a100"))
-	(wire (pts (xy 41.91 120.65) (xy 41.91 127.0)) (stroke (width 0) (type default)) (uuid "1579dd8b-0b9a-4a7b-8d65-e02542ce9a93"))
-	(junction (at 41.91 127.0) (diameter 0) (color 0 0 0 0) (uuid "f26d8c82-9ddb-44a4-970f-a1325c911f63"))
+	(wire (pts (xy 43.18 120.65) (xy 49.53 120.65)) (stroke (width 0) (type default)) (uuid "ba00c44b-1b8e-4cc4-a1a4-f9942ab8b9d8"))
+	(wire (pts (xy 41.91 120.65) (xy 41.91 127.0)) (stroke (width 0) (type default)) (uuid "a00b5630-f7ab-406e-b695-112f50f69dbe"))
+	(junction (at 41.91 127.0) (diameter 0) (color 0 0 0 0) (uuid "6ee040a4-1d81-4567-9d23-2acffd2592e8"))
 	(symbol (lib_id "Switch:SW_Push") (at 57.15 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "470b9a09-58e9-47b6-b60c-624070615d84")
+		(uuid "2890db8c-927d-4c50-8a42-f519430333e6")
 	(property "Reference" "SW_L01" (at 57.15 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K01" (at 57.15 106.49 0)
@@ -2122,21 +3213,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 57.15 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "a8ee914e-b640-46ed-8c34-4282b064c68f"))
-		(pin "2" (uuid "d570073e-ac23-4125-90ed-a95069f75006"))
+		(pin "1" (uuid "b74ee6d7-3679-434e-a01c-9cb336082ac1"))
+		(pin "2" (uuid "4144a746-6663-40f5-828c-a4a1045f3b1e"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L01")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 52.07 120.65) (diameter 0) (color 0 0 0 0) (uuid "7dcd75c1-3e83-4431-98bc-fa13a18ccc34"))
+	(junction (at 52.07 120.65) (diameter 0) (color 0 0 0 0) (uuid "66ce9761-f675-43b8-9556-8977d1c70f9f"))
 	(symbol (lib_id "Diode:1N4001") (at 64.77 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "c6b07209-8c39-44ed-8fb7-35eeae12610b")
+		(uuid "3f232437-6179-4aaf-a6b7-71aaf7bda4bc")
 	(property "Reference" "D_L01" (at 64.77 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 64.77 106.49 0)
@@ -2147,23 +3238,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 64.77 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "fb76133c-f51b-40a4-9e9f-63e92061bac3"))
-		(pin "2" (uuid "e981ac78-4650-4a2a-b1b0-42eff13a1aa3"))
+		(pin "1" (uuid "af1a48cf-51c8-430b-9668-e8aee69b3cf2"))
+		(pin "2" (uuid "39431a32-a5b6-425d-a365-b2e576b1383d"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L01")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 62.23 120.65) (xy 68.58 120.65)) (stroke (width 0) (type default)) (uuid "7dc34a89-2118-4469-af6b-4e0feb40410e"))
-	(wire (pts (xy 60.96 120.65) (xy 60.96 127.0)) (stroke (width 0) (type default)) (uuid "339fefcc-dcd2-4873-9402-df8f5f740c36"))
-	(junction (at 60.96 127.0) (diameter 0) (color 0 0 0 0) (uuid "0fdb3d9e-734d-4f0c-9fe8-08eb28fd4a94"))
+	(wire (pts (xy 62.23 120.65) (xy 68.58 120.65)) (stroke (width 0) (type default)) (uuid "9e990d2f-9f92-478e-92db-c3e8d20e921a"))
+	(wire (pts (xy 60.96 120.65) (xy 60.96 127.0)) (stroke (width 0) (type default)) (uuid "2218f126-b428-45a1-a30e-a9d986100e38"))
+	(junction (at 60.96 127.0) (diameter 0) (color 0 0 0 0) (uuid "6b3a619e-2f41-4f95-a19c-c13c6af723b1"))
 	(symbol (lib_id "Switch:SW_Push") (at 76.2 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "983211d0-7ff3-4aa9-8208-ae564cc27d39")
+		(uuid "67520da2-bd3f-48b0-a9a2-585ffba5df75")
 	(property "Reference" "SW_L02" (at 76.2 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K02" (at 76.2 106.49 0)
@@ -2174,21 +3265,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 76.2 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "3c8332ae-b696-4c02-8ee2-6edbe08fdb2e"))
-		(pin "2" (uuid "c1987445-84ac-476f-b6a0-29f48de459d6"))
+		(pin "1" (uuid "35924473-ea75-4675-ba23-336c10377611"))
+		(pin "2" (uuid "254772a1-c3db-4f60-b849-3097c899ba70"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L02")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 71.12 120.65) (diameter 0) (color 0 0 0 0) (uuid "5fe78dd8-5649-40c5-bd8a-1a62720d1a26"))
+	(junction (at 71.12 120.65) (diameter 0) (color 0 0 0 0) (uuid "2fec5b48-10f1-4da2-b202-4869bc214e0f"))
 	(symbol (lib_id "Diode:1N4001") (at 83.82 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "d3e4a26f-a842-4b94-99da-5af686200a86")
+		(uuid "31ce52dd-205f-462b-b2bf-de5177adb9e6")
 	(property "Reference" "D_L02" (at 83.82 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 83.82 106.49 0)
@@ -2199,23 +3290,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 83.82 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "f7d27672-1155-460e-9f3e-cfc2d49045d6"))
-		(pin "2" (uuid "1235410d-07e4-4b26-b65d-210f8ca2ff8e"))
+		(pin "1" (uuid "ecbd7b41-d2bf-403b-90cd-5dcd10aec469"))
+		(pin "2" (uuid "6522de36-6c35-4e45-b6e9-67ebd1eebd70"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L02")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 81.28 120.65) (xy 87.63 120.65)) (stroke (width 0) (type default)) (uuid "6fde8a84-3e1d-49a0-9ea4-e53d3f67a552"))
-	(wire (pts (xy 80.01 120.65) (xy 80.01 127.0)) (stroke (width 0) (type default)) (uuid "01ac6835-21e0-424e-837e-8aac88613ecc"))
-	(junction (at 80.01 127.0) (diameter 0) (color 0 0 0 0) (uuid "bb64bc16-d8bb-4901-b76a-3809110e7e34"))
+	(wire (pts (xy 81.28 120.65) (xy 87.63 120.65)) (stroke (width 0) (type default)) (uuid "139bd1d1-5bc2-44ea-a866-ae2c1eaef13c"))
+	(wire (pts (xy 80.01 120.65) (xy 80.01 127.0)) (stroke (width 0) (type default)) (uuid "fbf1a46f-a061-46d8-8588-57ca22b7f60f"))
+	(junction (at 80.01 127.0) (diameter 0) (color 0 0 0 0) (uuid "69b09424-29bc-4e1a-80ec-52d51cd791c3"))
 	(symbol (lib_id "Switch:SW_Push") (at 95.25 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "a006bc31-8959-4209-a449-7833c01fe744")
+		(uuid "f8646a72-c500-4c87-907f-abc05348f9b1")
 	(property "Reference" "SW_L03" (at 95.25 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K03" (at 95.25 106.49 0)
@@ -2226,21 +3317,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 95.25 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "4a76e405-16b0-41b5-ade3-76b451498d69"))
-		(pin "2" (uuid "e9447b21-1e64-40c9-985b-3dbc76454278"))
+		(pin "1" (uuid "36423c72-e5a0-4a0f-9014-e7d590d4907b"))
+		(pin "2" (uuid "daa435f0-d1ee-4b24-95bc-2dc24ee6e420"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L03")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 90.17 120.65) (diameter 0) (color 0 0 0 0) (uuid "a6c14def-4342-42f3-a6eb-fff2240c8a97"))
+	(junction (at 90.17 120.65) (diameter 0) (color 0 0 0 0) (uuid "d3edde5b-2767-4d3e-b0bd-fb92ff660cf4"))
 	(symbol (lib_id "Diode:1N4001") (at 102.87 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "9c3cecc7-7e91-418a-a4a4-be23ff0470ec")
+		(uuid "bab21ef8-e9db-403d-b1ba-de771b9c90a7")
 	(property "Reference" "D_L03" (at 102.87 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 102.87 106.49 0)
@@ -2251,23 +3342,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 102.87 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "de327792-db50-463c-ad98-672531e760f8"))
-		(pin "2" (uuid "2a74bcda-8571-42c5-9afe-f4a46af699e3"))
+		(pin "1" (uuid "1a12873e-2b84-45ed-9916-e7ccf7fbddff"))
+		(pin "2" (uuid "295b3a13-9ff5-49b4-89d4-689f6dd51088"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L03")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 100.33 120.65) (xy 106.68 120.65)) (stroke (width 0) (type default)) (uuid "69615be5-db74-4cbe-a316-4ed4b5f643a3"))
-	(wire (pts (xy 99.06 120.65) (xy 99.06 127.0)) (stroke (width 0) (type default)) (uuid "cacc7ebb-fb48-48e1-ae35-70b38a5355bc"))
-	(junction (at 99.06 127.0) (diameter 0) (color 0 0 0 0) (uuid "86236e91-3f47-4623-a0a4-ce57453597d4"))
+	(wire (pts (xy 100.33 120.65) (xy 106.68 120.65)) (stroke (width 0) (type default)) (uuid "28badbe3-c499-4637-80b7-21a9af9cb56c"))
+	(wire (pts (xy 99.06 120.65) (xy 99.06 127.0)) (stroke (width 0) (type default)) (uuid "80a8b6e6-9c49-44b9-a5d6-ec287d105c70"))
+	(junction (at 99.06 127.0) (diameter 0) (color 0 0 0 0) (uuid "6240c4d6-4027-4f7f-9b19-344c1b2c0754"))
 	(symbol (lib_id "Switch:SW_Push") (at 114.3 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "ce78667c-55ca-4a11-9468-92659e066869")
+		(uuid "3dddc9f7-6b37-4c51-98df-247db2753716")
 	(property "Reference" "SW_L04" (at 114.3 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K04" (at 114.3 106.49 0)
@@ -2278,21 +3369,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 114.3 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "45f174c1-4795-41ff-90b1-3de16b273f62"))
-		(pin "2" (uuid "4db1af80-3d63-4118-a931-99fd01c3aa49"))
+		(pin "1" (uuid "350ae301-2789-49fe-89d6-bd588d1dbdb1"))
+		(pin "2" (uuid "7e2390c4-4621-4b1c-ae04-7b4fd73ac7be"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L04")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 109.22 120.65) (diameter 0) (color 0 0 0 0) (uuid "fa24fcbe-d40d-48c3-a28f-e37204213942"))
+	(junction (at 109.22 120.65) (diameter 0) (color 0 0 0 0) (uuid "3886ac50-8884-4608-b782-e21377e02215"))
 	(symbol (lib_id "Diode:1N4001") (at 121.92 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "7650d39d-dd88-4104-8ea2-0d4ae6b87332")
+		(uuid "2c99c004-5a8c-4a72-bc3c-d418cf86cca1")
 	(property "Reference" "D_L04" (at 121.92 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 121.92 106.49 0)
@@ -2303,23 +3394,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 121.92 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "81a521bd-5ce1-4bfb-89b7-8b823d1da013"))
-		(pin "2" (uuid "b51bb3b6-2a2c-48f9-9371-fee2d7aba5c9"))
+		(pin "1" (uuid "69fe0140-2bbe-44c7-b5af-a8fb84d33e85"))
+		(pin "2" (uuid "81d83795-6ea2-4683-982d-73be4e3fa63d"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L04")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 119.38 120.65) (xy 125.73 120.65)) (stroke (width 0) (type default)) (uuid "da33cc96-9ad3-4bfa-80e1-8f2d67915e2b"))
-	(wire (pts (xy 118.11 120.65) (xy 118.11 127.0)) (stroke (width 0) (type default)) (uuid "e15688f6-de4f-4e3b-855b-ca9e6dc0cd88"))
-	(junction (at 118.11 127.0) (diameter 0) (color 0 0 0 0) (uuid "c8e0d4d6-412f-438e-815e-580ef0b5330f"))
+	(wire (pts (xy 119.38 120.65) (xy 125.73 120.65)) (stroke (width 0) (type default)) (uuid "f5fbe264-933c-4104-816c-536964fa6bec"))
+	(wire (pts (xy 118.11 120.65) (xy 118.11 127.0)) (stroke (width 0) (type default)) (uuid "61cfc2cd-d632-424e-b7b1-3d7eb50e1f90"))
+	(junction (at 118.11 127.0) (diameter 0) (color 0 0 0 0) (uuid "2de9650b-2ebe-4088-bec8-89f9c790e3c2"))
 	(symbol (lib_id "Switch:SW_Push") (at 133.35 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "40d99aaf-d104-47e1-9e18-f9558f817206")
+		(uuid "5890a02d-4c64-46ba-9731-3face8442044")
 	(property "Reference" "SW_L05" (at 133.35 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K05" (at 133.35 106.49 0)
@@ -2330,21 +3421,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 133.35 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "c4576dea-8e9d-4ace-8a2d-39a419987dcb"))
-		(pin "2" (uuid "b7f11650-7994-4325-a816-85ca7349c2b2"))
+		(pin "1" (uuid "2a55cfb7-c073-4c1b-b129-61702dd4a91e"))
+		(pin "2" (uuid "6bd84215-ec1e-41a5-90cd-5cdd891f6729"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L05")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 128.27 120.65) (diameter 0) (color 0 0 0 0) (uuid "f2ad4fdb-b84e-4fda-8fc8-8d632f8c6f56"))
+	(junction (at 128.27 120.65) (diameter 0) (color 0 0 0 0) (uuid "40dcd25f-4604-4a09-b1d7-24a1b9b1ef33"))
 	(symbol (lib_id "Diode:1N4001") (at 140.97 120.65 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "24e6a766-1e01-4143-b871-880f0eaf1cdb")
+		(uuid "0a7f67f1-1df0-43b7-821d-d2974c3e909f")
 	(property "Reference" "D_L05" (at 140.97 110.49 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 140.97 106.49 0)
@@ -2355,23 +3446,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 140.97 94.49 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "371409c0-8f90-40f0-9e7c-882bed34fb68"))
-		(pin "2" (uuid "e25c9a53-4847-4361-a289-2c06ab2abb81"))
+		(pin "1" (uuid "c8a419f7-812a-4eb6-80bb-93cc016a5505"))
+		(pin "2" (uuid "1b9ae561-b570-4187-9727-62f4700efb52"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L05")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 138.43 120.65) (xy 144.78 120.65)) (stroke (width 0) (type default)) (uuid "98b62a68-83dd-4c81-b1d4-71b138c2c614"))
-	(wire (pts (xy 137.16 120.65) (xy 137.16 127.0)) (stroke (width 0) (type default)) (uuid "aa437059-7747-43ba-8df4-4d8c07eae95e"))
-	(junction (at 137.16 127.0) (diameter 0) (color 0 0 0 0) (uuid "0a9a5182-4624-457d-a286-c5f84f10b5db"))
+	(wire (pts (xy 138.43 120.65) (xy 144.78 120.65)) (stroke (width 0) (type default)) (uuid "c3ab3a4b-4469-4596-9fa6-b1cd7ba9ecf3"))
+	(wire (pts (xy 137.16 120.65) (xy 137.16 127.0)) (stroke (width 0) (type default)) (uuid "8261ef40-3963-448c-9558-d8c44a0464f3"))
+	(junction (at 137.16 127.0) (diameter 0) (color 0 0 0 0) (uuid "21100baa-7f08-4b4c-9bf8-06a92d26ed8b"))
 	(symbol (lib_id "Switch:SW_Push") (at 38.1 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "b88fc331-6e70-4342-8375-3c8d31e23adc")
+		(uuid "a80bfbe1-ee55-4452-8c21-dfdc27f0d8cc")
 	(property "Reference" "SW_L06" (at 38.1 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K06" (at 38.1 125.54 0)
@@ -2382,21 +3473,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 38.1 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "52cddbc4-1a93-4b36-9dcf-8ccf3e72d44c"))
-		(pin "2" (uuid "112d2666-e013-4053-a875-f38f18f8c13f"))
+		(pin "1" (uuid "d952e21e-6083-4d60-ae4d-9eac7ac5e571"))
+		(pin "2" (uuid "5064ab9f-213d-47d7-9e0e-ad5137c2aa1c"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L06")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 33.02 139.7) (diameter 0) (color 0 0 0 0) (uuid "d732f59a-6891-43e8-8181-77f5f320af4e"))
+	(junction (at 33.02 139.7) (diameter 0) (color 0 0 0 0) (uuid "1d992e66-aebc-42b3-bdcb-5fc811dc029f"))
 	(symbol (lib_id "Diode:1N4001") (at 45.72 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "c2af543a-fcf0-4d87-8e61-68800faa2c40")
+		(uuid "2a328085-0f57-407d-b974-e105dcc4f9c8")
 	(property "Reference" "D_L06" (at 45.72 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 45.72 125.54 0)
@@ -2407,23 +3498,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 45.72 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "cb4bdc71-d272-4a7a-981f-2cf8488708bd"))
-		(pin "2" (uuid "7826bae3-5a53-4442-a3ee-2e5e6762ddf7"))
+		(pin "1" (uuid "62363416-54b9-4784-816b-05c31b3f634b"))
+		(pin "2" (uuid "879fcabf-619d-4de7-b605-469522dd7be1"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L06")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 43.18 139.7) (xy 49.53 139.7)) (stroke (width 0) (type default)) (uuid "687f4536-aeb2-49d5-a768-2c8395983b29"))
-	(wire (pts (xy 41.91 139.7) (xy 41.91 146.05)) (stroke (width 0) (type default)) (uuid "a845596f-bd68-4c0a-a8a2-cf018faef0a8"))
-	(junction (at 41.91 146.05) (diameter 0) (color 0 0 0 0) (uuid "11d07b19-1520-4893-a90b-12979cacdb63"))
+	(wire (pts (xy 43.18 139.7) (xy 49.53 139.7)) (stroke (width 0) (type default)) (uuid "376eb023-af41-4abc-adad-1e553d8ffef3"))
+	(wire (pts (xy 41.91 139.7) (xy 41.91 146.05)) (stroke (width 0) (type default)) (uuid "07bf603b-dc19-480e-8cc3-8938ad4b980c"))
+	(junction (at 41.91 146.05) (diameter 0) (color 0 0 0 0) (uuid "6a62326c-cd9a-474c-8dde-1d4b2003a999"))
 	(symbol (lib_id "Switch:SW_Push") (at 57.15 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "beda69d4-fc35-470b-a383-14b2fef83a0a")
+		(uuid "774833d8-e241-4d13-9069-673e3d4a6cc6")
 	(property "Reference" "SW_L07" (at 57.15 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K07" (at 57.15 125.54 0)
@@ -2434,21 +3525,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 57.15 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "d5119193-c1c6-489d-9bf9-3da049cd7163"))
-		(pin "2" (uuid "d89502e1-45e0-4c30-bcc6-d48ef478b84e"))
+		(pin "1" (uuid "62e32671-e592-4af0-97f1-f7d141effe05"))
+		(pin "2" (uuid "80ef9d4f-3f21-4c6c-b98c-bcc8b9873128"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L07")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 52.07 139.7) (diameter 0) (color 0 0 0 0) (uuid "6f61d968-a8d0-47ed-b243-99373027ed6e"))
+	(junction (at 52.07 139.7) (diameter 0) (color 0 0 0 0) (uuid "dd301629-35b2-480c-bd79-802ede9cfbf0"))
 	(symbol (lib_id "Diode:1N4001") (at 64.77 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "cfe2b9a9-7978-4adc-a8cd-031aa1f71dbe")
+		(uuid "1ce1fac0-28b2-4baa-b355-433d130a8e15")
 	(property "Reference" "D_L07" (at 64.77 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 64.77 125.54 0)
@@ -2459,23 +3550,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 64.77 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "58f4c0e5-2f3e-423f-b7ba-54e50b013e8d"))
-		(pin "2" (uuid "1adbde62-057b-4767-ab87-e9d10b72e033"))
+		(pin "1" (uuid "ba098a13-5c82-4cc2-b798-28622cb23ecc"))
+		(pin "2" (uuid "a8020e47-0b9a-4020-b63c-01459f918b03"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L07")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 62.23 139.7) (xy 68.58 139.7)) (stroke (width 0) (type default)) (uuid "811c72d0-7fad-4809-abd9-652d6dfc3395"))
-	(wire (pts (xy 60.96 139.7) (xy 60.96 146.05)) (stroke (width 0) (type default)) (uuid "39d4d775-7a8b-4593-a88f-127ec958542a"))
-	(junction (at 60.96 146.05) (diameter 0) (color 0 0 0 0) (uuid "22262b4b-0f01-4336-a0a8-d63696c5060d"))
+	(wire (pts (xy 62.23 139.7) (xy 68.58 139.7)) (stroke (width 0) (type default)) (uuid "7a0846a7-4679-4684-8ad7-7066b8bc1990"))
+	(wire (pts (xy 60.96 139.7) (xy 60.96 146.05)) (stroke (width 0) (type default)) (uuid "8b21d35f-4c2d-4c11-b69d-7c6ac4ac1840"))
+	(junction (at 60.96 146.05) (diameter 0) (color 0 0 0 0) (uuid "0efedc15-66d0-470b-b7d4-3a163f703995"))
 	(symbol (lib_id "Switch:SW_Push") (at 76.2 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "08ffe77a-67de-4c99-9d4d-8c8b11918c9f")
+		(uuid "f61c9afc-ed54-4c87-8e35-87c237fa4198")
 	(property "Reference" "SW_L08" (at 76.2 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K08" (at 76.2 125.54 0)
@@ -2486,21 +3577,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 76.2 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "a9b2562e-d356-4810-ac14-5641d86a59a5"))
-		(pin "2" (uuid "89920c34-2044-4d12-b195-dd62accbbafd"))
+		(pin "1" (uuid "cce4ba4e-6588-42cc-a9e6-3ddcfb486bc1"))
+		(pin "2" (uuid "78f7705e-42af-48f8-b38d-dae9a9a68ff2"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L08")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 71.12 139.7) (diameter 0) (color 0 0 0 0) (uuid "f25e110a-0abd-47ad-86ca-7364c0f8393b"))
+	(junction (at 71.12 139.7) (diameter 0) (color 0 0 0 0) (uuid "efc6b57b-823d-4aa4-a25e-a2a4f09bd9ad"))
 	(symbol (lib_id "Diode:1N4001") (at 83.82 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "312e9d76-dd9e-4150-aacb-faf8cc402421")
+		(uuid "92029a17-8fd6-4007-9544-af0f81830706")
 	(property "Reference" "D_L08" (at 83.82 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 83.82 125.54 0)
@@ -2511,23 +3602,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 83.82 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "079503fa-df4c-4a74-a156-7f38dc073004"))
-		(pin "2" (uuid "aca25877-df52-4e08-8fa0-0ed1d8b9f489"))
+		(pin "1" (uuid "67224272-951a-41b6-9820-155cc558a23b"))
+		(pin "2" (uuid "f9e2b16a-f039-4047-bdd9-51b2f1c96909"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L08")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 81.28 139.7) (xy 87.63 139.7)) (stroke (width 0) (type default)) (uuid "3f97d22a-15c2-4911-8895-899141949451"))
-	(wire (pts (xy 80.01 139.7) (xy 80.01 146.05)) (stroke (width 0) (type default)) (uuid "bc170639-9dde-4f14-8ec6-196f439bef94"))
-	(junction (at 80.01 146.05) (diameter 0) (color 0 0 0 0) (uuid "afcf9fb8-4fe8-4396-9b47-220eb49d555d"))
+	(wire (pts (xy 81.28 139.7) (xy 87.63 139.7)) (stroke (width 0) (type default)) (uuid "fc14ac8e-7c88-4124-9959-64ce2bb10802"))
+	(wire (pts (xy 80.01 139.7) (xy 80.01 146.05)) (stroke (width 0) (type default)) (uuid "3c61cf4a-082c-4385-9e3c-6b7012041b78"))
+	(junction (at 80.01 146.05) (diameter 0) (color 0 0 0 0) (uuid "97bad95a-ff60-41be-9c0c-4aef89d81dfe"))
 	(symbol (lib_id "Switch:SW_Push") (at 95.25 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "a5c25fb8-5b12-4e0b-809c-7afe6b574c98")
+		(uuid "3e55ccf6-e5bd-4a1b-935f-213ee1cdb47c")
 	(property "Reference" "SW_L09" (at 95.25 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K09" (at 95.25 125.54 0)
@@ -2538,21 +3629,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 95.25 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "a50d146e-260b-4d70-9ed3-f1410282cfea"))
-		(pin "2" (uuid "cf22dfd7-4264-4f11-a8ee-3460528d4f67"))
+		(pin "1" (uuid "76f38bd9-c34a-4e2c-8d25-9bb5c94c0174"))
+		(pin "2" (uuid "d60c67fd-96f7-4d90-9287-88031de3b400"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L09")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 90.17 139.7) (diameter 0) (color 0 0 0 0) (uuid "97e73c95-fa7f-4675-8c97-486b12ce0160"))
+	(junction (at 90.17 139.7) (diameter 0) (color 0 0 0 0) (uuid "9fe645f3-065d-422a-9b69-311b202486e2"))
 	(symbol (lib_id "Diode:1N4001") (at 102.87 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "e127a522-82eb-4a99-a502-ee71f7f7e0c6")
+		(uuid "f0f329cb-49df-4d82-bded-a53edf6cdc63")
 	(property "Reference" "D_L09" (at 102.87 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 102.87 125.54 0)
@@ -2563,23 +3654,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 102.87 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "1329ec03-49a8-4f06-9f9c-b93a36accf8c"))
-		(pin "2" (uuid "1b80a9b6-92fc-4a29-8cde-b574ff55f4d8"))
+		(pin "1" (uuid "b4e328ed-7743-4271-95b5-a58b1f503f80"))
+		(pin "2" (uuid "0c9f0ae8-f105-403c-9e59-1d63c5143ede"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L09")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 100.33 139.7) (xy 106.68 139.7)) (stroke (width 0) (type default)) (uuid "68ff7cd9-fb28-4abe-bc7c-4dfafc82b1bb"))
-	(wire (pts (xy 99.06 139.7) (xy 99.06 146.05)) (stroke (width 0) (type default)) (uuid "0577ff20-a169-4ba9-94f3-a72d7fa7b6cc"))
-	(junction (at 99.06 146.05) (diameter 0) (color 0 0 0 0) (uuid "c283e9dd-e461-4e9d-baa8-1780423c6786"))
+	(wire (pts (xy 100.33 139.7) (xy 106.68 139.7)) (stroke (width 0) (type default)) (uuid "ffebdbef-0416-41cc-9e1e-1a0709cafda1"))
+	(wire (pts (xy 99.06 139.7) (xy 99.06 146.05)) (stroke (width 0) (type default)) (uuid "b727a96b-f9f8-41ce-a1cc-1eca1e2a6e45"))
+	(junction (at 99.06 146.05) (diameter 0) (color 0 0 0 0) (uuid "0638ef81-c9ff-4a17-b676-36cffcd62935"))
 	(symbol (lib_id "Switch:SW_Push") (at 114.3 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "9dd7ac8f-f0a2-4fec-a171-ab9e9ee790ee")
+		(uuid "5d352896-fa53-41da-b18c-0a922ffb8506")
 	(property "Reference" "SW_L10" (at 114.3 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K10" (at 114.3 125.54 0)
@@ -2590,21 +3681,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 114.3 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "fd327889-f96c-410e-93b7-5b87f77281ab"))
-		(pin "2" (uuid "911863d9-7655-4aec-b4cc-dd0189dbe0ce"))
+		(pin "1" (uuid "9bf6022d-8859-4531-bd89-df4e0ab06c22"))
+		(pin "2" (uuid "769b1855-81d2-4de5-927c-cebf18b15f16"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L10")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 109.22 139.7) (diameter 0) (color 0 0 0 0) (uuid "ef741f23-5f94-4cd8-b2cb-9ee0da5b2da1"))
+	(junction (at 109.22 139.7) (diameter 0) (color 0 0 0 0) (uuid "a6847a3c-59be-4b8e-8e95-72c2c12d9c05"))
 	(symbol (lib_id "Diode:1N4001") (at 121.92 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "6281f1e9-da70-47a7-9e77-c15e7b426ce0")
+		(uuid "fe23f81f-bde2-4649-ad8b-df827706bf1e")
 	(property "Reference" "D_L10" (at 121.92 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 121.92 125.54 0)
@@ -2615,23 +3706,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 121.92 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "d426862a-46c3-44bf-b0ae-5f1011de1926"))
-		(pin "2" (uuid "68cca6b6-cbf6-4374-8ee9-8ae032b70b20"))
+		(pin "1" (uuid "5ffe94f4-ca45-4cfc-83eb-94a5f5b42850"))
+		(pin "2" (uuid "1a8a2e2a-5849-4e1f-b247-8c9b31187dea"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L10")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 119.38 139.7) (xy 125.73 139.7)) (stroke (width 0) (type default)) (uuid "da445695-3413-425c-9689-d31b460ce401"))
-	(wire (pts (xy 118.11 139.7) (xy 118.11 146.05)) (stroke (width 0) (type default)) (uuid "5bdf84f2-519f-4d45-9a33-23d1e8e4eee0"))
-	(junction (at 118.11 146.05) (diameter 0) (color 0 0 0 0) (uuid "313f23dc-f6f6-4938-89c3-0d24bf7e7267"))
+	(wire (pts (xy 119.38 139.7) (xy 125.73 139.7)) (stroke (width 0) (type default)) (uuid "901d3487-717c-4d1a-bd63-581cd853e517"))
+	(wire (pts (xy 118.11 139.7) (xy 118.11 146.05)) (stroke (width 0) (type default)) (uuid "d0c51b6e-ce88-4177-817b-412c154a968f"))
+	(junction (at 118.11 146.05) (diameter 0) (color 0 0 0 0) (uuid "7e61323f-1edd-4d55-ba9e-1ae4d1a234ba"))
 	(symbol (lib_id "Switch:SW_Push") (at 133.35 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "b66649b0-531b-4f7f-987c-63014f9b2f95")
+		(uuid "73895659-3ab9-4c00-95b9-3dfe6c941e81")
 	(property "Reference" "SW_L11" (at 133.35 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K11" (at 133.35 125.54 0)
@@ -2642,21 +3733,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 133.35 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "11d7b764-197b-4e35-9eab-71f16993ee12"))
-		(pin "2" (uuid "6aace129-bd83-4cb1-8d8b-09de1cf9ffe6"))
+		(pin "1" (uuid "4e9ead4a-6071-448d-979a-d9cbd6cdffbf"))
+		(pin "2" (uuid "e29a9df3-1348-4046-bfd3-18b44cd41dc5"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L11")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 128.27 139.7) (diameter 0) (color 0 0 0 0) (uuid "05349f45-e572-484f-a94b-a16df8e7d4a2"))
+	(junction (at 128.27 139.7) (diameter 0) (color 0 0 0 0) (uuid "281aa7c3-8329-4f7a-9a97-65abd22a3fc3"))
 	(symbol (lib_id "Diode:1N4001") (at 140.97 139.7 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "5db61f13-3c4e-443b-919e-24299b9d057e")
+		(uuid "aabee5b4-9aaa-44da-ac50-bc059a7eee3f")
 	(property "Reference" "D_L11" (at 140.97 129.54 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 140.97 125.54 0)
@@ -2667,23 +3758,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 140.97 113.54 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "a270b807-60ad-40ea-a4f7-adfdc01de3d1"))
-		(pin "2" (uuid "fb5190a7-a1b3-49bc-9077-f63c8480fcc2"))
+		(pin "1" (uuid "b182bc5e-3d86-40ba-8ccb-cef833ade4e8"))
+		(pin "2" (uuid "c7435100-61f4-4d9e-988f-7be7818ed1ed"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L11")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 138.43 139.7) (xy 144.78 139.7)) (stroke (width 0) (type default)) (uuid "57bcb728-2895-4ef4-892c-6fca568214cf"))
-	(wire (pts (xy 137.16 139.7) (xy 137.16 146.05)) (stroke (width 0) (type default)) (uuid "09a9d142-4038-43d7-a7cc-29590adabe72"))
-	(junction (at 137.16 146.05) (diameter 0) (color 0 0 0 0) (uuid "54021287-3cea-49be-b01a-36a09550f2a3"))
+	(wire (pts (xy 138.43 139.7) (xy 144.78 139.7)) (stroke (width 0) (type default)) (uuid "ae72e02c-11a3-4859-a789-d8b0e22db17b"))
+	(wire (pts (xy 137.16 139.7) (xy 137.16 146.05)) (stroke (width 0) (type default)) (uuid "9648a975-f571-4cd1-98ef-f1e4e0c86708"))
+	(junction (at 137.16 146.05) (diameter 0) (color 0 0 0 0) (uuid "f1caa9cf-6cae-49a9-abf7-7f96007e355f"))
 	(symbol (lib_id "Switch:SW_Push") (at 38.1 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "a6d1bcfb-e2e4-4116-a96d-ee990e2754d4")
+		(uuid "c350842b-4d27-4b2f-a7dd-e61424958bf8")
 	(property "Reference" "SW_L12" (at 38.1 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K12" (at 38.1 144.59 0)
@@ -2694,21 +3785,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 38.1 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "a30429cb-82a3-4ebb-9dac-fad25c0de2e7"))
-		(pin "2" (uuid "8bbca799-5d46-4555-8565-4e306858fbc3"))
+		(pin "1" (uuid "c12aadb7-827a-4204-8023-8b344d499417"))
+		(pin "2" (uuid "06521368-6383-4641-9205-c91457b784ae"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L12")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 33.02 158.75) (diameter 0) (color 0 0 0 0) (uuid "31fc1a98-1b30-445a-94c6-1845281eb48c"))
+	(junction (at 33.02 158.75) (diameter 0) (color 0 0 0 0) (uuid "31a8c140-cf6d-4770-8a7f-0becd57bf198"))
 	(symbol (lib_id "Diode:1N4001") (at 45.72 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "34c626a3-b761-4e15-800b-623b9f43f854")
+		(uuid "bb9f433d-f0fb-4b98-afc1-79713d26f351")
 	(property "Reference" "D_L12" (at 45.72 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 45.72 144.59 0)
@@ -2719,23 +3810,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 45.72 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "a2e89d38-2212-446c-ace1-350a0832f608"))
-		(pin "2" (uuid "c8d369c9-2a25-4686-9ce3-22aa45740b13"))
+		(pin "1" (uuid "23a25612-8937-4522-bb1c-a76241d61a02"))
+		(pin "2" (uuid "dd4ac082-1940-4165-8987-536c761d3111"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L12")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 43.18 158.75) (xy 49.53 158.75)) (stroke (width 0) (type default)) (uuid "bb3e47bd-5e8b-4340-96fb-839a6ca4a885"))
-	(wire (pts (xy 41.91 158.75) (xy 41.91 165.1)) (stroke (width 0) (type default)) (uuid "e4dd9ebd-d67a-423d-8f8d-ce0389edc608"))
-	(junction (at 41.91 165.1) (diameter 0) (color 0 0 0 0) (uuid "9ec157c3-8566-472d-aca9-917650a9c6ac"))
+	(wire (pts (xy 43.18 158.75) (xy 49.53 158.75)) (stroke (width 0) (type default)) (uuid "b9e6a696-354c-42e2-a51c-62a570bf8806"))
+	(wire (pts (xy 41.91 158.75) (xy 41.91 165.1)) (stroke (width 0) (type default)) (uuid "10e5220d-7952-4889-89c8-11fbe5484d8a"))
+	(junction (at 41.91 165.1) (diameter 0) (color 0 0 0 0) (uuid "e388f2e9-2f86-4391-b49e-11285c289220"))
 	(symbol (lib_id "Switch:SW_Push") (at 57.15 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "d42e096a-c41c-420c-b52f-4fbd5a45705c")
+		(uuid "75c642ff-43fa-4119-9ae4-c6cee0f32102")
 	(property "Reference" "SW_L13" (at 57.15 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K13" (at 57.15 144.59 0)
@@ -2746,21 +3837,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 57.15 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "549eab27-57cd-4d5f-a76e-9ca15cc36e27"))
-		(pin "2" (uuid "4faa8b6f-828d-4186-8272-a2740337c961"))
+		(pin "1" (uuid "de0a55ce-a036-46b1-bcde-d8c89ab835e1"))
+		(pin "2" (uuid "4ac3f6b1-3ff9-4970-9af2-db15877ac54a"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L13")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 52.07 158.75) (diameter 0) (color 0 0 0 0) (uuid "749b5257-5afc-4a7d-945f-354f684216af"))
+	(junction (at 52.07 158.75) (diameter 0) (color 0 0 0 0) (uuid "d31618e2-a6c5-4156-8f44-a1df8b82e95c"))
 	(symbol (lib_id "Diode:1N4001") (at 64.77 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "ffe5411a-595f-427d-bdb1-61ded7d2c3a8")
+		(uuid "9ebf7a0f-0847-4b50-a576-de33897804b0")
 	(property "Reference" "D_L13" (at 64.77 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 64.77 144.59 0)
@@ -2771,23 +3862,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 64.77 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "ce5b7fd1-1e05-484d-ac45-2ec333031cc5"))
-		(pin "2" (uuid "2cdfae57-1bae-419a-8d59-4d444443a5e7"))
+		(pin "1" (uuid "498cfe77-1586-47f3-97d3-1b555c160418"))
+		(pin "2" (uuid "e59cee39-8d54-47ac-add8-f5c254c082e6"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L13")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 62.23 158.75) (xy 68.58 158.75)) (stroke (width 0) (type default)) (uuid "36aceb0d-c3f2-4890-82bd-befe798172be"))
-	(wire (pts (xy 60.96 158.75) (xy 60.96 165.1)) (stroke (width 0) (type default)) (uuid "57086692-b3b1-43a5-a8cf-64b72a6f62e6"))
-	(junction (at 60.96 165.1) (diameter 0) (color 0 0 0 0) (uuid "6f58574c-2986-4861-b996-5a8d5b5403b3"))
+	(wire (pts (xy 62.23 158.75) (xy 68.58 158.75)) (stroke (width 0) (type default)) (uuid "c087e0e3-2936-4086-8312-852b0c153d75"))
+	(wire (pts (xy 60.96 158.75) (xy 60.96 165.1)) (stroke (width 0) (type default)) (uuid "d9e93445-00cd-44da-8198-31d810247b63"))
+	(junction (at 60.96 165.1) (diameter 0) (color 0 0 0 0) (uuid "75e4d639-244e-479a-8ed9-9f45035b6d82"))
 	(symbol (lib_id "Switch:SW_Push") (at 76.2 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "9565c438-f83e-4246-80e2-81aa49ea566b")
+		(uuid "91b18227-e8ea-41bc-a4f7-0d13fecc067b")
 	(property "Reference" "SW_L14" (at 76.2 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K14" (at 76.2 144.59 0)
@@ -2798,21 +3889,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 76.2 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "df82ce3a-3df9-4608-a9ac-6bb393723e6b"))
-		(pin "2" (uuid "e1af6f7c-ec73-47ed-913a-913627220a3f"))
+		(pin "1" (uuid "a5e5cfd9-141b-4cac-ab83-6d480688179c"))
+		(pin "2" (uuid "5d0aa6dc-e666-4248-98f7-9bf0c9bba9a1"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L14")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 71.12 158.75) (diameter 0) (color 0 0 0 0) (uuid "e5c08cec-7bdd-4b01-8962-3047b7b9b59d"))
+	(junction (at 71.12 158.75) (diameter 0) (color 0 0 0 0) (uuid "b9d9b8f0-2be7-4bde-a179-3e8e0162e3e0"))
 	(symbol (lib_id "Diode:1N4001") (at 83.82 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "d547705d-f2e6-47e3-b0e7-c9769008a245")
+		(uuid "6437316d-7e7e-4362-b402-077f48923f77")
 	(property "Reference" "D_L14" (at 83.82 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 83.82 144.59 0)
@@ -2823,23 +3914,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 83.82 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "8fea53b1-4615-426e-8bec-d24e5c6532d3"))
-		(pin "2" (uuid "433a8bae-592a-4528-a6bc-b08f33350ec2"))
+		(pin "1" (uuid "f65b78e1-3949-4196-8e19-714d9f520cf3"))
+		(pin "2" (uuid "82b30ed9-861b-413c-be04-de5c8b57d08d"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L14")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 81.28 158.75) (xy 87.63 158.75)) (stroke (width 0) (type default)) (uuid "f7ce5914-e7c7-4367-b444-dea1882a14b4"))
-	(wire (pts (xy 80.01 158.75) (xy 80.01 165.1)) (stroke (width 0) (type default)) (uuid "ffe71866-be10-4c61-b3ec-2aa0824f24ac"))
-	(junction (at 80.01 165.1) (diameter 0) (color 0 0 0 0) (uuid "123cc941-60dd-446d-af40-0c20f1626689"))
+	(wire (pts (xy 81.28 158.75) (xy 87.63 158.75)) (stroke (width 0) (type default)) (uuid "1585023d-b692-4819-8743-761953801eb5"))
+	(wire (pts (xy 80.01 158.75) (xy 80.01 165.1)) (stroke (width 0) (type default)) (uuid "a58f34d7-a022-43d9-abcd-558b9fdbdf33"))
+	(junction (at 80.01 165.1) (diameter 0) (color 0 0 0 0) (uuid "65299104-03cd-495a-a14e-8da6e2e56b13"))
 	(symbol (lib_id "Switch:SW_Push") (at 95.25 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "a6ddd2c3-32f9-4af4-9bff-bdcf23bdb2bc")
+		(uuid "b123d1a4-db05-4a02-96b5-2c7a01f26fb4")
 	(property "Reference" "SW_L15" (at 95.25 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K15" (at 95.25 144.59 0)
@@ -2850,21 +3941,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 95.25 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "2be5058b-d1e9-447c-a1f8-bfa191111abf"))
-		(pin "2" (uuid "c4b7f60c-8649-4cea-862b-ee1ab0160d6a"))
+		(pin "1" (uuid "e50f0ed4-8e39-4060-aee8-839070e52d41"))
+		(pin "2" (uuid "6be63d97-8494-4aa9-9f12-c5807547d209"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L15")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 90.17 158.75) (diameter 0) (color 0 0 0 0) (uuid "8d99c93e-0597-462a-a16e-db91616c2dee"))
+	(junction (at 90.17 158.75) (diameter 0) (color 0 0 0 0) (uuid "17f38ab7-973f-46c8-bff7-51abdb5323ed"))
 	(symbol (lib_id "Diode:1N4001") (at 102.87 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "0d2f0062-d234-4649-a633-493b2ce8955c")
+		(uuid "68b81d20-9911-478c-8855-8a07ee00de3f")
 	(property "Reference" "D_L15" (at 102.87 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 102.87 144.59 0)
@@ -2875,23 +3966,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 102.87 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "4f7a2d4a-de1e-4ef9-86b5-83e27e907327"))
-		(pin "2" (uuid "87917edb-75f7-4f4f-919e-55c51e6de65b"))
+		(pin "1" (uuid "af01454d-dfb0-4daa-80e3-3961c987808b"))
+		(pin "2" (uuid "42b7e55c-6b7f-4cf3-b7af-5cb92471ef79"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L15")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 100.33 158.75) (xy 106.68 158.75)) (stroke (width 0) (type default)) (uuid "83dfbd5f-e958-4677-9779-c4b32f3a3367"))
-	(wire (pts (xy 99.06 158.75) (xy 99.06 165.1)) (stroke (width 0) (type default)) (uuid "23407682-bbb4-4b4b-9ecf-cb4702cd503e"))
-	(junction (at 99.06 165.1) (diameter 0) (color 0 0 0 0) (uuid "d0e0eb69-ed35-480e-8d91-bd08d1909343"))
+	(wire (pts (xy 100.33 158.75) (xy 106.68 158.75)) (stroke (width 0) (type default)) (uuid "f88b2908-13ec-41bd-b1c0-6f95951cba3b"))
+	(wire (pts (xy 99.06 158.75) (xy 99.06 165.1)) (stroke (width 0) (type default)) (uuid "f0f57021-c084-481e-9bf2-37e3527714c9"))
+	(junction (at 99.06 165.1) (diameter 0) (color 0 0 0 0) (uuid "72760f94-3b77-48c6-9b47-82d95bf0656f"))
 	(symbol (lib_id "Switch:SW_Push") (at 114.3 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "10699e03-e4a8-4dd2-91f3-1b34ed900d92")
+		(uuid "00c2b19c-489d-4312-8a49-e53198431543")
 	(property "Reference" "SW_L16" (at 114.3 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K16" (at 114.3 144.59 0)
@@ -2902,21 +3993,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 114.3 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "e5a49632-9700-416d-aa44-c3e8b2000029"))
-		(pin "2" (uuid "039af290-40b7-4fda-9bc1-32fcdea645c9"))
+		(pin "1" (uuid "56764435-c675-474d-b938-d0fcd6aef799"))
+		(pin "2" (uuid "410117a3-f65e-4f23-a501-def003c23a9e"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L16")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 109.22 158.75) (diameter 0) (color 0 0 0 0) (uuid "1e34db2b-5f38-4209-9418-91d57ea328f4"))
+	(junction (at 109.22 158.75) (diameter 0) (color 0 0 0 0) (uuid "53fac0f3-5a80-41cf-b239-2e122754ec0a"))
 	(symbol (lib_id "Diode:1N4001") (at 121.92 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "89d62840-062f-4edf-b955-b8d8cf0f768a")
+		(uuid "3dc1b3fa-8667-4b26-9d87-58f49df7651e")
 	(property "Reference" "D_L16" (at 121.92 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 121.92 144.59 0)
@@ -2927,23 +4018,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 121.92 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "aacd7341-548e-48d7-961a-0356ca2a868d"))
-		(pin "2" (uuid "ab0b52b5-6d19-420d-8e50-b642a436a118"))
+		(pin "1" (uuid "6640de71-0da6-40ce-b787-a23bdd99c0f2"))
+		(pin "2" (uuid "7b3b856e-9547-40cc-9d93-0984f6b2a000"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L16")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 119.38 158.75) (xy 125.73 158.75)) (stroke (width 0) (type default)) (uuid "58e21753-31e6-4016-95c1-feba28dc6f31"))
-	(wire (pts (xy 118.11 158.75) (xy 118.11 165.1)) (stroke (width 0) (type default)) (uuid "a1af1023-45fc-4d99-aec3-15aadb307f90"))
-	(junction (at 118.11 165.1) (diameter 0) (color 0 0 0 0) (uuid "06293dda-bcba-4428-8ff8-eb626175c34a"))
+	(wire (pts (xy 119.38 158.75) (xy 125.73 158.75)) (stroke (width 0) (type default)) (uuid "e66cd713-054d-49fc-94cc-fd1855f42006"))
+	(wire (pts (xy 118.11 158.75) (xy 118.11 165.1)) (stroke (width 0) (type default)) (uuid "865aa87c-9fc3-42fb-be84-99469bfe10d5"))
+	(junction (at 118.11 165.1) (diameter 0) (color 0 0 0 0) (uuid "00b87d00-d288-4657-83db-3f58833d3271"))
 	(symbol (lib_id "Switch:SW_Push") (at 133.35 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "ac943276-327e-4adb-89ec-e81f248a6ac8")
+		(uuid "0f33b80a-edb7-408b-8db4-8c04cb03a8da")
 	(property "Reference" "SW_L17" (at 133.35 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K17" (at 133.35 144.59 0)
@@ -2954,21 +4045,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 133.35 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "4e29bfaa-bf18-4470-927d-2fb18c123563"))
-		(pin "2" (uuid "20af8c3b-43f3-44bf-b382-4726e64b10dc"))
+		(pin "1" (uuid "189647c3-b68c-45d5-8560-bbf835d6b271"))
+		(pin "2" (uuid "3d692b6a-42fc-492c-918b-32d45bd84a7a"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L17")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 128.27 158.75) (diameter 0) (color 0 0 0 0) (uuid "d0958e3b-5780-4804-946b-92613b974201"))
+	(junction (at 128.27 158.75) (diameter 0) (color 0 0 0 0) (uuid "cc86897e-6172-40b9-90af-96759ec8b7bd"))
 	(symbol (lib_id "Diode:1N4001") (at 140.97 158.75 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "6532cfca-2a74-4834-a016-13c2228239bc")
+		(uuid "f7e216d9-c6d5-46a0-853b-0296979a3a07")
 	(property "Reference" "D_L17" (at 140.97 148.59 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 140.97 144.59 0)
@@ -2979,23 +4070,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 140.97 132.59 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "b8a3a9a5-0940-4454-b57b-d438ad1089d8"))
-		(pin "2" (uuid "1bdff0af-0c73-476a-bcfc-9afbbe696ce0"))
+		(pin "1" (uuid "6645fe14-9ee1-4160-9b9e-1127e12714bf"))
+		(pin "2" (uuid "a0166faf-9de6-463c-8e55-624252f560bc"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L17")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 138.43 158.75) (xy 144.78 158.75)) (stroke (width 0) (type default)) (uuid "17dc58e8-7881-4b98-a764-03ebe682d90d"))
-	(wire (pts (xy 137.16 158.75) (xy 137.16 165.1)) (stroke (width 0) (type default)) (uuid "c1c319ea-8848-415c-afff-ea8e36bf4ba8"))
-	(junction (at 137.16 165.1) (diameter 0) (color 0 0 0 0) (uuid "d3a014c5-1275-4acc-abea-6c77ec3b496c"))
+	(wire (pts (xy 138.43 158.75) (xy 144.78 158.75)) (stroke (width 0) (type default)) (uuid "24958930-d385-40e5-9dd7-f61e7a62c137"))
+	(wire (pts (xy 137.16 158.75) (xy 137.16 165.1)) (stroke (width 0) (type default)) (uuid "d100a56f-1bd3-4c24-85a3-71f18010229e"))
+	(junction (at 137.16 165.1) (diameter 0) (color 0 0 0 0) (uuid "a1760b6d-ec64-4bf7-bc0d-d27da41654df"))
 	(symbol (lib_id "Switch:SW_Push") (at 38.1 177.8 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "4618883e-557e-4f44-a133-5aa2eb5a3176")
+		(uuid "bed4be14-a32b-4c69-97f8-6d217c9510bb")
 	(property "Reference" "SW_L18" (at 38.1 167.64 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K18" (at 38.1 163.64 0)
@@ -3006,21 +4097,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 38.1 151.64 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "1eb0e0b7-c27a-427f-9267-1a6249010e01"))
-		(pin "2" (uuid "d436e446-eece-4147-b78d-a9ef8f4e28e5"))
+		(pin "1" (uuid "de594c35-422a-4355-a813-375354887e9b"))
+		(pin "2" (uuid "d2e2d249-18e7-40e0-b4eb-7a1b92e6a542"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L18")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 33.02 177.8) (diameter 0) (color 0 0 0 0) (uuid "0cd06d69-6dbc-40d0-9455-a0a8a7296c2b"))
+	(junction (at 33.02 177.8) (diameter 0) (color 0 0 0 0) (uuid "d13b0ba5-ebba-4ea7-aa67-7a56e3ea8f99"))
 	(symbol (lib_id "Diode:1N4001") (at 45.72 177.8 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "b3c1a4a0-a121-414d-a57a-2aa91c3ccbde")
+		(uuid "1eee8a9d-cb1f-4c57-a15f-f4718c121803")
 	(property "Reference" "D_L18" (at 45.72 167.64 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 45.72 163.64 0)
@@ -3031,23 +4122,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 45.72 151.64 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "e9b66a51-fc84-4796-841f-ddd59505e28c"))
-		(pin "2" (uuid "130a02ee-551f-4732-9103-d0e115c204a7"))
+		(pin "1" (uuid "71f85659-84ad-4eba-bbd1-81b4be734fca"))
+		(pin "2" (uuid "35bac4af-8ec4-48da-80c8-78e4f2ff70a0"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L18")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 43.18 177.8) (xy 49.53 177.8)) (stroke (width 0) (type default)) (uuid "df9ccd0a-31d8-4886-b8a9-09b490a8a477"))
-	(wire (pts (xy 41.91 177.8) (xy 41.91 184.15)) (stroke (width 0) (type default)) (uuid "2f5ba7bd-2e86-4108-a115-6b4d1068f413"))
-	(junction (at 41.91 184.15) (diameter 0) (color 0 0 0 0) (uuid "539da4c6-4ce5-4104-8261-4d56a45905f0"))
+	(wire (pts (xy 43.18 177.8) (xy 49.53 177.8)) (stroke (width 0) (type default)) (uuid "ef6eb138-a7ac-4391-a36f-85ed720b859e"))
+	(wire (pts (xy 41.91 177.8) (xy 41.91 184.15)) (stroke (width 0) (type default)) (uuid "0740de2c-4a19-436d-b5a6-1258c37f7773"))
+	(junction (at 41.91 184.15) (diameter 0) (color 0 0 0 0) (uuid "0edf26cc-1381-45c0-a17c-7eb1d305d5ee"))
 	(symbol (lib_id "Switch:SW_Push") (at 57.15 177.8 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "5a69df9f-4267-4d2f-8291-9fca52b61f8a")
+		(uuid "1c79db2e-501d-4ed1-b55a-8af96df5ac46")
 	(property "Reference" "SW_L19" (at 57.15 167.64 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K19" (at 57.15 163.64 0)
@@ -3058,21 +4149,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 57.15 151.64 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "37c82d0b-fc31-4763-a1f0-87739dee0be7"))
-		(pin "2" (uuid "2752264d-0887-4cef-9fbd-99a4d51a4b94"))
+		(pin "1" (uuid "38e7077b-900c-4783-bb65-93fff0f58bdc"))
+		(pin "2" (uuid "c60ea812-c4f4-4d2c-a421-c13740de74c9"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L19")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 52.07 177.8) (diameter 0) (color 0 0 0 0) (uuid "e3998fdc-7bdc-429c-97dd-0174ccb2674e"))
+	(junction (at 52.07 177.8) (diameter 0) (color 0 0 0 0) (uuid "a0280de2-0ea8-47d9-97e7-4a8c05fdcb92"))
 	(symbol (lib_id "Diode:1N4001") (at 64.77 177.8 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "a4b3b674-6c54-4119-a389-6ef0d849ed69")
+		(uuid "632dbefb-e357-42b0-a57f-899d19132c4d")
 	(property "Reference" "D_L19" (at 64.77 167.64 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 64.77 163.64 0)
@@ -3083,23 +4174,23 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 64.77 151.64 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "80e46457-592e-48f3-9541-bc433c09edb4"))
-		(pin "2" (uuid "b5c3d2b4-d72c-4109-b186-cc623141da02"))
+		(pin "1" (uuid "ef897b47-920b-49ae-aae5-f05683bc11ed"))
+		(pin "2" (uuid "38303723-5eba-4692-90f0-a56b4f0cbef6"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L19")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 62.23 177.8) (xy 68.58 177.8)) (stroke (width 0) (type default)) (uuid "e3aee16b-ad6d-4d73-b7e0-23e85e3e8d77"))
-	(wire (pts (xy 60.96 177.8) (xy 60.96 184.15)) (stroke (width 0) (type default)) (uuid "636b0159-73b3-4272-818b-6c2b389fa914"))
-	(junction (at 60.96 184.15) (diameter 0) (color 0 0 0 0) (uuid "6b1c0115-5907-4e67-a5c4-97fabeff8d34"))
+	(wire (pts (xy 62.23 177.8) (xy 68.58 177.8)) (stroke (width 0) (type default)) (uuid "af71f424-cad5-48fe-8f28-b58ff31007f3"))
+	(wire (pts (xy 60.96 177.8) (xy 60.96 184.15)) (stroke (width 0) (type default)) (uuid "af5236c0-03f9-4823-aeef-6f5866ada515"))
+	(junction (at 60.96 184.15) (diameter 0) (color 0 0 0 0) (uuid "c070f80d-72f4-445e-a114-14a36d3760e2"))
 	(symbol (lib_id "Switch:SW_Push") (at 76.2 177.8 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "b656888e-0888-4119-a142-876ae36077d5")
+		(uuid "db321c17-90b8-43e1-a7ac-a1ec3a205dc4")
 	(property "Reference" "SW_L20" (at 76.2 167.64 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "K20" (at 76.2 163.64 0)
@@ -3110,21 +4201,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Kailh PG1350" (at 76.2 151.64 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "059dee23-cf01-46ca-9b2b-a3f21518bb2b"))
-		(pin "2" (uuid "3255cf07-3880-4028-8b5a-c89d6e5844f7"))
+		(pin "1" (uuid "08f1cb13-3289-4dff-afb6-398b0aaba55c"))
+		(pin "2" (uuid "c5a277ab-8424-4012-83c6-3db806960f11"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_L20")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(junction (at 71.12 177.8) (diameter 0) (color 0 0 0 0) (uuid "f075fda7-7881-46ff-8a39-f1ae903a69c2"))
+	(junction (at 71.12 177.8) (diameter 0) (color 0 0 0 0) (uuid "d4173a4b-0eb1-4508-933e-65c2e8cc19a3"))
 	(symbol (lib_id "Diode:1N4001") (at 83.82 177.8 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "4dbe45cb-ca86-4e8a-b820-167271a851a7")
+		(uuid "aede7404-76dd-431f-97dc-571ebdeafeae")
 	(property "Reference" "D_L20" (at 83.82 167.64 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "1N4148W" (at 83.82 163.64 0)
@@ -3135,91 +4226,91 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "1N4148W" (at 83.82 151.64 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "c3803640-e112-4d56-ac6d-4a4aea4ca8af"))
-		(pin "2" (uuid "17cabe94-7210-482c-9b6b-74d247b98d8b"))
+		(pin "1" (uuid "1b63701a-48c7-433b-9a7f-6761dda4fe25"))
+		(pin "2" (uuid "8baf6ce5-8cef-4bbb-98cc-af0a5272a316"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "D_L20")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 81.28 177.8) (xy 87.63 177.8)) (stroke (width 0) (type default)) (uuid "981adc71-fb73-43b6-9158-09b7f02653be"))
-	(wire (pts (xy 80.01 177.8) (xy 80.01 184.15)) (stroke (width 0) (type default)) (uuid "758f11fa-6b61-405e-ac21-867f2963c011"))
-	(junction (at 80.01 184.15) (diameter 0) (color 0 0 0 0) (uuid "6437e1b5-4b6c-4d39-807d-18d2170e88a3"))
-	(wire (pts (xy 33.02 120.65) (xy 33.02 177.8)) (stroke (width 0) (type default)) (uuid "08f6374a-e1b4-4269-a070-e841e53abf9d"))
-	(wire (pts (xy 33.02 114.3) (xy 33.02 120.65)) (stroke (width 0) (type default)) (uuid "1287f994-cd61-4849-89a5-9cc2739520be"))
-	(junction (at 33.02 120.65) (diameter 0) (color 0 0 0 0) (uuid "f2474f6e-38f0-4d43-9658-22ca5df7da52"))
-	(label "COL0_L" (at 33.02 114.3 0) (fields_autoplaced yes) (uuid "0e2a90f0-0d38-427e-a673-89964d7db95d") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 52.07 120.65) (xy 52.07 177.8)) (stroke (width 0) (type default)) (uuid "1d7986c7-7635-49b8-84fa-4b6dba6ef6a5"))
-	(wire (pts (xy 52.07 114.3) (xy 52.07 120.65)) (stroke (width 0) (type default)) (uuid "6235bc5a-4446-419f-8624-aa1056a5be75"))
-	(junction (at 52.07 120.65) (diameter 0) (color 0 0 0 0) (uuid "c3085efe-7296-4bb6-9b5c-17f2ae7a27df"))
-	(label "COL1_L" (at 52.07 114.3 0) (fields_autoplaced yes) (uuid "1b31408a-7826-4ace-8c60-5637743afeb4") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 71.12 120.65) (xy 71.12 177.8)) (stroke (width 0) (type default)) (uuid "b5da138b-fb78-4e5d-aa4f-a7cd5c80bd03"))
-	(wire (pts (xy 71.12 114.3) (xy 71.12 120.65)) (stroke (width 0) (type default)) (uuid "16914668-cffd-4807-b08e-e7876bf8ce53"))
-	(junction (at 71.12 120.65) (diameter 0) (color 0 0 0 0) (uuid "9429a64d-441f-4b90-89bc-8f4e85dff48d"))
-	(label "COL2_L" (at 71.12 114.3 0) (fields_autoplaced yes) (uuid "68688085-5ac0-4fa0-8452-c29fd7782949") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 90.17 120.65) (xy 90.17 158.75)) (stroke (width 0) (type default)) (uuid "ea263bcc-82e8-4c0c-bc93-18b91714ffc5"))
-	(wire (pts (xy 90.17 114.3) (xy 90.17 120.65)) (stroke (width 0) (type default)) (uuid "4a3dc9b6-5286-41b5-b8e4-46e4340231ca"))
-	(junction (at 90.17 120.65) (diameter 0) (color 0 0 0 0) (uuid "fc25b2e5-663e-4353-b459-0941617d1124"))
-	(label "COL3_L" (at 90.17 114.3 0) (fields_autoplaced yes) (uuid "36d8621b-dcdd-4fc8-bb67-b6b5b6a67db4") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 109.22 120.65) (xy 109.22 158.75)) (stroke (width 0) (type default)) (uuid "7426cd4a-d8a6-4380-b401-63eeb074aed7"))
-	(wire (pts (xy 109.22 114.3) (xy 109.22 120.65)) (stroke (width 0) (type default)) (uuid "fceea0f1-7cb2-47f7-abdd-86473352b4e9"))
-	(junction (at 109.22 120.65) (diameter 0) (color 0 0 0 0) (uuid "34ebe0b8-ade6-41b0-b6ea-89cee9a6d7b5"))
-	(label "COL4_L" (at 109.22 114.3 0) (fields_autoplaced yes) (uuid "daafc2f5-7e7b-4d61-ae71-7424cf603155") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 128.27 120.65) (xy 128.27 158.75)) (stroke (width 0) (type default)) (uuid "1e4138d1-495d-4a66-971e-1b5eab826d36"))
-	(wire (pts (xy 128.27 114.3) (xy 128.27 120.65)) (stroke (width 0) (type default)) (uuid "c1904716-30e8-46c0-8ce0-ed089027be9e"))
-	(junction (at 128.27 120.65) (diameter 0) (color 0 0 0 0) (uuid "99766f7d-62d0-43c9-96aa-8ea648093d89"))
-	(label "COL5_L" (at 128.27 114.3 0) (fields_autoplaced yes) (uuid "2a39f6b8-c88f-420d-a6df-1f1382a60e52") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 41.91 127.0) (xy 137.16 127.0)) (stroke (width 0) (type default)) (uuid "5946cb74-e84b-41ba-a7ed-64bda60af30f"))
-	(wire (pts (xy 137.16 127.0) (xy 137.16 133.35)) (stroke (width 0) (type default)) (uuid "924ecb18-42d9-4d0d-b364-c94066c7be55"))
-	(label "ROW0_L" (at 137.16 133.35 0) (fields_autoplaced yes) (uuid "c0d330f7-e713-4c3f-8a7d-1a3b1d091aaf") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 41.91 146.05) (xy 137.16 146.05)) (stroke (width 0) (type default)) (uuid "a1c1c9bd-0570-4a0e-bd26-7a6b32f5b245"))
-	(wire (pts (xy 137.16 146.05) (xy 137.16 152.4)) (stroke (width 0) (type default)) (uuid "397e0070-2828-4065-bf2f-123fa615f5ac"))
-	(label "ROW1_L" (at 137.16 152.4 0) (fields_autoplaced yes) (uuid "afc675d7-d1b2-40b8-8e09-b165a374d35f") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 41.91 165.1) (xy 137.16 165.1)) (stroke (width 0) (type default)) (uuid "5d959298-0cfe-446a-a78b-5c4472b7ccea"))
-	(wire (pts (xy 137.16 165.1) (xy 137.16 171.45)) (stroke (width 0) (type default)) (uuid "bdec3de2-a4a9-4f50-a6af-b1931e39c0bc"))
-	(label "ROW2_L" (at 137.16 171.45 0) (fields_autoplaced yes) (uuid "5e1d8e2f-eecd-4f68-8d3c-95052c5efd1d") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 41.91 184.15) (xy 99.06 184.15)) (stroke (width 0) (type default)) (uuid "54a0954a-4969-4377-9846-60a2381faf47"))
-	(wire (pts (xy 99.06 184.15) (xy 99.06 190.5)) (stroke (width 0) (type default)) (uuid "54ac6257-a62d-4e0a-83db-c24c7def5b40"))
-	(label "ROW3_L" (at 99.06 190.5 0) (fields_autoplaced yes) (uuid "de2e3729-ea9d-4549-9e41-2ff371a840b9") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 81.28 177.8) (xy 87.63 177.8)) (stroke (width 0) (type default)) (uuid "0f16c408-4427-40c7-b0fe-4b0397d772d4"))
+	(wire (pts (xy 80.01 177.8) (xy 80.01 184.15)) (stroke (width 0) (type default)) (uuid "26999549-2142-4b42-b1be-c0ab99b66c73"))
+	(junction (at 80.01 184.15) (diameter 0) (color 0 0 0 0) (uuid "f66dadba-b3ad-45ef-87dd-4bf660edcb42"))
+	(wire (pts (xy 33.02 120.65) (xy 33.02 177.8)) (stroke (width 0) (type default)) (uuid "dcc04179-bbfa-4487-8d71-3ec2f4e8c54f"))
+	(wire (pts (xy 33.02 114.3) (xy 33.02 120.65)) (stroke (width 0) (type default)) (uuid "8ac73557-4960-4ba8-a564-0dcf58277d88"))
+	(junction (at 33.02 120.65) (diameter 0) (color 0 0 0 0) (uuid "4bfbb0b8-434e-4a02-abfa-8ad1f87503b7"))
+	(label "COL0_L" (at 33.02 114.3 0) (fields_autoplaced yes) (uuid "88e6fce2-018d-4d41-8703-5d2889f14bff") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 52.07 120.65) (xy 52.07 177.8)) (stroke (width 0) (type default)) (uuid "ad9dae4a-38d0-412b-915d-89e8f2c3aaa2"))
+	(wire (pts (xy 52.07 114.3) (xy 52.07 120.65)) (stroke (width 0) (type default)) (uuid "5f729d40-cae2-4948-a8d8-1ebda6854be1"))
+	(junction (at 52.07 120.65) (diameter 0) (color 0 0 0 0) (uuid "8ede9fb1-68aa-4132-9698-f2807ad61f47"))
+	(label "COL1_L" (at 52.07 114.3 0) (fields_autoplaced yes) (uuid "a0259543-e4a2-4b6e-9bfc-ca89c4558480") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 71.12 120.65) (xy 71.12 177.8)) (stroke (width 0) (type default)) (uuid "482c9de6-1ece-475f-b0c7-115a2ca22812"))
+	(wire (pts (xy 71.12 114.3) (xy 71.12 120.65)) (stroke (width 0) (type default)) (uuid "043d4cc2-db9c-4a90-b750-88e602547095"))
+	(junction (at 71.12 120.65) (diameter 0) (color 0 0 0 0) (uuid "1633e137-3c41-4674-8622-7faeb451f80a"))
+	(label "COL2_L" (at 71.12 114.3 0) (fields_autoplaced yes) (uuid "318e4415-4853-4c13-949b-886ab7dd9966") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 90.17 120.65) (xy 90.17 158.75)) (stroke (width 0) (type default)) (uuid "87d9ebd3-342e-44a6-965f-b10115974e6f"))
+	(wire (pts (xy 90.17 114.3) (xy 90.17 120.65)) (stroke (width 0) (type default)) (uuid "7e5b735f-2afd-4126-a3d5-ea3d079a3c2c"))
+	(junction (at 90.17 120.65) (diameter 0) (color 0 0 0 0) (uuid "6a3c04a1-8d60-4404-8b24-de1ec471af9b"))
+	(label "COL3_L" (at 90.17 114.3 0) (fields_autoplaced yes) (uuid "ee6256bd-480d-4c96-9486-b170b2c2384b") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 109.22 120.65) (xy 109.22 158.75)) (stroke (width 0) (type default)) (uuid "ffae46be-17e7-4235-b896-fa85b41a91e9"))
+	(wire (pts (xy 109.22 114.3) (xy 109.22 120.65)) (stroke (width 0) (type default)) (uuid "a7a31092-1d9e-4902-8ccd-d23a3a47bae5"))
+	(junction (at 109.22 120.65) (diameter 0) (color 0 0 0 0) (uuid "f9238a8c-fb6c-4599-8a58-b44eb29f716d"))
+	(label "COL4_L" (at 109.22 114.3 0) (fields_autoplaced yes) (uuid "9a94fcfa-7e99-4892-8be4-e2296b28f9f3") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 128.27 120.65) (xy 128.27 158.75)) (stroke (width 0) (type default)) (uuid "1fd6478b-5ad2-4f15-b502-995907d9ed40"))
+	(wire (pts (xy 128.27 114.3) (xy 128.27 120.65)) (stroke (width 0) (type default)) (uuid "d16405c9-c401-4a83-af1a-6255232715d9"))
+	(junction (at 128.27 120.65) (diameter 0) (color 0 0 0 0) (uuid "4897836f-2e27-43fe-b477-925e7a0dc2c0"))
+	(label "COL5_L" (at 128.27 114.3 0) (fields_autoplaced yes) (uuid "bd7dc322-a010-41af-b491-09b7736a9795") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 41.91 127.0) (xy 137.16 127.0)) (stroke (width 0) (type default)) (uuid "4439239a-c62d-42ef-ab94-8898ba3944cd"))
+	(wire (pts (xy 137.16 127.0) (xy 137.16 133.35)) (stroke (width 0) (type default)) (uuid "c448fe6b-6f0f-4819-b962-ddba502203cc"))
+	(label "ROW0_L" (at 137.16 133.35 0) (fields_autoplaced yes) (uuid "7e1861aa-c4f5-4ba8-ab70-fbd527c77d4a") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 41.91 146.05) (xy 137.16 146.05)) (stroke (width 0) (type default)) (uuid "32e5c153-76ae-4486-b052-ac5090516a2f"))
+	(wire (pts (xy 137.16 146.05) (xy 137.16 152.4)) (stroke (width 0) (type default)) (uuid "6fba0565-ea45-4a0c-ab4f-b7c10859d313"))
+	(label "ROW1_L" (at 137.16 152.4 0) (fields_autoplaced yes) (uuid "33155704-bc26-416b-8b42-eeae67e8e671") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 41.91 165.1) (xy 137.16 165.1)) (stroke (width 0) (type default)) (uuid "9105081e-d6a4-4e4d-b82e-3cf499bcaddf"))
+	(wire (pts (xy 137.16 165.1) (xy 137.16 171.45)) (stroke (width 0) (type default)) (uuid "ea229d9b-7e98-4454-b78a-2b9d7b1aec98"))
+	(label "ROW2_L" (at 137.16 171.45 0) (fields_autoplaced yes) (uuid "ca5a9f7a-5cb7-4a14-a2f0-370912487bfb") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 41.91 184.15) (xy 99.06 184.15)) (stroke (width 0) (type default)) (uuid "ddc1f46a-bd21-4019-a4bb-b17a653c3873"))
+	(wire (pts (xy 99.06 184.15) (xy 99.06 190.5)) (stroke (width 0) (type default)) (uuid "618e87b0-b87f-4a86-866b-45e66f7c9551"))
+	(label "ROW3_L" (at 99.06 190.5 0) (fields_autoplaced yes) (uuid "92781f64-a13b-4e83-94bc-cd875da78887") (effects (font (size 1.27 1.27)) (justify left)))
 	(symbol (lib_id "Device:RotaryEncoder_Switch") (at 63.5 222.25 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "4a70d609-d476-4eea-9a10-3e774865d0c5")
+		(uuid "ac1c897f-f783-4b5d-960b-b7e810309069")
 	(property "Reference" "ENC_L1" (at 63.5 207.01 0)
 		(effects (font (size 1.27 1.27))))
-	(property "Value" "EC11E-Switch" (at 63.5 203.01 0)
+	(property "Value" "E33-VT610-M01T" (at 63.5 203.01 0)
 		(effects (font (size 1.27 1.27))))
-	(property "Footprint" "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm_CircularMountingHoles" (at 63.5 199.01 0) (hide yes)
+	(property "Footprint" "Hojicha44:RotaryEncoder_Elma_E33-VT610-M01T" (at 63.5 199.01 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
 	(property "Datasheet" "" (at 63.5 195.01 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-	(property "MPN" "Alps EC11E15244G1" (at 63.5 191.01 0) (hide yes)
+	(property "MPN" "Elma E33-VT610-M01T" (at 63.5 191.01 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "A" (uuid "25038b57-6772-48cf-9d49-b9edd102eb06"))
-		(pin "B" (uuid "83d8c924-8b1e-4dd9-aa85-d6e755504718"))
-		(pin "C" (uuid "47430979-f14a-42f0-bb30-4460ea922d39"))
-		(pin "S1" (uuid "6aee1518-8568-4e38-82dc-7736df4244dc"))
-		(pin "S2" (uuid "560d6642-8963-46c5-b480-9c9200f66b06"))
+		(pin "A" (uuid "88b30f9d-7958-4d18-a786-ed639b138391"))
+		(pin "B" (uuid "786f4641-c5cf-433f-8013-e988e68c13e4"))
+		(pin "C" (uuid "a0516524-b26e-4e44-8f85-d66d00acb073"))
+		(pin "S1" (uuid "e1dbb3f2-6dc2-41f3-b066-32a8a526afef"))
+		(pin "S2" (uuid "2108ab56-7ca8-43b6-8742-3d30b4dd1ca9"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "ENC_L1")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 55.88 219.71) (xy 45.72 219.71)) (stroke (width 0) (type default)) (uuid "734b16e9-8072-4a98-a35e-fc322ade3b3e"))
-	(label "ENC_A_L" (at 45.72 219.71 0) (fields_autoplaced yes) (uuid "377addf4-2208-480c-b8f5-c092dabe5425") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 55.88 224.79) (xy 45.72 224.79)) (stroke (width 0) (type default)) (uuid "bc0677ef-e659-4e3c-bbef-a02930a04119"))
-	(label "ENC_B_L" (at 45.72 224.79 0) (fields_autoplaced yes) (uuid "288b7117-c3a3-454d-a5e8-c7a67abe69fa") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 55.88 222.25) (xy 40.64 222.25)) (stroke (width 0) (type default)) (uuid "fdb53eae-05e3-4bf3-8503-609be2a37049"))
+	(wire (pts (xy 55.88 219.71) (xy 45.72 219.71)) (stroke (width 0) (type default)) (uuid "c5dc51ce-b956-4353-b0da-060fdf735484"))
+	(label "ENC_A_L" (at 45.72 219.71 0) (fields_autoplaced yes) (uuid "48ac3926-1a87-4813-a3ea-c33c5626975e") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 55.88 224.79) (xy 45.72 224.79)) (stroke (width 0) (type default)) (uuid "83e25664-7732-4fd8-b9cc-840fccbfd8dd"))
+	(label "ENC_B_L" (at 45.72 224.79 0) (fields_autoplaced yes) (uuid "547a7b4b-ddc5-449a-b49d-a113fee777ee") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 55.88 222.25) (xy 40.64 222.25)) (stroke (width 0) (type default)) (uuid "c94b2af5-abfb-4a6e-8d93-30d5bbc9e2ec"))
 	(symbol (lib_id "power:GND") (at 40.64 222.25 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "de503408-b140-4388-8ef2-e017dc3be95f")
+		(uuid "16673ed0-50d4-4bdf-b7b4-3892700b221a")
 	(property "Reference" "#PWR001" (at 40.64 228.25 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "GND" (at 40.64 224.25 0)
@@ -3230,21 +4321,21 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "" (at 40.64 212.25 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "eb33b099-c6fe-4467-956f-d618e9ffb5b4"))
+		(pin "1" (uuid "7d5c6dee-dd86-40ae-bd90-bc6dccbd3901"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "#PWR001")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 71.12 219.71) (xy 81.28 219.71)) (stroke (width 0) (type default)) (uuid "efa3d8b2-2e3c-466c-9283-31f0ab39ad8d"))
-	(label "ENC_SW_L" (at 81.28 219.71 0) (fields_autoplaced yes) (uuid "8f6bb5b3-3a7c-41f1-8729-538e818dec22") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 71.12 219.71) (xy 81.28 219.71)) (stroke (width 0) (type default)) (uuid "5acb2bc1-d059-4227-bc07-808275440c3b"))
+	(label "ENC_SW_L" (at 81.28 219.71 0) (fields_autoplaced yes) (uuid "60ab3b73-f898-4d92-9fd1-eb7efb89d092") (effects (font (size 1.27 1.27)) (justify left)))
 	(symbol (lib_id "power:GND") (at 71.12 224.79 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "88fb963f-6a8e-4cf5-8552-d3f23db849c5")
+		(uuid "ea8cf291-cd09-4fc2-81e4-5f30e99afed5")
 	(property "Reference" "#PWR002" (at 71.12 230.79 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "GND" (at 71.12 226.79 0)
@@ -3255,19 +4346,103 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "" (at 71.12 214.79 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "6d7ec31b-6236-40bf-b74a-f546a8d1ee6a"))
+		(pin "1" (uuid "1369dcec-ab89-4ef0-bca1-c929f4dacb33"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "#PWR002")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(symbol (lib_id "Device:R") (at 241.3 222.25 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "cf781a5f-6f3b-4b5c-aa88-fce2d2389c7e")
+	(property "Reference" "R_L1" (at 241.3 212.09 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "10k" (at 241.3 208.09 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 241.3 204.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 241.3 200.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "RC0603FR-0710KL" (at 241.3 196.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "d8ee0d71-cc39-49cd-b75d-47f0d620d7c2"))
+		(pin "2" (uuid "68c8329a-6366-4da1-924d-e7c29353e02a"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "R_L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 241.3 218.44) (xy 241.3 208.28)) (stroke (width 0) (type default)) (uuid "d89ace65-f161-4b78-b031-c2e25cfd92c3"))
+	(label "VCC3V3_L" (at 241.3 208.28 0) (fields_autoplaced yes) (uuid "ddc4e138-9206-4d77-9632-2687722630d1") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 241.3 226.06) (xy 241.3 236.22)) (stroke (width 0) (type default)) (uuid "9f001c47-1de2-44db-b2c3-ade32f5355fa"))
+	(label "ENC_A_L" (at 241.3 236.22 0) (fields_autoplaced yes) (uuid "b67831bb-4830-410a-a52d-c14f80fedb37") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Device:R") (at 266.7 222.25 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "375060d8-588e-4c3a-a992-1be4ee062ebe")
+	(property "Reference" "R_L2" (at 266.7 212.09 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "10k" (at 266.7 208.09 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 266.7 204.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 266.7 200.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "RC0603FR-0710KL" (at 266.7 196.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "fc1f0bcd-bff9-4b6b-80c1-830f1bd9c192"))
+		(pin "2" (uuid "eed13683-24db-4823-a6a9-ecb08ab24cad"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "R_L2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 266.7 218.44) (xy 266.7 208.28)) (stroke (width 0) (type default)) (uuid "a363b83c-2f06-43e9-9596-bf4d6a9aa982"))
+	(label "VCC3V3_L" (at 266.7 208.28 0) (fields_autoplaced yes) (uuid "47ab85c0-594f-4498-8321-9ab41cfb5e86") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 266.7 226.06) (xy 266.7 236.22)) (stroke (width 0) (type default)) (uuid "9bbcf1f5-545f-4a0c-abb3-5aabbb47855f"))
+	(label "ENC_B_L" (at 266.7 236.22 0) (fields_autoplaced yes) (uuid "9acada55-533c-4bb5-958d-c0c97a27612d") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Device:R") (at 292.1 222.25 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "72c54ce7-ed0d-4cbc-9621-b0eb36b44f33")
+	(property "Reference" "R_L3" (at 292.1 212.09 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "10k" (at 292.1 208.09 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 292.1 204.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 292.1 200.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "RC0603FR-0710KL" (at 292.1 196.09 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "438b584f-7eeb-4db1-a244-2bd2a6051e4f"))
+		(pin "2" (uuid "295de3ce-f796-4546-80fd-f5e401cca372"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "R_L3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 292.1 218.44) (xy 292.1 208.28)) (stroke (width 0) (type default)) (uuid "1fcada71-0d2f-4f6c-af02-7705080fc8c3"))
+	(label "VCC3V3_L" (at 292.1 208.28 0) (fields_autoplaced yes) (uuid "756fbc12-dd7f-4d76-a2bb-c8397a2cff14") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 292.1 226.06) (xy 292.1 236.22)) (stroke (width 0) (type default)) (uuid "0cc8ef40-bec1-4425-a054-78cbbafb0ef3"))
+	(label "ENC_SW_L" (at 292.1 236.22 0) (fields_autoplaced yes) (uuid "39ab8767-f00f-446d-86cb-56a3a03f902d") (effects (font (size 1.27 1.27)) (justify left)))
 	(symbol (lib_id "Connector_Audio:AudioJack4") (at 139.7 222.25 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "e0312667-7642-4820-b342-305be44e0391")
+		(uuid "16d5049f-0af5-4273-a3d6-73a8b4b411e5")
 	(property "Reference" "J_L1" (at 139.7 207.01 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "PJ-320A TRRS" (at 139.7 203.01 0)
@@ -3278,28 +4453,28 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "XKB PJ-320A" (at 139.7 191.01 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "R1" (uuid "822af20d-5e75-4a0a-9e2d-2a992e914dbe"))
-		(pin "R2" (uuid "ee29ee5f-9a68-48bf-ae27-b955054ae626"))
-		(pin "S" (uuid "399ff39c-37b0-4a28-8fae-dc64af15b2e7"))
-		(pin "T" (uuid "daf0af7e-1d76-4fc9-9649-20f352b2db73"))
+		(pin "R1" (uuid "0c35a60a-5063-410e-a6c1-4ad1a1f2a80c"))
+		(pin "R2" (uuid "d1f211f8-a75d-44ad-87e0-1ad6beb7ebbe"))
+		(pin "S" (uuid "3609a9b2-1ff3-41a8-9f31-3612ed9f50d1"))
+		(pin "T" (uuid "cd155ad9-2c1b-4d2a-a1d2-cba07f40b134"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "J_L1")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 144.78 227.33) (xy 154.94 227.33)) (stroke (width 0) (type default)) (uuid "ce1cc5f1-3f56-465e-86ac-6c53ed466189"))
-	(label "TRRS_T" (at 154.94 227.33 0) (fields_autoplaced yes) (uuid "18252f0a-93c7-4fcf-86b6-3b639e6265aa") (effects (font (size 1.27 1.27)) (justify left)))
-	(wire (pts (xy 144.78 224.79) (xy 154.94 224.79)) (stroke (width 0) (type default)) (uuid "53aea3b5-b47a-4d15-8126-db0b2240a314"))
-	(label "TRRS_R1" (at 154.94 224.79 0) (fields_autoplaced yes) (uuid "afa8e6ab-a85f-4c4d-af76-4ced1ae92051") (effects (font (size 1.27 1.27)) (justify left)))
-	(no_connect (at 144.78 222.25) (uuid "e5664dc4-720a-4cab-98dc-35884a804b2f"))
-	(wire (pts (xy 144.78 219.71) (xy 175.26 219.71)) (stroke (width 0) (type default)) (uuid "ebc2660f-7568-467b-980f-5fb9f805d5e7"))
+	(wire (pts (xy 144.78 227.33) (xy 154.94 227.33)) (stroke (width 0) (type default)) (uuid "b7e07557-0767-466e-9761-49cf3f8beb62"))
+	(label "TRRS_T" (at 154.94 227.33 0) (fields_autoplaced yes) (uuid "20c9b1df-5b35-4621-8294-df90786bae43") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 144.78 224.79) (xy 154.94 224.79)) (stroke (width 0) (type default)) (uuid "4a3c54d8-15a8-4cdc-9539-c17a51f117d3"))
+	(label "TRRS_R1" (at 154.94 224.79 0) (fields_autoplaced yes) (uuid "eb0898be-a2f4-4057-a2b5-bcc4b8db6838") (effects (font (size 1.27 1.27)) (justify left)))
+	(no_connect (at 144.78 222.25) (uuid "2ed57931-0d20-4eaa-946f-8b0b5ea3fc9b"))
+	(wire (pts (xy 144.78 219.71) (xy 175.26 219.71)) (stroke (width 0) (type default)) (uuid "4ae62313-252b-4760-a822-3114ec0872c1"))
 	(symbol (lib_id "power:GND") (at 175.26 219.71 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "572d9605-2ae2-4122-badb-65278ff66376")
+		(uuid "35f91993-0b48-4233-b7d6-85d5410daa21")
 	(property "Reference" "#PWR003" (at 175.26 225.71 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "GND" (at 175.26 221.71 0)
@@ -3310,45 +4485,48 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "" (at 175.26 209.71 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "f776552e-3c69-4973-af2e-f17cddaa0ed4"))
+		(pin "1" (uuid "1703e1f9-f504-406e-bb1a-c5714739bcb0"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "#PWR003")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(symbol (lib_id "Connector:Conn_01x02_Socket") (at 177.8 48.26 0) (unit 1)
+	(symbol (lib_id "Connector:Conn_01x03_Socket") (at 177.8 48.26 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "8764a4bb-8635-4a52-8b7d-b5a1e2347a79")
+		(uuid "983afc0f-38dd-4d8b-99f3-89add1c6f551")
 	(property "Reference" "J_L2" (at 177.8 35.56 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "BATT_LIPO" (at 177.8 31.56 0)
 		(effects (font (size 1.27 1.27))))
-	(property "Footprint" "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal" (at 177.8 27.56 0) (hide yes)
+	(property "Footprint" "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal" (at 177.8 27.56 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
 	(property "Datasheet" "" (at 177.8 23.56 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-	(property "MPN" "JST S2B-PH-K-S" (at 177.8 19.56 0) (hide yes)
+	(property "MPN" "JST S3B-PH-K-S" (at 177.8 19.56 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "cafde4e2-3419-4592-8268-5e680c6190b6"))
-		(pin "2" (uuid "5d1b3d06-21c5-4e67-b816-ac4f980ed1d6"))
+		(pin "1" (uuid "96206828-bf02-4fd5-8884-dde21af1f8cb"))
+		(pin "2" (uuid "a7d43caa-7ca8-4ca7-a83c-5b3c11ea29b7"))
+		(pin "3" (uuid "34a71125-6f59-4de8-8be1-d59b6c466476"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "J_L2")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 172.72 50.8) (xy 167.64 50.8)) (stroke (width 0) (type default)) (uuid "25e7f9e9-5830-41e1-93fd-bde5f582245a"))
-	(label "GND" (at 167.64 50.8 0) (fields_autoplaced yes) (uuid "43919ca3-3883-4d07-9e08-a09309a6f09c") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 172.72 48.26) (xy 167.64 48.26)) (stroke (width 0) (type default)) (uuid "d8be1e6b-e0ca-45f8-81d4-2cad139b80dd"))
+	(label "GND" (at 167.64 48.26 0) (fields_autoplaced yes) (uuid "dc1956b1-4c6b-4b79-a947-b8111a0335f1") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 172.72 50.8) (xy 162.56 50.8)) (stroke (width 0) (type default)) (uuid "62167e07-8aca-4961-9a9e-afd2990858b2"))
+	(label "PACK_ID_L" (at 162.56 50.8 0) (fields_autoplaced yes) (uuid "b2fb05c5-4085-4a10-b500-2c4a3f3d7ef2") (effects (font (size 1.27 1.27)) (justify left)))
 	(symbol (lib_id "Switch:SW_SPDT") (at 177.8 73.66 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "3916cb34-2b7c-431d-ba10-3946f0a10e1b")
+		(uuid "6b64bb82-29d6-4d05-ad57-27d79a007af8")
 	(property "Reference" "SW_LPWR1" (at 177.8 58.42 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "PWR_SW" (at 177.8 54.42 0)
@@ -3359,29 +4537,296 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "Wuerth 450301014042" (at 177.8 42.42 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "050457f2-64cf-40aa-9ce0-52eb07c73402"))
-		(pin "2" (uuid "763703c1-9d63-46a7-88b1-2b3f33cddef9"))
-		(pin "3" (uuid "a92e9cc5-d79b-4506-92ad-eb13b9804c52"))
+		(pin "1" (uuid "09f2fa94-da29-4a8f-83a2-003bb0d816e8"))
+		(pin "2" (uuid "108cd2ef-59eb-4ae9-ba84-1a697dc77a66"))
+		(pin "3" (uuid "56c4815d-319b-4a94-b454-053dd70a9cf3"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "SW_LPWR1")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 172.72 48.26) (xy 166.37 48.26)) (stroke (width 0) (type default)) (uuid "2e4d6691-8676-45f4-8a03-4ba27137ef7d"))
-	(wire (pts (xy 166.37 48.26) (xy 166.37 71.12)) (stroke (width 0) (type default)) (uuid "259f9473-5791-4fc9-9a43-4837cf38f4b7"))
-	(wire (pts (xy 166.37 71.12) (xy 182.88 71.12)) (stroke (width 0) (type default)) (uuid "574da705-97a3-4575-bb93-320db1d71a25"))
-	(junction (at 166.37 48.26) (diameter 0) (color 0 0 0 0) (uuid "f60fdd6b-f14b-495a-8e7b-ca7a502ccbd7"))
-	(junction (at 166.37 71.12) (diameter 0) (color 0 0 0 0) (uuid "8201d4d9-0b86-4309-9ee0-03fe3e36beeb"))
-	(wire (pts (xy 172.72 73.66) (xy 182.88 73.66)) (stroke (width 0) (type default)) (uuid "8557e117-ec26-49a2-8f1f-6999001ad9e2"))
-	(label "VBAT_SW_L" (at 182.88 73.66 0) (fields_autoplaced yes) (uuid "796442e1-f507-4e27-8ce1-ae7bf559105c") (effects (font (size 1.27 1.27)) (justify left)))
-	(no_connect (at 182.88 76.2) (uuid "e4b4b625-373a-4d6f-916c-e16abf2e564a"))
+	(wire (pts (xy 172.72 45.72) (xy 162.56 45.72)) (stroke (width 0) (type default)) (uuid "fd047016-0946-48fb-9a70-064b1074a6bc"))
+	(label "VBAT_IN_L" (at 162.56 45.72 0) (fields_autoplaced yes) (uuid "650c474d-1551-478d-91ac-f8d6b9bdf998") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 182.88 71.12) (xy 172.72 71.12)) (stroke (width 0) (type default)) (uuid "c752191e-0012-4a90-aa89-54d472b69c27"))
+	(label "VBAT_SAFE_L" (at 172.72 71.12 0) (fields_autoplaced yes) (uuid "d833c97b-44e0-449a-b738-beb9b5179c28") (effects (font (size 1.27 1.27)) (justify left)))
+	(text "Reworked U1: BQ24079RGTR USB100 + pouch temperature harness" (at 265.43 147.32 0) (uuid "7a5810b1-e682-4932-9560-61e471beaf3e") (effects (font (size 1.7 1.7) bold) (justify left)))
+	(text "PACK_ID returns separately to the red battery lead" (at 265.43 154.94 0) (uuid "af72c626-596b-4463-a4ee-3d35e31f2cb0") (effects (font (size 1.7 1.7) bold) (justify left)))
+	(text "See v0.6.3 assembly record for module rework and sensor wiring" (at 265.43 162.56 0) (uuid "71b526b5-d473-4ea9-9741-b47b5b171a31") (effects (font (size 1.7 1.7) bold) (justify left)))
+	(text "Battery fuse and polarity disconnect" (at 285.75 40.64 0) (uuid "4e1c9fe0-b771-4f6a-b6d8-7350bea25cfa") (effects (font (size 2.0 2.0) bold) (justify left)))
+	(symbol (lib_id "Device:Fuse") (at 228.6 76.2 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "5eda15af-d9ac-4191-bb5a-09179eda05d5")
+	(property "Reference" "F_L1" (at 228.6 66.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "250mA" (at 228.6 62.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Fuse:Fuse_0603_1608Metric" (at 228.6 58.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 228.6 54.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "0467.250NRHF" (at 228.6 50.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c468d519-ebc9-4786-9868-61cf482cd310"))
+		(pin "2" (uuid "eaca5987-0d62-4f71-8cff-552845c1e28a"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "F_L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 228.6 72.39) (xy 228.6 62.23)) (stroke (width 0) (type default)) (uuid "2fff63ab-19bd-4131-a332-badad10231c0"))
+	(label "VBAT_IN_L" (at 228.6 62.23 0) (fields_autoplaced yes) (uuid "25dfc70c-a3dc-41b3-a4aa-60cb2d2577ec") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 228.6 80.01) (xy 228.6 90.17)) (stroke (width 0) (type default)) (uuid "03f4df54-3b5b-44b7-93f7-42b85a679e12"))
+	(label "VBAT_FUSED_L" (at 228.6 90.17 0) (fields_autoplaced yes) (uuid "4c4f3540-74ab-45fe-90f1-0e7987324784") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Transistor_FET:Q_PMOS_GSD") (at 266.7 76.2 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "2f16f017-a715-457f-8265-153fb60d8fd2")
+	(property "Reference" "Q_L1" (at 266.7 66.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "DMP1045U" (at 266.7 62.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 266.7 58.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 266.7 54.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "DMP1045U-7" (at 266.7 50.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "4a21ff40-16f7-429c-8505-58ac556fb966"))
+		(pin "2" (uuid "40856e1d-8879-44af-a761-9300245a5c9b"))
+		(pin "3" (uuid "5479e3c9-7b31-4ddf-b527-c22f8c5cb65e"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "Q_L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 261.62 76.2) (xy 261.62 66.04)) (stroke (width 0) (type default)) (uuid "79d8aa3e-115a-4f1b-a403-ac4777f89ff7"))
+	(label "BAT_GATE_L" (at 261.62 66.04 0) (fields_autoplaced yes) (uuid "e21309c6-e34e-43b9-8247-881e776cbbe6") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 269.24 81.28) (xy 269.24 91.44)) (stroke (width 0) (type default)) (uuid "afffda23-67cd-4e78-9cc2-c58e7e37d6fc"))
+	(label "BAT_SOURCE_L" (at 269.24 91.44 0) (fields_autoplaced yes) (uuid "f043346b-465b-4c62-9790-a7249e074252") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 269.24 71.12) (xy 269.24 60.96)) (stroke (width 0) (type default)) (uuid "c98a37e4-d8dc-4aa0-8377-4c7ba97a1f0a"))
+	(label "VBAT_FUSED_L" (at 269.24 60.96 0) (fields_autoplaced yes) (uuid "a6ebe066-ce18-4fd5-92ef-1f8d75621d0b") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Transistor_FET:Q_PMOS_GSD") (at 304.8 76.2 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "56d5eb5d-8368-4a8a-a4ea-7c7b9b08332c")
+	(property "Reference" "Q_L2" (at 304.8 66.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "DMP1045U" (at 304.8 62.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 304.8 58.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 304.8 54.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "DMP1045U-7" (at 304.8 50.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "5c2052ce-cb19-4b8c-a251-f76a6e5cd3f1"))
+		(pin "2" (uuid "757da70a-98f5-4f5e-b4b5-a6f9388b9022"))
+		(pin "3" (uuid "0745e8cd-005c-49c6-8ba3-9835dd5adcc5"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "Q_L2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 299.72 76.2) (xy 299.72 66.04)) (stroke (width 0) (type default)) (uuid "f09deed3-4981-44f8-ae7f-b0ad3bb43cd8"))
+	(label "BAT_GATE_L" (at 299.72 66.04 0) (fields_autoplaced yes) (uuid "25cba748-215d-49e0-ab02-548feb452e47") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 307.34 81.28) (xy 307.34 91.44)) (stroke (width 0) (type default)) (uuid "39e25aaf-d95c-4e17-acae-2093c7bb20a5"))
+	(label "BAT_SOURCE_L" (at 307.34 91.44 0) (fields_autoplaced yes) (uuid "c71b6c88-e55f-483b-b78c-cd321bb12fb6") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 307.34 71.12) (xy 307.34 60.96)) (stroke (width 0) (type default)) (uuid "a8ad136a-d4ca-471d-aca8-1c4c6f5a5d68"))
+	(label "VBAT_SAFE_L" (at 307.34 60.96 0) (fields_autoplaced yes) (uuid "c03d0e43-9524-4d8d-9c60-bd4a3d8b9746") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Transistor_FET:Q_NMOS_GSD") (at 342.9 76.2 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "7473ece1-c637-46e1-82e6-9c2fcc98d7f6")
+	(property "Reference" "Q_L4" (at 342.9 66.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "DMN2004K" (at 342.9 62.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 342.9 58.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 342.9 54.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "DMN2004K-7" (at 342.9 50.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "594faf6c-1276-4979-9f97-de0fb1231deb"))
+		(pin "2" (uuid "9c598247-1140-4487-b2a8-e2213ee3d363"))
+		(pin "3" (uuid "57d946d7-d2e9-4ce7-99c7-1068ce146b3c"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "Q_L4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 337.82 76.2) (xy 337.82 66.04)) (stroke (width 0) (type default)) (uuid "72436373-e134-4be4-b892-2c38a50a4ddd"))
+	(label "VBAT_FUSED_L" (at 337.82 66.04 0) (fields_autoplaced yes) (uuid "a8147374-665e-4951-9da0-768ab9b4e31b") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 345.44 81.28) (xy 345.44 91.44)) (stroke (width 0) (type default)) (uuid "133ad303-9a63-4c1d-8f69-940c8fb2bc85"))
+	(label "GND" (at 345.44 91.44 0) (fields_autoplaced yes) (uuid "ebb32b0b-5a73-4a99-9396-bb7819d3ec0f") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 345.44 71.12) (xy 345.44 60.96)) (stroke (width 0) (type default)) (uuid "5211fe77-da82-450d-86f2-4347e588650f"))
+	(label "BAT_ENABLE_L" (at 345.44 60.96 0) (fields_autoplaced yes) (uuid "109a1cab-05bc-49a2-9f9e-c3f97803705a") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Device:R") (at 381.0 76.2 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "5f9d252b-1a14-4d42-a8cb-29c88ce524f9")
+	(property "Reference" "R_L4" (at 381.0 66.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "10k" (at 381.0 62.04 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 381.0 58.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 381.0 54.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "RC0603FR-0710KL" (at 381.0 50.04 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "5ecd4d1c-67ad-4c0b-a86c-431809955b40"))
+		(pin "2" (uuid "f3abb5a7-23af-4e60-ba7b-870c26e6a15f"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "R_L4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 381.0 72.39) (xy 381.0 62.23)) (stroke (width 0) (type default)) (uuid "1b632c2c-9ff0-43af-97ed-bed7dfb3f276"))
+	(label "VBAT_FUSED_L" (at 381.0 62.23 0) (fields_autoplaced yes) (uuid "f7f8f880-e9af-42d3-8504-77be42ba8676") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 381.0 80.01) (xy 381.0 90.17)) (stroke (width 0) (type default)) (uuid "f981e990-2966-4050-a2fa-ca3f49eb076d"))
+	(label "GND" (at 381.0 90.17 0) (fields_autoplaced yes) (uuid "a90ef134-4c3a-421f-b8aa-204f3dfb2af1") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Device:R") (at 228.6 121.92 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "bb00bf4d-9d9f-4fe3-90bf-26ef920da0ca")
+	(property "Reference" "R_L5" (at 228.6 111.76 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "10k" (at 228.6 107.76 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 228.6 103.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 228.6 99.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "RC0603FR-0710KL" (at 228.6 95.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "21cbb5ea-99a3-4f9a-a1d4-0de7a335c3e3"))
+		(pin "2" (uuid "46c47f6e-b84e-4658-bf0c-41ed41568d2c"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "R_L5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 228.6 118.11) (xy 228.6 107.95)) (stroke (width 0) (type default)) (uuid "d55b32fd-6bd9-4255-a2f4-0c958967367e"))
+	(label "PACK_ID_L" (at 228.6 107.95 0) (fields_autoplaced yes) (uuid "e9d6e1fc-1030-4fc3-b181-58228f76c022") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 228.6 125.73) (xy 228.6 135.89)) (stroke (width 0) (type default)) (uuid "4717b1ff-7f46-47c1-8877-2d203c39c55d"))
+	(label "GND" (at 228.6 135.89 0) (fields_autoplaced yes) (uuid "77ba64bd-e4c0-4b2b-95ad-fde95f7966b1") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Device:R") (at 266.7 121.92 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "6b877127-b1bc-4b52-98be-0da4dcd04f13")
+	(property "Reference" "R_L6" (at 266.7 111.76 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "4.7k" (at 266.7 107.76 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 266.7 103.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 266.7 99.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "RC0603FR-074K7L" (at 266.7 95.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "f27ec989-ba3c-4c43-aab7-9302c6f02955"))
+		(pin "2" (uuid "cd4cc584-05e7-4fae-bc7f-ab9590fe32fa"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "R_L6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 266.7 118.11) (xy 266.7 107.95)) (stroke (width 0) (type default)) (uuid "02109c0a-f3a3-454d-90be-993924783e82"))
+	(label "BAT_SOURCE_L" (at 266.7 107.95 0) (fields_autoplaced yes) (uuid "1058037c-0fc7-4225-87a0-f3382d5d2ee7") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 266.7 125.73) (xy 266.7 135.89)) (stroke (width 0) (type default)) (uuid "0c9da2a6-e414-4aeb-b459-16f9a39b4381"))
+	(label "BAT_GATE_L" (at 266.7 135.89 0) (fields_autoplaced yes) (uuid "ce757c15-d9a7-4081-acd1-8bc221168001") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Device:C") (at 304.8 121.92 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "7f0ef075-3abd-416a-a537-400afa4f8a2e")
+	(property "Reference" "C_L1" (at 304.8 111.76 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "22nF" (at 304.8 107.76 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 304.8 103.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 304.8 99.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "C1608X7R1H223K080AA" (at 304.8 95.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "10fd60d6-d499-4bfe-9c1d-a110043c9361"))
+		(pin "2" (uuid "8711d463-7831-4f25-8e05-9c31a7ecdd93"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "C_L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 304.8 118.11) (xy 304.8 107.95)) (stroke (width 0) (type default)) (uuid "1beee6b9-e85b-405e-b579-21bb4aba9fd7"))
+	(label "BAT_SOURCE_L" (at 304.8 107.95 0) (fields_autoplaced yes) (uuid "affed0b5-a1d6-4691-90c8-624f7846307c") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 304.8 125.73) (xy 304.8 135.89)) (stroke (width 0) (type default)) (uuid "dcc3ab75-49fd-487f-9926-d60e8116f8e7"))
+	(label "BAT_GATE_L" (at 304.8 135.89 0) (fields_autoplaced yes) (uuid "a81611e3-a88f-4178-9cb3-874d125be84e") (effects (font (size 1.27 1.27)) (justify left)))
+	(symbol (lib_id "Transistor_FET:Q_NMOS_GSD") (at 342.9 121.92 0) (unit 1)
+		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
+		(uuid "811eae04-ec05-4afa-804a-419c20255201")
+	(property "Reference" "Q_L3" (at 342.9 111.76 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "DMN2004K" (at 342.9 107.76 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 342.9 103.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "Datasheet" "" (at 342.9 99.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+	(property "MPN" "DMN2004K-7" (at 342.9 95.76 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "28741d82-a301-4462-908e-30aa8fd36b0a"))
+		(pin "2" (uuid "18d3edb7-1ac8-4263-9037-3e6078307ac8"))
+		(pin "3" (uuid "d27dcff7-4d1c-4e02-a1e8-aa12b9f777c2"))
+		(instances
+			(project "Hojicha44-Left"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
+					(reference "Q_L3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 337.82 121.92) (xy 337.82 111.76)) (stroke (width 0) (type default)) (uuid "1da8854b-6377-405c-bf18-76d897f66623"))
+	(label "PACK_ID_L" (at 337.82 111.76 0) (fields_autoplaced yes) (uuid "00e47a3c-2b94-4a31-adec-9c44a94dab20") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 345.44 127.0) (xy 345.44 137.16)) (stroke (width 0) (type default)) (uuid "4d7a7a70-7928-47b6-8ff3-daf01341ba30"))
+	(label "BAT_ENABLE_L" (at 345.44 137.16 0) (fields_autoplaced yes) (uuid "4befe430-76e4-4110-995b-3fd623fd7964") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 345.44 116.84) (xy 345.44 106.68)) (stroke (width 0) (type default)) (uuid "bf969b00-b31a-48aa-a918-92389f9ae489"))
+	(label "BAT_GATE_L" (at 345.44 106.68 0) (fields_autoplaced yes) (uuid "a58332c6-8dd3-447f-b066-dfa02fb103e5") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 172.72 73.66) (xy 182.88 73.66)) (stroke (width 0) (type default)) (uuid "3c40f9f2-cd8f-4354-987d-41bfd8b3c0fe"))
+	(label "VBAT_SW_L" (at 182.88 73.66 0) (fields_autoplaced yes) (uuid "061cc114-919e-4274-9a26-c9ab5035ca41") (effects (font (size 1.27 1.27)) (justify left)))
+	(no_connect (at 182.88 76.2) (uuid "0bac96f7-3bc6-48f3-880e-dd62d1ae83ab"))
 	(symbol (lib_id "power:PWR_FLAG") (at 25.4 241.3 0) (unit 1)
 		(in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes)
-		(uuid "c97f868a-8d05-409c-8d4b-76b1804a46a2")
+		(uuid "3a540583-65dd-4b79-96e3-2fd34172f87b")
 	(property "Reference" "#FLG1" (at 25.4 231.14 0)
 		(effects (font (size 1.27 1.27))))
 	(property "Value" "PWR_FLAG" (at 25.4 227.14 0)
@@ -3392,16 +4837,16 @@
 		(effects (font (size 1.27 1.27))))
 	(property "MPN" "" (at 25.4 215.14 0) (hide yes)
 		(effects (font (size 1.27 1.27))))
-		(pin "1" (uuid "6841f577-8592-4f0f-925d-5d5698e808ff"))
+		(pin "1" (uuid "2d71a78c-d3d3-4fc0-a86e-8faf84f4c5d2"))
 		(instances
 			(project "Hojicha44-Left"
-				(path "/1698f553-1f45-4e2b-b8ac-19fb440253ad"
+				(path "/cde22609-56f5-4c88-be20-40dbfea892e3"
 					(reference "#FLG1")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire (pts (xy 25.4 241.3) (xy 25.4 251.46)) (stroke (width 0) (type default)) (uuid "28f6a30a-2b9c-4f80-9207-31045af095f3"))
-	(label "GND" (at 25.4 251.46 0) (fields_autoplaced yes) (uuid "1a17c9ab-643a-4ed6-a4dc-33184dbd8302") (effects (font (size 1.27 1.27)) (justify left)))
+	(wire (pts (xy 25.4 241.3) (xy 25.4 251.46)) (stroke (width 0) (type default)) (uuid "07946aa4-5672-46e7-abf8-0373241c341e"))
+	(label "GND" (at 25.4 251.46 0) (fields_autoplaced yes) (uuid "fb460975-8251-471c-9342-3cc3e6e642c9") (effects (font (size 1.27 1.27)) (justify left)))
 )

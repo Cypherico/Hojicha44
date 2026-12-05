@@ -34,10 +34,10 @@ thumbs:
     - The Space variant swaps only the two innermost thumb actions.
 
 encoder:
-  per_side: 1 # status: fixed — one EC11 per half (50 placement entries / 52 PCB footprints per half)
+  per_side: 1 # status: fixed — one Elma E33 per half
   position: south of the inner column, clear of the MCU zone at top-inner
-  plate_cutout: 16.2 x 12.4mm chamfered window centered on the shaft
-  footprint: Ergogen stock rotary (EC11)
+  plate_cutout: 16.2 x 14.0mm chamfered window with a 0.75mm shift toward the pins
+  footprint: Hojicha44:RotaryEncoder_Elma_E33-VT610-M01T
   # The window belongs to the plate and case. The PCB retains the encoder pads.
 
 mcu:
@@ -48,13 +48,13 @@ mcu:
     (pads 12 and 13). The module stays inboard of the board edge.
     Reserve the copper-free circle of radius 5mm at the antenna anchor.
   status: fixed
-  battery: 301230 cell beneath the socketed module, with JST tail to the jst anchor
+  battery: Jauch LP502030JH+PCM below the carrier in the tub battery bay
 
 non-key anchors:  # PCB-phase mechanical envelope (status: fixed; see config)
   usb:    module USB-C centre at the north edge (opens the seat notch)
   antenna: module south (antenna) end — r=5 copper keepout
-  batt:   301230 cell under the module (outline `_batt`, 12.5x31)
-  jst:    JST-PH socket, south of the battery (`_jst`, 9x9 zone)
+  batt:   legacy layout anchor only; case battery well is defined in hardware/case/params.py
+  jst:    three-position JST-PH carrier header at the original center anchor
   pwrsw:  WS-SLTV slide switch on the north edge, west of the USB notch;
     outline `_pwrsw` (13x5), case slot over the actuator
   trrs: >-
@@ -67,8 +67,7 @@ split_width:
   trrs_mouth_gap: 50.40mm in the design frame
   case_gap: 4.27mm between the case solids in the design frame
   battery_antenna_overlap: >-
-    The pack sits above the carrier and below the module. Preserve the
-    copper keepout and verify BLE range with the pack and cover fitted.
+    The battery bay sits below the carrier and outside the antenna keepout.
 
 screws:
   removed # gasket mounting uses no screws
@@ -80,7 +79,7 @@ preview:
 board:
   construction: concave hull per half (concavity 25) incl. MCU rect,
     expanded 4.5mm with rounded joints + fillet; encoder circles remain solid
-    (they live in `plate`) — the EC11E body rests on the PCB
+    (they live in `plate`) — the encoder body rests on the PCB
   smoothing: helper point bridges the dip between thumb fan and outer
     columns so the contour runs gentle there
   note: plate truth is pure-Python hardware/plate/gen_plate.py; this is a preview

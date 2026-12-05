@@ -111,7 +111,7 @@ jobs:
         run: |
           jst="$RUNNER_TEMP/jst-ph.step"
           curl --fail --location --retry 3 --output "$jst" \
-            'https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.6/Connector_JST.3dshapes/JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal.step'
+            'https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.6/Connector_JST.3dshapes/JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal.step'
           printf '%s  %s\n' 5343f72b9fe095ba999c44c2d42c2045032162dd11066bd4d36865caf3d1fba2 "$jst" | sha256sum --check
           python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 3.25
           stock_log="$RUNNER_TEMP/hojicha-stock-switch.log"

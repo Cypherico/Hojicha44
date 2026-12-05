@@ -1,5 +1,10 @@
 # Hojicha44 — first-article checklist (hands + parts required)
 
+For v0.6.4, use the [electrical remediation assembly and qualification record](remediation-v0.6.4.md)
+for the encoder, fuse, polarity circuit, controller rework and below-board
+battery. Keep the pouch disconnected until the simulator and temperature
+qualification pass.
+
 Use matching PCB, plate and case files from a single revision. Confirm connector
 seating, cable fit and switch lead clearance on the first pair.
 
@@ -54,9 +59,8 @@ the pilot quantities.
   clip without rocking or lifting. Measure opening size, inside corner radius,
   plate thickness, and insertion, extraction and pull-out forces for several
   switches per opening. Record supplier tolerance and wear after repeated removal.
-- [ ] **Encoder coupon.** Check that the installed EC11E passes freely
-  through the 16.2 × 12.4 mm window. Measure the terminal-block envelope
-  at 1.0 and 1.5 mm above the PCB and record the fit.
+- [ ] **Encoder coupon.** Check that the Elma E33 and bent pin row pass
+  through the 16.2 × 14.0 mm window. Test all plated holes and record the fit.
 - [ ] Module footprint: place a real nice!nano on the print, pin-1/USB end
   to the notch edge. All 24 pads must sit on printed copper.
 - [ ] Socket rows on print measure **15.24mm** apart, 2.54mm pitch.
@@ -94,11 +98,10 @@ the pilot quantities.
   dimensions, including seam, PCM, insulation and wire exit. Dry-fit a
   gauge to that envelope before fitting the qualified pack. Reject a
   pack that needs force, seam compression or contact with pin tails to fit.
-- [ ] Dry-fit each EC11E15244G1 in the production-thickness board. Verify
-  the tabs drop into the round Ø2.60mm holes without force and the
-  encoder sits flush. The Alps drawing specifies oblong openings. If
-  the tabs bind or the body sits high, correct the drill pattern before
-  ordering a batch. [Alps drawing 2](https://tech.alpsalpine.com/cms.media/product_catalog_ec_01_ec11e_en_611f078659.pdf)
+- [ ] Dry-fit the E33-VT610-M01T on a 1.20 mm coupon. Inspect two
+  finished plated 1.60 × 2.60 mm slots and five Ø1.00 mm holes. Solder the
+  anchor clips after confirming flush seating and lug corner clearance.
+  Pull-test the anchors and inspect the solder joints. [Elma mounting drawing](https://www.farnell.com/datasheets/3680775.pdf#page=3)
 - [ ] If TRRS is retained, compare the revised drilling at 1:1 with the
   actual jack and verify each contact with an inserted plug. At the nominal
   50.40mm face-to-face spacing, check both mating depths, boot fit in the
@@ -108,7 +111,7 @@ the pilot quantities.
   the cover and check the wire exit and bend. Test continuity
   and confirm pin 1 is pack positive on each half before connecting power.
   During a firm keypress, the connector and wires must clear the walls.
-- [ ] Confirm the two-layer, 1.6 mm stack, 0.25 mm trace and 0.20 mm
+- [ ] Confirm the four-layer, 1.20 mm ±10% stack, 0.25 mm trace and 0.20 mm
   spacing with the fabricator. Confirm signal vias of 0.30 mm in
   0.65 mm pads and power vias of 0.50 mm in 1.00 mm pads.
 - [ ] Approve the manufacturer's CAM for the two drill files. Confirm
@@ -150,7 +153,7 @@ the pilot quantities.
   2. diodes (D_Lxx/D_Rxx, cathode tick to the row)
   3. **Choc hotswap sockets** (B.Cu, under each switch)
   4. **nice!nano machine-pin sockets** (the two 12-position headers)
-  5. Solder the corrected JST and EC11, plus the corrected jack if fitted.
+  5. Solder the JST and Elma E33, plus the corrected jack if fitted.
      Trim the power-switch leads, inspect the joints and remove clippings.
   6. Dry-fit the nice!nano and qualified pack with power disconnected.
      Measure the socket gap and check the pouch, PCM and wire exit.
@@ -176,7 +179,7 @@ the pilot quantities.
   If using optional case foam, cut it away around the diodes and sockets.
   Verify the foam stays off those parts and does not limit gasket motion.
 - [ ] Plate fit (DXFs in `hardware/plate/`): 1:1 print over the real PCB —
-  every 14×14 cutout frames its switch footprint, the 16.2×12.4 window frames
+  every 14×14 cutout frames its switch footprint, the 16.2 × 14.0 mm window frames
   the encoder body, W1/W2 windows clear switch/module/JST/TRRS bodies,
   outline matches edge-for-edge including the USB notch. Seat one real
   Choc switch per region (corner/edge/thumb): clips engage, no rock.
@@ -204,7 +207,7 @@ the pilot quantities.
 
 - [ ] Before connecting a pack, record its part number and revision,
   PCM, permitted charge limits, verified polarity and exact installed
-  harness PPTC. Measure the actual module's charge current on each
+  carrier fuse. Measure the actual module's charge current on each
   half with a current-limited bench setup or battery simulator before
   the first pack charge. Check it against the pack limit.
 - [ ] Monitor the first charge of the qualified pack outside the
@@ -222,13 +225,12 @@ the pilot quantities.
 - [ ] ×2 Encoder: spin both directions + push click register; knob
   clears the cover rim and the nearest cap through full rotation +
   full push (skirt ≥0.9mm off the cover at max travel).
-- [ ] Measure A/B contact current on the encoder. The installed
-  internal pull-ups are below Alps' 1mA minimum resistive-load rating.
-  Qualify a pull-up change for contact loading and battery draw before
-  a batch. Check direction and counts at slow and fast turns on both
-  halves. [Alps electrical ratings](https://tech.alpsalpine.com/e/products/detail/EC11E15244G1/) · [Nordic GPIO specification](https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/gpio.html)
-- [ ] Stack height: 4.5–5.0mm rows swallow the 3mm cell + PCM with
-  clearance; JST sits beside the cell, not under the stack.
+- [ ] Measure A/B and push contact current and static levels with the
+  10 kΩ loads and the controller rework installed. Check 32 clicks and
+  64 transitions per revolution in each direction on both halves.
+  [Elma ratings](https://www.farnell.com/datasheets/3680775.pdf) · [Nordic GPIO specification](https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/gpio.html)
+- [ ] Stack height: verify the 4.5–5.0 mm mated controller spacing. Check the
+  battery envelope and harness travel below the carrier separately.
 - [ ] BLE range with battery and case: with cells fitted and halves in
   the gasket case, each half links and types at the intended desk distance
   (no dropouts); note the measured range. If range disappoints, try the
@@ -333,7 +335,7 @@ Record the build revision and measured results. Resolve any failed check before 
   and a central pull fixture. Require at least 14.7 N with the gaskets fitted.
   Repeat from each corner, recording peak peel load and release displacement.
   Any cover lift during typing, plugging or normal handling blocks the pilot.
-- Install the stock 20 mm EC11E15244G1 shaft and check the 7.2 mm knob
+- Use the Elma E33 type 01 shaft and check the 7.2 mm knob
   engagement at its set screw. Turn through 360° at rest and full press with
   neighbouring caps both up and depressed. Verify the push returns at both
   ends of suspension travel and the shaft has no perceptible slip.
@@ -357,9 +359,9 @@ Record the build revision and measured results. Resolve any failed check before 
   and the modules at their installed offsets. Compare with open cases and
   keep the build on hold if intended use shows missed or delayed input.
 
-## v0.6.2 qualification record
+## Qualification record
 
-The [remediation register](remediation-v0.6.2.md) controls the current hold.
+The [v0.6.4 remediation register](remediation-v0.6.4.md) controls the current hold.
 A coupon is an independent experiment. Start with unloaded and unpowered
 samples. Obtain sign-off on the applicable gates before assembling or
 energizing a complete keyboard.
@@ -375,7 +377,7 @@ the result as characterization and keep the corresponding gate closed.
 | --- | --- | --- |
 | Battery enclosure, nonconductive gauge, calipers | Start with a dummy at the supplier's maximum wrapped, protected and insulated size. Include the seam, wire exit and required expansion allowance. Sweep the full travel about measured equilibrium and verify that installation and removal leave the pouch free of pressure, abrasion, exposed leads and pinched wires. | Rework cell selection, insulation or the socket and harness envelope before fitting a cell. |
 | Charger and switch, battery simulator and current meter | With a current-limited simulator at verified JST polarity, record both switch states for USB on/off at the selected pack's simulated low, nominal and CV voltages. Verify that actual current, terminal voltage and isolation agree with the selected module and pack limits before using a real pack. Record temperature in subsequent supervised charging. | Stop if any limit is exceeded or an OFF path carries unexpected charge. Review charger hardware, polarity protection and connector wiring. |
-| Encoder seating and input, calipers, scope, force gauge and event logger | Dry-fit on the encoder footprint coupon and record shoulder-to-PCB seating. Characterize A/B active current and idle level, verify the selected contact-load specification and count 30 events per full revolution in both directions, slow, fast and with reversals. Log push events and repeat through service cycles. | Correct mounting slots or contact-load design before installing it on a keyboard PCB. |
+| Encoder seating and input, calipers, scope, force gauge and event logger | Dry-fit on the encoder footprint coupon and record shoulder-to-PCB seating. Characterize A/B active current and idle level, verify the selected contact-load specification and count 32 events per full revolution in both directions, slow, fast and with reversals. Log push events and repeat through service cycles. | Correct mounting slots or contact-load design before installing it on a keyboard PCB. |
 | Power switch, straightedge and depth gauge | Inspect all three soldered leads under magnification. Measure from the PCB top to the lowest lead or solder point, maximum 3.25 mm. Confirm 1.00 mm after 0.40 mm downward travel in the finished stack. | Remove excess projection, then inspect solder quality and repeat the travel test. |
 | Magnetic cover, force gauge and fixed tub | Record pull at centre and at each corner with and without the plate. Measure part and recess depth, face separation and polarity. Require ≥14.7 N loaded straight pull, and no lift during typing, plug extraction or normal handling. Repeat after a recorded opening-cycle plan. | Review magnet thickness/spacing, pocket floors, adhesive, seating and restoring load together. |
 | Gasket stack, displacement indicator and force gauge | Measure pad and adhesive thickness, preload and equilibrium. Sweep at least ±0.40 mm or to the first stop, centrally and at end thumbs. Record loading/unloading curves and recovery after dwell, hard contacts, cover lift and residual set. | Adjust gasket grade/preload or stop and enclosure clearances. Repeat magnet tests. |
@@ -393,39 +395,14 @@ reviewing the cover pocket depth and gasket loading together.
 
 ### Encoder contact loading without a battery
 
-The exact [Alps EC11E15244G1 drawing and waveform](https://tech.alpsalpine.com/e/products/detail/EC11E15244G1/)
-show alternate both-open and both-closed resting detents. The rotary
-contacts specify 1–10 mA resistive current. The push contact separately
-lists a 500 µA minimum rating at 5 V. Verify the push contact in addition
-to A/B before approving an encoder. The mounting drawing shows two
-1.50–1.60 by 2.60–2.70 mm rectangular openings on an outer span of
-12.50 ± 0.05 mm. Compare actual lug envelopes and seating against both
-the stock board holes and any routed option. A rounded slot with the
-same overall width and length still needs a corner clearance check.
-
-Use one encoder, two 2.7 kΩ ±1% resistors, a current-limited bench
-supply, meter and oscilloscope. Connect common to bench ground and
-each phase to the supply through its own resistor. Disconnect the pack
-and carrier for this standalone test. Run at 3.0, 3.3 and 3.6 V as a
-bracketing experiment. Use the measured controller supply range for
-a later design calculation. At 3.0 V and +1% resistance an ideal
-closed contact draws 1.10 mA per phase. At 3.6 V and −1% resistance
-the two closed phases draw 2.69 mA total before parallel internal
-pull-ups. At nominal 3.3 V, a constant both-closed position would use
-the nominal 110 mAh in about 45 hours from the external phase loads
-alone. Actual operating time depends on the controller, pack and
-parked position. Keep the internal-pull-only design on hold.
-
-At each supply, record both resting states, every transition during
-one full turn in each direction, low voltage under load, contact current
-and bounce. Repeat during slow turns and direction reversals. Compare
-runs using the existing GPIO internal pulls only and with the candidate
-load on a module after confirming GPIO electrical limits. For the
-standalone push-contact reference test, use 5 V and 9.1 kΩ ±1% to
-target about 0.55 mA. Keep that reference circuit isolated from the
-nRF52840 GPIOs. Confirm manufacturer-supported push sensing before
-changing the carrier circuit. A resistor-only rotary solution must
-also meet the parked-current budget before adoption.
+The Elma E33 has the same manufacturer load limits for its gold-plated
+rotary and push contacts. Test each contact with its own 10 kΩ ±1% load
+and a current-limited supply at 1.70, 3.30 and 3.60 V. Connect the A/B
+common and the push return to ground. Record each detent state, all
+transitions in both directions, low voltage under load, closed current and
+bounce. Repeat on the reworked carrier with USB and a simulated battery.
+Check idle, push and reversal and confirm one decoder event per detent.
+[Elma rating and wiring diagram](https://www.farnell.com/datasheets/3680775.pdf)
 
 | Unit and lot | Supply | Pull configuration | Resting A/B | Contact currents | Bounce | Transitions and direction | Push result |
 | --- | --- | --- | --- | --- | --- | --- | --- |

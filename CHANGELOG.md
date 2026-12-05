@@ -2,6 +2,22 @@
 
 Release numbers refer to fabrication sets. Earlier CAD development is summarized below.
 
+## v0.6.4 — gold-contact encoder candidate
+
+- Use the Elma E33-VT610-M01T and 10 kΩ external loads on the phase and push contacts.
+- Use a 1.20 mm four-layer carrier with the Elma plated anchor pattern and adjusted mechanical clearances.
+- Retain the Jauch pack, charger rework, fuse and bidirectional battery protection from v0.6.3.
+
+## v0.6.3 — electrical remediation candidate
+
+- Added encoder contact loads and manufacturer-dimensioned plated anchor slots.
+- Added a carrier fuse and bidirectional battery disconnect with independently
+  sensed power and polarity contacts.
+- Specified an exact protected Jauch pack, a below-carrier battery bay,
+  and the controller charge and temperature-sense rework.
+- See [the qualification record](hardware/spec/remediation-v0.6.3.md)
+  before ordering a board or connecting a pack.
+
 ## v0.6.2 — engineering review, fabrication hold
 
 - Added separate purchasing, manual assembly, and diode-only SMT BOMs.

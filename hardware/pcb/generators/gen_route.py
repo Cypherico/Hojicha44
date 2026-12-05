@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hojicha44 deterministic router — tracks/vias for both halves.
 
-Strategy (2-layer, no pours, dual-layer A* throughout, vias wherever
+Strategy (four-layer, no pours, A* throughout, vias wherever
 routable — POWER width 0.5 for battery nets, 0.25 signal, exact per-class
 clearance + quantization margin):
   * Anode links first (21/half, local bottom-side SW.2 to D.2).
@@ -31,7 +31,7 @@ GRID = 0.25
 MARGIN = 0.15  # quantization slop: segments between free cell centres still
 # graze pad corners (r5 at 0.10 left 0.025mm grazes: ROW2/COL4 on F vs diode
 # pad2). Carve uses the same margin so THT pin escape stays open.
-ROUTER_VERSION = 17  # bump when routing behavior changes: stale generator
+ROUTER_VERSION = 19  # bump when routing behavior changes: stale generator
 # copper from older revisions is dropped (it would dangle/short); GUI-added
 # copper is preserved only within the same revision.
 W = {"s": 0.25, "p": 0.5}
@@ -42,7 +42,7 @@ VIA = {"s": (0.65, 0.3), "p": (1.0, 0.5)}  # coincidence-annular bump: 0.65
 EDGE_CLR = 0.15
 HOLE_CLR = 0.25
 KEEP_R = 5.0
-LAYERS = ("F.Cu", "B.Cu")
+LAYERS = ("F.Cu", "B.Cu", "In1.Cu", "In2.Cu")
 
 
 def pclass(net):
@@ -307,62 +307,38 @@ BEND = 0.35
 POP_CAP = 800000
 
 
-def astar2(gF, gB, s_xy, s_layers, t_xy, t_layers, ownF, ownB,
-           otherF, otherB, keep, via_r, via_cost=4.0, holes=(),
-           own_via_pts=(), other_via_pts=(), via_drill=0.3, via_pad=0.65):
-    """Dual-layer A*. Layers: 0=F.Cu, 1=B.Cu. Via transitions cost extra.
-
-    ownF/ownB: [(x,y,hw,hh,ang)] carved free. otherF/otherB: other-net pads
-    re-blocked AFTER the carve — carving full own clearance otherwise frees
-    the overlap sliver with a neighbour's clearance zone and A* happily
-    routes through it (r12: GND exit through COL2's zone, 0.065 graze).
-    Start/goal cells are still forced free, so pins stay escapable; only
-    the shared slivers become walls, steering exits to truly free sides.
-    keep=(kx,ky): no via within 5mm+via_r of it. holes=[(x,y,r)]: no via
-    within r+via_drill/2+0.25. own_via_pts=[(x,y,drill)]: same-net vias
-    already placed — KiCad hole_to_hole measures EDGE distance, so a new
-    drill must sit >= drill/2+d0/2+0.25 from them even though same-net
-    copper is otherwise connectable (r14: two drills 0.25 apart = DRC
-    error, actual edge gap 0.0). other_via_pts=[(x,y,pad)]: other nets'
-    vias — the blocked-grid disc prices the new net's TRACK width, not
-    its via pad, so a 0.65 signal via could land 0.0143 inside a 1.0
-    power via's clearance; enforce pad/2+pad0/2+0.25 explicitly.
-    Returns runs+vias.
-    """
-    import heapq
-    import math as _m
-    F, B = gF.copy(), gB.copy()
-    for (x, y, hw, hh, ang) in ownF:
-        F.free_rect(x, y, hw, hh, ang)
-    for (x, y, hw, hh, ang) in ownB:
-        B.free_rect(x, y, hw, hh, ang)
-    for (x, y, hw, hh, ang) in otherF:
-        F._rot_rect(x, y, hw, hh, ang)
-    for (x, y, hw, hh, ang) in otherB:
-        B._rot_rect(x, y, hw, hh, ang)
-    G = (F, B)
-    s = (F.cell(*s_xy), B.cell(*s_xy))
-    t = (F.cell(*t_xy), B.cell(*t_xy))
-    if None in s or None in t:
+def astar(grids, s_xy, s_layers, t_xy, t_layers, own_pads, other_pads,
+          keep, via_r, via_exclusions, via_cost=4.0, holes=(), own_via_pts=(),
+          other_via_pts=(), via_drill=0.3, via_pad=0.65):
+    """Route with through-vias, checking obstacles on all copper layers."""
+    G = tuple(grid.copy() for grid in grids)
+    F = G[0]
+    for idx, grid in enumerate(G):
+        for x, y, hw, hh, ang in own_pads[idx]:
+            grid.free_rect(x, y, hw, hh, ang)
+        for x, y, hw, hh, ang in other_pads[idx]:
+            grid._rot_rect(x, y, hw, hh, ang)
+    start, goal = F.cell(*s_xy), F.cell(*t_xy)
+    if start is None or goal is None:
         raise RuntimeError(f"route endpoint off-grid: {s_xy} -> {t_xy}")
-    starts = [L for L in (0, 1) if (L == 0 and "F" in s_layers)
-              or (L == 1 and "B" in s_layers)]
-    goals = [L for L in (0, 1) if (L == 0 and "F" in t_layers)
-             or (L == 1 and "B" in t_layers)]
-    for L, c in ((0, s), (1, s), (0, t), (1, t)):
-        g = G[L]
-        g.blocked[c[L][1] * g.nx + c[L][0]] = 0
+    starts = [idx for idx, layer in enumerate(LAYERS) if layer in s_layers]
+    goals = [idx for idx, layer in enumerate(LAYERS) if layer in t_layers]
+    for idx in starts:
+        G[idx].blocked[start[1] * F.nx + start[0]] = 0
+    for idx in goals:
+        G[idx].blocked[goal[1] * F.nx + goal[0]] = 0
 
     def h(i, j):
-        dx = min(abs(i - t[0][0]), abs(i - t[1][0]))
-        dy = min(abs(j - t[0][1]), abs(j - t[1][1]))
+        dx, dy = abs(i - goal[0]), abs(j - goal[1])
         return max(dx, dy) + 0.41421356 * min(dx, dy)
 
     def via_ok(i, j):
-        # centre must be free on both layers (covers pads/tracks/holes via
+        if via_exclusions[j * F.nx + i]:
+            return False
+        # Centre must be free on every layer (covers pads/tracks/holes via
         # the blocked grids); annular ring checked at 4 neighbours so a via
         # never grazes adjacent copper. Keepout + drill rules are exact.
-        for L in (0, 1):
+        for L in range(len(G)):
             g = G[L]
             if g.blocked[j * g.nx + i]:
                 return False
@@ -374,28 +350,28 @@ def astar2(gF, gB, s_xy, s_layers, t_xy, t_layers, ownF, ownB,
                     return False
         x = F.gx0 + i * GRID
         y = F.gy0 + j * GRID
-        if _m.hypot(x - keep[0], y - keep[1]) < KEEP_R + via_r - 1e-9:
+        if math.hypot(x - keep[0], y - keep[1]) < KEEP_R + via_r - 1e-9:
             return False
         for hx, hy, hr in holes:
-            if _m.hypot(x - hx, y - hy) < hr + via_r + 0.25 - 1e-9:
+            if math.hypot(x - hx, y - hy) < hr + via_r + 0.25 - 1e-9:
                 return False
         for x9, y9, d9 in own_via_pts:
-            if _m.hypot(x - x9, y - y9) < via_drill / 2 + d9 / 2 + 0.25 - 1e-9:
+            if math.hypot(x - x9, y - y9) < via_drill / 2 + d9 / 2 + 0.25 - 1e-9:
                 return False
         for x9, y9, s9 in other_via_pts:
-            if _m.hypot(x - x9, y - y9) < via_pad / 2 + s9 / 2 + 0.25 - 1e-9:
+            if math.hypot(x - x9, y - y9) < via_pad / 2 + s9 / 2 + 0.25 - 1e-9:
                 return False
         return True
 
     openq = []
     best, prev = {}, {}
     for L in starts:
-        i, j = s[L]
+        i, j = start
         openq.append((h(i, j), 0.0, i, j, L, -1))
         best[(i, j, L)] = 0.0
     pops = 0
     found = None
-    tcell = t[0]  # F/B grids share geometry
+    tcell = goal
     while openq:
         f, cost, i, j, L, d = heapq.heappop(openq)
         if (i, j) == tcell and L in goals:
@@ -422,13 +398,13 @@ def astar2(gF, gB, s_xy, s_layers, t_xy, t_layers, ownF, ownB,
                 prev[(ni, nj, L)] = (i, j, L)
                 heapq.heappush(openq, (nc + h(ni, nj), nc, ni, nj, L, nd))
         # via to other layer
-        oL = 1 - L
         if via_ok(i, j):
             nc = cost + via_cost
-            if nc < best.get((i, j, oL), 1e18) - 1e-9:
-                best[(i, j, oL)] = nc
-                prev[(i, j, oL)] = (i, j, L)
-                heapq.heappush(openq, (nc + h(i, j), nc, i, j, oL, -2))
+            for other_layer in range(len(G)):
+                if other_layer != L and nc < best.get((i, j, other_layer), 1e18) - 1e-9:
+                    best[(i, j, other_layer)] = nc
+                    prev[(i, j, other_layer)] = (i, j, L)
+                    heapq.heappush(openq, (nc + h(i, j), nc, i, j, other_layer, -2))
     if found is None:
         raise RuntimeError(f"A* no path {s_xy} -> {t_xy}")
     # reconstruct (x, y, layer) path
@@ -518,19 +494,19 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
     board.nets_inv = {n: c for c, n in nets}
     code2name = {c: n for c, n in nets}
     tracks, vias = [], []
-    routed = {"F.Cu": [], "B.Cu": []}  # (polyline, width, cls) per layer
+    routed = {layer: [] for layer in LAYERS}  # (polyline, width, cls) per layer
     seed_vias = []
     if avoid_segs or avoid_vias:
         for blk in (avoid_segs or []):
             m = re.search(r"\(start ([\d.-]+) ([\d.-]+)\)\s*"
                           r"\(end ([\d.-]+) ([\d.-]+)\)", blk)
-            ml = re.search(r'\(layer "([FB])\.Cu"\)', blk)
+            ml = re.search(r'\(layer "((?:F|B|In[12])\.Cu)"\)', blk)
             mn = re.search(r"\(net (\d+)\)", blk)
             mw = re.search(r"\(width ([\d.-]+)\)", blk)
             if not (m and ml and mn):
                 continue
             nm = code2name[int(mn.group(1))]
-            routed_layer = f"{ml.group(1)}.Cu"
+            routed_layer = ml.group(1)
             # 5th element = seeded-GUI flag: blocks at EXACT clearance
             # (no MARGIN) — this copper already coexists legally with the
             # pre-M2 routes; the robustness margin would reject corridors
@@ -584,6 +560,23 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
                      [(s[0], s[1], s[2]) for s in seed_vias] else MARGIN))
         return g
 
+    def via_exclusions(cls, net):
+        # Pad escape frees the inflated clearance around own pads. Check
+        # annular copper against existing other-net tracks independently,
+        # including traces on either internal layer.
+        blocked = grid("F.Cu", cls).copy()
+        blocked.blocked = bytearray(blocked.nx * blocked.ny)
+        for traces in routed.values():
+            for entry in traces:
+                name, path, width, track_class = entry[:4]
+                if name == net:
+                    continue
+                clearance = max(CLR[cls], CLR[track_class])
+                radius = VIA[cls][0] / 2 + width / 2 + clearance
+                for a, b in zip(path, path[1:]):
+                    blocked._band(a, b, radius + 0.025)
+        return blocked.blocked
+
     def own_pads(net, layer, inflate=False):
         out = []
         cls = pclass(net)
@@ -612,10 +605,10 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         for (x, y, hw, hh, ang, drill, n, r, layers, nm) in board.pads:
             if r == ref and nm == str(num):
                 if "B.Cu" in layers and "F.Cu" in layers:
-                    return {"F", "B"}
+                    return set(LAYERS)
                 if "B.Cu" in layers:
-                    return {"B"}
-                return {"F"}
+                    return {"B.Cu"}
+                return {"F.Cu"}
         raise RuntimeError(f"pad {ref}.{num} missing")
 
     def at(ref, num):
@@ -631,22 +624,19 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         """
         cls = pclass(net)
         w = W[cls]
-        gF = block_routed("F.Cu", cls, net)
-        gB = block_routed("B.Cu", cls, net)
-        # via adjacency (see astar2 docstring): same-net = drill edge rule,
+        route_grids = [block_routed(layer, cls, net) for layer in LAYERS]
+        # via adjacency (see router): same-net = drill edge rule,
         # cross-net = pad clearance rule (the grid disc under-prices pads)
         own_via_pts = [(vx, vy, d) for (n, vx, vy, _z, d)
                        in list(vias) + seed_vias if n == net]
         other_via_pts = [(vx, vy, z) for (n, vx, vy, z, _d)
                          in list(vias) + seed_vias if n != net]
         try:
-            runs, found_vias = astar2(
-                gF, gB, (pa[0], pa[1]), pa[2], (pb[0], pb[1]), pb[2],
-                own_pads(net, "F.Cu", inflate=True),
-                own_pads(net, "B.Cu", inflate=True),
-                other_pads(net, "F.Cu"),
-                other_pads(net, "B.Cu"),
-                board.keep, VIA[cls][0] / 2, 4.0,
+            runs, found_vias = astar(
+                route_grids, pa[:2], pa[2], pb[:2], pb[2],
+                [own_pads(net, layer, inflate=True) for layer in LAYERS],
+                [other_pads(net, layer) for layer in LAYERS],
+                board.keep, VIA[cls][0] / 2, via_exclusions(cls, net),
                 holes=[(x, y, r) for (x, y, r) in board.holes],
                 own_via_pts=own_via_pts, via_drill=VIA[cls][1],
                 other_via_pts=other_via_pts, via_pad=VIA[cls][0])
@@ -654,7 +644,7 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
             raise RuntimeError(f"{net} ({pa[0]:.2f},{pa[1]:.2f}) -> "
                                f"({pb[0]:.2f},{pb[1]:.2f}): {e}")
         for L, path in runs:
-            layer = "F.Cu" if L == 0 else "B.Cu"
+            layer = LAYERS[L]
             routed[layer].append((net, path, w, cls))
             tracks.append((net, layer, w, path))
         for vx, vy in found_vias:
@@ -670,7 +660,7 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
     def tap(net, t):
         """Stub from point t=(x, y, layerset) to nearest same-net copper."""
         best, bestd = None, 1e18
-        for layer in ("F.Cu", "B.Cu"):
+        for layer in LAYERS:
             for entry in routed[layer]:
                 qn, pl, w0, c0 = entry[:4]
                 if qn != net:
@@ -682,7 +672,7 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
                     q = (a[0] + tt * dx, a[1] + tt * dy)
                     d = math.hypot(t[0] - q[0], t[1] - q[1])
                     if d < bestd:
-                        best, bestd = ((q, {"F"} if layer == "F.Cu" else {"B"}), d)
+                        best, bestd = ((q, {layer}), d)
         assert best is not None, f"{net}: no copper to tap"
         (qx, qy), qlay = best
         if bestd > 0.6:
@@ -694,23 +684,25 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         for (x, y, hw, hh, ang, drill, n, r, layers, nm) in board.pads:
             if r == ref and nm == str(num):
                 if "*.Cu" in layers:
-                    return (x, y, {"F", "B"})
+                    return (x, y, set(LAYERS))
                 if "B.Cu" in layers:
-                    return (x, y, {"B"})
-                return (x, y, {"F"})
+                    return (x, y, {"B.Cu"})
+                return (x, y, {"F.Cu"})
         raise RuntimeError(f"pad {ref}.{num} missing")
 
 
     def route_ground():
         # ---- GND chain (nearest-neighbour over GND pads, any layer each)
         gnds = []
+        protection = []
         for (x, y, hw, hh, ang, drill, n, r, layers, num) in board.pads:
             if n == "GND":
                 if "*.Cu" in layers:
-                    ls = {"F", "B"}
+                    ls = set(LAYERS)
                 else:
-                    ls = {"B"} if "B.Cu" in layers else {"F"}
-                gnds.append((x, y, ls))
+                    ls = {"B.Cu"} if "B.Cu" in layers else {"F.Cu"}
+                pads = protection if r in {f"Q_{tag}4", f"R_{tag}4", f"R_{tag}5"} else gnds
+                pads.append((x, y, ls))
         assert gnds, "no GND pads"
         order = [gnds[0]]
         rest = gnds[1:]
@@ -719,8 +711,54 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
             order.append(nxt)
             rest.remove(nxt)
         chain("GND", order)
+        for pad in protection:
+            nearest = min(gnds, key=lambda q: math.dist(q[:2], pad[:2]))
+            connect("GND", pad, nearest)
 
 
+
+    def route_battery_nets(rails):
+        for rail in rails:
+            net = f"/{rail}_{tag}"
+            pads = [P(p[7], p[9]) for p in board.pads if p[6] == net]
+            assert len(pads) >= 2, net
+            connected = [pads.pop()]
+            while pads:
+                start, end = min(((a, b) for a in connected for b in pads),
+                                 key=lambda pair: math.dist(pair[0][:2], pair[1][:2]))
+                connect(net, start, end)
+                connected.append(end)
+                pads.remove(end)
+
+    if tag == "R":
+        route_ground()
+    route_battery_nets(("BAT_ENABLE",))
+
+    def route_rows(row_order):
+        for r in row_order:
+            net = f"/ROW{r}_{tag}"
+            main, taps = [], []
+            for idx in range(21):
+                rr, cc = divmod(idx, 6)
+                if rr == 3 and cc >= 3:
+                    continue
+                if rr != r:
+                    continue
+                p = P(f"D_{tag}{idx:02d}", "1")
+                (main if r < 3 else taps).append(p)
+            if r < 3:
+                main.sort(key=lambda q: q[0])
+            else:
+                main = sorted(taps, key=lambda q: q[0])
+                taps = []
+            mcu = [p for p in board.pads if p[7].startswith("U_") and p[6] == net]
+            assert len(mcu) == 1, f"{net}: want 1 MCU pin, got {len(mcu)}"
+            # same as COLs: rail the matrix, tap the MCU pin in afterwards.
+            main.sort(key=lambda q: q[0])
+            chain(net, main)
+            taps.append((mcu[0][0], mcu[0][1], set(LAYERS)))
+            for t in taps:
+                tap(net, t)
 
     # ---- anode links: SW.2 -> D.2, both on the underside.
     for idx in range(21):
@@ -753,19 +791,26 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         # dense east zone (A* cap) — taps stay short instead.
         main.sort(key=lambda q: q[1])
         chain(net, main)
-        taps.append((mcu[0][0], mcu[0][1], {"F", "B"}))
+        taps.append((mcu[0][0], mcu[0][1], set(LAYERS)))
         for t in taps:
             tap(net, t)
 
 
     # Reserve the connector and encoder corridors before row taps.
-    route_ground()
+    if tag == "L":
+        route_ground()
     # Route the debug link after the matrix taps have cleared the MCU bay.
     for pin in ("T", "R1"):
         ref = f"J_{tag}1"
         net = next(p[6] for p in board.pads if p[7] == ref and p[9] == pin)
         mcu = next(p for p in board.pads if p[7] == f"U_{tag}1" and p[6] == net)
-        connect(net, P(ref, pin), (mcu[0], mcu[1], {"F", "B"}))
+        connect(net, P(ref, pin), (mcu[0], mcu[1], set(LAYERS)))
+
+    if tag == "L":
+        route_battery_nets(("VBAT_SW", "PACK_ID", "BAT_GATE", "BAT_SOURCE", "VBAT_SAFE"))
+    route_battery_nets(("VBAT_IN",))
+    if tag == "R":
+        route_rows((3,))
 
     # ---- short stubs: encoder, TRRS, power (nearest far endpoint each)
     jobs = []
@@ -775,48 +820,22 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         net = [p[6] for p in board.pads if p[7] == eref and p[9] == epin][0]
         up = [p for p in board.pads if p[7].startswith("U_") and p[6] == net]
         assert len(up) == 1, f"{net}: want 1 MCU pin, got {len(up)}"
-        jobs.append((net, ep, (up[0][0], up[0][1], {"F", "B"})))
-    for ref, pin in [(f"J_{tag}2", "1"), (f"SW_{tag}PWR1", "2")]:
-        ep = P(ref, pin)
-        net = [p[6] for p in board.pads if p[7] == ref and p[9] == str(pin)][0]
-        if net.startswith("unconnected"):
-            continue
-        others = [(x, y, {"F", "B"}) for (x, y, hw, hh, ang, drill, n, r, layers, num)
-                  in board.pads
-                  if n == net and not (r == ref and num == str(pin))]
-        assert others, f"{net}: no far endpoint"
-        fx, fy, fl = min(others, key=lambda q: math.hypot(q[0] - ep[0], q[1] - ep[1]))
-        jobs.append((net, ep, (fx, fy, fl)))
+        jobs.append((net, ep, (up[0][0], up[0][1], set(LAYERS))))
     for net, a, b in jobs:
         connect(net, a, b)
+    power = [P(f"R_{tag}{i}", 1) for i in range(1, 4)]
+    chain(f"/VCC3V3_{tag}", [P(f"U_{tag}1", 21), *power])
+    for i, (net, contact, gpio) in enumerate(jobs, 1):
+        connect(net, P(f"R_{tag}{i}", 2), contact if tag == "L" else gpio)
 
     # ---- ROW rails: finger-row D.1 pads in x order; thumb row chained.
     # Reserve the right bottom-row path before routing the other row rails.
-    row_order = (2, 0, 1, 3) if tag == "R" else range(4)
-    for r in row_order:
-        net = f"/ROW{r}_{tag}"
-        main, taps = [], []
-        for idx in range(21):
-            rr, cc = divmod(idx, 6)
-            if rr == 3 and cc >= 3:
-                continue
-            if rr != r:
-                continue
-            p = P(f"D_{tag}{idx:02d}", "1")
-            (main if r < 3 else taps).append(p)
-        if r < 3:
-            main.sort(key=lambda q: q[0])
-        else:
-            main = sorted(taps, key=lambda q: q[0])
-            taps = []
-        mcu = [p for p in board.pads if p[7].startswith("U_") and p[6] == net]
-        assert len(mcu) == 1, f"{net}: want 1 MCU pin, got {len(mcu)}"
-        # same as COLs: rail the matrix, tap the MCU pin in afterwards.
-        main.sort(key=lambda q: q[0])
-        chain(net, main)
-        taps.append((mcu[0][0], mcu[0][1], {"F", "B"}))
-        for t in taps:
-            tap(net, t)
+    if tag == "R":
+        route_battery_nets(("BAT_SOURCE", "PACK_ID", "BAT_GATE"))
+    route_battery_nets(("VBAT_FUSED",))
+    route_rows((2, 0, 1) if tag == "R" else range(4))
+    if tag == "R":
+        route_battery_nets(("VBAT_SAFE", "VBAT_SW"))
 
     return board, tracks, vias
 
@@ -869,7 +888,7 @@ def _drop_nubs(board, tracks, vias, maxlen=0.5):
         dx, dy = bx - ax, by - ay
         L2 = dx * dx + dy * dy
         t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L2))
-        return _m.hypot(px - (ax + t * dx), py - (ay + t * dy))
+        return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
 
     def in_pad(net, px, py):
         for (x, y, hw, hh, ang, drill, n, ref, layers, num) in board.pads:
@@ -895,7 +914,7 @@ def _drop_nubs(board, tracks, vias, maxlen=0.5):
 
     def on_via(net, px, py):
         for (vn, vx, vy, size, drill) in vias:
-            if vn == net and _m.hypot(px - vx, py - vy) < 0.05:
+            if vn == net and math.hypot(px - vx, py - vy) < 0.05:
                 return True
         return False
 
@@ -913,7 +932,7 @@ def _drop_nubs(board, tracks, vias, maxlen=0.5):
                 if segdist(px, py, a[0], a[1], b[0], b[1]) < qw / 2 + 0.01:
                     return True
         for (vn, vx, vy, size, drill) in vias:
-            if vn == net and _m.hypot(px - vx, py - vy) < size / 2 + 0.01:
+            if vn == net and math.hypot(px - vx, py - vy) < size / 2 + 0.01:
                 return True
         return False
 
@@ -938,7 +957,7 @@ def _drop_nubs(board, tracks, vias, maxlen=0.5):
             # valuable even when adjacent copper buries them).
             while len(path) > 2:
                 (ax, ay), (bx, by) = path[-2], path[-1]
-                if _m.hypot(bx - ax, by - ay) >= 0.3:
+                if math.hypot(bx - ax, by - ay) >= 0.3:
                     break
                 # drop the tip whenever the new endpoint stays buried in
                 # copper and the tip is not a pad: covers both the buried
@@ -955,7 +974,7 @@ def _drop_nubs(board, tracks, vias, maxlen=0.5):
                 continue
             if len(path) == 2:
                 (ax, ay), (bx, by) = path
-                if _m.hypot(bx - ax, by - ay) < maxlen \
+                if math.hypot(bx - ax, by - ay) < maxlen \
                         and not in_pad(n, ax, ay) and not in_pad(n, bx, by):
                     sk = ((ax, ay), (bx, by))
                     ta = on_track(n, l, ax, ay, skip=sk) or on_via(n, ax, ay)
