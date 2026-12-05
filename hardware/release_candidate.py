@@ -14,6 +14,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "media/renders"))
 from asset_gate import hashes, verify
+sys.path.insert(0, str(ROOT / "firmware"))
+from source_receipt import receipt
 
 HALVES = ("Left", "Right")
 STUDIO = {
@@ -84,6 +86,10 @@ def main():
     qualification = json.loads((ROOT / "hardware/spec/qualification.json").read_text())
     if qualification.get("candidate") != tag:
         raise ValueError("qualification status is for a different release")
+    gates = {"first_article_fabrication", "controlled_powered_bringup",
+             "pilot", "public_distribution"}
+    if set(qualification["blockers"]) != gates:
+        raise ValueError("qualification record must account for every release gate")
     for gate, blockers in qualification["blockers"].items():
         if blockers and qualification.get(gate) != "blocked":
             raise ValueError(f"{gate}: open blockers require blocked qualification status")
@@ -163,6 +169,10 @@ def main():
         for name in (*provenance["artifacts"], "PROVENANCE.json"):
             path = assets / name
             files[str(path.relative_to(ROOT))] = path
+    firmware_receipt = args.firmware / "SOURCE.json"
+    if json.loads(firmware_receipt.read_text()) != receipt():
+        raise ValueError("firmware build source does not match candidate revision")
+    files[f"firmware/{tag}/SOURCE.json"] = firmware_receipt
     recorded = {}
     for line in (args.firmware / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split()

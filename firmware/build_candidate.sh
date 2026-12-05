@@ -11,6 +11,7 @@ if [[ -e "$dest/config" || -e "$dest/firmware" || -e "$dest/build" ]]; then
 fi
 python3 firmware/config/gen_keymap.py --check
 mkdir -p "$dest/firmware" "$dest/config"
+python3 firmware/source_receipt.py > "$dest/firmware/SOURCE.json"
 cp -R firmware/config/. "$dest/config/"
 cd "$workspace"
 pinned="$(awk '/^    revision:/ {print $2; exit}' "$dest/config/west.yml")"
@@ -59,3 +60,4 @@ cd "$dest/firmware"
 find . -name '*.uf2' -print | LC_ALL=C sort | while IFS= read -r file; do
   shasum -a 256 "$file"
 done > SHA256SUMS
+python3 "$root/firmware/source_receipt.py" | cmp "$dest/firmware/SOURCE.json" -
