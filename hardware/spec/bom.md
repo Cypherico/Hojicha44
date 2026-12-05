@@ -51,8 +51,8 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 | 1 each | TMP390A2DRLR, DMN2004K-7, GRM188R71C104KA01D | Pouch sensor harness |
 | 1 each | RC0603FR-071K87L, RC0603FR-0718K7L, RC0603FR-0710KL, RC0603FR-07100KL | Pouch sensor programming and bias |
 
-Assembly and electrical limits are in the
-[v0.6.5 remediation record](remediation-v0.6.5.md). The standard SMT
+Use the [assembly checklist](first-article.md) for installation and the
+[v0.6.5 remediation record](remediation-v0.6.5.md) for electrical design evidence. The standard SMT
 service subset still covers only the underside matrix diodes.
 
 ## Case and gaskets (per half)
@@ -66,5 +66,5 @@ service subset still covers only the underside matrix diodes.
 
 ## Cell selection and qualification
 
-See the [v0.6.5 remediation record](remediation-v0.6.5.md) for pack
-sourcing, assembly, charger rework and unresolved qualification gates.
+See the [assembly checklist](first-article.md) for the pack and charger
+rework. See the [qualification register](qualification.json) for open gates.

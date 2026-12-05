@@ -1,5 +1,7 @@
 # v0.6.3 electrical remediation candidate
 
+Historical engineering record. Use the [current assembly checklist](first-article.md) for fabrication-sample assembly.
+
 Start from `50f166ed8efc7ad07729dc35a3a50cf403406518`. This experimental
 configuration requires controller rework and battery-harness qualification.
 Do not connect a pack during carrier bring-up. The v0.6.2 artifacts and register

@@ -1,8 +1,9 @@
-# Hojicha44 — first-article checklist (hands + parts required)
+# Hojicha44 v0.6.5 assembly and first-article checklist
 
-For v0.6.5, use the [electrical remediation assembly and qualification record](remediation-v0.6.5.md)
-for the encoder, PPTC, polarity circuit, controller rework and below-board
-battery. Keep the pouch disconnected until the simulator and temperature
+Use the [parts order list](../pcb/BOM_ORDER.md) and
+[matching fabrication files](../pcb/MANUFACTURING.md). Check the
+[qualification holds](qualification.json) before ordering or powering
+a sample. Keep the pack disconnected until the simulator and temperature
 qualification pass.
 
 Use matching PCB, plate and case files from a single revision. Confirm connector
@@ -128,11 +129,11 @@ the pilot quantities.
   and the negative probe on the contact that mates with pin 2. Record
   a positive reading within the pack's specified voltage range. Check
   the unpowered board continuity from pin 2 to GND separately. Stop
-  on an unexpected reading. The carrier has no reverse-polarity
-  protection. Repeat for every replacement pack or harness.
-- [ ] Solder the slide switch before any other part, and re-verify:
-  on the unpowered PCB, JST pin 1 → RAW must measure <1Ω with the switch
-  ON and open with it OFF. Record and label the ON position on each half.
+  on an unexpected reading. Repeat for every replacement pack or harness.
+- [ ] With USB and the pack disconnected, verify continuity across the
+  switch common and RAW contacts in ON and isolation in OFF. Record
+  the ON position on each half. Verify the full JST-to-RAW path with the
+  battery simulator. The unpowered polarity MOSFETs block continuity.
 - [ ] On a real nice!nano (not yet soldered), meter on continuity beep:
   RAW↔B+ short (<1Ω), GND↔B− short (<1Ω), RAW↔VCC open (OL, no beep).
   Power must enter via RAW; B+/B− holes stay open.
@@ -144,22 +145,22 @@ the pilot quantities.
   connects to its row. Inspect solder and clearance before fitting sockets.
 - [ ] Measure the installed socket stack before inserting the cell.
   Caliper from carrier PCB top to module PCB underside with all pins
-  fully engaged. Accept a 4.5–5.0mm gap and check the usable space under
-  the module after accounting for solder, components and insulation.
-  Verify clearance for the actual cell and the USB plug, then record
-  the installed gap and the measured maximum pack thickness.
+  fully engaged. Accept a 4.5–5.0 mm gap and check clearance
+  over the top-side components and for the USB plug. Measure the pack
+  thickness separately for the lower bay.
 - [ ] **Solder and assembly order**
-  1. slide switch (installed in §2 as the charge disconnect)
+  1. Fit and test the slide switch as described above.
   2. diodes (D_Lxx/D_Rxx, cathode tick to the row)
   3. **Choc hotswap sockets** (B.Cu, under each switch)
-  4. **nice!nano machine-pin sockets** (the two 12-position headers)
+  4. Populate the carrier power SMT parts if omitted from factory
+     assembly. Check F1 is Littelfuse 1206L020/30YR and inspect Q1–Q4
+     orientation. Fit the two 12-position machine-pin socket strips.
   5. Solder the JST and Elma E33, plus the corrected jack if fitted.
      Trim the power-switch leads, inspect the joints and remove clippings.
-  6. Dry-fit the nice!nano and qualified pack with power disconnected.
-     Measure the socket gap and check the pouch, PCM and wire exit.
-  7. With USB disconnected and the switch OFF, insulate the pouch and
-     controller underside, secure the pack without compression and route
-     its leads beside the socket. Seat the module fully.
+  6. Dry-fit the module and battery-envelope gauge with power disconnected.
+     Measure the socket gap and check the PCM, wire exit and sensor space.
+  7. Follow the controller and harness instructions below. Check the lead
+     route in the lower well and leave the pack unplugged.
   8. Attach the bottom and top PORON pads to each tab. Clip each Choc
      switch into the plate with its pins aligned to the matching socket.
   9. Mate the PCB to the switches while supporting the underside of
@@ -167,7 +168,9 @@ the pilot quantities.
   10. Lower the plate and PCB onto the eight gasket shelves.
   11. Fit the polarity-tested magnets with faces flush and adhesive cured.
   12. Seat the cover. Check all pad pairs contact, the cover stays flush
-      and the PCB clears the floor throughout a firm keypress.
+      and the PCB clears the floor throughout a firm keypress. Fit the matched
+      type 45 knob with an ISO 14580 M2 × 4 screw. Verify the 4.65 mm square
+      recess seats and the screw engages before checking full push travel.
 - [ ] If a corrected debug jack is fitted, switch both halves OFF and
   disconnect both USB cables before inserting or removing a TRRS plug.
   The battery switches leave USB power available.
@@ -195,7 +198,77 @@ the pilot quantities.
   free foam this gives 0.95mm total compression. Measure the PCB's
   actual rest height, clearance under load and contact at every tab.
 
-### 3b. Service access
+### Controller rework
+
+Use a genuine nice!nano v2 in each half. Identify the actual module revision
+and trace the charger nets before rework. Work with USB and the pack
+disconnected.
+
+1. Confirm U2 pin 15 is grounded, then replace U2 with BQ24079RGTR. Keep
+   the VIN, BAT and OUT bypass components and the CE, EN2 and SYSOFF
+   connections.
+2. Isolate U2 pin 6 (EN1) from VDDH and strap it to GND for USB100. Verify
+   EN2 is low, JP1 is open, TMR floats and ILIM retains the USB100 setup.
+   Replace R11 with Yageo RC0402FR-077K68L (7.68 kΩ ±1%).
+3. Remove the fixed TS-to-GND resistor R1. Connect its TS land directly
+   to the temperature harness. Leave U3 and C21 in their stock configuration.
+4. Verify the changed connections and inspect for shorts. Fit the module
+   in the carrier sockets with
+   its USB end facing the notch.
+
+The intended regulation range is 4.059–4.141 V with at most 100 mA into
+the pack in USB100 mode. Verify it on both modules with a simulator.
+[TI charger data sheet](https://www.ti.com/lit/ds/symlink/bq24079.pdf)
+
+### Battery and temperature harness
+
+Use Jauch LP502030JH+PCM+2 WIRES 50MM (2464844), JST PHR-3 and
+SPH-002T-P0.5S contacts. Connect pin 1 to red pack power, pin 2 to black
+pack return and pin 3 to independent pack-positive sense through an
+AWG30 lead and Yageo MFR-25FBF52-1K (1 kΩ ±1%). Make the sense splice at
+the pack end of the red lead, outside the pouch and PCM wrapping. Keep
+pins 1 and 3 separate at the plug and carrier. Use 20 mm AWG26 stranded
+extensions on the two power leads. Insulate each splice and the resistor,
+strain-relieve the bundle, and inspect and pull-test each crimp.
+[Jauch pack specification](https://www.jauch.com/downloadfile/5bf52a1a232e7aaef7e84c3116561e20c/250mah_-_lp502030jh_1s1p_2_wire_50mm.pdf)
+
+Run three insulated AWG30 conductors from the module to the pouch sensor.
+They carry GND, VDDH and TS. Build and insulate the following circuit at
+the pouch end.
+
+| Connection | Part or setting |
+| --- | --- |
+| TMP390A2DRLR pin 1 (SETA) to pin 3 (GND) | RC0603FR-071K87L, 1.87 kΩ ±1%, 38 °C hot |
+| TMP390 pin 2 (SETB) to GND | RC0603FR-0718K7L, 18.7 kΩ ±1%, 5 °C cold and 5 °C hysteresis |
+| TMP390 pin 5 (VDD) to local VDDH | GRM188R71C104KA01D, 100 nF bypass to local GND |
+| TMP390 pins 6 (OUTA) and 4 (OUTB) to TS_LOCAL | RC0603FR-0710KL, 10 kΩ ±1% from TS_LOCAL to GND |
+| DMN2004K-7 pin 3 (drain) to incoming module TS, pin 2 (source) to TS_LOCAL | Pin 1 (gate) to **local** VDDH after the harness wire, with RC0603FR-07100KL (100 kΩ ±1%) to local GND |
+
+Attach the insulated TMP390 to a flat pouch face near the lead end for
+thermal contact. Anchor strain relief to the tub and keep the thick joints
+in the 8 mm tail passage beside the pouch. Never solder to the pouch or
+its PCM. Verify temperature tracking, sensor startup and loss of TS,
+VDDH or GND using the simulator before connecting a pack.
+[TI temperature switch data sheet](https://www.ti.com/lit/ds/symlink/tmp390.pdf)
+
+Lay the pouch flat in the lower bay with the leads facing inward. Check
+the 35 × 23 × 6.10 mm installation envelope with a nonconductive gauge
+before fitting a pack. The specified pack is at most 32 × 20.5 × 5.4 mm
+after cycling. Allow for insulation, adhesive, the sensor, the seam and
+future expansion. Restrain the edges without compressing the faces. Route
+the sleeved leads around the inward PCB edge with a relaxed bend. Fit at
+least 5.85 mm anti-slip feet to clear the existing well. Keep the pack
+unplugged until the tests below permit battery bring-up.
+
+With the switch OFF, USB still powers the module and the pack cannot
+charge. The battery protection circuit remains powered by a connected
+pack, with about 1.49 mA of calculated bias at 3.7 V per half. After
+qualification, unplug the pack for storage. With the switch ON, USB
+powers the module and can charge a connected pack when the sensor allows.
+Without USB, the pack powers the module only with the switch ON.
+[Standby analysis](power-baseline.md)
+
+### Service access
 
 - [ ] With power disconnected, practice accessing the module and cell.
   Lift the cover and suspended assembly as needed. Pull switches
@@ -209,7 +282,11 @@ the pilot quantities.
   PCM, permitted charge limits, verified polarity and exact installed
   carrier PPTC. Measure the actual module's charge current on each
   half with a current-limited bench setup or battery simulator before
-  the first pack charge. Check it against the pack limit.
+  the first pack charge. Check it against the pack limit. Test normal,
+  absent and reversed pack states with USB present and absent. Verify
+  PPTC limiting and recovery with a current-limited source. Include a
+  disconnected temperature sensor and its cold and hot trips. Use a
+  simulator for fault tests.
 - [ ] Monitor the first charge of the qualified pack outside the
   enclosure. Record current, pack temperature, termination and
   resting voltage. Verify charging stops with the switch OFF. Check
@@ -233,16 +310,15 @@ the pilot quantities.
   battery envelope and harness travel below the carrier separately.
 - [ ] BLE range with battery and case: with cells fitted and halves in
   the gasket case, each half links and types at the intended desk distance
-  (no dropouts); note the measured range. If range disappoints, try the
-  301228 fallback before re-spinning.
+  (no dropouts); note the measured range.
 
 - [ ] CPL: `pos.csv`/`pos-smt.csv` use KiCad convention (negated Y, board
   origin) — JLCPCB/PCBWay ingest KiCad CPL natively, do not flip axes.
 
 ## 5. Firmware bring-up (first flash)
 
-- [ ] Flash each stock nice!nano with the matching left/right UF2 via
-  its USB bootloader. Verify both halves pair and report their matrix
+- [ ] Flash each reworked nice!nano with the matching left/right UF2 via
+  its USB bootloader with the packs unplugged. Verify both halves pair and report their matrix
   keys. Document a verified programmer and bootloader recovery procedure
   before using a full chip erase.
 - [ ] Verify D16 is usable as GPIO on each half and check both encoder
@@ -259,7 +335,7 @@ the pilot quantities.
   [ZMK low-power states](https://zmk.dev/docs/features/low-power-states)
 - [ ] D10/P0.09 is spare and the keyboard assigns it no pull or behavior.
   If needed, check continuity at its unpowered header contact. Exercise
-  the populated D16 inputs with both encoder pushes after the stock UF2 flash.
+  the populated D16 inputs with both encoder pushes after flashing.
 
 ## 5b. Firmware keymap checks
 
@@ -361,7 +437,7 @@ Record the build revision and measured results. Resolve any failed check before 
 
 ## Qualification record
 
-The [v0.6.5 remediation register](remediation-v0.6.5.md) controls the current hold.
+The [qualification register](qualification.json) controls the current holds.
 A coupon is an independent experiment. Start with unloaded and unpowered
 samples. Obtain sign-off on the applicable gates before assembling or
 energizing a complete keyboard.

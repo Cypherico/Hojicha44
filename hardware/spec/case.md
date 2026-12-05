@@ -4,7 +4,17 @@ The v0.6.5 tub has a keyed inward-exit battery well under the carrier.
 The clear pouch envelope is 35 × 23 × 6.10 mm with an 8 mm wire passage.
 The well floor sits 10.50 mm below the top of the PCB. The surrounding tub
 floor still sets lead clearance. Fit 5.85 mm or taller feet to the outer
-floor as a support plane. See the [battery assembly](remediation-v0.6.5.md).
+floor as a support plane. See the [battery assembly](first-article.md#battery-and-temperature-harness).
+
+The well floor is 1.70 mm thick. With the exterior fixed, a 0.30 mm
+deeper internal recess would leave a 1.40 mm nominal floor and increase
+the modeled moving-joint clearance from 0.35 to 0.65 mm. For an
+unchanged flat span and material, bending stiffness scales with
+thickness cubed, so the thinner floor would retain about 56% of the
+existing nominal stiffness. This is a screening calculation. Keep the
+recorded floor geometry until a revised floor can be verified for
+deflection and minimum as-built thickness, or the overhead intrusion
+can be moved out of the battery footprint.
 
 The [plate generator](../plate/gen_plate.py) derives the switch plate from the placed PCB. The DXFs are the cut files, the SVGs are previews, and the `lands.json` files locate the gasket tabs. Use fabrication files from the same revision for the first article.
 

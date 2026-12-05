@@ -61,7 +61,7 @@ plus two encoder presses.
 [Plate files](hardware/plate/) · [Ordering BOM](hardware/pcb/BOM_ORDER.md) ·
 [Assembly and first-article checklist](hardware/spec/first-article.md) ·
 [Firmware build guide](firmware/README.md) ·
-[Qualification status](hardware/spec/remediation-v0.6.5.md)
+[Qualification status](hardware/spec/qualification.json)
 
 [Engineering decisions](hardware/decisions/README.md) · [Changelog](CHANGELOG.md)
 

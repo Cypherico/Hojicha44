@@ -1,5 +1,7 @@
 # Hojicha44 v0.6.5 hardware refinement
 
+Historical engineering record. Use the [current assembly checklist](first-article.md) for fabrication-sample assembly.
+
 Baseline v0.6.4 on main, `c1f7fd538280f86141ccd068e941b53c58834790`.
 See the [PCB fabrication manifest](../pcb/releases/v0.6.5/MANIFEST.txt) and
 [case, plate and knob manifest](../case/print/v0.6.5/MANIFEST.txt) for release provenance.

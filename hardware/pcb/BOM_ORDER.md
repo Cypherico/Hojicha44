@@ -18,7 +18,7 @@ Quantities cover one 42-key v0.6.5 split. Use the [manufacturing guide](MANUFACT
 | 4 each | DMN2004K-7 and RC0603FR-0710KL | Gate enable and sense pull-downs. |
 | 2 each | RC0603FR-074K7L and C1608X7R1H223K080AA | Carrier protection gate return and capacitor. |
 | 2 each | BQ24079RGTR, RC0402FR-077K68L | Rework each v2 controller. |
-| 2 each | TMP390A2DRLR, DMN2004K-7, GRM188R71C104KA01D, RC0603FR-071K87L, RC0603FR-0718K7L, RC0603FR-0710KL, RC0603FR-07100KL | Build the pouch temperature harness per the [assembly record](../spec/remediation-v0.6.5.md). |
+| 2 each | TMP390A2DRLR, DMN2004K-7, GRM188R71C104KA01D, RC0603FR-071K87L, RC0603FR-0718K7L, RC0603FR-0710KL, RC0603FR-07100KL | Build the pouch temperature harness per the [assembly checklist](../spec/first-article.md#battery-and-temperature-harness). |
 | 42 + spares | Kailh PG1350 Choc v1 switches | Choose the preferred switch feel. |
 | 42 + spares | Kailh CPG135001S30 hotswap sockets | Order separately from the switches. [Kailh drawing](https://www.kailhswitch.com/Content/upload/pdf/202115927/CPG135001S30-data-sheet.pdf) |
 | 42 + spares | KLP Lamé Normal Tilted, Choc stem and Choc size | Reference fit and renders. Qualify MBK PBT independently if substituted. |

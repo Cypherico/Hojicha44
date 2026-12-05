@@ -39,8 +39,8 @@ Review both drill layers and the routed profile before approval:
 
 Hand-solder the underside diodes and hotswap sockets, then fit the through-hole parts and controller headers in the [checklist order](../spec/first-article.md#3-assembly-order-both-halves). The Choc switches plug into the sockets.
 
-Install the top-side power protection using the full
-placement/BOM exports. The diode-only stencil and SMT order cover the
+For hand assembly of the top-side power protection, use the
+full-electronics BOM and placement file. The diode-only stencil and SMT order cover the
 matrix diodes. Require 1.60 × 2.60 mm finished plated encoder slots, with
 the long direction perpendicular to the B/S1/S2/C/A row, and 1.00 mm finished signal
 holes. Confirm the tolerance and finished geometry on the fabrication coupon.

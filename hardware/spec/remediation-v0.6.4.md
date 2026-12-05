@@ -1,5 +1,7 @@
 # Hojicha44 v0.6.4 electrical remediation
 
+Historical engineering record. Use the [current assembly checklist](first-article.md) for fabrication-sample assembly.
+
 The assignment started at `50f166ed8efc7ad07729dc35a3a50cf403406518`.
 The v0.6.4 [fabrication manifest](../pcb/releases/v0.6.4/MANIFEST.txt) records
 its board-source commit, `23795414ea91234e7986c01bd1dc65d9fe6cd41e`. The electrical prototype requires a reworked controller
