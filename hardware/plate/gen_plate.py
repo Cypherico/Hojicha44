@@ -52,8 +52,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "pcb", "generators"))
 import frame
-from gen_pcb import outline_segments
-PCB_DIR = os.path.join(REPO, "pcb", "kicad")
+from gen_pcb import PCB_DIR, REPO as PCB_REPO, STOCK_FP, fp_source as pcb_fp_source, outline_segments
 OUT_DIR = os.path.join(REPO, "plate")
 
 # the case's port anchors (case/params.py) — stdlib-only module, loaded
@@ -64,13 +63,6 @@ _spec = _ilu.spec_from_file_location(
     "case_params", os.path.join(REPO, "case", "params.py"))
 case_params = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(case_params)
-# Stock-footprint search: vendored copies ship in-repo (CI-portable, see
-# plate/vendor_footprints/README.md); fall back to the local KiCad install.
-VENDOR_FP = os.path.join(REPO, "plate", "vendor_footprints")
-STOCK_FP = os.environ.get(
-    "KICAD_STOCK_FP",
-    "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints")
-
 # ---- rev-2 decisions (change here, everything downstream follows) ----
 # SUPPORT STRATEGY (b) — "true Choc hang": the switch must be RETAINED
 # by the plate, not merely cleared by it.
@@ -204,14 +196,14 @@ def rot_cw(x, y, deg):
 
 # ---- footprint sources ----
 def fp_source(lib, name):
-    if lib == "Hojicha44":
-        p = os.path.join(PCB_DIR, "Hojicha44.pretty", name + ".kicad_mod")
-    else:
-        p = os.path.join(VENDOR_FP, lib + ".pretty", name + ".kicad_mod")
-        if os.path.exists(p):
-            return open(p).read()
-        p = os.path.join(STOCK_FP, lib + ".pretty", name + ".kicad_mod")
-    return open(p).read()
+    """Use the PCB generator's footprint and coordinate convention."""
+    try:
+        return pcb_fp_source(lib, name)
+    except FileNotFoundError as exc:
+        roots = (PCB_DIR,) if lib == "Hojicha44" else (
+            os.path.join(PCB_REPO, "pcb", "stock"), STOCK_FP)
+        searched = ", ".join(os.path.join(root, lib + ".pretty") for root in roots)
+        raise FileNotFoundError(f"Footprint {lib}:{name} not found. Searched {searched}") from exc
 
 
 def layer_bbox(src, layer):
@@ -534,7 +526,7 @@ def build_half(tag):
                           -7.62 + 9.15 + 1.5, 13.97 + 17.05 + 1.5,
                           mx, my, mrot)
     jb = layer_bbox(fp_source(*jst[1].split(':')), 'F.Fab')
-    jst_rect = xform_rect(jb[0] - 1.5, -jb[3] - 1.5, jb[2] + 1.5, -jb[1] + 1.5,
+    jst_rect = xform_rect(jb[0] - 1.5, jb[1] - 1.5, jb[2] + 1.5, jb[3] + 1.5,
                           jst[2], jst[3], jst[4])
     # W1: switch strip + MCU/cell + JST as separate loops (may overlap;
     # laser cuts the union; webs between them are not structural).

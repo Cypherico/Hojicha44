@@ -44,8 +44,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      # --check runs every build gate and writes nothing (outside the
-      # W1/W2 footprint windows, which are vendored in-repo first)
+      - run: python3 tests/plate_footprint_resolution.py
       - run: python3 hardware/plate/gen_plate.py --check
 
   board_gates:
@@ -112,7 +111,7 @@ jobs:
           jst="$RUNNER_TEMP/jst-ph.step"
           curl --fail --location --retry 3 --output "$jst" \
             'https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.6/Connector_JST.3dshapes/JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal.step'
-          printf '%s  %s\n' 5343f72b9fe095ba999c44c2d42c2045032162dd11066bd4d36865caf3d1fba2 "$jst" | sha256sum --check
+          printf '%s  %s\n' 7e9becae7d5b98a52563a1a638b94fd3c90d7e56e71caedeb779862e91147739 "$jst" | sha256sum --check
           python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 3.25
           stock_log="$RUNNER_TEMP/hojicha-stock-switch.log"
           status=0
