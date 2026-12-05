@@ -59,6 +59,27 @@ remains open.
 | Full mode power budget and runtime | Partially resolved | Protection bias established above. Per-half firmware and regulator currents, usable pack capacity, peak current, and representative duty cycles are still needed. |
 | Encoder, knob and external geometry | Preserved | Keep existing physical qualification holds. |
 
+The BQ25185 is not a drop-in USB100 substitute. Table 6-1 pairs 4.1 V
+with 500 mA or 1100 mA input limit. The 100 mA setting pairs with 4.2 V
+nominal and the positive regulation tolerance exceeds 4.2 V. A 4.1 V
+implementation needs a separately bounded USB input budget, including
+startup. The nominal 10 kΩ, β3435 thermistor with the datasheet's 38 µA
+bias reaches the 115 mV typical hot threshold near 60 °C, outside the
+existing pack's 45 °C charge limit. An unmodified reference thermistor
+network is insufficient. Keeping the BQ24079 on the carrier remains an
+option. It supports USB100 at 4.1 V and specifies 6.5 µA maximum unloaded
+BAT sleep current at 85 °C. It also needs a verified temperature window.
+
+The Jauch LP402025JU (246483, 140 mAh minimum) permits 30 mA down to 0 °C.
+Its 150 mA figure applies only at 15–45 °C at 4.2 V. The PKCELL LP-402025
+sold as Adafruit 1317 has a two-pin JST-PH lead and specifies a 0–45 °C
+charge range, 30 mA standard charge and 150 mA quick charge. For both thin
+packs, confirm maximum thickness after cycling, installation allowance and
+the exact available assembly before using the nominal pouch dimensions in
+a clearance calculation. Neither is approved as a substitute.
+[LP402025JU](https://www.jauch.com/downloadfile/5bf52a2c9e0a56365230449b91ace5d17/matd_246483_20200507_140mah_-_lp402025ju_1s1p_2_wire_50mm.pdf)
+· [PKCELL specification](https://cdn-shop.adafruit.com/product-files/1317/C1515_-_Li-Polymer_402025_150mAh_3.7V_with_PCM.pdf)
+
 References: [TI BQ25185](https://www.ti.com/product/BQ25185),
 [ADI AN-171 reverse-polarity operation with a charger](https://www.analog.com/en/resources/app-notes/an-171.html),
 and the [v0.6.5 architecture](remediation-v0.6.5.md).

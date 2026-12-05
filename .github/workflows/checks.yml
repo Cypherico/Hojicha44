@@ -79,6 +79,9 @@ jobs:
             --volume "$PWD:/workspace" --workdir /workspace --entrypoint /bin/bash \
             ghcr.io/kicad/kicad:10.0.6-amd64-full@sha256:269c61b625c12f817f0ca1d7d1a23c30843118993090f5af0039f487f03b666d \
             -ec 'test "$(kicad-cli version)" = 10.0.6
+                 export XDG_CONFIG_HOME="$(mktemp -d)"
+                 mkdir -p "$XDG_CONFIG_HOME/kicad/10.0"
+                 cp /usr/share/kicad/template/{sym-lib-table,fp-lib-table} "$XDG_CONFIG_HOME/kicad/10.0/"
                  python3 hardware/pcb/make_release.py --check
                  python3 -u tests/fresh_kicad_checks.py /usr/share/kicad'
 
