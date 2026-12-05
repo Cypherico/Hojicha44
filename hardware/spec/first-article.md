@@ -390,3 +390,43 @@ the result as characterization and keep the corresponding gate closed.
 Use the [magnetic coupon pack](../case/coupons/README.md) for the existing
 and thicker mating discs. Record all gap and force measurements before
 reviewing the cover pocket depth and gasket loading together.
+
+### Encoder contact loading without a battery
+
+The exact [Alps EC11E15244G1 drawing and waveform](https://tech.alpsalpine.com/e/products/detail/EC11E15244G1/)
+show alternate both-open and both-closed resting detents. The rotary
+contacts specify 1–10 mA resistive current. The push contact separately
+lists a 500 µA minimum rating at 5 V. Verify the push contact in addition
+to A/B before approving an encoder. The mounting drawing shows two
+1.50–1.60 by 2.60–2.70 mm rectangular openings on an outer span of
+12.50 ± 0.05 mm. Compare actual lug envelopes and seating against both
+the stock board holes and any routed option. A rounded slot with the
+same overall width and length still needs a corner clearance check.
+
+Use one encoder, two 2.7 kΩ ±1% resistors, a current-limited bench
+supply, meter and oscilloscope. Connect common to bench ground and
+each phase to the supply through its own resistor. Disconnect the pack
+and carrier for this standalone test. Run at 3.0, 3.3 and 3.6 V as a
+bracketing experiment. Use the measured controller supply range for
+a later design calculation. At 3.0 V and +1% resistance an ideal
+closed contact draws 1.10 mA per phase. At 3.6 V and −1% resistance
+the two closed phases draw 2.69 mA total before parallel internal
+pull-ups. At nominal 3.3 V, a constant both-closed position would use
+the nominal 110 mAh in about 45 hours from the external phase loads
+alone. Actual operating time depends on the controller, pack and
+parked position. Keep the internal-pull-only design on hold.
+
+At each supply, record both resting states, every transition during
+one full turn in each direction, low voltage under load, contact current
+and bounce. Repeat during slow turns and direction reversals. Compare
+runs using the existing GPIO internal pulls only and with the candidate
+load on a module after confirming GPIO electrical limits. For the
+standalone push-contact reference test, use 5 V and 9.1 kΩ ±1% to
+target about 0.55 mA. Keep that reference circuit isolated from the
+nRF52840 GPIOs. Confirm manufacturer-supported push sensing before
+changing the carrier circuit. A resistor-only rotary solution must
+also meet the parked-current budget before adoption.
+
+| Unit and lot | Supply | Pull configuration | Resting A/B | Contact currents | Bounce | Transitions and direction | Push result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | |

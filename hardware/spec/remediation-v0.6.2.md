@@ -88,3 +88,30 @@ case build directory, firmware output directory, build log and output ZIP
 arguments. The ZIP records its exact source commit and each packaged
 artifact hash. This mode omits presentation renders. The full artifact
 gate still requires a versioned render receipt and current render assets.
+
+## Follow-up verification from b2615f8
+
+GitHub run 47444088562 passed all four STEP solid comparisons and rejected
+the Left tub STL at the rounded facet comparison. It reported the same
+9,372 triangles and 0.119 mm³ solid-to-mesh volume discrepancy as the
+local case. That demonstrates that triangle count and global volume
+cannot diagnose the platform difference. The failed run did not retain
+the fresh mesh.
+
+The updated gate preserves exact release hashes and checks both exported
+and recorded meshes for manifold winding, one connected component,
+nondegenerate faces, dimensions and volume. Identical directed facets
+take the exact comparison path. When tessellation differs, the gate
+checks area and measures the distance to the opposite triangle surface
+at every vertex, edge midpoint and face centroid, in both directions.
+The 0.020 mm limit is the existing STEP tessellation linear deflection.
+Samples are tied to the mesh, with no uniform spacing bound across
+large planar triangles. Small intervening deviations can evade sampling.
+The independent STEP boolean comparison and bore and fit probes still
+apply. The CI job saves fresh meshes and CAD files on failure.
+
+The [magnet coupon](../case/coupons/README.md) is ready for isolated
+fabrication. The Alps waveform confirms two closed phases at every
+other stable detent, and the Alps specification gives a separate
+minimum rating for encoder push. The bench plan measures both. The
+existing battery and encoder hardware holds remain in force.
