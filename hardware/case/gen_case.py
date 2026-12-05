@@ -623,6 +623,37 @@ def magnet_stations(P, tag, skin, cav, pocket_rects, ports):
     return (stations, bands, webs)
 
 
+
+def battery_bay(tag):
+    """Planar bounds in the top-view frame. The inward end carries the wires."""
+    x, y = params.BATTERY_LEFT
+    if tag == "Right":
+        x = 2 * params.MIRROR_AX - x
+    length, width, _ = params.BATTERY_ENVELOPE
+    return x - length / 2, y - width / 2, x + length / 2, y + width / 2
+
+
+def battery_well(tag, outside=False):
+    x0, y0, x1, y1 = battery_bay(tag)
+    wall = params.BATTERY_WALL if outside else 0.0
+    facing = 1 if tag == "Left" else -1
+    # An 8 mm passage extends past the seam end so the pigtail can bend
+    # above the old floor and around the PCB's inward edge.
+    end = x1 if facing > 0 else x0
+    edge = end + facing * 9.0
+    mid = (y0 + y1) / 2
+    w = params.BATTERY_TAIL_WIDTH / 2 + wall
+    if facing < 0:
+        return [(x1 + wall, y0 - wall), (x0 - wall, y0 - wall),
+                (x0 - wall, mid - w), (edge - wall, mid - w),
+                (edge - wall, mid + w), (x0 - wall, mid + w),
+                (x0 - wall, y1 + wall), (x1 + wall, y1 + wall)]
+    return [(x0 - wall, y0 - wall), (x1 + wall, y0 - wall),
+            (x1 + wall, mid - w), (edge + wall, mid - w),
+            (edge + wall, mid + w), (x1 + wall, mid + w),
+            (x1 + wall, y1 + wall), (x0 - wall, y1 + wall)]
+
+
 def build_half(tag):
     P = params
     dxf = os.path.join(PLATE_DIR, f"Hojicha44-{tag}-plate.dxf")
@@ -651,6 +682,10 @@ def build_half(tag):
     skin = resample_ring(offset_pts(rim, P.CASE_OUTSET), P.SKIN_STEP)
     solid = prism(skin, z_bot, P.TOP_LIP_Z)
     solid = solid.cut(prism(cav_poly, P.FLOOR_Z, P.TOP_LIP_Z))
+    battery_bottom = P.BATTERY_FLOOR_Z - P.FLOOR_T
+    solid = solid.fuse(prism(battery_well(tag, outside=True), battery_bottom,
+                             P.FLOOR_Z - 0.05))
+    solid = solid.cut(prism(battery_well(tag), P.BATTERY_FLOOR_Z, P.FLOOR_Z + 0.05))
 
     # shelf/pocket per tab (fully interior). Adaptive nose rule lives in
     # pocket_layout (shared with gen_cover.py): straight rims carry the
@@ -730,8 +765,9 @@ def check_half(tag, solid, info):
     P = params
     bad = []
     bb = solid.BoundingBox()
-    if abs(bb.zmin - (P.FLOOR_Z - P.FLOOR_T)) > 0.05:
-        bad.append(f"zmin {bb.zmin:.2f} != floor slab {P.FLOOR_Z - P.FLOOR_T}")
+    battery_bottom = P.BATTERY_FLOOR_Z - P.FLOOR_T
+    if abs(bb.zmin - battery_bottom) > 0.05:
+        bad.append(f"zmin {bb.zmin:.2f} != battery floor underside {battery_bottom}")
     if abs(bb.zmax - P.TOP_LIP_Z) > 0.05:
         bad.append(f"zmax {bb.zmax:.2f} != lip {P.TOP_LIP_Z}")
     # pocket centers follow tab roots (+half protrusion along tongue)

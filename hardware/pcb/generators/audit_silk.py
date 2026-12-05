@@ -7,7 +7,8 @@ opposite sides. Footprint art is compared in local coordinates.
 
 What this audit DOES require per twin pair (L ref <-> R ref):
   1. placement rule: mirrored position for most parts. The MCU socket,
-     encoder and JST use placement checks in check_board.py. Fiducial
+     encoder and JST use placement checks in check_board.py. Electrical
+     parts with independently routed positions match their per-half model. Fiducial
      and tooling helpers use containment and DRC.
   2. rotation rule: negated mod 180 (body axis mirrors; polarity follows
      pad numbers, N/S preserved). The JST has a signed orientation per half.
@@ -120,6 +121,15 @@ def norm_ref(r):
 
 
 def main():
+    import gen_pcb
+
+    points = gen_pcb.load_points()
+    electrical = {}
+    for tag in gen_pcb.HALVES:
+        _, pin_net = gen_pcb.load_nets(tag)
+        for kind, _, _, ref, _, x, y, rot, *_ in gen_pcb.build_placements(tag, points, pin_net):
+            if kind in {"PULL", "PROTECTION"}:
+                electrical[ref] = (x, -y, -rot)
     L = {ref: (x, y, rot, blk) for ref, x, y, rot, blk in
          footprints(os.path.join(PCB_DIR, "Hojicha44-Left.kicad_pcb"))}
     R = {ref: (x, y, rot, blk) for ref, x, y, rot, blk in
@@ -151,6 +161,12 @@ def main():
         elif locked:
             if abs(lrot - rrot) > 0.01:
                 bad.append(f"{nref}: locked-part rotation differs (L={lrot} R={rrot})")
+        elif nref in electrical:
+            for ref, x, y, rot in ((lref, lx, ly, lrot), (nref, rx, ry, rrot)):
+                want_x, want_y, want_rot = electrical[ref]
+                if (math.dist((x, y), (want_x, want_y)) > 0.01
+                        or abs(math.remainder(rot - want_rot, 360)) > 0.01):
+                    bad.append(f"{ref}: placement differs from its electrical layout")
         elif not helper:
             if abs((2 * AXIS - lx) - rx) > TOL or abs(ly - ry) > TOL:
                 bad.append(f"{nref}: placement not mirrored "

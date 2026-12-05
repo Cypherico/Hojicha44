@@ -1,10 +1,12 @@
 # Manufacturing order guide
 
-The v0.6.2 [PCB package](releases/v0.6.2/), [ordering list](BOM_ORDER.md)
-and [case and plate manifest](../case/print/v0.6.2/MANIFEST.txt) are
-engineering review files. The [qualification register](../spec/remediation-v0.6.2.md)
+The v0.6.3 [PCB package](releases/v0.6.3/), [ordering list](BOM_ORDER.md)
+and [case and plate manifest](../case/print/v0.6.3/MANIFEST.txt) are
+engineering review files. The [qualification register](../spec/remediation-v0.6.3.md)
 blocks a complete keyboard order. Order only separately scoped test coupons
 while those blockers remain open. Published v0.6.1 and earlier files are historical.
+
+The v0.6.3 carrier uses four copper layers, 1.6 mm nominal FR-4 and ENIG. Quote all copper layers from the Gerber job.
 
 ## PCB fabrication
 
@@ -12,7 +14,7 @@ Upload each half as a separate design. Include its nine Gerber layers, Gerber jo
 
 | Quote field | Setting |
 |---|---|
-| Base material and stack | FR-4 TG135, 2 layers, 1.6 mm, 1 oz outer copper |
+| Base material and stack | FR-4 TG135, 4 layers, 1.6 mm, 1 oz nominal copper on each layer |
 | Product type | Industrial/consumer |
 | Mask and legend | Black mask, white silkscreen (purple mask is an option) |
 | Surface finish | ENIG. Select it in the quote form. |
@@ -36,6 +38,13 @@ Review both drill layers and the routed profile before approval:
 ## Assembly
 
 Hand-solder the underside diodes and hotswap sockets, then fit the through-hole parts and controller headers in the [checklist order](../spec/first-article.md#3-assembly-order-both-halves). The Choc switches plug into the sockets.
+
+Install the top-side encoder loads and power protection using the full
+placement/BOM exports. The diode-only stencil and SMT order cover the
+matrix diodes. Require 1.55 × 2.65 mm finished plated encoder slots, with
+the long direction parallel to the A/C/B row, and 1.05 mm finished signal
+holes. Confirm the tolerance and finished geometry on the fabrication coupon.
+
 
 For diode-only assembly, submit `bom-smt.csv`, `pos-smt.csv` and
 `Hojicha44-<half>-diodes-only-B_Paste.gbr`. Use the board outline from

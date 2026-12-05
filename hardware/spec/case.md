@@ -1,5 +1,11 @@
 # Case and plate specification
 
+The v0.6.3 tub has a keyed inward-exit battery well under the carrier.
+The clear pouch envelope is 35 × 23 × 6.10 mm with an 8 mm wire passage.
+The well floor sits 10.50 mm below the top of the PCB. The surrounding tub
+floor still sets lead clearance. Fit 5.85 mm or taller feet to the outer
+floor as a support plane. See the [battery assembly](remediation-v0.6.3.md).
+
 The [plate generator](../plate/gen_plate.py) derives the switch plate from the placed PCB. The DXFs are the cut files, the SVGs are previews, and the `lands.json` files locate the gasket tabs. Use fabrication files from the same revision for the first article.
 
 ## Gasket suspension

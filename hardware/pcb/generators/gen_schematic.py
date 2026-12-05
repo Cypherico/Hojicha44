@@ -28,6 +28,8 @@ import subprocess
 import sys
 import uuid
 
+from battery_circuit import PARTS, net_name
+
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SPEC = os.path.join(REPO, "spec", "electronics.yaml")
 PCB_DIR = os.path.join(REPO, "pcb", "kicad")
@@ -83,9 +85,14 @@ NEED = [
     ("Switch.kicad_sym", "SW_Push", ["1", "2"]),
     ("Switch.kicad_sym", "SW_SPDT", ["1", "2", "3"]),
     ("Diode.kicad_sym", "1N4001", ["1", "2"]),
+    ("Device.kicad_sym", "Fuse", ["1", "2"]),
+    ("Device.kicad_sym", "C", ["1", "2"]),
+    ("Transistor_FET.kicad_sym", "Q_PMOS_GSD", ["1", "2", "3"]),
+    ("Transistor_FET.kicad_sym", "Q_NMOS_GSD", ["1", "2", "3"]),
+    ("Device.kicad_sym", "R", ["1", "2"]),
     ("Device.kicad_sym", "RotaryEncoder_Switch", ["A", "B", "C", "S1", "S2"]),
     ("Connector_Audio.kicad_sym", "AudioJack4", ["T", "R1", "R2", "S"]),
-    ("Connector.kicad_sym", "Conn_01x02_Socket", ["1", "2"]),
+    ("Connector.kicad_sym", "Conn_01x03_Socket", ["1", "2", "3"]),
     ("power.kicad_sym", "GND", ["1"]),
     ("power.kicad_sym", "VCC", ["1"]),
     ("power.kicad_sym", "PWR_FLAG", ["1"]),
@@ -95,9 +102,14 @@ LIB_IDS = {
     "SW_Push": "Switch:SW_Push",
     "SW_SPDT": "Switch:SW_SPDT",
     "1N4001": "Diode:1N4001",
+    "Fuse": "Device:Fuse",
+    "C": "Device:C",
+    "Q_PMOS_GSD": "Transistor_FET:Q_PMOS_GSD",
+    "Q_NMOS_GSD": "Transistor_FET:Q_NMOS_GSD",
+    "R": "Device:R",
     "RotaryEncoder_Switch": "Device:RotaryEncoder_Switch",
     "AudioJack4": "Connector_Audio:AudioJack4",
-    "Conn_01x02_Socket": "Connector:Conn_01x02_Socket",
+    "Conn_01x03_Socket": "Connector:Conn_01x03_Socket",
     "GND": "power:GND",
     "VCC": "power:VCC",
     "PWR_FLAG": "power:PWR_FLAG",
@@ -371,13 +383,14 @@ class Sch:
     MPN = {"SW_Push": "Kailh PG1350",
            "1N4001": "1N4148W",
            "nice_nano": "nice!nano v2",
+           "R": "RC0603FR-072K2L",
            "RotaryEncoder_Switch": "Alps EC11E15244G1",
            "AudioJack4": "XKB PJ-320A",
-           "Conn_01x02_Socket": "JST S2B-PH-K-S",
+           "Conn_01x03_Socket": "JST S3B-PH-K-S",
            "SW_SPDT": "Wuerth 450301014042"}
     DATASHEET = {"nice_nano": "https://nicekeyboards.com/docs/nice-nano/"}
 
-    def place(self, sym, ref, value, footprint, x, y, rot=0, props_at=None):
+    def place(self, sym, ref, value, footprint, x, y, rot=0, props_at=None, mpn=None):
         assert ref not in self.refs, f"duplicate ref {ref}"
         # KiCad treats a reference that does not end in a digit as
         # un-annotated: every netlist/PCB export then warns "schematic has
@@ -394,7 +407,7 @@ class Sch:
              prop("Value", value, r2(x), r2(py - 4)),
              prop("Footprint", footprint, r2(x), r2(py - 8), hide=True),
              prop("Datasheet", self.DATASHEET.get(sym, ""), r2(x), r2(py - 12), hide=True),
-             prop("MPN", self.MPN.get(sym, ""), r2(x), r2(py - 16), hide=True)]
+             prop("MPN", mpn or self.MPN.get(sym, ""), r2(x), r2(py - 16), hide=True)]
         nums = self.pins[sym]
         for n in nums:
             L.append(f'\t\t(pin "{n}" (uuid "{U()}"))')
@@ -529,7 +542,7 @@ def build_half(s, tag, nets, ox):
     # --- encoder (below matrix) ---
     ex, ey = ox + 63.5, r2(oy + 4 * P + 25.4)
     s.place("RotaryEncoder_Switch", f"ENC_{tag}1", "EC11E-Switch",
-            "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm_CircularMountingHoles",
+            "Hojicha44:RotaryEncoder_Alps_EC11E15244G1",
             ex, ey, props_at=ey - 15.24)
     for num, net in (("A", f"ENC_A_{tag}"), ("B", f"ENC_B_{tag}")):
         tx, ty = s.tip("RotaryEncoder_Switch", ex, ey, num)
@@ -544,6 +557,17 @@ def build_half(s, tag, nets, ox):
     s.label(f"ENC_SW_{tag}", sx1 + STUB, sy1)
     sx2, sy2 = s.tip("RotaryEncoder_Switch", ex, ey, "S2")
     s.gnd(sx2, sy2)
+
+    # The three contact loads use the module's external 3.3 V rail.
+    for index, signal in enumerate(("A", "B", "SW"), 1):
+        rx, ry = ox + 215.9 + 25.4 * index, ey
+        s.place("R", f"R_{tag}{index}", "2.2k",
+                "Resistor_SMD:R_0603_1608Metric", rx, ry, props_at=ry - 10.16)
+        for pin, net, direction in (("1", f"VCC3V3_{tag}", -1),
+                                    ("2", f"ENC_{signal}_{tag}", 1)):
+            px, py = s.tip("R", rx, ry, pin)
+            s.wire(px, py, px, py + direction * STUB)
+            s.label(net, px, py + direction * STUB)
 
     # --- TRRS ---
     jx, jy = ox + 139.7, r2(oy + 4 * P + 25.4)
@@ -565,20 +589,22 @@ def build_half(s, tag, nets, ox):
     s.gnd(gx + 30.48, gy)
 
     # --- battery + power switch (near MCU) ---
-    # LiPo+ -> WS-SLTV pin 1 (middle = COMMON per Würth 450301014042
-    # datasheet: front view labels 2-1-3, schematic marks 1 as COM) ->
-    # pin 2 (throw) -> VBAT_SW -> MCU RAW. Pin 3 (other throw) NC.
+    # Pack positive reaches the switch through the fuse and opposed FETs.
+    # Pin 1 is the center common, pin 2 connects to RAW, pin 3 is unused.
     # Per nice!nano docs RAW is the B+ equivalent, GND the B- equivalent.
     # NOTE: generic SW_SPDT names these A/B/C with B on pin 2 — WRONG for
     # this part. Only pin NUMBERS matter: 1 = middle = common.
     bx, by = ox + 177.8, 48.26
-    s.place("Conn_01x02_Socket", f"J_{tag}2", "BATT_LIPO",
-            "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
+    s.place("Conn_01x03_Socket", f"J_{tag}2", "BATT_LIPO",
+            "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal",
             bx, by, props_at=by - 12.7)
-    j1x, j1y = s.tip("Conn_01x02_Socket", bx, by, "1")
-    j2x, j2y = s.tip("Conn_01x02_Socket", bx, by, "2")
+    j1x, j1y = s.tip("Conn_01x03_Socket", bx, by, "1")
+    j2x, j2y = s.tip("Conn_01x03_Socket", bx, by, "2")
     s.wire(j2x, j2y, j2x - 5.08, j2y)
     s.label("GND", j2x - 5.08, j2y)
+    j3x, j3y = s.tip("Conn_01x03_Socket", bx, by, "3")
+    s.wire(j3x, j3y, j3x - STUB, j3y)
+    s.label(net_name("PACK_ID", tag), j3x - STUB, j3y)
     sx, sy = ox + 177.8, 73.66
     s.place("SW_SPDT", f"SW_{tag}PWR1", "PWR_SW",
             "Button_Switch_THT:SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm",
@@ -586,13 +612,30 @@ def build_half(s, tag, nets, ox):
     b1x, b1y = s.tip("SW_SPDT", sx, sy, "1")  # common (middle pin)
     a2x, a2y = s.tip("SW_SPDT", sx, sy, "2")  # throw -> rail
     c3x, c3y = s.tip("SW_SPDT", sx, sy, "3")  # unused throw
-    # corner route: straight down would cross JST pin2's GND stub (short)
-    cor = r2(j1x - 6.35)
-    s.wire(j1x, j1y, cor, j1y)
-    s.wire(cor, j1y, cor, b1y)
-    s.wire(cor, b1y, b1x, b1y)
-    s.junction(cor, j1y)
-    s.junction(cor, b1y)
+    s.wire(j1x, j1y, j1x - STUB, j1y)
+    s.label(net_name("VBAT_IN", tag), j1x - STUB, j1y)
+    s.wire(b1x, b1y, b1x - STUB, b1y)
+    s.label(net_name("VBAT_SAFE", tag), b1x - STUB, b1y)
+
+    s.text("Reworked U1: BQ24079RGTR USB100 + pouch temperature harness",
+           ox + 265.43, 147.32, 1.7)
+    s.text("PACK_ID returns separately to the red battery lead", ox + 265.43, 154.94, 1.7)
+    s.text("See v0.6.3 assembly record for module rework and sensor wiring",
+           ox + 265.43, 162.56, 1.7)
+    s.text("Battery fuse and polarity disconnect", ox + 285.75, 40.64, 2.0)
+    for i, part in enumerate(PARTS):
+        x = ox + 228.6 + 38.1 * (i % 5)
+        y = 76.2 + 45.72 * (i // 5)
+        s.place(part.symbol, part.reference.format(tag), part.value,
+                part.footprint, x, y, props_at=y - 10.16, mpn=part.mpn)
+        for pin, net in enumerate(part.nets, 1):
+            px, py = s.tip(part.symbol, x, y, str(pin))
+            if abs(px - x) >= 5.08:
+                lx, ly = px + (STUB if px > x else -STUB), py
+            else:
+                lx, ly = px, py + (STUB if py > y else -STUB)
+            s.wire(px, py, lx, ly)
+            s.label(net_name(net, tag), lx, ly)
     s.wire(a2x, a2y, a2x + STUB, a2y)
     s.label(f"VBAT_SW_{tag}", a2x + STUB, a2y)
     s.no_connect(c3x, c3y)
@@ -785,31 +828,19 @@ def audit(sch_path, offs, tag):
                 continue
         if r not in named:
             assert len(pins) == 2, f"audit: unlabeled net {sorted(pins)}"
-            parts = []
-            for p in pins:
-                m2 = (re.fullmatch(r"(SW|D)_([LR])(\d+)\.2", p)
-                      or re.fullmatch(r"(J)_([LR])(2)\.1", p)
-                      or re.fullmatch(r"(SW)_([LR])(PWR1)\.1", p))
-                assert m2, f"audit: bad anon pin {p} in {sorted(pins)}"
-                parts.append(m2.groups())
-            kinds = {a for a, _, _ in parts}
-            assert kinds == {"SW", "D"} or sorted(kinds) == ["J", "SW"], \
-                f"audit: bad anon pair {sorted(pins)}"
-            halves = {b for _, b, _ in parts}
-            idxs = {c for _, _, c in parts}
-            if kinds == {"SW", "D"}:
-                assert len(halves) == 1 and len(idxs) == 1, \
-                    f"audit: bad series pair {sorted(pins)}"
-            else:  # BATT+ side of the power switch (JST.1 + SW common pin 1)
-                assert halves == {"L"} or halves == {"R"}, \
-                    f"audit: bad battery pair {sorted(pins)}"
-                assert idxs == {"2", "PWR1"}, \
-                    f"audit: bad battery pair {sorted(pins)}"
+            switches = {
+                (match[1], match[2], match[3])
+                for pin in pins
+                if (match := re.fullmatch(r"(SW|D)_([LR])(\d{2})\.2", pin))
+            }
+            assert len(switches) == 2, f"audit: bad anonymous pair {pins}"
+            first, last = sorted(switches)
+            assert first[0] == "D" and last[0] == "SW" and first[1:] == last[1:], pins
             anon += 1
             continue
         assert len(named[r]) == 1, \
             f"audit: net {sorted(pins)} labels={named.get(r)}"
-    assert anon == 22, f"audit: {anon} anon segments, want 21 switches+1 battery"
+    assert anon == 21, f"audit: {anon} anonymous matrix segments, want 21"
     popis = {}
     for r, pins in nets.items():
         if r not in named:  # lone no-connect (asserted above)
@@ -832,12 +863,24 @@ def audit(sch_path, offs, tag):
     for c in (3, 4, 5):
         expect(f"COL{c}_{tag}", 4)
     for pre in ("ENC_A", "ENC_B", "ENC_SW"):
-        expect(f"{pre}_{tag}", 2)
+        expect(f"{pre}_{tag}", 3)
+    expect(f"VCC3V3_{tag}", 4)
     expect(f"VBAT_SW_{tag}", 2)  # throw + MCU RAW (switch splits BATT+)
     expect("TRRS_T", 2)  # this half's jack tip + its MCU TX/RX pin
     expect("TRRS_R1", 2)
     # (no VBAT_SHARED: ring2 is intentionally unconnected — see TRRS block)
-    expect("GND", 11)  # flag + 3 pwr-syms + JST + TRRS sleeve + 2 enc + 3 MCU
+    expect("GND", 14)
+    for net, base_pins in {
+        "VBAT_IN": [f"J_{tag}2.1"], "PACK_ID": [f"J_{tag}2.3"],
+        "VBAT_SAFE": [f"SW_{tag}PWR1.1"],
+        "VBAT_FUSED": [], "BAT_GATE": [], "BAT_SOURCE": [],
+        "BAT_ENABLE": [],
+    }.items():
+        expected = base_pins + [
+            f"{part.reference.format(tag)}.{i}"
+            for part in PARTS for i, name in enumerate(part.nets, 1) if name == net
+        ]
+        assert popis.get(net_name(net, tag)) == sorted(expected), (net, expected)
     print(f"audit {tag}: {len(popis)} nets, "
           f"{sum(len(v) for v in popis.values())} pins total")
 
@@ -859,8 +902,8 @@ def erc(tag):
 
 # Spare MCU pins, deliberately single-pin (future use + UICR). They stay
 # labeled — no_connect markers would hide intent (notes.md P1-6) — so the
-# gate allowlists exactly these five isolated-pin warnings per half.
-SPARE_LABELS = {"RST", "VCC3V3", "A3", "A2", "D10"}
+# gate allowlists exactly these four isolated-pin warnings per half.
+SPARE_LABELS = {"RST", "A3", "A2", "D10"}
 
 
 def check_erc_report(path, tag):
@@ -1067,10 +1110,9 @@ def build_half_project(tag):
     placed_diode_fps = re.findall(
         r'\(symbol \(lib_id "Diode:[^"]+"\).*?'
         r'\(property "Footprint" "([^"]+)"', sch_text, re.S)
-    assert len(placed_diode_fps) == 21, \
-        f"want 21 placed diodes, got {len(placed_diode_fps)}"
-    assert set(placed_diode_fps) == {"Diode_SMD:D_SOD-123"}, \
-        f"diode footprint drift: {set(placed_diode_fps)}"
+    assert sorted(placed_diode_fps) == (
+        ["Diode_SMD:D_SOD-123"] * 21
+    ), f"diode footprint drift: {placed_diode_fps}"
     assert sch_text.count('(lib_id "power:PWR_FLAG")') == 1, \
         "want exactly one PWR_FLAG"
     assert "VBAT_SHARED" not in sch_text, "VBAT_SHARED must not exist"

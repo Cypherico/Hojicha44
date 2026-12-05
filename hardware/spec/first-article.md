@@ -1,5 +1,11 @@
 # Hojicha44 — first-article checklist (hands + parts required)
 
+For v0.6.3, use the [electrical remediation assembly and qualification record](remediation-v0.6.3.md)
+for the encoder, fuse, polarity circuit, controller rework and below-board
+battery. Keep the pouch disconnected until the simulator and temperature
+qualification pass. References below to a 301230 pack under the controller
+or a stock charger describe the previous configuration.
+
 Use matching PCB, plate and case files from a single revision. Confirm connector
 seating, cable fit and switch lead clearance on the first pair.
 

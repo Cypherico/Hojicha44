@@ -46,7 +46,14 @@ POWER_LEAD_MAX = 3.25  # finished lead and solder measured from carrier top
 POWER_Z_TRAVEL = 0.40  # verified geometric reserve below nominal carrier height
 PCB_THICK_MAX = 1.76  # 1.60 mm nominal carrier at the +10% fabrication limit
 FLOOR_CLEAR = 1.0  # minimum slide-switch clearance after the travel reserve
-FLOOR_Z = -3.65 - FLOOR_CLEAR  # floor top surface = -4.65 (spec ruler above)
+# The pouch sits on the tub floor, below leads projecting from the carrier.
+# 5.40 mm after cycling + insulation, adhesive and free thickness allowance.
+FLOOR_Z = -3.65 - FLOOR_CLEAR
+BATTERY_FLOOR_Z = -10.50
+BATTERY_ENVELOPE = (35.0, 23.0, 6.10)
+BATTERY_LEFT = (98.0, 28.0)
+BATTERY_WALL = 1.7
+BATTERY_TAIL_WIDTH = 8.0
 FLOOR_T   = 1.7   # floor slab (MJF PA12; flat, braced by tab pockets)
                   # first-article caliper re-measures the family bounds
 
@@ -261,10 +268,10 @@ CAP_CLEAR = 1.5        # key-field opening clearance per side. gen_cover
                        # a 0.4mm top-edge chamfer is the only
                        # embellishment; caps stand full-height proud.
 CAP_ROUND = 2.0        # cutter corner radius (molded look)
-JST_SERVICE_W = 4.50
+JST_SERVICE_W = 6.50
 JST_SERVICE_L = 7.00  # plug, wires and straight withdrawal beyond header face
-JST_PLATE_WIN = (115.85, 4.30, 131.65, 9.65)
-JST_WIN = (116.15, 3.55, 131.85, 10.45)  # underside header and wire pocket
+JST_PLATE_WIN = (115.85, 3.30, 131.65, 10.65)
+JST_WIN = (116.15, 2.55, 131.85, 11.45)  # underside header and wire pocket
 JST_POCKET_CEILING = 5.40  # service envelope at upper travel reaches 5.25
 TRRS_POCKET_CEILING = 5.55  # body reaches 5.40 at upper travel
 MCU_WIN = (107.05, 12.25, 127.95, 48.6)  # courtyard, antenna and USB access

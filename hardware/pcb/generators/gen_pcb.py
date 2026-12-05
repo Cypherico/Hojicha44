@@ -29,6 +29,7 @@ import sys
 import uuid
 
 import frame
+from battery_circuit import PARTS
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PCB_DIR = os.path.join(REPO, "pcb", "kicad")
@@ -49,10 +50,10 @@ FP_SRC = {
     "SW": ("Hojicha44", "SW_Hotswap_Kailh_Choc_V1_1.00u"),
     "DIODE": ("Diode_SMD", "D_SOD-123"),
     "MCU": ("Hojicha44", "Socket_Strips_2x12_P2.54mm_NiceNano"),
-    "ENC": ("Rotary_Encoder",
-            "RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm_CircularMountingHoles"),
+    "ENC": ("Hojicha44", "RotaryEncoder_Alps_EC11E15244G1"),
+    "PULL": ("Resistor_SMD", "R_0603_1608Metric"),
     "TRRS": ("Hojicha44", "TRRS-PJ-320A"),
-    "JST": ("Connector_JST", "JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal"),
+    "JST": ("Connector_JST", "JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal"),
     "PWR": ("Button_Switch_THT", "SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm"),
     "FID": ("Fiducial", "Fiducial_1mm_Mask3mm"),
     "TOOL": ("MountingHole", "MountingHole_3.2mm_M3"),
@@ -78,10 +79,6 @@ THUMBS = ["t_cmd", "t_l1", "t_space"]
 # NOTE the trap: the shaft alone lands (within 0.03mm) under rot-180 too,
 # so shaft-centering can NOT verify this — only legs-on-pads can.
 MODEL_OVERRIDES = {
-    ("Rotary_Encoder",
-     "RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm_CircularMountingHoles"):
-        ("${KIPRJMOD}/Hojicha44.3dshapes/ROT_EC11E.step",
-         "(xyz 0 5 0)", "(xyz 0 0 0)"),
     ("Button_Switch_THT",
      "SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm"):
         ("${KIPRJMOD}/Hojicha44.3dshapes/ws-sltv-envelope.wrl",
@@ -353,7 +350,8 @@ def fp_source(lib, name):
         p = v if os.path.exists(v) else \
             os.path.join(STOCK_FP, lib + ".pretty", name + ".kicad_mod")
     source = open(p).read()
-    if (lib, name) in (FP_SRC["SW"], FP_SRC["TRRS"], FP_SRC["JST"]):
+    if (lib, name) in (FP_SRC["SW"], FP_SRC["TRRS"], FP_SRC["JST"], FP_SRC["ENC"],
+                       ("Package_TO_SOT_SMD", "SOT-23")):
         # Routing uses the y-up design frame. Convert asymmetric native
         # KiCad local coordinates before placing it. to_storage() converts
         # them back when writing the board, preserving physical handedness.
@@ -1253,10 +1251,18 @@ def build_placements(tag, pts, pin_net):
                        ref_nets(pin_net, f"U_{tag}1")))
 
     ex, ey, _ = pts["encoder" if tag == "L" else "mirror_encoder"]
-    # stock origin is pad A; shaft centre is +(7.5, 2.5).
+    # Native origin is pad A; the y-up projection puts the shaft 2.5 mm below it.
     placements.append(("ENC", *FP_SRC["ENC"], f"ENC_{tag}1", "EC11E-Switch",
-                       ex - 7.5, ey - 2.5, 0, False, False, False,
+                       ex - 7.5, ey + 2.5, 0, False, False, False,
                        ref_nets(pin_net, f"ENC_{tag}1")))
+
+    pull_y = ey + 8.5 if tag == "L" else my - 6.0
+    spacing = 5.0 if tag == "L" else 4.0
+    for index, dx in enumerate((-spacing, 0.0, spacing), 1):
+        ref = f"R_{tag}{index}"
+        placements.append(("PULL", *FP_SRC["PULL"], ref, "2.2k",
+                           ex + dx, pull_y, 0, False, True, False,
+                           ref_nets(pin_net, ref)))
 
     tx, ty, _ = pts["trrs" if tag == "L" else "mirror_trrs"]
     # The physical jack opens at native local y=-2. After conversion to
@@ -1270,13 +1276,21 @@ def build_placements(tag, pts, pin_net):
 
     jx, jy, _ = pts["jst" if tag == "L" else "mirror_jst"]
     placements.append(("JST", *FP_SRC["JST"], f"J_{tag}2", "BATT_LIPO",
-                       jx, jy - facing, 270 if tag == "L" else 90, False, True, True,
+                       jx, jy - 2 * facing, 270 if tag == "L" else 90, False, True, True,
                        ref_nets(pin_net, f"J_{tag}2")))
 
     px, py, _ = pts["pwrsw" if tag == "L" else "mirror_pwrsw"]
     placements.append(("PWR", *FP_SRC["PWR"], f"SW_{tag}PWR1", "PWR_SW",
                        px, py, 0, False, False, False,
                        ref_nets(pin_net, f"SW_{tag}PWR1")))
+
+    for part in PARTS:
+        dx, dy = part.left if tag == "L" else part.right
+        ref = part.reference.format(tag)
+        placements.append(("PROTECTION", *part.footprint.split(":"), ref, part.value,
+                           mx + dx, my - dy - 7.0, 0,
+                           False, True, False,
+                           ref_nets(pin_net, ref)))
 
     # every schematic footprint must be placed exactly once (no extras, none
     # missing) — otherwise net parity is a lie.
@@ -1287,6 +1301,8 @@ def build_placements(tag, pts, pin_net):
     want = {f"SW_{tag}{i:02d}" for i in range(21)} | \
         {f"D_{tag}{i:02d}" for i in range(21)} | \
         {f"U_{tag}1", f"ENC_{tag}1", f"J_{tag}1", f"J_{tag}2", f"SW_{tag}PWR1"}
+    want.update(f"R_{tag}{i}" for i in range(1, 4))
+    want.update(part.reference.format(tag) for part in PARTS)
     assert placed_refs == want, \
         f"placement refs drift: {sorted(placed_refs ^ want)}"
 
@@ -1304,6 +1320,25 @@ def build_placements(tag, pts, pin_net):
                            "TOOLING", hx, hy, 0, True, True, False, {}))
     return placements
 
+
+
+def four_layer_stackup(preamble):
+    """1.6 mm nominal, 35 µm copper on each layer."""
+    if '(4 "In1.Cu" signal)' in preamble:
+        return preamble
+    preamble = preamble.replace('(0 "F.Cu" signal)',
+                                '(0 "F.Cu" signal)\n\t\t(4 "In1.Cu" signal)\n\t\t(6 "In2.Cu" signal)')
+    a = preamble.index('(layer "dielectric 1"')
+    b = preamble.index('(layer "B.Cu"', a)
+    return preamble[:a] + """(layer "dielectric 1" (type "prepreg") (thickness 0.20)
+                (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+            (layer "In1.Cu" (type "copper") (thickness 0.035))
+            (layer "dielectric 2" (type "core") (thickness 1.04)
+                (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+            (layer "In2.Cu" (type "copper") (thickness 0.035))
+            (layer "dielectric 3" (type "prepreg") (thickness 0.20)
+                (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+            """ + preamble[b:]
 
 def build_board(tag, pts):
     # the BUILDER re-exports the netlist from the schematic before
@@ -1334,7 +1369,7 @@ def build_board(tag, pts):
     import gen_route as router
     tag_now = f"placed+routed r{router.ROUTER_VERSION}"
     head = blank.split('(net 0 "")')[0] + '(net 0 "")\n'
-    head = frame.set_frame(head, frame.DESIGN)
+    head = frame.set_frame(four_layer_stackup(head), frame.DESIGN)
     head = re.sub(r'\(comment 2 "[^"]*"\)', f'(comment 2 "{tag_now}")', head)
     for code, name in sorted(nets):
         if code == 0:
@@ -1383,7 +1418,7 @@ def build_board(tag, pts):
         f' (effects (font (size 1 1) (thickness 0.15))))')
     facing = 1 if tag == "L" else -1
     body.append(
-        f'\t(gr_text "+" (at {r2(jx - 2.6 * facing)} {r2(jy - facing)} 0)'
+        f'\t(gr_text "+" (at {r2(jx - 2.6 * facing)} {r2(jy - 2 * facing)} 0)'
         f' (layer "F.SilkS") (uuid "{U()}")'
         f' (effects (font (size 1 1) (thickness 0.15))))')
 
@@ -1551,6 +1586,9 @@ def w1_want(tag, *, native_choc=False, native_jst=False):
         | {("Socket_Strips_2x12_P2.54mm_NiceNano", f"U_{tag}1"),
            ("TRRS-PJ-320A", f"J_{tag}1")}
         | ({(FP_SRC["JST"][1], f"J_{tag}2")} if native_jst else set())
+        | ({(FP_SRC["ENC"][1], f"ENC_{tag}1")}
+           | {("SOT-23", f"Q_{tag}{i}") for i in range(1, 5)}
+           if native_jst else set())
     )
 
 

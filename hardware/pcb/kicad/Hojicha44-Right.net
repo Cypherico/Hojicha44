@@ -55,6 +55,66 @@
 	)
 	(components
 		(comp
+			(ref "C_R1")
+			(value "22nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "C1608X7R1H223K080AA")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "C1608X7R1H223K080AA")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "606777ab-1588-4b6b-ac0f-6862ea0a7c80")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D_R00")
 			(value "1N4148W")
 			(footprint "Diode_SMD:D_SOD-123")
@@ -99,7 +159,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5661c3aa-7047-4088-af59-1214c78314af")
+			(tstamps "b6e61653-85eb-45f6-9aac-0b95ca5decea")
 			(units
 				(unit
 					(name "A")
@@ -159,7 +219,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e0b149cd-d86f-46a9-9f91-ca156c954326")
+			(tstamps "f355713a-39d6-45d4-8135-d711f6ba1b7b")
 			(units
 				(unit
 					(name "A")
@@ -219,7 +279,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fcb37111-20eb-4199-b38f-45fb64ec2ffc")
+			(tstamps "a5177cab-24e4-47ba-8e5e-de76167f5683")
 			(units
 				(unit
 					(name "A")
@@ -279,7 +339,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "46ace82d-b77c-46f2-80f2-180deaf92249")
+			(tstamps "0ccd94cb-7a49-4369-bbaf-bfc6f54fd9b6")
 			(units
 				(unit
 					(name "A")
@@ -339,7 +399,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "88f2aad6-bb2f-451b-841f-2085b000a855")
+			(tstamps "787fa32e-e32e-4ab5-95e3-905555b136b7")
 			(units
 				(unit
 					(name "A")
@@ -399,7 +459,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dd363f01-fd8b-47e9-88f8-6a21e2a726c8")
+			(tstamps "9903cee3-6cfb-4d26-8cda-7731cd6009a0")
 			(units
 				(unit
 					(name "A")
@@ -459,7 +519,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b6ae65eb-53fc-4171-9220-5fff460a5cb4")
+			(tstamps "88a3f984-0e9e-4c22-b295-bf9f9d78caa9")
 			(units
 				(unit
 					(name "A")
@@ -519,7 +579,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d32264e8-b2ee-4c98-9813-17e453961915")
+			(tstamps "85fec774-cd5b-4e01-ba23-703a074e898c")
 			(units
 				(unit
 					(name "A")
@@ -579,7 +639,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6eb49b97-bf03-4d67-98ee-a37d70998b70")
+			(tstamps "253d91c0-6526-46b9-b14d-34171befe557")
 			(units
 				(unit
 					(name "A")
@@ -639,7 +699,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "63b9ac2a-b2b1-4424-b656-555f6308b6bd")
+			(tstamps "f9e7ce54-1712-45bc-a416-44e506fc1e58")
 			(units
 				(unit
 					(name "A")
@@ -699,7 +759,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d037064f-1fe0-447f-aac8-53204d64874f")
+			(tstamps "e1918995-4343-4150-abd8-871f09e4b518")
 			(units
 				(unit
 					(name "A")
@@ -759,7 +819,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2fbb9c59-784e-4ffd-a924-bf34c5d7df9b")
+			(tstamps "b95dde58-36ed-4a54-8895-15b881723919")
 			(units
 				(unit
 					(name "A")
@@ -819,7 +879,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6c2f2091-4ec8-4b1e-b1c5-324934f65b75")
+			(tstamps "43fbf328-3a1e-4491-80d2-30b253361ebc")
 			(units
 				(unit
 					(name "A")
@@ -879,7 +939,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "16a2df30-2c04-4202-a5c1-62b157b5af7c")
+			(tstamps "78210502-6838-48b2-81f7-023d9303b10a")
 			(units
 				(unit
 					(name "A")
@@ -939,7 +999,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e8855337-4440-49f2-af8b-2b23c3465fc0")
+			(tstamps "efec3842-8ed6-497e-8674-850a886154af")
 			(units
 				(unit
 					(name "A")
@@ -999,7 +1059,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d4bc3beb-d78c-47c8-a3da-4ca5f9ea843e")
+			(tstamps "4181ea5a-0ceb-4e0c-bd06-1a97e8db9667")
 			(units
 				(unit
 					(name "A")
@@ -1059,7 +1119,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fa50e519-32cf-466e-ac44-073757d1916f")
+			(tstamps "fb358c7a-17f3-4dd9-82d1-a38b33eb960f")
 			(units
 				(unit
 					(name "A")
@@ -1119,7 +1179,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "037db65f-6f21-4ea6-90ae-428e0f146d06")
+			(tstamps "d70cbf69-8cf9-489b-8bd5-13caa9638fc8")
 			(units
 				(unit
 					(name "A")
@@ -1179,7 +1239,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c4fe755f-4cf6-4669-bd39-d274fdad33da")
+			(tstamps "e39800d6-a562-4aa3-b644-d9e2fae6fe00")
 			(units
 				(unit
 					(name "A")
@@ -1239,7 +1299,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ca2e360d-ae7e-461e-9ab6-d569b795d25e")
+			(tstamps "3f37401e-af01-4b8b-85b7-6a6989297370")
 			(units
 				(unit
 					(name "A")
@@ -1299,7 +1359,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c05cd8c5-d0ca-4f6d-9be1-34f4c3ee07ab")
+			(tstamps "8e266e70-f5a5-4d96-80bc-1071c9cb92d8")
 			(units
 				(unit
 					(name "A")
@@ -1317,12 +1377,12 @@
 		(comp
 			(ref "ENC_R1")
 			(value "EC11E-Switch")
-			(footprint "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm_CircularMountingHoles")
+			(footprint "Hojicha44:RotaryEncoder_Alps_EC11E15244G1")
 			(fields
 				(field
 					(name "MPN") "Alps EC11E15244G1")
 				(field
-					(name "Footprint") "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm_CircularMountingHoles")
+					(name "Footprint") "Hojicha44:RotaryEncoder_Alps_EC11E15244G1")
 				(field
 					(name "Datasheet")
 				)
@@ -1359,7 +1419,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6284b3bc-ae51-410f-9bad-abfc403ec7f7")
+			(tstamps "845df620-3251-4dd1-a410-af832017760b")
 			(units
 				(unit
 					(name "A")
@@ -1378,6 +1438,66 @@
 						)
 						(pin
 							(num "S2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F_R1")
+			(value "250mA")
+			(footprint "Fuse:Fuse_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "0467.250NRHF")
+				(field
+					(name "Footprint") "Fuse:Fuse_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Fuse")
+				(description "Fuse")
+			)
+			(property
+				(name "MPN")
+				(value "0467.250NRHF")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fuse")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Fuse*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dcb7b74d-9d26-4477-bc44-f86afb13e88c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -1428,7 +1548,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a49dd69f-9f25-49b1-b8be-043f54fe3b2a")
+			(tstamps "05e6ab45-d8f5-43a5-9024-2076bef5dce0")
 			(units
 				(unit
 					(name "A")
@@ -1452,12 +1572,12 @@
 		(comp
 			(ref "J_R2")
 			(value "BATT_LIPO")
-			(footprint "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal")
+			(footprint "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal")
 			(fields
 				(field
-					(name "MPN") "JST S2B-PH-K-S")
+					(name "MPN") "JST S3B-PH-K-S")
 				(field
-					(name "Footprint") "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal")
+					(name "Footprint") "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1467,12 +1587,12 @@
 			)
 			(libsource
 				(lib "Connector")
-				(part "Conn_01x02_Socket")
-				(description "Generic connector, single row, 01x02, script generated")
+				(part "Conn_01x03_Socket")
+				(description "Generic connector, single row, 01x03, script generated")
 			)
 			(property
 				(name "MPN")
-				(value "JST S2B-PH-K-S")
+				(value "JST S3B-PH-K-S")
 			)
 			(property
 				(name "Sheetname")
@@ -1494,7 +1614,606 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "735dbe4b-41b6-4b67-be8a-6cc264734dfc")
+			(tstamps "8233e306-4634-4f55-9c62-046ec2296445")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q_R1")
+			(value "DMP1045U")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN") "DMP1045U-7")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "Q_PMOS_GSD")
+				(description "P-MOSFET transistor, gate/source/drain")
+			)
+			(property
+				(name "MPN")
+				(value "DMP1045U-7")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "transistor PMOS P-MOS P-MOSFET")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "95e0969f-6489-474c-a68f-e5bad8fb61e8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q_R2")
+			(value "DMP1045U")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN") "DMP1045U-7")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "Q_PMOS_GSD")
+				(description "P-MOSFET transistor, gate/source/drain")
+			)
+			(property
+				(name "MPN")
+				(value "DMP1045U-7")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "transistor PMOS P-MOS P-MOSFET")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "089a2738-ff0b-4624-982c-f13fe6a6d0fd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q_R3")
+			(value "DMN2004K")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN") "DMN2004K-7")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "Q_NMOS_GSD")
+				(description "N-MOSFET transistor, gate/source/drain")
+			)
+			(property
+				(name "MPN")
+				(value "DMN2004K-7")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "transistor NMOS N-MOS N-MOSFET")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f5d67c3a-65d7-4f03-9820-4affa5bec5fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q_R4")
+			(value "DMN2004K")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "MPN") "DMN2004K-7")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "Q_NMOS_GSD")
+				(description "N-MOSFET transistor, gate/source/drain")
+			)
+			(property
+				(name "MPN")
+				(value "DMN2004K-7")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "transistor NMOS N-MOS N-MOSFET")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0d1331a6-4414-4f67-b90d-bd0c5eba81bb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_R1")
+			(value "2.2k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-072K2L")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-072K2L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d360e6c2-e381-45d5-a6ae-e6ff44f7d320")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_R2")
+			(value "2.2k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-072K2L")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-072K2L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "93f49408-ccf2-4724-8ef5-6026e8e8a58b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_R3")
+			(value "2.2k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-072K2L")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-072K2L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d90b2bb5-fab9-4212-8047-61dbc87cf59f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_R4")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9523c429-959a-4ba2-b03f-fac2c4e3729e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_R5")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2c290afc-d938-4031-8e0f-2e7392bde326")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_R6")
+			(value "4.7k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "RC0603FR-074K7L")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "RC0603FR-074K7L")
+			)
+			(property
+				(name "Sheetname")
+				(value "Hojicha44-Right")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Hojicha44-Right.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f6a346d1-cbca-4598-bec6-2fe76bd80332")
 			(units
 				(unit
 					(name "A")
@@ -1550,7 +2269,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a77ce699-11e6-453f-97a3-aa82b28ed440")
+			(tstamps "8ad9100a-0a5b-4bdf-be13-e30b0735d9b6")
 			(units
 				(unit
 					(name "A")
@@ -1606,7 +2325,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5ee5a52d-1d1f-4c7e-b39e-71b6f790e767")
+			(tstamps "a318f773-6ea7-4e2c-ace5-96d9033046ac")
 			(units
 				(unit
 					(name "A")
@@ -1662,7 +2381,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "142f5f92-937e-45ad-b4bd-12a408962ebd")
+			(tstamps "53d2a504-005e-4d07-a9d5-cf8ebb97e1d4")
 			(units
 				(unit
 					(name "A")
@@ -1718,7 +2437,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ebb933c4-e901-45e3-bdd3-6e2fb73bd1be")
+			(tstamps "53df7cd5-8e4d-4020-befa-e9d30d8ae2e9")
 			(units
 				(unit
 					(name "A")
@@ -1774,7 +2493,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "af1e4259-ac7f-4041-9eee-ac94461d45c5")
+			(tstamps "2f368bb5-f279-4213-b843-51a85c77210b")
 			(units
 				(unit
 					(name "A")
@@ -1830,7 +2549,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "316c4ef7-49d9-4a64-998f-871a2b43400c")
+			(tstamps "3a8b3e02-2211-4362-869b-7b8905184195")
 			(units
 				(unit
 					(name "A")
@@ -1886,7 +2605,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "965925bd-7bc5-4f97-a86b-46f2dd11c672")
+			(tstamps "4fffc69e-2fef-4d9d-a761-f1790be3d875")
 			(units
 				(unit
 					(name "A")
@@ -1942,7 +2661,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f25ea2e0-55ec-469c-9f4b-c2e68a8e7cfe")
+			(tstamps "7d79ad35-88a2-456d-896f-66e92a8d11df")
 			(units
 				(unit
 					(name "A")
@@ -1998,7 +2717,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "57d9d800-8324-4e2a-a6f7-e50d118360f2")
+			(tstamps "6f15778d-7a6c-48de-acae-3ce52f06e334")
 			(units
 				(unit
 					(name "A")
@@ -2054,7 +2773,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "36fa8e11-10c2-48c6-9710-6934fbb95053")
+			(tstamps "8d9e554e-8f06-4f42-94aa-7acd725d36a7")
 			(units
 				(unit
 					(name "A")
@@ -2110,7 +2829,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cb980476-4804-4dac-b342-30d1b129e3ff")
+			(tstamps "61e5f5e2-577b-46dc-85ce-c0ad99345eb3")
 			(units
 				(unit
 					(name "A")
@@ -2166,7 +2885,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "57906239-43e0-4709-a86d-3e67fccdd09b")
+			(tstamps "d8cc04a1-4128-42dc-a0fa-a106d388f1bc")
 			(units
 				(unit
 					(name "A")
@@ -2222,7 +2941,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bccd56ff-2497-4371-a550-525fcfc960e4")
+			(tstamps "541ca5ee-73e4-4492-a470-9ce1029be1cc")
 			(units
 				(unit
 					(name "A")
@@ -2278,7 +2997,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "84164ae6-a845-4ec3-8604-f4887be71871")
+			(tstamps "5ec5edf4-b11d-4421-b07a-15307f56a225")
 			(units
 				(unit
 					(name "A")
@@ -2334,7 +3053,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a4729845-e289-4bd9-8d7c-5b47b72c41aa")
+			(tstamps "dcfe818b-e0d9-48e7-bda8-cdf7373f2657")
 			(units
 				(unit
 					(name "A")
@@ -2390,7 +3109,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "78a66295-6126-4355-b485-aec1d8bc63ef")
+			(tstamps "9fd28c3f-d22d-402f-a921-fe6356fe156b")
 			(units
 				(unit
 					(name "A")
@@ -2446,7 +3165,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ed93472f-6428-4c1b-89db-9e1aca2beae4")
+			(tstamps "e4990c18-4cf6-4032-b443-0fac6b56c009")
 			(units
 				(unit
 					(name "A")
@@ -2502,7 +3221,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "da83e55b-95eb-4fb0-934e-437bef259c47")
+			(tstamps "95d9ebaf-8fb9-470a-9537-6ffd9ff9cf36")
 			(units
 				(unit
 					(name "A")
@@ -2558,7 +3277,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e72de72c-fabf-4adf-a66f-28ec62565524")
+			(tstamps "4024eabf-02b3-4b4d-be71-e90347d1eb23")
 			(units
 				(unit
 					(name "A")
@@ -2614,7 +3333,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ef17222e-58f9-4287-ad28-f0ab7f315b05")
+			(tstamps "3113745b-0542-44f3-9261-b3bc70677343")
 			(units
 				(unit
 					(name "A")
@@ -2670,7 +3389,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "566c3e1f-3f11-4ad2-96a5-e3f392e626cd")
+			(tstamps "3303ef50-9b71-445c-bd9d-1ea1166a1ae2")
 			(units
 				(unit
 					(name "A")
@@ -2726,7 +3445,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bcc8905c-3df1-49ef-b700-5e4cbc270b1e")
+			(tstamps "17fb2c7a-c712-42a4-8649-e6ec12a1c418")
 			(units
 				(unit
 					(name "A")
@@ -2781,7 +3500,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "90a36c27-2b45-4524-bb91-ed303b187787")
+			(tstamps "9ed10971-335c-4bf3-900b-60c39d66e422")
 			(units
 				(unit
 					(name "A")
@@ -2868,8 +3587,8 @@
 	(libparts
 		(libpart
 			(lib "Connector")
-			(part "Conn_01x02_Socket")
-			(description "Generic connector, single row, 01x02, script generated")
+			(part "Conn_01x03_Socket")
+			(description "Generic connector, single row, 01x03, script generated")
 			(footprints
 				(fp "Connector*:*_1x??_*")
 			)
@@ -2877,7 +3596,7 @@
 				(field
 					(name "Reference") "J")
 				(field
-					(name "Value") "Conn_01x02_Socket")
+					(name "Value") "Conn_01x03_Socket")
 				(field
 					(name "Footprint")
 				)
@@ -2885,7 +3604,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connector, single row, 01x02, script generated")
+					(name "Description") "Generic connector, single row, 01x03, script generated")
 			)
 			(pins
 				(pin
@@ -2896,6 +3615,11 @@
 				(pin
 					(num "2")
 					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
 					(type "passive")
 				)
 			)
@@ -2939,6 +3663,108 @@
 				)
 				(pin
 					(num "T")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Fuse")
+			(description "Fuse")
+			(footprints
+				(fp "*Fuse*")
+			)
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fuse")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
 					(name "")
 					(type "passive")
 				)
@@ -3238,6 +4064,78 @@
 				)
 			)
 		)
+		(libpart
+			(lib "Transistor_FET")
+			(part "Q_NMOS_GSD")
+			(description "N-MOSFET transistor, gate/source/drain")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_NMOS_GSD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "N-MOSFET transistor, gate/source/drain")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_FET")
+			(part "Q_PMOS_GSD")
+			(description "P-MOSFET transistor, gate/source/drain")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_PMOS_GSD")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "P-MOSFET transistor, gate/source/drain")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
 	)
 	(libraries
 		(library
@@ -3263,6 +4161,10 @@
 		(library
 			(logical "Switch")
 			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
+		)
+		(library
+			(logical "Transistor_FET")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
 		)
 	)
 	(nets
@@ -3290,6 +4192,83 @@
 		)
 		(net
 			(code "3")
+			(name "/BAT_ENABLE_R")
+			(class "Default")
+			(node
+				(ref "Q_R3")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_R4")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/BAT_GATE_R")
+			(class "Default")
+			(node
+				(ref "C_R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_R1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Q_R2")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Q_R3")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/BAT_SOURCE_R")
+			(class "Default")
+			(node
+				(ref "C_R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_R1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_R2")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R6")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
 			(name "/COL0_R")
 			(class "Default")
 			(node
@@ -3324,7 +4303,7 @@
 			)
 		)
 		(net
-			(code "4")
+			(code "7")
 			(name "/COL1_R")
 			(class "Default")
 			(node
@@ -3359,7 +4338,7 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "8")
 			(name "/COL2_R")
 			(class "Default")
 			(node
@@ -3394,7 +4373,7 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "9")
 			(name "/COL3_R")
 			(class "Default")
 			(node
@@ -3423,7 +4402,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "10")
 			(name "/COL4_R")
 			(class "Default")
 			(node
@@ -3452,7 +4431,7 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "11")
 			(name "/COL5_R")
 			(class "Default")
 			(node
@@ -3481,7 +4460,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "12")
 			(name "/D10_R")
 			(class "Default")
 			(node
@@ -3492,13 +4471,18 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "13")
 			(name "/ENC_A_R")
 			(class "Default")
 			(node
 				(ref "ENC_R1")
 				(pin "A")
 				(pinfunction "A_A")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R1")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -3509,13 +4493,18 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "14")
 			(name "/ENC_B_R")
 			(class "Default")
 			(node
 				(ref "ENC_R1")
 				(pin "B")
 				(pinfunction "B_B")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R2")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -3526,13 +4515,18 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "15")
 			(name "/ENC_SW_R")
 			(class "Default")
 			(node
 				(ref "ENC_R1")
 				(pin "S1")
 				(pinfunction "S1_S1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R3")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -3543,7 +4537,29 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "16")
+			(name "/PACK_ID_R")
+			(class "Default")
+			(node
+				(ref "J_R2")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_R3")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R_R5")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
 			(name "/ROW0_R")
 			(class "Default")
 			(node
@@ -3590,7 +4606,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "18")
 			(name "/ROW1_R")
 			(class "Default")
 			(node
@@ -3637,7 +4653,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "19")
 			(name "/ROW2_R")
 			(class "Default")
 			(node
@@ -3684,7 +4700,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "20")
 			(name "/ROW3_R")
 			(class "Default")
 			(node
@@ -3713,7 +4729,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "21")
 			(name "/RST_R")
 			(class "Default")
 			(node
@@ -3724,7 +4740,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "22")
 			(name "/TRRS_R1")
 			(class "Default")
 			(node
@@ -3740,7 +4756,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "23")
 			(name "/TRRS_T")
 			(class "Default")
 			(node
@@ -3756,7 +4772,67 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "24")
+			(name "/VBAT_FUSED_R")
+			(class "Default")
+			(node
+				(ref "F_R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_R1")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_R4")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R_R4")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/VBAT_IN_R")
+			(class "Default")
+			(node
+				(ref "F_R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J_R2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/VBAT_SAFE_R")
+			(class "Default")
+			(node
+				(ref "Q_R2")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW_RPWR1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
 			(name "/VBAT_SW_R")
 			(class "POWER")
 			(node
@@ -3773,9 +4849,24 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "28")
 			(name "/VCC3V3_R")
 			(class "Default")
+			(node
+				(ref "R_R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R3")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U_R1")
 				(pin "21")
@@ -3784,7 +4875,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "29")
 			(name "GND")
 			(class "Default")
 			(node
@@ -3811,6 +4902,22 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "Q_R4")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "U_R1")
 				(pin "23")
 				(pinfunction "GND_23")
@@ -3830,7 +4937,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "30")
 			(name "Net-(D_R00-A)")
 			(class "Default")
 			(node
@@ -3847,7 +4954,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "31")
 			(name "Net-(D_R01-A)")
 			(class "Default")
 			(node
@@ -3864,7 +4971,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "32")
 			(name "Net-(D_R02-A)")
 			(class "Default")
 			(node
@@ -3881,7 +4988,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "33")
 			(name "Net-(D_R03-A)")
 			(class "Default")
 			(node
@@ -3898,7 +5005,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "34")
 			(name "Net-(D_R04-A)")
 			(class "Default")
 			(node
@@ -3915,7 +5022,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "35")
 			(name "Net-(D_R05-A)")
 			(class "Default")
 			(node
@@ -3932,7 +5039,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "36")
 			(name "Net-(D_R06-A)")
 			(class "Default")
 			(node
@@ -3949,7 +5056,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "37")
 			(name "Net-(D_R07-A)")
 			(class "Default")
 			(node
@@ -3966,7 +5073,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "38")
 			(name "Net-(D_R08-A)")
 			(class "Default")
 			(node
@@ -3983,7 +5090,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "39")
 			(name "Net-(D_R09-A)")
 			(class "Default")
 			(node
@@ -4000,7 +5107,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "40")
 			(name "Net-(D_R10-A)")
 			(class "Default")
 			(node
@@ -4017,7 +5124,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "41")
 			(name "Net-(D_R11-A)")
 			(class "Default")
 			(node
@@ -4034,7 +5141,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "42")
 			(name "Net-(D_R12-A)")
 			(class "Default")
 			(node
@@ -4051,7 +5158,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "43")
 			(name "Net-(D_R13-A)")
 			(class "Default")
 			(node
@@ -4068,7 +5175,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "44")
 			(name "Net-(D_R14-A)")
 			(class "Default")
 			(node
@@ -4085,7 +5192,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "45")
 			(name "Net-(D_R15-A)")
 			(class "Default")
 			(node
@@ -4102,7 +5209,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "46")
 			(name "Net-(D_R16-A)")
 			(class "Default")
 			(node
@@ -4119,7 +5226,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "47")
 			(name "Net-(D_R17-A)")
 			(class "Default")
 			(node
@@ -4136,7 +5243,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "48")
 			(name "Net-(D_R18-A)")
 			(class "Default")
 			(node
@@ -4153,7 +5260,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "49")
 			(name "Net-(D_R19-A)")
 			(class "Default")
 			(node
@@ -4170,7 +5277,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "50")
 			(name "Net-(D_R20-A)")
 			(class "Default")
 			(node
@@ -4187,24 +5294,7 @@
 			)
 		)
 		(net
-			(code "44")
-			(name "Net-(J_R2-Pin_1)")
-			(class "POWER")
-			(node
-				(ref "J_R2")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW_RPWR1")
-				(pin "1")
-				(pinfunction "A_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "45")
+			(code "51")
 			(name "unconnected-(J_R1-PadR2)")
 			(class "Default")
 			(node
@@ -4214,7 +5304,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "52")
 			(name "unconnected-(SW_RPWR1-C-Pad3)")
 			(class "Default")
 			(node

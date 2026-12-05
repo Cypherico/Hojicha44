@@ -1,9 +1,9 @@
 # Vendored stock footprints
 
-Byte-identical copies of six stock KiCad footprint definitions
-(KiCad 10.0.6 `SharedSupport/footprints`), for the libs `gen_pcb.FP_SRC`
-resolves outside `Hojicha44.pretty`: Diode_SMD, Rotary_Encoder,
-Connector_JST, Button_Switch_THT, Fiducial, MountingHole.
+Byte-identical stock footprint definitions from KiCad 10.0.6
+`SharedSupport/footprints`. The generators use these copies when KiCad's
+installed libraries are unavailable. Rotary_Encoder retains the baseline
+circular-hole geometry for historical reference.
 
 Why: `check_board`'s notch-copper gate reconstructs the builder's
 placement/pad model, which reads footprint geometry via `fp_source`. CI

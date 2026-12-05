@@ -418,7 +418,7 @@ def committed_tracks(txt):
     out = []
     for m in re.finditer(
             r'\(segment \(start ([-\d.]+) ([-\d.]+)\) \(end ([-\d.]+) '
-            r'([-\d.]+)\) \(width ([-\d.]+)\) \(layer "([FB])\.Cu"\)', txt):
+            r'([-\d.]+)\) \(width ([-\d.]+)\) \(layer "((?:F|B|In[12]))\.Cu"\)', txt):
         out.append((float(m.group(1)), float(m.group(2)),
                     float(m.group(3)), float(m.group(4)),
                     float(m.group(5)), m.group(6)))

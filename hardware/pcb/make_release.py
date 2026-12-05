@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.join(REPO, "pcb", "generators"))
 import frame
 SPEC = os.path.join(REPO, "spec", "electronics.yaml")
 PCB_DIR = os.path.join(REPO, "pcb", "kicad")
-LAYERS = "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Paste,B.Paste,Edge.Cuts"
+LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,F.Paste,B.Paste,Edge.Cuts"
 BOM_FIELDS = "Reference,Value,Footprint,MPN,Datasheet,QUANTITY"
 SMT_DIODE_MPN = "1N4148W-7-F"
 SMT_DIODE_DATASHEET = "https://www.diodes.com/datasheet/download/1N4148W.pdf"
@@ -124,13 +124,13 @@ def smt_placements_match(half, rows):
     )
 
 
-def component_drill_findings(half, drills):
-    """Check plating, PJ-320A seating and the controller socket slots."""
+def component_drill_findings(half, drills, *, encoder_slots=False):
+    """Check plated component holes and routing slots in the fabrication files."""
     from check_board import case_ports, committed_pads
 
     x, y = case_ports()[half]["trrs"]
     facing = 1 if half == "Left" else -1
-    slots, pegs, bad = [], [], []
+    slots, encoder_lugs, encoder_pins, pegs, bad = [], [], [], [], []
     for drill in drills:
         diameter = plating = None
         tools = {}
@@ -147,10 +147,14 @@ def component_drill_findings(half, drills):
                     tools[match[1]] = float(match[2]), plating
                 elif line in tools:
                     diameter, plating = tools[line]
-                elif diameter == 0.90 and plating and "G85" in line:
+                elif diameter in (0.90, 1.55) and plating and "G85" in line:
                     coords = re.findall(r"X([-\d.]+)Y([-\d.]+)", line)
                     if len(coords) == 2:
-                        slots.append(tuple(tuple(map(float, xy)) for xy in coords))
+                        targets = slots if diameter == 0.90 else encoder_lugs
+                        targets.append(tuple(tuple(map(float, xy)) for xy in coords))
+                elif diameter == 1.05 and plating:
+                    if match := re.fullmatch(r"X([-\d.]+)Y([-\d.]+)", line):
+                        encoder_pins.append(tuple(map(float, match.groups())))
                 elif diameter == 1.20 and plating is False:
                     if match := re.fullmatch(r"X([-\d.]+)Y([-\d.]+)", line):
                         pegs.append(tuple(map(float, match.groups())))
@@ -177,6 +181,22 @@ def component_drill_findings(half, drills):
                    and math.dist((x, -y), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) <= 0.01
                    for a, b in slots):
             bad.append(f"controller pin {pin}: 0.90 × 1.30 plated slot missing")
+    if encoder_slots:
+        from gen_pcb import load_points
+
+        anchor = "encoder" if half == "Left" else "mirror_encoder"
+        ex, ey, _ = load_points()[anchor]
+        for dy in (-5.475, 5.475):
+            if not any(abs(a[1] - b[1]) <= 0.01
+                       and abs(math.dist(a, b) - 1.10) <= 0.01
+                       and math.dist((ex, ey + dy), ((a[0] + b[0]) / 2,
+                                                     (a[1] + b[1]) / 2)) <= 0.01
+                       for a, b in encoder_lugs):
+                bad.append(f"encoder 1.55 × 2.65 plated slot missing at {(ex, ey + dy)}")
+        for dx, dy in ((-7.5, -2.5), (-7.5, 0), (-7.5, 2.5), (7, -2.5), (7, 2.5)):
+            if not any(math.dist((ex + dx, ey + dy), point) <= 0.01
+                       for point in encoder_pins):
+                bad.append(f"encoder Ø1.05 plated drill missing at {(ex + dx, ey + dy)}")
     return bad
 
 
@@ -376,7 +396,8 @@ def export_half(half, outdir):
     from check_board import release_drills
 
     drills = release_drills(outdir, half)
-    findings = choc_drill_findings(half, drills[-1]) + component_drill_findings(half, drills)
+    findings = choc_drill_findings(half, drills[-1]) + component_drill_findings(
+        half, drills, encoder_slots=tuple(map(int, spec_version().split("."))) >= (0, 6, 3))
     if findings:
         sys.exit(f"release cut refused: {half} component drill geometry: "
                  + "; ".join(findings[:3]))
@@ -492,14 +513,14 @@ def verify_release(reldir, with_manifest=True):
         files = sorted(os.listdir(d))
         gerbers = [f for f in files if f.endswith(
             (".gbl", ".gbs", ".gbp", ".gbo", ".gm1", ".gtl",
-             ".gts", ".gtp", ".gto"))]
+             ".gts", ".gtp", ".gto", ".g1", ".g2"))]
         for want in ("pos.csv", "pos-smt.csv", "bom.csv",
                      f"Hojicha44-{half}-erc.rpt", f"Hojicha44-{half}-drc.rpt"):
             p = os.path.join(d, want)
             if not os.path.exists(p) or os.path.getsize(p) == 0:
                 bad.append(f"{half}/{want} missing or empty")
-        if len(gerbers) != 9:
-            bad.append(f"{half}: want 9 gerbers, got {len(gerbers)}")
+        if len(gerbers) != 11:
+            bad.append(f"{half}: want 11 gerbers, got {len(gerbers)}")
         if not any(f.endswith(".gbrjob") for f in files):
             bad.append(f"{half}: job file missing")
         smt_path = os.path.join(d, "pos-smt.csv")
@@ -521,7 +542,8 @@ def verify_release(reldir, with_manifest=True):
             if len(drills) != 2:
                 bad.append(f"{half}: current release requires separate PTH and NPTH drill files")
             if with_manifest:
-                findings = choc_drill_findings(half, drills[-1]) + component_drill_findings(half, drills)
+                findings = choc_drill_findings(half, drills[-1]) + component_drill_findings(
+                    half, drills, encoder_slots=(tuple(map(int, spec_version().split("."))) >= (0, 6, 3)))
                 if findings:
                     bad.append(f"{half}: {len(findings)} component drill findings "
                                f"(first: {findings[0]})")
@@ -629,7 +651,7 @@ def main():
             raise
     print(f"release v{ver}: {reldir}")
     print(f"  spec {ver} boards @{bhead[:12]} router {router} cli {cli[:24]}")
-    print("  CLEAN: 9 gerbers + job + split drills + pos + pos-smt + bom + erc + drc per half")
+    print("  CLEAN: 11 gerbers + job + split drills + pos + pos-smt + bom + erc + drc per half")
 
 
 def cut_release(reldir, ver, bhead, tree_stamp):
@@ -662,7 +684,7 @@ def cut_release(reldir, ver, bhead, tree_stamp):
         # the manifest named a COMMIT but not the board's hash, so a
         # hand-edited board could ride along under a clean commit stamp)
         f"board sha256: Left {board_hash['Left']}  Right {board_hash['Right']}",
-        "ERC: 0 errors + 5 documented spare warnings/half (check_erc_report gate)",
+        "ERC: 0 errors + 4 documented spare warnings/half (check_erc_report gate)",
         f"DRC: 0 non-waived (exact W1 set asserted: {waiver_counts}); "
         "unconnected NOT waived; PTH/NPTH-in-courtyard = error",
         "reports: ERC on the exported schematic; DRC on the design-frame "

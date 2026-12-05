@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check USB-C and PJ-320A plug paths, top-side JST and Würth switch fit.
 
-Pass the KiCad JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal.step as the first
+Pass the KiCad JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal.step as the first
 argument. CASE_OUT selects the tub and cover STEP directory. The stock
 switch has 5.00 mm nominal leads. Use --switch-lead-mm to check a finished
 lead and solder projection from the PCB top. Dimensions are in millimetres.
@@ -163,10 +163,11 @@ def check_half(half, header_model, lead_length):
     # 4.5 mm wide plug, wire tail and removal envelope beyond the housing.
     # A bounding gauge leaves the specific plug and tool to physical fitting.
     end_x = x + facing * 6.25
+    _, y3 = pins[f"J_{side}2", "3"]
     travel = params.JST_SERVICE_L
     width = params.JST_SERVICE_W
     plug = cq.Solid.makeBox(travel, width, 4.35,
-                            (min(end_x, end_x + facing * travel), (y + y2 - width) / 2, 0.5))
+                            (min(end_x, end_x + facing * travel), (y + y3 - width) / 2, 0.5))
     for dz in (-params.POWER_Z_TRAVEL, 0, params.POWER_Z_TRAVEL):
         interfaces.append((f"JST service envelope at dz={dz:+.2f}",
                            plug.translate((0, 0, dz)), dz == 0))
@@ -178,6 +179,16 @@ def check_half(half, header_model, lead_length):
                     envelope.intersect(cover).Volume(), envelope.intersect(tub).Volume())
         print(f"{half} {name}: max interference {max(overlaps):.3f} mm³")
         fits &= max(overlaps) < 1e-6
+
+    x0, y0, x1, y1 = gen_case.battery_bay(half)
+    pack_height = params.BATTERY_ENVELOPE[2]
+    pack = cq.Solid.makeBox(x1 - x0, y1 - y0, pack_height,
+                            (x0, y0, params.BATTERY_FLOOR_Z))
+    pack_interference = pack.intersect(tub).Volume()
+    overhead = -3.65 - params.POWER_Z_TRAVEL - (params.BATTERY_FLOOR_Z + pack_height)
+    print(f"{half} insulated battery bay: {pack_interference:.3f} mm³ case overlap, "
+          f"{overhead:.3f} mm above swollen envelope to deepest moving joint")
+    fits &= pack_interference < 1e-6 and overhead > 0.0
 
     clearances = []
     for pin in ("2", "1", "3"):

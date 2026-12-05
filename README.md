@@ -52,16 +52,16 @@ Coding agents helped develop generators, explore design variants, and write chec
 | [Media](media/)                      | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
 | [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                            |
 
-**v0.6.2 engineering review candidate.** Hojicha44 retains its original
+**v0.6.3 engineering review candidate.** Hojicha44 retains its original
 name from the 44-key design. The current board has 42 physical switches
 plus two encoder presses.
 
-[PCB fabrication and assembly files](hardware/pcb/releases/v0.6.2/) ·
-[Case print manifest](hardware/case/print/v0.6.2/MANIFEST.txt) ·
+[PCB fabrication and assembly files](hardware/pcb/releases/v0.6.3/) ·
+[Case print manifest](hardware/case/print/v0.6.3/MANIFEST.txt) ·
 [Plate files](hardware/plate/) · [Ordering BOM](hardware/pcb/BOM_ORDER.md) ·
 [Assembly and first-article checklist](hardware/spec/first-article.md) ·
 [Firmware build guide](firmware/README.md) ·
-[Qualification status](hardware/spec/remediation-v0.6.2.md)
+[Qualification status](hardware/spec/remediation-v0.6.3.md)
 
 [Engineering decisions](hardware/decisions/README.md) · [Changelog](CHANGELOG.md)
 
