@@ -1,5 +1,6 @@
 """Strict binary STL facet reader and tessellation fingerprint."""
 import math
+from pathlib import Path
 import struct
 
 COUNT = struct.Struct("<I")
@@ -7,7 +8,7 @@ FACET = struct.Struct("<12fH")
 
 
 def binary_facets(path):
-    data = path.read_bytes()
+    data = Path(path).read_bytes()
     if len(data) < 84:
         raise ValueError(f"{path}: truncated binary STL header")
     count, = COUNT.unpack_from(data, 80)
