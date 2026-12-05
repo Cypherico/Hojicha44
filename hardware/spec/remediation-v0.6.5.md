@@ -151,3 +151,18 @@ For the full carrier-electronics option use `bom-electronics.csv`,
 stencil. Use `bom-electronics-manual.csv` for sockets and through-hole
 parts. Controller replacement and pouch harness wiring remain manual.
 The diode-only option is still available as a separate order.
+
+## Digital verification
+
+KiCad 10.0.6 reported zero ERC errors, four documented spare-pin warnings,
+zero unwaived DRC violations and zero unconnected items on each board.
+All 145 pin assignments and 52 named nets per half match. Both 1.20 mm
+four-layer cuts include split drill files, inner copper and the unchanged
+encoder mounting slots. Both paste stacks and both assembly choices are
+checked against the placement and manufacturing BOM.
+
+The recorded tub and cover remained geometrically equivalent to fresh
+exports. The knob and screw gauges fit the generated STEP. The full-travel
+knob envelope cleared the case, with 3.13 mm minimum modeled projected
+keycap clearance. Physical dimensions, ergonomics, charger safety,
+fault behaviour and all aggregate release holds remain pending.
