@@ -213,21 +213,33 @@ def diode_stencil(half):
 def paste_flashes(path):
     """Read the simple positive, component-attributed KiCad paste plot."""
     flashes = {}
-    ref = None
+    ref = aperture = None
+    definitions = {}
     with open(path) as stream:
         lines = [line.strip() for line in stream]
     for required in ("%TF.FileFunction,Paste,Bot*%", "%FSLAX46Y46*%", "%MOMM*%", "%LPD*%"):
         if required not in lines:
             raise ValueError(f"{path}: unexpected stencil coordinate system or layer")
+    macros = dict(re.findall(r"%AM([^*]+)\*([^%]+)%", "\n".join(lines)))
     for line in lines:
-        if match := re.fullmatch(r"%TO.C,([^*]+)\*%", line):
+        if match := re.fullmatch(r"%ADD(\d+)([^*,]+)([^*]*)\*%", line):
+            number, shape, parameters = match.groups()
+            body = tuple(entry for entry in macros.get(shape, "").splitlines()
+                         if entry and not entry.startswith("0 "))
+            if number in definitions:
+                raise ValueError(f"{path}: repeated paste aperture definition")
+            definitions[number] = shape, parameters, body
+        elif match := re.fullmatch(r"D(\d+)\*", line):
+            aperture = definitions.get(match[1])
+        elif match := re.fullmatch(r"%TO.C,([^*]+)\*%", line):
             ref = match[1]
         elif line == "%TD*%":
             ref = None
         elif match := re.fullmatch(r"X(-?\d+)Y(-?\d+)D03\*", line):
-            if ref is None:
+            if ref is None or aperture is None:
                 raise ValueError(f"{path}: unidentified paste aperture")
-            flashes.setdefault(ref, []).append(tuple(int(v) for v in match.groups()))
+            x, y = map(int, match.groups())
+            flashes.setdefault(ref, []).append((x, y, aperture))
         elif line == "%LPC*%" or re.search(r"D0[13]\*$|^G3[67]\*", line):
             raise ValueError(f"{path}: unsupported paste operation {line}")
     return flashes
@@ -321,7 +333,7 @@ def assembly_findings(half, directory, placements, pcb_path):
             if ref in refs and pad in {"1", "2"}:
                 expected.setdefault(ref, []).append((round(x * 1e6), round(-y * 1e6)))
         if any(len(expected.get(ref, ())) != 2 or
-               any(min(math.dist(center, actual) for actual in flashes[ref]) > 50
+               any(min(math.dist(center, actual[:2]) for actual in flashes[ref]) > 50
                    for center in expected[ref]) for ref in refs):
             return ["diode stencil flash does not register with the PCB pad"]
     except (OSError, KeyError, ValueError) as error:

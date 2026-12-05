@@ -26,6 +26,10 @@ with TemporaryDirectory() as directory:
     assert any("pos-smt.csv hash" in finding for finding in verify_release(work))
     artifact.write_bytes(contents)
     stencil = next((work / "Left").glob("*diodes-only-B_Paste.gbr"))
+    original_stencil = stencil.read_text()
+    stencil.write_text(original_stencil.replace("RoundRect,0.225000X", "RoundRect,0.245000X"))
+    assert any("diode stencil" in finding
+               for finding in verify_release(work, with_manifest=False))
     stencil.write_bytes(next((work / "Left").glob("*-B_Paste.gbp")).read_bytes())
     assert any("diode stencil" in finding for finding in verify_release(work))
-print("Release gate rejected wrong version, missing placement, changed hash and full paste stencil")
+print("Release gate rejected wrong version, missing placement, changed hash, changed apertures and full paste stencil")
