@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check USB-C and PJ-320A plug paths, top-side JST and Würth switch fit.
+"""Check USB-C and PJ-320A plug paths, top-side JST, encoder and Würth switch fit.
 
 Pass the KiCad JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal.step as the first
 argument. CASE_OUT selects the tub and cover STEP directory. The stock
@@ -75,6 +75,27 @@ def diode_floor_clearance(tub, pins, side):
                                       ((x + x2) / 2, (y + y2) / 2, bottom))
         gaps.append(gauge.distance(tub))
     return min(gaps)
+
+
+def check_encoder(half, pins, tub, cover):
+    """Gauge the Elma E33 body, leads, shaft and knob at full stack travel."""
+    ref = f"ENC_{half[0]}1"
+    x, y = pins[ref, "S2"]
+    y += 6.85  # the middle signal pin is directly below the shaft
+    travel = params.POWER_Z_TRAVEL
+    lower = cq.Solid.makeBox(13.70, 13.55, 2.20, (x - 6.85, y - 7.60, 0))
+    body = cq.Solid.makeBox(12.50, 11.70, 5.75, (x - 6.25, y - 5.85, 0))
+    stem = cq.Solid.makeCylinder(4.35, 27.30 - 5.55, (x, y, 5.55))
+    lead_gauge = cq.Solid.makeBox(13.70, 13.70, 3.70, (x - 6.85, y - 7.75, -3.70))
+    # 26.5 mm minimum shaft tip, 7.4 mm maximum engagement, 0.7 mm push.
+    knob = cq.Solid.makeCylinder(8.50, 10.50, (x, y, 18.40))
+    interference = max(plate_overlap(lower, half), plate_overlap(body, half),
+                       *(shape.translate((0, 0, dz)).intersect(case).Volume()
+                         for dz in (-travel, travel)
+                         for shape in (lower, body, stem, lead_gauge, knob)
+                         for case in (tub, cover)))
+    print(f"{half} Elma E33 and knob sweep: {interference:.3f} mm³ interference")
+    return interference < 1e-6
 
 
 def check_half(half, header_model, lead_length):
@@ -173,7 +194,8 @@ def check_half(half, header_model, lead_length):
                            plug.translate((0, 0, dz)), dz == 0))
         interfaces.append((f"JST header at dz={dz:+.2f}",
                            header.translate((0, 0, dz)), False))
-    fits = boot_clears_pcb and switch_gap > 0.0 and liner_plate < 1e-6
+    encoder_fits = check_encoder(half, pins, tub, cover)
+    fits = encoder_fits and boot_clears_pcb and switch_gap > 0.0 and liner_plate < 1e-6
     for name, envelope, check_plate in interfaces:
         overlaps = (plate_overlap(envelope, half) if check_plate else 0.0,
                     envelope.intersect(cover).Volume(), envelope.intersect(tub).Volume())

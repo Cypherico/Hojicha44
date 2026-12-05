@@ -31,7 +31,7 @@ GRID = 0.25
 MARGIN = 0.15  # quantization slop: segments between free cell centres still
 # graze pad corners (r5 at 0.10 left 0.025mm grazes: ROW2/COL4 on F vs diode
 # pad2). Carve uses the same margin so THT pin escape stays open.
-ROUTER_VERSION = 18  # bump when routing behavior changes: stale generator
+ROUTER_VERSION = 19  # bump when routing behavior changes: stale generator
 # copper from older revisions is dropped (it would dangle/short); GUI-added
 # copper is preserved only within the same revision.
 W = {"s": 0.25, "p": 0.5}
@@ -807,7 +807,7 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         connect(net, P(ref, pin), (mcu[0], mcu[1], set(LAYERS)))
 
     if tag == "L":
-        route_battery_nets(("VBAT_SW",))
+        route_battery_nets(("VBAT_SW", "PACK_ID", "BAT_GATE", "BAT_SOURCE", "VBAT_SAFE"))
     route_battery_nets(("VBAT_IN",))
     if tag == "R":
         route_rows((3,))
@@ -830,12 +830,8 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
 
     # ---- ROW rails: finger-row D.1 pads in x order; thumb row chained.
     # Reserve the right bottom-row path before routing the other row rails.
-    if tag == "L":
-        route_battery_nets(("VBAT_SAFE",))
     if tag == "R":
         route_battery_nets(("BAT_SOURCE", "PACK_ID", "BAT_GATE"))
-    else:
-        route_battery_nets(("PACK_ID", "BAT_GATE", "BAT_SOURCE"))
     route_battery_nets(("VBAT_FUSED",))
     route_rows((2, 0, 1) if tag == "R" else range(4))
     if tag == "R":

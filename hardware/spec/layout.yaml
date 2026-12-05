@@ -34,10 +34,10 @@ thumbs:
     - The Space variant swaps only the two innermost thumb actions.
 
 encoder:
-  per_side: 1 # status: fixed — one EC11 per half (50 placement entries / 52 PCB footprints per half)
+  per_side: 1 # status: fixed — one Elma E33 per half
   position: south of the inner column, clear of the MCU zone at top-inner
-  plate_cutout: 16.2 x 12.4mm chamfered window centered on the shaft
-  footprint: Ergogen stock rotary (EC11)
+  plate_cutout: 16.2 x 14.0mm chamfered window with a 0.75mm shift toward the pins
+  footprint: Hojicha44:RotaryEncoder_Elma_E33-VT610-M01T
   # The window belongs to the plate and case. The PCB retains the encoder pads.
 
 mcu:
@@ -79,7 +79,7 @@ preview:
 board:
   construction: concave hull per half (concavity 25) incl. MCU rect,
     expanded 4.5mm with rounded joints + fillet; encoder circles remain solid
-    (they live in `plate`) — the EC11E body rests on the PCB
+    (they live in `plate`) — the encoder body rests on the PCB
   smoothing: helper point bridges the dip between thumb fan and outer
     columns so the contour runs gentle there
   note: plate truth is pure-Python hardware/plate/gen_plate.py; this is a preview

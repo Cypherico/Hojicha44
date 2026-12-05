@@ -24,7 +24,7 @@
 <polygon points="612.08,490.82 654.02,527.92 691.12,485.98 649.18,448.88" fill="#000" stroke="#fff" stroke-width="1"/>
 <polygon points="638.6,255.4 636.6,253.4 628.6,253.4 626.6,251.4 626.6,97.8 624.6,95.8 620.8,95.8 618.8,93.8 618.8,50.0 616.8,48.0 551.2,48.0 549.2,50.0 549.2,80.0 547.2,82.0 506.2,82.0 504.2,84.0 504.2,100.0 506.2,102.0 539.4,102.0 541.4,104.0 541.4,287.8 543.4,289.8 624.6,289.8 626.6,287.8 626.6,284.8 628.6,282.8 636.6,282.8 638.6,280.8" fill="#000" stroke="#ff9800" stroke-width="1.5" stroke-dasharray="5,3"/>
 <polygon points="589.4,403.0 591.4,405.0 711.71,405.0 713.71,403.0 713.71,365.0 711.71,363.0 591.4,363.0 589.4,365.0" fill="#000" stroke="#ff9800" stroke-width="1.5" stroke-dasharray="5,3"/>
-<polygon points="551.6,330.8 553.6,332.8 614.4,332.8 616.4,330.8 616.4,285.2 614.4,283.2 553.6,283.2 551.6,285.2" fill="#000" stroke="#ff9800" stroke-width="1.5"/>
+<polygon points="551.6,357.0 553.6,359.0 614.4,359.0 616.4,357.0 616.4,305.0 614.4,303.0 553.6,303.0 551.6,305.0" fill="#000" stroke="#ff9800" stroke-width="1.5"/>
 <polygon points="56.0,304.08 56.0,332.08 40.0,332.08 40.0,304.08" fill="rgba(255,235,59,0.30)" stroke="#ff0" stroke-width="1" stroke-dasharray="2,2"/>
 <text x="20.0" y="318.08" fill="#f0f" font-size="9" font-weight="bold" text-anchor="middle">T1</text>
 <polygon points="201.95,91.44 175.56,100.82 170.21,85.74 196.59,76.37" fill="rgba(255,235,59,0.30)" stroke="#ff0" stroke-width="1" stroke-dasharray="2,2"/>
@@ -43,7 +43,7 @@
 <text x="284.11" y="461.65" fill="#f0f" font-size="9" font-weight="bold" text-anchor="middle">T8</text>
 <text x="8" y="14" fill="#f0f" font-size="10">T = gasket tab (poron pads top+bottom, yellow)</text>
 <text x="8" y="26" fill="#fff" font-size="10">white square = Choc cutout 14 square (see DXF)</text>
-<text x="8" y="38" fill="#ff9800" font-size="10">solid orange = encoder window 16.2x12.4 / dashed orange = component window (tall parts)</text>
+<text x="8" y="38" fill="#ff9800" font-size="10">solid orange = encoder window 16.2x14 / dashed orange = component window (tall parts)</text>
 <circle cx="160.0" cy="372.0" r="6.4" fill="none" stroke="#03a9f4" stroke-width="1"/>
 <circle cx="636.0" cy="300.0" r="6.4" fill="none" stroke="#03a9f4" stroke-width="1"/>
 <text x="112.0" y="194.0" fill="#888" font-size="7" text-anchor="middle">SW_L00</text>

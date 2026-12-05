@@ -383,8 +383,8 @@ class Sch:
     MPN = {"SW_Push": "Kailh PG1350",
            "1N4001": "1N4148W",
            "nice_nano": "nice!nano v2",
-           "R": "RC0603FR-072K2L",
-           "RotaryEncoder_Switch": "Alps EC11E15244G1",
+           "R": "RC0603FR-0710KL",
+           "RotaryEncoder_Switch": "Elma E33-VT610-M01T",
            "AudioJack4": "XKB PJ-320A",
            "Conn_01x03_Socket": "JST S3B-PH-K-S",
            "SW_SPDT": "Wuerth 450301014042"}
@@ -481,7 +481,7 @@ def build_half(s, tag, nets, ox):
     STUB = 10.16  # label stubs (room for pin number + label side by side)
     oy = 120.65            # matrix top = 95 x 1.27
     oxm = ox + 38.1        # matrix left = 30 x 1.27
-    s.text(f'{"LEFT" if tag == "L" else "RIGHT"} HALF — 21 keys + EC11',
+    s.text(f'{"LEFT" if tag == "L" else "RIGHT"} HALF — 21 keys + Elma E33',
            ox + 25.4, 292.1)  # bottom margin: top is crowded, bottom is free
 
     # --- MCU ---
@@ -541,8 +541,8 @@ def build_half(s, tag, nets, ox):
 
     # --- encoder (below matrix) ---
     ex, ey = ox + 63.5, r2(oy + 4 * P + 25.4)
-    s.place("RotaryEncoder_Switch", f"ENC_{tag}1", "EC11E-Switch",
-            "Hojicha44:RotaryEncoder_Alps_EC11E15244G1",
+    s.place("RotaryEncoder_Switch", f"ENC_{tag}1", "E33-VT610-M01T",
+            "Hojicha44:RotaryEncoder_Elma_E33-VT610-M01T",
             ex, ey, props_at=ey - 15.24)
     for num, net in (("A", f"ENC_A_{tag}"), ("B", f"ENC_B_{tag}")):
         tx, ty = s.tip("RotaryEncoder_Switch", ex, ey, num)
@@ -561,7 +561,7 @@ def build_half(s, tag, nets, ox):
     # The three contact loads use the module's external 3.3 V rail.
     for index, signal in enumerate(("A", "B", "SW"), 1):
         rx, ry = ox + 215.9 + 25.4 * index, ey
-        s.place("R", f"R_{tag}{index}", "2.2k",
+        s.place("R", f"R_{tag}{index}", "10k",
                 "Resistor_SMD:R_0603_1608Metric", rx, ry, props_at=ry - 10.16)
         for pin, net, direction in (("1", f"VCC3V3_{tag}", -1),
                                     ("2", f"ENC_{signal}_{tag}", 1)):

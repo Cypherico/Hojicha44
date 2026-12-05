@@ -195,20 +195,16 @@ try {
   if (!/diode-direction\s*=\s*"col2row"/.test(dtsi))
     problems.push('dtsi diode-direction is not "col2row" (the matrix is ' +
       'read backwards if flipped)');
-  // Encoder setup gate (EC11E15244G1: 30 detents / 15 ALPS pulse-periods
-  // per rev. ZMK v0.3 `steps` counts quadrature DELTAS per radical turn —
-  // val = deltas*360/steps in app/module/drivers/sensor/ec11/ec11.c —
-  // 15 periods x 4 deltas = 60; in-tree reference sofle uses 80/20 for a
-  // 20-detent full-cycle part. Assert both fields against the part).
+  // Elma E33 gives 64 physical deltas and 32 detents per turn. ZMK v0.3
+  // uses an integer-degree trigger threshold. Assert that two physical
+  // edges add up to exactly one threshold with no fractional remainder.
   const steps = /steps\s*=\s*<(\d+)>/.exec(dtsi);
-  if (!steps || +steps[1] !== 60) {
-    problems.push(`dtsi: encoder steps ${steps ? steps[1] : "missing"} ` +
-      "!= 60 (quadrature deltas/rev = 15 pulse-periods x 4)");
-  }
   const trig = /triggers-per-rotation\s*=\s*<(\d+)>/.exec(dtsi);
-  if (!trig || +trig[1] !== 30) {
-    problems.push(`dtsi: triggers-per-rotation ${trig ? trig[1] : "missing"}` +
-      " != 30 (detents)");
+  const degreesPerEdge = steps ? 360 / +steps[1] : NaN;
+  const degreesPerTrigger = trig ? 360 / +trig[1] : NaN;
+  if (!Number.isInteger(degreesPerEdge) || !Number.isInteger(degreesPerTrigger)
+      || degreesPerEdge * 2 !== degreesPerTrigger) {
+    problems.push("dtsi: encoder scale must emit one event per two physical deltas");
   }
   if (problems.length) fail("zmk-structure", problems.slice(0, 4).join("; "));
   else ok(`zmk-structure (${rcs.length} positions, keymap gate CLEAN, ` +

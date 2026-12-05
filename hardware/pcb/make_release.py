@@ -124,13 +124,24 @@ def smt_placements_match(half, rows):
     )
 
 
-def component_drill_findings(half, drills, *, encoder_slots=False):
+def encoder_for_release():
+    version = tuple(map(int, spec_version().split(".")))
+    if version >= (0, 6, 4):
+        return "elma"
+    if version == (0, 6, 3):
+        return "alps"
+    return None
+
+
+def component_drill_findings(half, drills, *, encoder=None):
     """Check plated component holes and routing slots in the fabrication files."""
     from check_board import case_ports, committed_pads
 
     x, y = case_ports()[half]["trrs"]
     facing = 1 if half == "Left" else -1
     slots, encoder_lugs, encoder_pins, pegs, bad = [], [], [], [], []
+    encoder_drill = 1.00 if encoder == "elma" else 1.05
+    lug_drill = 1.60 if encoder == "elma" else 1.55
     for drill in drills:
         diameter = plating = None
         tools = {}
@@ -147,12 +158,12 @@ def component_drill_findings(half, drills, *, encoder_slots=False):
                     tools[match[1]] = float(match[2]), plating
                 elif line in tools:
                     diameter, plating = tools[line]
-                elif diameter in (0.90, 1.55) and plating and "G85" in line:
+                elif diameter in (0.90, lug_drill) and plating and "G85" in line:
                     coords = re.findall(r"X([-\d.]+)Y([-\d.]+)", line)
                     if len(coords) == 2:
                         targets = slots if diameter == 0.90 else encoder_lugs
                         targets.append(tuple(tuple(map(float, xy)) for xy in coords))
-                elif diameter == 1.05 and plating:
+                elif diameter == encoder_drill and plating:
                     if match := re.fullmatch(r"X([-\d.]+)Y([-\d.]+)", line):
                         encoder_pins.append(tuple(map(float, match.groups())))
                 elif diameter == 1.20 and plating is False:
@@ -181,22 +192,31 @@ def component_drill_findings(half, drills, *, encoder_slots=False):
                    and math.dist((x, -y), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) <= 0.01
                    for a, b in slots):
             bad.append(f"controller pin {pin}: 0.90 × 1.30 plated slot missing")
-    if encoder_slots:
+    if encoder:
         from gen_pcb import load_points
 
         anchor = "encoder" if half == "Left" else "mirror_encoder"
         ex, ey, _ = load_points()[anchor]
-        for dy in (-5.475, 5.475):
-            if not any(abs(a[1] - b[1]) <= 0.01
-                       and abs(math.dist(a, b) - 1.10) <= 0.01
-                       and math.dist((ex, ey + dy), ((a[0] + b[0]) / 2,
-                                                     (a[1] + b[1]) / 2)) <= 0.01
+        if encoder == "elma":
+            lug_offsets = ((-5.35, 0), (5.35, 0))
+            span, fixed_axis = 1.00, 0
+            pin_offsets = [(x, -6.85) for x in (-5.08, -2.54, 0, 2.54, 5.08)]
+        else:
+            lug_offsets = ((0, -5.475), (0, 5.475))
+            span, fixed_axis = 1.10, 1
+            pin_offsets = ((-7.5, -2.5), (-7.5, 0), (-7.5, 2.5), (7, -2.5), (7, 2.5))
+        for dx, dy in lug_offsets:
+            point = (ex + dx, ey + dy)
+            if not any(abs(a[fixed_axis] - b[fixed_axis]) <= 0.01
+                       and abs(math.dist(a, b) - span) <= 0.01
+                       and math.dist(point, ((a[0] + b[0]) / 2,
+                                             (a[1] + b[1]) / 2)) <= 0.01
                        for a, b in encoder_lugs):
-                bad.append(f"encoder 1.55 × 2.65 plated slot missing at {(ex, ey + dy)}")
-        for dx, dy in ((-7.5, -2.5), (-7.5, 0), (-7.5, 2.5), (7, -2.5), (7, 2.5)):
+                bad.append(f"encoder {lug_drill:.2f} × {lug_drill + span:.2f} plated slot missing at {point}")
+        for dx, dy in pin_offsets:
             if not any(math.dist((ex + dx, ey + dy), point) <= 0.01
                        for point in encoder_pins):
-                bad.append(f"encoder Ø1.05 plated drill missing at {(ex + dx, ey + dy)}")
+                bad.append(f"encoder Ø{encoder_drill:.2f} plated drill missing at {(ex + dx, ey + dy)}")
     return bad
 
 
@@ -397,7 +417,7 @@ def export_half(half, outdir):
 
     drills = release_drills(outdir, half)
     findings = choc_drill_findings(half, drills[-1]) + component_drill_findings(
-        half, drills, encoder_slots=tuple(map(int, spec_version().split("."))) >= (0, 6, 3))
+        half, drills, encoder=encoder_for_release())
     if findings:
         sys.exit(f"release cut refused: {half} component drill geometry: "
                  + "; ".join(findings[:3]))

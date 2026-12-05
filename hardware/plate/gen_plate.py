@@ -8,8 +8,8 @@ geometry, never hand-drawn):
              local TRRS scallop is inside the plate's existing W2 window.
   cutouts  = 21x 14.0mm-square Choc PG1350 squares (CUTOUT constant) at
               instances/rotations
-  encoder  = 16.2x12.4mm window (instance rot 0, body axis-aligned):
-             clears the encoder's 14.95x11.70 terminal-block envelope
+  encoder  = 16.2x14.0mm window (instance rot 0, body axis-aligned):
+             clears the encoder body, anchor tabs and bent contact row
              (measured off the vendored STEP, which the rev-2 plate band
              z 1.00..2.20 now intersects) AND clears the neighbour key
              cutout where a 17mm round hole would merge into it; the 13mm
@@ -97,36 +97,15 @@ assert 13.98 <= CUTOUT <= 14.02, (
     "spec/first-article.md, spec/case.md and pcb/BOM_ORDER.md in the same "
     "commit and cut a new plate release; a silent drift here is what rev-1 "
     "shipped (15.0 gave no retention).")
-# ENCODER WINDOW.  rev-1 used a 12.7mm SQUARE hole, sized off the
-# vendored ROT_EC11E STEP for the OLD plate band (z 2.0..3.5), where
-# the encoder's body is 12.30 wide.  The rev-2 plate moved the band to
-# z 1.00..2.20 (1.00 gap + 1.20 plate) and THAT BREAKS THE OLD HOLE:
-# measured off the same vendored STEP, the encoder's cross-section is
-#   z 0.0..1.5 : 14.95 wide x 11.70 deep  (the A/B/C and S1/S2
-#                terminal blocks stand proud of the 12.30 body)
-#   z 1.6..2.3 : 12.30 wide x 11.70 deep  (the waist)
-# so in the new band the encoder needs 14.95 of width and the 12.7
-# hole FOULS IT by up to 1.41mm/side — the encoder would not go
-# through the plate at all.  The window is therefore sized to the
-# measured ENVELOPE (not the waist): 16.2 x 12.4 gives ~0.34/side
-# over the 14.95 x 11.70 envelope, and stays SYMMETRIC about the
-# shaft so the two halves' windows remain exact mirrors (the encoder
-# is a translated, NOT mirrored, part, so an offset window would
-# break the plate's mirror gate).
-# The encoder is located by its PCB pins, not by the plate (the old
-# hole had 0.20/side, i.e. clearance only), so nothing is lost.
-# The knob rides high on the 20mm shaft either way.
-# FIRST ARTICLE: caliper the REAL encoder's terminals at z 1.0..1.5.
-# If they do NOT protrude above ~1.5mm (i.e. the STEP overstates
-# them), the window may be reduced to 12.7 square; the shipped plate
-# must clear the model as it stands.
-ENC_W = 16.2            # encoder window, x (shaft-centred)
-ENC_H = 12.4            # encoder window, y (shaft-centred)
-# Hard guard: the window must never shrink below the measured
-# clearance envelope + 0.2/side.  These floors are the reason the
-# rev-2 window is 16.2 and not 12.7.
-ENC_ENV_X = 14.95       # measured: terminal-block span (vendored STEP)
-ENC_ENV_Y = 11.70       # measured: body depth (vendored STEP)
+# Elma E33 THT, centred on the shaft in X with the bent contact row to
+# the south. Clear the 13.5 mm anchor span and the Ø1.00 pad centers at
+# y = -6.85 in the design frame. Shift the cut south to keep the JST web.
+ENC_W = 16.2
+ENC_H = 14.0
+ENC_DY = -0.75
+ENC_ENV_X = 13.7
+ENC_ENV_Y = 13.55
+
 assert ENC_W >= ENC_ENV_X + 0.2, f"encoder window {ENC_W} < envelope {ENC_ENV_X} + 0.2"
 assert ENC_H >= ENC_ENV_Y + 0.2, f"encoder window {ENC_H} < envelope {ENC_ENV_Y} + 0.2"
 PLATE_THICK = 1.2      # mm PC -- Choc v1 clip engagement (Keebio: 1.2mm)
@@ -670,14 +649,9 @@ def build_half(tag):
         wins = [w_sw, w_core, w_trrs, bay]
     win_rects = [w_sw, w_core, w_trrs, bay]  # conservative keepouts
     assert enc[3] == 0, f'{tag}: encoder rotated {enc[3]}, hole assumes 0'
-    # stock footprint origin is pad A; the shaft (which must pass through
-    # the plate hole) sits at local +(7.5, 2.5) — gen_pcb.py places the
-    # instance at ergogen_point minus that offset, so add it back here.
-    # A hole at the raw instance origin would sit 7.9mm off-shaft.
-    _osx, _osy = rot_cw(7.5, 2.5, enc[3])
-    enc_poly = cut_poly(enc[1] + _osx, enc[2] + _osy, ENC_W, ENC_H, 0)
-    # same crack argument as the windows; verified vs the vendored EC11:
-    # a body corner radius >= 0.17 keeps the body clear of a 0.5 back-cut
+    # The Elma footprint origin is the shaft. Shift only the plate cut to
+    # give the bent pins clearance while preserving the web to the JST.
+    enc_poly = cut_poly(enc[1], enc[2] + ENC_DY, ENC_W, ENC_H, 0)
     enc_hole = chamfer(enc_poly, WIN_FILLET)
 
     bad = []
@@ -699,10 +673,7 @@ def build_half(tag):
     def _crosses(z0, z1):
         return z0 < band_hi and z1 > band_lo
 
-    # 1. encoder terminal blocks (A/B/C + S1/S2), z 0..1.5 measured off
-    #    the vendored STEP: window >= envelope + 0.2/side (asserts at
-    #    the ENC_W/ENC_H definitions; restated here so the band logic
-    #    stays one table).
+    # 1. The encoder body and bent terminal row cross the plate band.
     if _crosses(0.0, 1.5) and not (
             ENC_W >= ENC_ENV_X + 0.2 and ENC_H >= ENC_ENV_Y + 0.2):
         fail('zstack: encoder window < terminal envelope + 0.2/side')
@@ -723,7 +694,7 @@ def build_half(tag):
     #    W1 switch strip = F.CrtYd + 1.0 by construction. Caliper the
     #    real part before the MJF order (family bounds feed FLOOR_CLEAR).
     print(f'{tag}: zstack band {band_lo:.2f}..{band_hi:.2f} — encoder '
-          f'0..1.5 win {ENC_W}x{ENC_H} vs env {ENC_ENV_X}x{ENC_ENV_Y}; '
+          f'0..5.75 win {ENC_W}x{ENC_H} vs env {ENC_ENV_X}x{ENC_ENV_Y}; '
           f'mcu+sockets 0..7.7 W1 margin >=0.75; trrs 0..5.0 pad {tpad}; '
           f'pwrsw switch strip')
 
@@ -741,7 +712,7 @@ def build_half(tag):
             if polys_intersect(expand_poly(cuts[i], 0.01), wpoly):
                 fail(f'{sw[i][0]} cutout intersects component window')
 
-    ex, ey = enc[1] + _osx, enc[2] + _osy  # shaft center (see above)
+    ex, ey = enc[1], enc[2]  # shaft center (see above)
     if web(enc_hole, loop) < WEB_MIN:
         fail(f'encoder hole within {WEB_MIN} of outline')
     for c in cuts:

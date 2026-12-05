@@ -2,6 +2,12 @@
 
 Release numbers refer to fabrication sets. Earlier CAD development is summarized below.
 
+## v0.6.4 — gold-contact encoder candidate
+
+- Use the Elma E33-VT610-M01T and 10 kΩ external loads on the phase and push contacts.
+- Use a 1.20 mm four-layer carrier with the Elma plated anchor pattern and adjusted mechanical clearances.
+- Retain the Jauch pack, charger rework, fuse and bidirectional battery protection from v0.6.3.
+
 ## v0.6.3 — electrical remediation candidate
 
 - Added encoder contact loads and manufacturer-dimensioned plated anchor slots.

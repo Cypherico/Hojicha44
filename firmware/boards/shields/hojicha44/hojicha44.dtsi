@@ -83,17 +83,11 @@
         compatible = "alps,ec11";
         a-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;  /* A0 */
         b-gpios = <&gpio0  2 GPIO_ACTIVE_HIGH>;  /* A1 */
-        steps = <60>;             /* v0.3 ec11 driver samples A/B on both-edge
-                                   interrupts and reports val = deltas*360/steps:
-                                   `steps` counts quadrature DELTAS per rotation,
-                                   NOT ALPS "pulse periods". EC11E15244G1 has
-                                   15 pulse-periods/rev = 4 deltas each = 60
-                                   (in-tree reference, sofle v0.3: 20-detent
-                                   full-cycle part -> steps = <80> / TPR 20).
-                                   With TPR 30 below, one detent click = 12deg
-                                   = exactly one trigger. First-article bench
-                                   still verifies CW/CCW counts per click and
-                                   per revolution. */
+        /* E33 gives 64 physical deltas and 32 detents per revolution.
+         * ZMK v0.3's rotate behavior divides 360 by TPR using integers.
+         * Use six decoder degrees per edge and 12 per event to preserve
+         * one event per two physical edges with no fractional drift. */
+        steps = <60>;
         status = "disabled";      /* enabled per half-overlay */
     };
 

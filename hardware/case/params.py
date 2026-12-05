@@ -44,7 +44,7 @@ TOP_GAP = TOP_FOAM_T * (1 - TOP_PRELOAD)         # = 1.00
 # and the clearance under an encoder press on the first article.
 POWER_LEAD_MAX = 3.25  # finished lead and solder measured from carrier top
 POWER_Z_TRAVEL = 0.40  # verified geometric reserve below nominal carrier height
-PCB_THICK_MAX = 1.76  # 1.60 mm nominal carrier at the +10% fabrication limit
+PCB_THICK_MAX = 1.32  # 1.20 mm nominal carrier at the +10% fabrication limit
 FLOOR_CLEAR = 1.0  # minimum slide-switch clearance after the travel reserve
 # The pouch sits on the tub floor, below leads projecting from the carrier.
 # 5.40 mm after cycling + insulation, adhesive and free thickness allowance.
@@ -89,8 +89,8 @@ TOP_LIP_Z = 3.20    # lip at plate top + TOP_GAP (2.20 + 1.00):
                     # barely 1.6mm. The tie TOP_LIP_Z == PLATE_UNDER +
                     # PLATE_T + TOP_GAP is enforced by
                     # tests/spec_checks.cjs (stack-ties).
-#   NOTE: the USB-C module stack tops ~7.7 above the PCB, the EC11 body
-#   tops ~5.2 and its shaft ~24.5 — the COVER carries windows for both
+#   NOTE: the USB-C module stack tops ~7.7 above the PCB, the Elma E33 body
+#   tops at 5.55 mm and its shaft at 26.90 mm nominal — the COVER carries windows for both
 #   (gen_cover.py).
 
 # ---- fastening (REVISED: no visible fasteners on the exterior) ----
@@ -250,7 +250,7 @@ COVER_T = 3.20          # 3.20..6.40, including the roofs over the recesses
 #   MCU       = module courtyard + margin; the south edge is pulled to
 #               y=12.25 so the cover is >=3mm (in 3D) from the antenna
 #               centre at (118, 15.55) (ANT_CASE_CLEAR)
-#   encoder   = EC11 body 16.2x12.4 + 0.2/side
+#   encoder   = Elma E33 cover-band body and bushing clearance
 #   USB/TRRS  = the SAME compute_ports passages as the tub (shared
 #               anchors; TRRS is now an edge notch because the lip is
 #               below the bore top)
@@ -275,12 +275,7 @@ JST_WIN = (116.15, 2.55, 131.85, 11.45)  # underside header and wire pocket
 JST_POCKET_CEILING = 5.40  # service envelope at upper travel reaches 5.25
 TRRS_POCKET_CEILING = 5.55  # body reaches 5.40 at upper travel
 MCU_WIN = (107.05, 12.25, 127.95, 48.6)  # courtyard, antenna and USB access
-ENC_WIN = (111.5, -14.35, 124.5, -1.65)   # x0, y0, x1, y1: EC11
-                       # BODY at the cover band (measured 12.0x11.7 at
-                       # z 3.2..5.2, centred (118,-8)) + 0.5/side. The
-                       # old 17.2x13.2 window exposed the whole part;
-                       # this one covers the rectangular terminal base
-                       # and leaves only the body top + bushing/shaft.
+ENC_WIN = (111.0, -14.7, 125.0, -1.3)   # E33 top body and bushing clearance
 PWRSW_CENTER = {half: (ports["pwrsw"][0], ports["pwrsw"][1] - 7.0)
                for half, ports in PORTS.items()}
 PWRSW_WIN = (98.9, 49.25, 109.7, 52.75)  # underside pocket for housing

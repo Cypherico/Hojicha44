@@ -50,7 +50,7 @@ FP_SRC = {
     "SW": ("Hojicha44", "SW_Hotswap_Kailh_Choc_V1_1.00u"),
     "DIODE": ("Diode_SMD", "D_SOD-123"),
     "MCU": ("Hojicha44", "Socket_Strips_2x12_P2.54mm_NiceNano"),
-    "ENC": ("Hojicha44", "RotaryEncoder_Alps_EC11E15244G1"),
+    "ENC": ("Hojicha44", "RotaryEncoder_Elma_E33-VT610-M01T"),
     "PULL": ("Resistor_SMD", "R_0603_1608Metric"),
     "TRRS": ("Hojicha44", "TRRS-PJ-320A"),
     "JST": ("Connector_JST", "JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal"),
@@ -1251,16 +1251,15 @@ def build_placements(tag, pts, pin_net):
                        ref_nets(pin_net, f"U_{tag}1")))
 
     ex, ey, _ = pts["encoder" if tag == "L" else "mirror_encoder"]
-    # Native origin is pad A; the y-up projection puts the shaft 2.5 mm below it.
-    placements.append(("ENC", *FP_SRC["ENC"], f"ENC_{tag}1", "EC11E-Switch",
-                       ex - 7.5, ey + 2.5, 0, False, False, False,
+    placements.append(("ENC", *FP_SRC["ENC"], f"ENC_{tag}1", "E33-VT610-M01T",
+                       ex, ey, 0, False, False, False,
                        ref_nets(pin_net, f"ENC_{tag}1")))
 
     pull_y = ey + 8.5 if tag == "L" else my - 6.0
     spacing = 5.0 if tag == "L" else 4.0
     for index, dx in enumerate((-spacing, 0.0, spacing), 1):
         ref = f"R_{tag}{index}"
-        placements.append(("PULL", *FP_SRC["PULL"], ref, "2.2k",
+        placements.append(("PULL", *FP_SRC["PULL"], ref, "10k",
                            ex + dx, pull_y, 0, False, True, False,
                            ref_nets(pin_net, ref)))
 
@@ -1323,17 +1322,17 @@ def build_placements(tag, pts, pin_net):
 
 
 def four_layer_stackup(preamble):
-    """1.6 mm nominal, 35 µm copper on each layer."""
-    if '(4 "In1.Cu" signal)' in preamble:
-        return preamble
-    preamble = preamble.replace('(0 "F.Cu" signal)',
-                                '(0 "F.Cu" signal)\n\t\t(4 "In1.Cu" signal)\n\t\t(6 "In2.Cu" signal)')
+    """1.2 mm nominal, 35 µm copper on each layer."""
+    preamble = re.sub(r'(\(general\s+\(thickness\s+)[\d.]+', r'\g<1>1.2', preamble)
+    if '(4 "In1.Cu" signal)' not in preamble:
+        preamble = preamble.replace('(0 "F.Cu" signal)',
+                                    '(0 "F.Cu" signal)\n\t\t(4 "In1.Cu" signal)\n\t\t(6 "In2.Cu" signal)')
     a = preamble.index('(layer "dielectric 1"')
     b = preamble.index('(layer "B.Cu"', a)
     return preamble[:a] + """(layer "dielectric 1" (type "prepreg") (thickness 0.20)
                 (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
             (layer "In1.Cu" (type "copper") (thickness 0.035))
-            (layer "dielectric 2" (type "core") (thickness 1.04)
+            (layer "dielectric 2" (type "core") (thickness 0.64)
                 (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
             (layer "In2.Cu" (type "copper") (thickness 0.035))
             (layer "dielectric 3" (type "prepreg") (thickness 0.20)
