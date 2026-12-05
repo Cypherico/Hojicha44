@@ -73,7 +73,7 @@
     enc_push_kscan: kscan_enc_push {
         compatible = "zmk,kscan-gpio-direct";
         wakeup-source;
-        input-gpios = <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        input-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
     };
 
     left_encoder: encoder_left {
@@ -81,8 +81,8 @@
            &left_encoder { status = "okay"; } and consumed by sensors below.
            The name is NOT a left-half leak — do NOT rename per half. */
         compatible = "alps,ec11";
-        a-gpios = <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;  /* A0 */
-        b-gpios = <&gpio0  2 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;  /* A1 */
+        a-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;  /* A0 */
+        b-gpios = <&gpio0  2 GPIO_ACTIVE_HIGH>;  /* A1 */
         steps = <60>;             /* v0.3 ec11 driver samples A/B on both-edge
                                    interrupts and reports val = deltas*360/steps:
                                    `steps` counts quadrature DELTAS per rotation,
