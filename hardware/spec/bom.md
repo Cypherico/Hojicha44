@@ -56,6 +56,27 @@ Reject packs without a manufacturer limit that covers the measured
 current and operating temperature. If a selected pack requires less
 current, qualify a documented charger change before connecting it.
 
+### Reference charger on the documented nice!nano v2
+
+The module drawing identifies TI BQ24075 at U2, a 10 kΩ ISET resistor
+at R11, and a separate 2 kΩ boost branch through JP1. Keep JP1 open.
+The drawing also shows TS tied to ground through a fixed 10 kΩ
+resistor, so the module has no direct measurement of pouch temperature.
+TI specifies battery regulation from 4.16 to 4.23 V. The published
+797–975 A·Ω fast-charge factor is characterised in programmable input
+mode for a 100–1500 mA fast-charge range. The module drawing shows
+EN2 low and EN1 driven by VDDH. Therefore, dividing that factor by
+10 kΩ gives an estimate only. It is insufficient to qualify peak
+charging current or justify a smaller pack through a resistor change.
+Verify the installed module revision and measure charge current versus
+battery-terminal voltage and USB conditions using the simulator.
+Compare the full voltage, current and temperature envelope against
+the exact pack limits before attaching any cell.
+[Nice Keyboards module schematic](https://nicekeyboards.com/docs/nice-nano/pinout-schematic/)
+· [TI BQ24075 datasheet](https://www.ti.com/lit/ds/symlink/bq24075.pdf)
+
+### Pack comparisons
+
 - The VCELL VP301230 is an electrically plausible comparison part. Its
   published 110 mAh pack allows up to 110 mA charge at 0–45 °C, but the
   published PCM-equipped envelope is 3.2 × 12.5 × 32.5 mm and the harness
