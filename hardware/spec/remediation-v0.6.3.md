@@ -247,3 +247,41 @@ A separate 5 V wetting supply and level shifter can be considered if Alps
 cannot support the push contact at the GPIO rail voltage.
 [Bourns PEC11S](https://www.bourns.com/docs/product-datasheets/PEC11S.pdf)
 · [CUI C14 datasheet](https://communitycad.dev/models/awesome-keebs-77/datasheets/130)
+
+## Verification and disposition
+
+The active board source is `30105d0468c81f66a20f498d08542a7307c1a1cb`.
+The [fabrication manifest](../pcb/releases/v0.6.3/MANIFEST.txt) binds both
+boards, their reports and exported files to that source. The carrier
+uses a 1.60 mm nominal four-layer stack to route around the component
+bay and preserve the antenna keepout. Both internal copper layers are
+in the release. Earlier fabrication packages remain identified by their
+original commits.
+
+| Issue | Disposition |
+| --- | --- |
+| ELEC-01 encoder sensing | **Unresolved.** The implemented phase loads meet the 1 mA current target for the design’s specified rail and phase-resistance bounds. The public Alps rating for the independent push contact specifies the minimum at 5 V. Operation at the selected GPIO rail requires a formal load rating for the push contact and confirmation of the minimum GPIO rail on the reworked module. |
+| MEC-02 encoder anchors | **Design corrected; physical qualification pending.** Both CAM sets carry correctly oriented plated slots. Confirm the finished dimensions, tab fit, solder anchoring and knob travel on a coupon. JLCPCB's standard plated-slot tolerance exceeds the manufacturer drawing's width band. Secure a tighter CAM agreement or qualify actual tab and coupon tolerances before releasing a full board order. |
+| BAT-01 battery | **Design corrected; physical qualification pending.** Order the exact Jauch PCM configuration. Check the insulated pack, strain relief, sensing assembly and lead excursion in both halves. |
+| Charging | **Design corrected; physical qualification pending.** The BQ24079 replacement and sensor wiring are controller and harness rework operations. Verify module pads and actual USB100 mode, charge voltage and current, precharge, termination and hot/cold cutoff with a simulator and instrumented thermal fixture first. |
+| BAT-02 series protection | **Design corrected; physical qualification pending.** Exact one-time fuse on both carriers. Verify short-current coordination and inrush with the simulator before conducting a pack fault test. |
+| BAT-03 reverse polarity | **Design corrected; physical qualification pending.** Separate polarity sense and dual MOSFET enable on both carriers. Exercise all USB and switch states, reversed polarity, contact skew and hot reconnect with the simulator. |
+
+[JLCPCB manufacturing capability](https://jlcpcb.com/capabilities/Capab)
+· [Eurocircuits finished slot tolerances](https://www.eurocircuits.com/technical-guidelines/understanding-manufacturing-tolerances-on-a-pcb/finished-slot-size-tolerances/)
+
+Digital checks passed for fresh KiCad 10.0.6 ERC (zero errors and four
+documented spare warnings per half), DRC (zero unconnected and zero
+unwaived violations, 50 checked footprint exceptions per half),
+151 matching schematic-to-board assignments per half, pad and outline
+geometry, all 62 placements per half, plated and non-plated drill
+checks, Gerbers, diode assembly subsets and release negative controls.
+Case and plate checks passed for both halves, including fresh STEP
+comparison, case surface controls, component fit, port bores and mirror
+geometry. The 35 × 23 × 6.10 mm pack gauge had zero overlap and 0.35 mm
+vertical clearance to the deepest moving joint. The firmware built all
+eight split variant UF2s and the settings-reset image on pinned ZMK with
+Zephyr 3.5.0, Arm GCC 12.2, SDK 0.16.8 and CMake 3.27.9.
+
+Fabrication and pack-connected operation remain on hold. No physical
+parts, charge cycles or fault currents were measured in this work.
