@@ -384,3 +384,9 @@ the result as characterization and keep the corresponding gate closed.
 | Wireless and runtime, event logger and two hosts | With the assembled pair, log every physical input against all intended OS and Space-thumb maps. Include holds, typing rolls, layer release, Adjust, profiles, USB/BLE switching, settings reset, deliberate split dropout and reconnection. Record distance, orientation, reconnect time and missed/duplicate events. Require zero incorrect events per scripted sequence. Set range and latency targets from the intended use before declaring a pass. | Identify hardware, antenna, firmware or USB dependency before rerunning the sequence. |
 | Sleep and current, regulated supply and current logger | Log each half during active typing, idle, reconnection and any experimental deep sleep, with USB connected and disconnected as applicable. Confirm recovery from wake on each half and asymmetric depletion. Record missed first keys and encoder ticks. Estimate run time from measured duty-cycle current and usable pack capacity. | Keep deep sleep out of the default until wake and reconnection meet the agreed targets. |
 | Acoustics and servicing, microphone and force gauge | Record near, centre and thumb keys with fixed caps, switches, desk surface, microphone geometry and cable routing. Compare unplugged and cable-connected modes. Track buzz, bottoming, permanent set, clip/socket retention and adhesive movement across a prescribed cycle count. | Isolate the noisy or worn part. Rerun relevant fit, force and retention checks after a change. |
+
+### Magnet station screening before a complete enclosure order
+
+Use the [magnetic coupon pack](../case/coupons/README.md) for the existing
+and thicker mating discs. Record all gap and force measurements before
+reviewing the cover pocket depth and gasket loading together.
