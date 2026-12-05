@@ -292,6 +292,8 @@ try {
     ...["tub", "cover"].flatMap((part) => ["step", "stl"].map(
       (format) => `hardware/case/out/Hojicha44-${half}-${part}.${format}`)),
   ]));
+  for (const format of ["step", "stl"])
+    expected.add(`hardware/case/print/v${version}/Hojicha44-E33-knob.${format}`);
   for (const line of txt.split("\n")) {
     if (!line.trim() || line.startsWith("#")) continue;
     const m = /^([0-9a-f]{64})\s+(\S+)$/.exec(line);

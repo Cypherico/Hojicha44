@@ -18,7 +18,7 @@ import params
 
 REPO = Path(gen_case.REPO)
 sys.path.insert(0, str(REPO / "pcb" / "generators"))
-from check_board import committed_pads, dxf_polylines
+from check_board import board_instances, committed_pads, dxf_polylines
 
 
 def plate_overlap(header, half):
@@ -77,7 +77,7 @@ def diode_floor_clearance(tub, pins, side):
     return min(gaps)
 
 
-def check_encoder(half, pins, tub, cover):
+def check_encoder(half, pins, instances, tub, cover):
     """Gauge the Elma E33 body, leads, shaft and knob at full stack travel."""
     ref = f"ENC_{half[0]}1"
     x, y = pins[ref, "S2"]
@@ -85,17 +85,24 @@ def check_encoder(half, pins, tub, cover):
     travel = params.POWER_Z_TRAVEL
     lower = cq.Solid.makeBox(13.70, 13.55, 2.20, (x - 6.85, y - 7.60, 0))
     body = cq.Solid.makeBox(12.50, 11.70, 5.75, (x - 6.25, y - 5.85, 0))
-    stem = cq.Solid.makeCylinder(4.35, 27.30 - 5.55, (x, y, 5.55))
+    stem = cq.Solid.makeCylinder(4.35, 16.30 - 5.55, (x, y, 5.55))
     lead_gauge = cq.Solid.makeBox(13.70, 13.70, 3.70, (x - 6.85, y - 7.75, -3.70))
-    # 26.5 mm minimum shaft tip, 7.4 mm maximum engagement, 0.7 mm push.
-    knob = cq.Solid.makeCylinder(8.50, 10.50, (x, y, 18.40))
+    # Low knob including 0.40 mm dimensional allowance and 0.70 mm push.
+    knob_radius = params.ENC_KNOB_D / 2 + 0.20
+    knob_bottom = params.ENC_KNOB_SHOULDER_Z - 0.40 - 0.70
+    knob = cq.Solid.makeCylinder(knob_radius, params.ENC_KNOB_H + 1.70,
+                                 (x, y, knob_bottom))
+    cap_radius = math.hypot(params.CAP_FOOT_W / 2, params.CAP_FOOT_H / 2) + 0.30
+    nearest = min(math.dist((x, y), instances[f"SW_{half[0]}{i:02d}"][:2])
+                  for i in range(21))
+    print(f"{half} projected knob to keycap gap: {nearest - cap_radius - knob_radius:.3f} mm")
     interference = max(plate_overlap(lower, half), plate_overlap(body, half),
                        *(shape.translate((0, 0, dz)).intersect(case).Volume()
                          for dz in (-travel, travel)
                          for shape in (lower, body, stem, lead_gauge, knob)
                          for case in (tub, cover)))
     print(f"{half} Elma E33 and knob sweep: {interference:.3f} mm³ interference")
-    return interference < 1e-6
+    return interference < 1e-6 and nearest > cap_radius + knob_radius
 
 
 def check_half(half, header_model, lead_length):
@@ -194,7 +201,7 @@ def check_half(half, header_model, lead_length):
                            plug.translate((0, 0, dz)), dz == 0))
         interfaces.append((f"JST header at dz={dz:+.2f}",
                            header.translate((0, 0, dz)), False))
-    encoder_fits = check_encoder(half, pins, tub, cover)
+    encoder_fits = check_encoder(half, pins, board_instances(gen_case.frame.read_design(board)), tub, cover)
     fits = encoder_fits and boot_clears_pcb and switch_gap > 0.0 and liner_plate < 1e-6
     for name, envelope, check_plate in interfaces:
         overlaps = (plate_overlap(envelope, half) if check_plate else 0.0,

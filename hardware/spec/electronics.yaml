@@ -1,7 +1,7 @@
 # Electronics specification (source of truth for schematic/PCB).
 # Statuses: fixed | provisional | candidate | measured | undecided.
 
-version: 0.6.4
+version: 0.6.5
 status: provisional
   # Pending physical qualification. See hardware/decisions/README.md for rationale.
 
@@ -35,10 +35,10 @@ power:
       to pin 3 through a MFR-25FBF52-1K at the pack-end splice.
   battery_connector: JST S3B-PH-K-S; PHR-3; SPH-002T-P0.5S
   battery_wiring: >-
-    Pack positive through F1, opposed common-source Q1/Q2, and the ON throw
+    Pack positive through opposed common-source Q1/Q2, F1, and the ON throw
     to MCU RAW. Pack return to GND. Q3/Q4 pull both gates low only when the
-    independent PACK_ID contact and fused terminal are both positive. Populate at the carrier PCB.
-  fuse: Littelfuse 0467.250NRHF, 250 mA, 32 V, 50 A interrupt, 0603
+    independent PACK_ID contact and raw power terminal are both positive. Populate at the carrier PCB.
+  pptc: Littelfuse 1206L020/30YR, 200 mA hold, 420 mA trip, 30 V, 100 A fault rating, 1206
   charger:
     controller: genuine nice!nano v2 with specified charging rework
     mpn: BQ24079RGTR
@@ -46,8 +46,8 @@ power:
     mode: USB100, EN1 and EN2 low
     R11: Yageo RC0402FR-077K68L, 7.68 kΩ ±1%
     JP1: open
-    temperature: TMP390A2DRLR on pouch harness, clamps TS on hot or cold fault
-    assembly: hardware/spec/remediation-v0.6.4.md
+    temperature: TMP390A2DRLR with TS isolation MOSFET powered at the pouch end of the harness
+    assembly: hardware/spec/remediation-v0.6.5.md
   switch: Würth WS-SLTV 450301014042, pin 1 common, pin 2 RAW, pin 3 NC
     # Isolates the battery from RAW in OFF. USB still runs the keyboard.
     # With USB attached the pack charges only when the switch is ON.
@@ -77,19 +77,13 @@ switch:
 
 encoder_per_half:
   count: 1                         # status: fixed (one per half)
-  part: Elma E33-VT610-M01T, vertical, 32 detents / 16 pulses, 0.5mm switch
-    # Type 01 shaft, 6mm D profile, 16mm above the threaded bushing.
+  part: Elma E33-VT6C2-M45T, vertical, 32 detents / 16 pulses, 0.5mm switch
+    # Type 45 shaft, 4.5mm square, 5mm above the threaded bushing.
   symbol: Device:RotaryEncoder_Switch
-  footprint: Hojicha44:RotaryEncoder_Elma_E33-VT610-M01T
+  footprint: Hojicha44:RotaryEncoder_Elma_E33-VT6C2-M45T
   quadrature: [ENC_A, ENC_B]
   push: dedicated GPIO D16
-  pullups:
-    mpn: Yageo RC0603FR-0710KL
-    ohms: 10000
-    tolerance_percent: 1
-    nets: [ENC_A, ENC_B, ENC_SW]
-    rail: VCC3V3, tied to the controller GPIO supply by the U3 bypass rework
-    internal_pullups: disabled
+  pullups: nRF52840 internal 11 to 16 kΩ on A, B and push; controller VCC pin unused
   finished_slots_mm: [2.60, 1.60]
   finished_contact_drill_mm: 1.00
   status: Digital design checked. Qualify contact bounce and seating on the first article.

@@ -2,6 +2,12 @@
 
 Release numbers refer to fabrication sets. Earlier CAD development is summarized below.
 
+## v0.6.5 — short encoder and resettable protection
+
+- Share the PCB resolver with the plate generator and pin the correct JST fit fixture.
+- Use the 5 mm Elma type 45 shaft, generated screw-retained cap and internal GPIO pulls.
+- Add a resettable PPTC downstream of the polarity disconnect and a full carrier-electronics assembly option.
+
 ## v0.6.4 — gold-contact encoder candidate
 
 - Use the Elma E33-VT610-M01T and 10 kΩ external loads on the phase and push contacts.

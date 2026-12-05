@@ -50,8 +50,7 @@ FP_SRC = {
     "SW": ("Hojicha44", "SW_Hotswap_Kailh_Choc_V1_1.00u"),
     "DIODE": ("Diode_SMD", "D_SOD-123"),
     "MCU": ("Hojicha44", "Socket_Strips_2x12_P2.54mm_NiceNano"),
-    "ENC": ("Hojicha44", "RotaryEncoder_Elma_E33-VT610-M01T"),
-    "PULL": ("Resistor_SMD", "R_0603_1608Metric"),
+    "ENC": ("Hojicha44", "RotaryEncoder_Elma_E33-VT6C2-M45T"),
     "TRRS": ("Hojicha44", "TRRS-PJ-320A"),
     "JST": ("Connector_JST", "JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal"),
     "PWR": ("Button_Switch_THT", "SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm"),
@@ -1251,17 +1250,9 @@ def build_placements(tag, pts, pin_net):
                        ref_nets(pin_net, f"U_{tag}1")))
 
     ex, ey, _ = pts["encoder" if tag == "L" else "mirror_encoder"]
-    placements.append(("ENC", *FP_SRC["ENC"], f"ENC_{tag}1", "E33-VT610-M01T",
+    placements.append(("ENC", *FP_SRC["ENC"], f"ENC_{tag}1", "E33-VT6C2-M45T",
                        ex, ey, 0, False, False, False,
                        ref_nets(pin_net, f"ENC_{tag}1")))
-
-    pull_y = ey + 8.5 if tag == "L" else my - 6.0
-    spacing = 5.0 if tag == "L" else 4.0
-    for index, dx in enumerate((-spacing, 0.0, spacing), 1):
-        ref = f"R_{tag}{index}"
-        placements.append(("PULL", *FP_SRC["PULL"], ref, "10k",
-                           ex + dx, pull_y, 0, False, True, False,
-                           ref_nets(pin_net, ref)))
 
     tx, ty, _ = pts["trrs" if tag == "L" else "mirror_trrs"]
     # The physical jack opens at native local y=-2. After conversion to
@@ -1300,7 +1291,6 @@ def build_placements(tag, pts, pin_net):
     want = {f"SW_{tag}{i:02d}" for i in range(21)} | \
         {f"D_{tag}{i:02d}" for i in range(21)} | \
         {f"U_{tag}1", f"ENC_{tag}1", f"J_{tag}1", f"J_{tag}2", f"SW_{tag}PWR1"}
-    want.update(f"R_{tag}{i}" for i in range(1, 4))
     want.update(part.reference.format(tag) for part in PARTS)
     assert placed_refs == want, \
         f"placement refs drift: {sorted(placed_refs ^ want)}"

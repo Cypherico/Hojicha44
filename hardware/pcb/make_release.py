@@ -250,14 +250,14 @@ def diode_stencil(half):
     return f"Hojicha44-{half}-diodes-only-B_Paste.gbr"
 
 
-def paste_flashes(path):
+def paste_flashes(path, side="Bot"):
     """Read the simple positive, component-attributed KiCad paste plot."""
     flashes = {}
     ref = aperture = None
     definitions = {}
     with open(path) as stream:
         lines = [line.strip() for line in stream]
-    for required in ("%TF.FileFunction,Paste,Bot*%", "%FSLAX46Y46*%", "%MOMM*%", "%LPD*%"):
+    for required in (f"%TF.FileFunction,Paste,{side}*%", "%FSLAX46Y46*%", "%MOMM*%", "%LPD*%"):
         if required not in lines:
             raise ValueError(f"{path}: unexpected stencil coordinate system or layer")
     macros = dict(re.findall(r"%AM([^*]+)\*([^%]+)%", "\n".join(lines)))
@@ -283,6 +283,13 @@ def paste_flashes(path):
         elif line == "%LPC*%" or re.search(r"D0[13]\*$|^G3[67]\*", line):
             raise ValueError(f"{path}: unsupported paste operation {line}")
     return flashes
+
+
+def top_smt_refs(half):
+    from battery_circuit import PARTS
+
+    side = half[0]
+    return {part.reference.format(side) for part in PARTS}
 
 
 def assembly_package(half, outdir, pcb, placements):
@@ -312,6 +319,16 @@ def assembly_package(half, outdir, pcb, placements):
                                "Optional debug" if ref == f"J_{half[0]}1" else "Hand"})
     write_csv(directory / "bom-purchasing.csv", purchasing)
     write_csv(directory / "bom-manual.csv", [r for r in purchasing if r["Assembly"] != "SMT"])
+    if tuple(map(int, spec_version().split("."))) >= (0, 6, 5):
+        full_refs = refs | top_smt_refs(half)
+        with open(directory / "pos.csv", newline="") as stream:
+            write_csv(directory / "pos-electronics.csv",
+                      [r for r in csv.DictReader(stream) if r["Ref"] in full_refs])
+        write_csv(directory / "bom-electronics.csv",
+                  [{**r, "Assembly": "SMT"} for r in purchasing if r["Reference"] in full_refs])
+        write_csv(directory / "bom-electronics-manual.csv",
+                  [r for r in purchasing if r["Reference"] not in full_refs])
+
 
     # Plot a separate stencil from a disposable board containing the same
     # coordinate frame and diode footprints. The production board is untouched.
@@ -368,6 +385,35 @@ def assembly_findings(half, directory, placements, pcb_path):
         if set(flashes) != refs or any(len(v) != 2 or sorted(v) != sorted(raw.get(ref, ()))
                                       for ref, v in flashes.items()):
             return ["diode stencil does not contain exactly the released diode pad flashes"]
+        if tuple(map(int, spec_version().split("."))) >= (0, 6, 5):
+            top = top_smt_refs(half)
+            full_refs = refs | top
+            full_pos = csv_rows("pos-electronics.csv")
+            if (full_pos != [r for r in all_placements if r["Ref"] in full_refs]
+                    or {r["Ref"] for r in full_pos if r["Side"] == "top"} != top):
+                return ["full electronics placements disagree with board or side"]
+            full_bom = csv_rows("bom-electronics.csv")
+            if (full_bom != [{**r, "Assembly": "SMT"} for r in purchasing
+                             if r["Reference"] in full_refs]
+                    or {r["Reference"] for r in full_bom} != full_refs
+                    or any(not r["MPN"] for r in full_bom)):
+                return ["full electronics BOM disagrees with placement"]
+            if csv_rows("bom-electronics-manual.csv") != [
+                    r for r in purchasing if r["Reference"] not in full_refs]:
+                return ["full electronics manual list disagrees with BOM"]
+            top_paste = paste_flashes(directory / f"Hojicha44-{half}-F_Paste.gtp", "Top")
+            if set(top_paste) != top:
+                return ["top stencil does not contain exactly the full electronics set"]
+            top_centers = {ref: [] for ref in top}
+            for ref, pad, x, y, *_ in committed_pads(pcb_path):
+                if ref in top and pad:
+                    top_centers[ref].append((round(x * 1e6), round(-y * 1e6)))
+            for ref, centers in top_centers.items():
+                stamps = top_paste[ref]
+                if len(centers) != len(stamps) or any(
+                        min(math.dist(center, stamp[:2]) for stamp in stamps) > 50
+                        for center in centers):
+                    return [f"top stencil flash does not register with {ref} pads"]
         expected = {}
         for ref, pad, x, y, *rest in committed_pads(pcb_path):
             if ref in refs and pad in {"1", "2"}:

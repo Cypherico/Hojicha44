@@ -16,21 +16,21 @@ class Part:
 
 
 # Opposed PMOS body diodes share their cathodes (both sources).
-# Series NMOS gates require both the fused power contact and the independent
+# Series NMOS gates require both the raw pack power contact and the independent
 # pack-positive contact to be above ground before the PMOS pair turns on.
 RESISTOR = "Resistor_SMD:R_0603_1608Metric"
 SOT23 = "Package_TO_SOT_SMD:SOT-23"
 PARTS = (
-    Part("F_{}1", "Fuse", "Fuse:Fuse_0603_1608Metric", "250mA", "0467.250NRHF",
-         ("VBAT_IN", "VBAT_FUSED"), (-4.0, -19), (4.0, -19)),
+    Part("F_{}1", "Fuse", "Fuse:Fuse_1206_3216Metric", "200mA PPTC", "1206L020/30YR",
+         ("VBAT_POLARITY", "VBAT_SAFE"), (-3.25, 0), (3.25, 0)),
     Part("Q_{}1", "Q_PMOS_GSD", SOT23, "DMP1045U", "DMP1045U-7",
-         ("BAT_GATE", "BAT_SOURCE", "VBAT_FUSED"), (-4, -10), (4.0, -10)),
+         ("BAT_GATE", "BAT_SOURCE", "VBAT_IN"), (-4, -10), (4.0, -10)),
     Part("Q_{}2", "Q_PMOS_GSD", SOT23, "DMP1045U", "DMP1045U-7",
-         ("BAT_GATE", "BAT_SOURCE", "VBAT_SAFE"), (-4, -6), (4.0, -6)),
+         ("BAT_GATE", "BAT_SOURCE", "VBAT_POLARITY"), (-4, -6), (4.0, -6)),
     Part("Q_{}4", "Q_NMOS_GSD", SOT23, "DMN2004K", "DMN2004K-7",
-         ("VBAT_FUSED", "GND", "BAT_ENABLE"), (-2.5, -16), (2.5, -16)),
+         ("VBAT_IN", "GND", "BAT_ENABLE"), (-2.5, -16), (2.5, -16)),
     Part("R_{}4", "R", RESISTOR, "10k", "RC0603FR-0710KL",
-         ("VBAT_FUSED", "GND"), (-1, -12), (1.0, -13.2)),
+         ("VBAT_IN", "GND"), (-1, -12), (1.0, -13.2)),
     Part("R_{}5", "R", RESISTOR, "10k", "RC0603FR-0710KL",
          ("PACK_ID", "GND"), (2, -12), (-2.0, -12)),
     Part("R_{}6", "R", RESISTOR, "4.7k", "RC0603FR-074K7L",

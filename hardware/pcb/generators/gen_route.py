@@ -31,7 +31,7 @@ GRID = 0.25
 MARGIN = 0.15  # quantization slop: segments between free cell centres still
 # graze pad corners (r5 at 0.10 left 0.025mm grazes: ROW2/COL4 on F vs diode
 # pad2). Carve uses the same margin so THT pin escape stays open.
-ROUTER_VERSION = 19  # bump when routing behavior changes: stale generator
+ROUTER_VERSION = 20  # bump when routing behavior changes: stale generator
 # copper from older revisions is dropped (it would dangle/short); GUI-added
 # copper is preserved only within the same revision.
 W = {"s": 0.25, "p": 0.5}
@@ -732,7 +732,7 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
 
     if tag == "R":
         route_ground()
-    route_battery_nets(("BAT_ENABLE",))
+    route_battery_nets(("BAT_ENABLE", "BAT_SOURCE", "BAT_GATE", "VBAT_POLARITY"))
 
     def route_rows(row_order):
         for r in row_order:
@@ -807,7 +807,7 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         connect(net, P(ref, pin), (mcu[0], mcu[1], set(LAYERS)))
 
     if tag == "L":
-        route_battery_nets(("VBAT_SW", "PACK_ID", "BAT_GATE", "BAT_SOURCE", "VBAT_SAFE"))
+        route_battery_nets(("VBAT_SW", "PACK_ID", "VBAT_SAFE"))
     route_battery_nets(("VBAT_IN",))
     if tag == "R":
         route_rows((3,))
@@ -823,16 +823,10 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
         jobs.append((net, ep, (up[0][0], up[0][1], set(LAYERS))))
     for net, a, b in jobs:
         connect(net, a, b)
-    power = [P(f"R_{tag}{i}", 1) for i in range(1, 4)]
-    chain(f"/VCC3V3_{tag}", [P(f"U_{tag}1", 21), *power])
-    for i, (net, contact, gpio) in enumerate(jobs, 1):
-        connect(net, P(f"R_{tag}{i}", 2), contact if tag == "L" else gpio)
-
     # ---- ROW rails: finger-row D.1 pads in x order; thumb row chained.
     # Reserve the right bottom-row path before routing the other row rails.
     if tag == "R":
-        route_battery_nets(("BAT_SOURCE", "PACK_ID", "BAT_GATE"))
-    route_battery_nets(("VBAT_FUSED",))
+        route_battery_nets(("PACK_ID",))
     route_rows((2, 0, 1) if tag == "R" else range(4))
     if tag == "R":
         route_battery_nets(("VBAT_SAFE", "VBAT_SW"))

@@ -1,12 +1,12 @@
 # Manufacturing order guide
 
-The v0.6.4 [PCB package](releases/v0.6.4/), [ordering list](BOM_ORDER.md)
-and [case and plate manifest](../case/print/v0.6.4/MANIFEST.txt) are
-engineering review files. The [qualification register](../spec/remediation-v0.6.4.md)
+The v0.6.5 [PCB package](releases/v0.6.5/), [ordering list](BOM_ORDER.md)
+and [case and plate manifest](../case/print/v0.6.5/MANIFEST.txt) are
+engineering review files. The [qualification register](../spec/remediation-v0.6.5.md)
 blocks a complete keyboard order. Order only separately scoped test coupons
 while those blockers remain open. Published v0.6.1 and earlier files are historical.
 
-The v0.6.4 carrier uses four copper layers, 1.2 mm nominal FR-4, ±10% and ENIG. Quote all copper layers from the Gerber job.
+The v0.6.5 carrier uses four copper layers, 1.2 mm nominal FR-4, ±10% and ENIG. Quote all copper layers from the Gerber job.
 
 ## PCB fabrication
 
@@ -39,7 +39,7 @@ Review both drill layers and the routed profile before approval:
 
 Hand-solder the underside diodes and hotswap sockets, then fit the through-hole parts and controller headers in the [checklist order](../spec/first-article.md#3-assembly-order-both-halves). The Choc switches plug into the sockets.
 
-Install the top-side encoder loads and power protection using the full
+Install the top-side power protection using the full
 placement/BOM exports. The diode-only stencil and SMT order cover the
 matrix diodes. Require 1.60 × 2.60 mm finished plated encoder slots, with
 the long direction perpendicular to the B/S1/S2/C/A row, and 1.00 mm finished signal
@@ -52,6 +52,11 @@ the same half as a stencil boundary. Select the diode-only stencil by
 name. The raw `*-B_Paste.gbp` represents full-board KiCad pad data and
 includes socket apertures. It is not an assembly stencil for this order.
 
+For full carrier electronics, use `bom-electronics.csv` and
+`pos-electronics.csv` with `Hojicha44-<half>-F_Paste.gtp` on top and the
+diode-only stencil on the bottom. Hand assemble the components listed in
+`bom-electronics-manual.csv`.
+
 Use `bom-purchasing.csv` for board components and `bom-manual.csv` for
 post-SMT operations. The Choc switch and its CPG135001S30 socket share a
 reference for traceability and are separate buying lines. Hand-solder
@@ -62,7 +67,7 @@ Automated socket assembly is outside this configuration.
 ## Case and plate
 
 - Quote the tub and cover in MJF PA12. The v0.6.1 CAD volumes are approximately 60.5 cm³ per tub and 26.8 cm³ per cover.
-- Through-cut `OUTLINE` and `CUTOUT` from 1.2 mm polycarbonate plate stock. Use `PORON` as a pad template. Verify Choc clip retention and the 16.2 × 12.4 mm encoder window on supplier coupons. See the [case specification](../spec/case.md) for material options.
+- Through-cut `OUTLINE` and `CUTOUT` from 1.2 mm polycarbonate plate stock. Use `PORON` as a pad template. Verify Choc clip retention and the 16.2 × 14.0 mm encoder window on supplier coupons. See the [case specification](../spec/case.md) for material options.
 - Buy axially magnetized N52 discs separately. Use Ø4 × 2 mm for the tub and Ø4 × 0.5 mm for the cover. Qualify the installed pull force and polarity on the sample.
 
 Keep the PCB and print manifests, selected BOM, firmware revision, and both UF2 hashes with the first-article record. Before public supply, consult the [compliance record](../spec/compliance.md).

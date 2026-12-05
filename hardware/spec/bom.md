@@ -28,8 +28,8 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 | 21 | Kailh CPG135001S30 Choc v1 hotswap sockets | SMD bottom, hand solder for the default diode-only PCBA configuration |
 | 1 | nice!nano v2 module | socketed, USB end to board notch |
 | 2 | machine-pin 12-position SIP strips, 2.54mm pitch | rows 15.24mm apart. Measure **4.5–5.0mm** from carrier PCB top to the underside of the fully mated module. Qualify this spacing, contact engagement and the largest insulated pack. The Mill-Max 315-43-112-41-003000 socket housing is 1.80mm high. |
-| 1 | **Elma E33-VT610-M01T** rotary encoder with push | Reference part for PCB, firmware and clearance checks. Qualify any alternate on the first article. |
-| 1 | Knob matched to the qualified encoder shaft | Verify the bore, skirt clearance at full press, and sweep past the nearest cap. The v0.6.1 reference is Ø16.8 × 9.2 mm, with a Ø6.15 × 7.6 mm blind bore, radial M3 set screw and 7.2 mm engagement on the stock shaft. Align the set screw with the flat and qualify fit before buying a batch. |
+| 1 | **Elma E33-VT6C2-M45T** rotary encoder with push | Reference part for PCB, firmware and clearance checks. Qualify any alternate on the first article. |
+| 1 | E33 type 45 knob, ISO 14580 M2 × 4 screw | Print from the release CAD. The square carries torque and the recessed screw retains the cap. |
 | 1 if retained | XKB PJ-320A TRRS 3.5mm | Debug option. Leave unpopulated for a wireless-only build. |
 | 1 per split if retained | Short, straight-through 4-pole TRRS cable, right-angle at both ends | Qualify the exposed shaft, required insertion depth, both boots and cable bend against the revised assembly. |
 | 1 | Kapton (polyimide) tape, ≥10mm wide | cell sandwich: pouch face + nano underside before the cell goes in |
@@ -37,14 +37,13 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 | 1 | Würth WS-SLTV 450301014042 | SPDT, pin 1 is common, 300mA switching rating. Trim the three soldered leads to a finished projection of at most 3.25mm below the PCB top. |
 | 1 | Jauch LP502030JH+PCM+2 WIRES 50MM (2464844) | Crimp the PH connector and follow the pack assembly drawing. |
 
-## v0.6.4 electrical hand assembly (per half)
+## v0.6.5 electrical hand assembly (per half)
 
 | Qty | MPN | Placement or use |
 | --- | --- | --- |
-| 3 | RC0603FR-0710KL | R1–R3, encoder sensing |
 | 1 | RC0603FR-074K7L | R6 |
 | 1 | MFR-25FBF52-1K | Insulated battery harness sense-wire limiter |
-| 1 | 0467.250NRHF | F1, pack fuse |
+| 1 | 1206L020/30YR | F1, resettable PPTC |
 | 2 | DMP1045U-7 | Q1, Q2 |
 | 2 each | DMN2004K-7, RC0603FR-0710KL | Q3, Q4 and R4, R5 |
 | 1 | C1608X7R1H223K080AA | C1 |
@@ -53,7 +52,7 @@ other part is identified by exact `MPN` text — no guessed vendor links.
 | 1 each | RC0603FR-071K87L, RC0603FR-0718K7L, RC0603FR-0710KL, RC0603FR-07100KL | Pouch sensor programming and bias |
 
 Assembly and electrical limits are in the
-[v0.6.4 remediation record](remediation-v0.6.4.md). The standard SMT
+[v0.6.5 remediation record](remediation-v0.6.5.md). The standard SMT
 service subset still covers only the underside matrix diodes.
 
 ## Case and gaskets (per half)
@@ -67,5 +66,5 @@ service subset still covers only the underside matrix diodes.
 
 ## Cell selection and qualification
 
-See the [v0.6.4 remediation record](remediation-v0.6.4.md) for pack
+See the [v0.6.5 remediation record](remediation-v0.6.5.md) for pack
 sourcing, assembly, charger rework and unresolved qualification gates.

@@ -90,7 +90,7 @@ TOP_LIP_Z = 3.20    # lip at plate top + TOP_GAP (2.20 + 1.00):
                     # PLATE_T + TOP_GAP is enforced by
                     # tests/spec_checks.cjs (stack-ties).
 #   NOTE: the USB-C module stack tops ~7.7 above the PCB, the Elma E33 body
-#   tops at 5.55 mm and its shaft at 26.90 mm nominal — the COVER carries windows for both
+#   tops at 5.55 mm and its shaft at 15.90 mm nominal — the COVER carries windows for both
 #   (gen_cover.py).
 
 # ---- fastening (REVISED: no visible fasteners on the exterior) ----
@@ -275,6 +275,9 @@ JST_WIN = (116.15, 2.55, 131.85, 11.45)  # underside header and wire pocket
 JST_POCKET_CEILING = 5.40  # service envelope at upper travel reaches 5.25
 TRRS_POCKET_CEILING = 5.55  # body reaches 5.40 at upper travel
 MCU_WIN = (107.05, 12.25, 127.95, 48.6)  # courtyard, antenna and USB access
+ENC_KNOB_D = 16.80
+ENC_KNOB_H = 7.40
+ENC_KNOB_SHOULDER_Z = 10.90
 ENC_WIN = (111.0, -14.7, 125.0, -1.3)   # E33 top body and bushing clearance
 PWRSW_CENTER = {half: (ports["pwrsw"][0], ports["pwrsw"][1] - 7.0)
                for half, ports in PORTS.items()}

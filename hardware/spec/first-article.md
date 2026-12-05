@@ -1,7 +1,7 @@
 # Hojicha44 — first-article checklist (hands + parts required)
 
-For v0.6.4, use the [electrical remediation assembly and qualification record](remediation-v0.6.4.md)
-for the encoder, fuse, polarity circuit, controller rework and below-board
+For v0.6.5, use the [electrical remediation assembly and qualification record](remediation-v0.6.5.md)
+for the encoder, PPTC, polarity circuit, controller rework and below-board
 battery. Keep the pouch disconnected until the simulator and temperature
 qualification pass.
 
@@ -25,7 +25,7 @@ See the [case specification](case.md) for the stack and clearances.
   cases (3–4 printed spares per design). Ten assembled halves use
   210 switches, 210 hotswap sockets and 210 diodes before spares.
   Allow 12–14 cells, 80 tub magnets and 80 cover magnets plus spares,
-  12 modules, and 20 polyfuses.
+  12 modules, and 20 PPTCs.
 - [ ] **Measure the finished underside before ordering the case.** The
   floor is 4.65mm below the nominal PCB top. The Würth switch has
   4.70–5.10mm stock leads below its seating surface. For this floor,
@@ -98,7 +98,7 @@ the pilot quantities.
   dimensions, including seam, PCM, insulation and wire exit. Dry-fit a
   gauge to that envelope before fitting the qualified pack. Reject a
   pack that needs force, seam compression or contact with pin tails to fit.
-- [ ] Dry-fit the E33-VT610-M01T on a 1.20 mm coupon. Inspect two
+- [ ] Dry-fit the E33-VT6C2-M45T on a 1.20 mm coupon. Inspect two
   finished plated 1.60 × 2.60 mm slots and five Ø1.00 mm holes. Solder the
   anchor clips after confirming flush seating and lug corner clearance.
   Pull-test the anchors and inspect the solder joints. [Elma mounting drawing](https://www.farnell.com/datasheets/3680775.pdf#page=3)
@@ -207,7 +207,7 @@ the pilot quantities.
 
 - [ ] Before connecting a pack, record its part number and revision,
   PCM, permitted charge limits, verified polarity and exact installed
-  carrier fuse. Measure the actual module's charge current on each
+  carrier PPTC. Measure the actual module's charge current on each
   half with a current-limited bench setup or battery simulator before
   the first pack charge. Check it against the pack limit.
 - [ ] Monitor the first charge of the qualified pack outside the
@@ -226,7 +226,7 @@ the pilot quantities.
   clears the cover rim and the nearest cap through full rotation +
   full push (skirt ≥0.9mm off the cover at max travel).
 - [ ] Measure A/B and push contact current and static levels with the
-  10 kΩ loads and the controller rework installed. Check 32 clicks and
+  internal pulls and controller charging rework installed. Check 32 clicks and
   64 transitions per revolution in each direction on both halves.
   [Elma ratings](https://www.farnell.com/datasheets/3680775.pdf) · [Nordic GPIO specification](https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/gpio.html)
 - [ ] Stack height: verify the 4.5–5.0 mm mated controller spacing. Check the
@@ -335,8 +335,8 @@ Record the build revision and measured results. Resolve any failed check before 
   and a central pull fixture. Require at least 14.7 N with the gaskets fitted.
   Repeat from each corner, recording peak peel load and release displacement.
   Any cover lift during typing, plugging or normal handling blocks the pilot.
-- Use the Elma E33 type 01 shaft and check the 7.2 mm knob
-  engagement at its set screw. Turn through 360° at rest and full press with
+- Use the Elma E33 type 45 square shaft and verify the 5 mm nominal knob
+  engagement and axial screw retention. Turn through 360° at rest and full press with
   neighbouring caps both up and depressed. Verify the push returns at both
   ends of suspension travel and the shaft has no perceptible slip.
 - Confirm the cell manufacturer's charge limit at the minimum permitted
@@ -361,7 +361,7 @@ Record the build revision and measured results. Resolve any failed check before 
 
 ## Qualification record
 
-The [v0.6.4 remediation register](remediation-v0.6.4.md) controls the current hold.
+The [v0.6.5 remediation register](remediation-v0.6.5.md) controls the current hold.
 A coupon is an independent experiment. Start with unloaded and unpowered
 samples. Obtain sign-off on the applicable gates before assembling or
 energizing a complete keyboard.
@@ -396,8 +396,8 @@ reviewing the cover pocket depth and gasket loading together.
 ### Encoder contact loading without a battery
 
 The Elma E33 has the same manufacturer load limits for its gold-plated
-rotary and push contacts. Test each contact with its own 10 kΩ ±1% load
-and a current-limited supply at 1.70, 3.30 and 3.60 V. Connect the A/B
+rotary and push contacts. Test each contact at both 11 kΩ and 16 kΩ with a current-limited
+supply at 1.70, 3.30 and 3.60 V. Connect the A/B
 common and the push return to ground. Record each detent state, all
 transitions in both directions, low voltage under load, closed current and
 bounce. Repeat on the reworked carrier with USB and a simulated battery.
