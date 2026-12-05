@@ -2,3 +2,5 @@ cadquery==2.5.2
 trimesh==5.1.1
 cadquery-ocp==7.7.2
 numpy==2.5.4
+rtree==1.4.1
+scipy==1.17.1

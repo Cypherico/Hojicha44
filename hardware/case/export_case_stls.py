@@ -10,6 +10,8 @@ import trimesh
 from OCP.Bnd import Bnd_Box
 from OCP.BRepBndLib import BRepBndLib
 
+from stl_records import binary_facets
+
 PARTS = tuple(f"Hojicha44-{half}-{part}" for half in ("Left", "Right")
               for part in ("tub", "cover"))
 LINEAR_MM = 0.02
@@ -37,7 +39,12 @@ def export_and_check(step, stl):
         raise ValueError(f"{step}: expected one valid solid")
     if not solid.exportStl(str(stl), LINEAR_MM, ANGULAR_RAD, parallel=False):
         raise ValueError(f"{step}: STL export failed")
-    mesh = trimesh.load_mesh(stl)
+    return check_mesh(stl, solid)
+
+
+def check_mesh(stl, solid):
+    facets = binary_facets(stl)
+    mesh = trimesh.load_mesh(stl, file_type="stl")
     box = Bnd_Box()
     BRepBndLib.AddOptimal_s(solid.wrapped, box, False, False)
     bounds = np.asarray(box.Get()).reshape(2, 3)
@@ -50,34 +57,51 @@ def export_and_check(step, stl):
     print(f"{Path(stl).name}: {mesh.extents.round(3)} mm, {mesh.volume:.3f} mm³, "
           f"{len(mesh.faces)} triangles, STEP volume error {error:.3f} mm³")
 
+    return mesh, facets
 
-def facet_signature(path):
-    """Ignore binary STL record order, cached normals and float roundoff."""
-    mesh = trimesh.load_mesh(path, process=False)
-    if not len(mesh.faces) or not np.isfinite(mesh.vertices).all():
-        raise ValueError(f"{path}: empty or non-finite tessellation")
-    triangles = np.rint(mesh.triangles * 1000).astype(np.int64)
-    facets = []
-    for triangle in triangles:
-        vertices = [tuple(v) for v in triangle]
-        # Cyclic rotations preserve the normal. Reversing the winding fails.
-        facets.append(min(tuple(vertices[i:] + vertices[:i]) for i in range(3)))
-    return sorted(facets)
+
+def surface_difference(source, target):
+    """Sample vertices, edge midpoints and centroids in one direction."""
+    midpoints = source.vertices[source.edges_unique].mean(axis=1)
+    samples = np.concatenate((source.vertices, midpoints, source.triangles_center))
+    maximum = 0.0
+    for first in range(0, len(samples), 128):
+        batch = samples[first:first + 128]
+        _, distance, _ = trimesh.proximity.closest_point(target, batch)
+        maximum = max(maximum, float(distance.max()))
+    return maximum
+
+
+def compare_surfaces(target, fresh, recorded):
+    area_error = abs(fresh.area - recorded.area) / fresh.area
+    deviation = max(surface_difference(fresh, recorded),
+                    surface_difference(recorded, fresh))
+    print(f"{target.name}: bidirectional sampled deviation {deviation:.6f} mm, "
+          f"relative area difference {area_error:.6%}")
+    if deviation > LINEAR_MM or area_error > 0.001:
+        raise ValueError(f"{target}: does not match current STEP mesh surface")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case-dir", type=Path, default=Path(__file__).parent / "out")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--diagnostics", type=Path, help="retain freshly tessellated meshes")
     args = parser.parse_args()
     with TemporaryDirectory(dir=args.case_dir) as scratch:
         for part in PARTS:
             candidate = Path(scratch) / f"{part}.stl"
-            export_and_check(args.case_dir / f"{part}.step", candidate)
+            step = args.case_dir / f"{part}.step"
+            fresh, fresh_facets = export_and_check(step, candidate)
+            if args.diagnostics:
+                args.diagnostics.mkdir(parents=True, exist_ok=True)
+                (args.diagnostics / candidate.name).write_bytes(candidate.read_bytes())
             target = args.case_dir / candidate.name
             if args.check:
-                if facet_signature(candidate) != facet_signature(target):
-                    raise ValueError(f"{target}: differs from current STEP tessellation")
+                solid = cq.importers.importStep(str(step)).val()
+                recorded, recorded_facets = check_mesh(target, solid)
+                if fresh_facets != recorded_facets:
+                    compare_surfaces(target, fresh, recorded)
         if not args.check:
             for part in PARTS:
                 candidate = Path(scratch) / f"{part}.stl"

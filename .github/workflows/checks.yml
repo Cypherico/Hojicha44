@@ -29,6 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 hardware/release_candidate.py --static
+      - run: python3 tests/case_stl_checks.py
 
   plate_gates:
     name: Plate geometry gates (stdlib only)
@@ -90,12 +91,16 @@ jobs:
       # its pad-press / single-solid / passage gates must run in CI too
       - run: python3 hardware/case/gen_cover.py
       - run: python3 hardware/case/probe_bores.py
-      - name: Check recorded fabrication STEPs
-        run: |
-          python3 hardware/case/check_case_exports.py "$CASE_OUT"
-          python3 hardware/case/export_case_stls.py --check
-          python3 tests/case_stl_checks.py
-          CASE_OUT="$GITHUB_WORKSPACE/hardware/case/out" python3 hardware/case/probe_bores.py
+      - name: Show CAD dependency versions
+        run: pip freeze
+      - name: Compare regenerated STEP solids
+        run: python3 hardware/case/check_case_exports.py "$CASE_OUT"
+      - name: Compare STL surfaces
+        run: python3 hardware/case/export_case_stls.py --check --diagnostics "$CASE_OUT/tessellation"
+      - name: Exercise mesh comparison controls
+        run: python3 tests/case_surface_checks.py
+      - name: Probe recorded case bores
+        run: CASE_OUT="$GITHUB_WORKSPACE/hardware/case/out" python3 hardware/case/probe_bores.py
       # H-7 left/right mirror gate — was manual-only (MANUFACTURING);
       # the negative control (0.5mm Right translation) must still fail
       # whenever the gate is touched
@@ -117,3 +122,9 @@ jobs:
           for half in Left Right; do
             test "$(grep -Ec "^$half switch pin [123]: 0\.[0-9]*[1-9][0-9]* mm³ tub overlap, 0\.000 mm clearance$" "$stock_log")" -eq 3
           done
+      - name: Preserve generated case files after failure
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: cad-diagnostics
+          path: ${{ runner.temp }}/hojicha-case
