@@ -9,7 +9,7 @@ images and their temporarily developed CAD are outside this candidate.
 
 | ID / gate | Finding, decision and evidence | Disposition |
 | --- | --- | --- |
-| CAD-01 / A | [CI 47316982118](https://github.com/Cypherico/Hojicha44/actions/runs/47316982118) passed STEP comparison and rejected Left tub STL byte data. The old check passed locally with the same CadQuery 2.5.2 and OCP 7.7.2 on macOS; Linux used a different NumPy patch. STL export now compares directed facet positions at 0.001 mm, disregarding record order and cached normals, and retains BREP validity, dimensions, volume, watertightness and tessellation checks. Regression checks pass locally. The failing runner did not publish its STL and a fresh Linux result is required before closing Gate A. | Partially resolved |
+| CAD-01 / A | [CI 47316982118](https://github.com/Cypherico/Hojicha44/actions/runs/47316982118) passed STEP comparison and rejected Left tub STL byte data. The old check passed locally with the same CadQuery 2.5.2 and OCP 7.7.2 on macOS; Linux used a different NumPy patch. STL export now compares directed facet positions at 0.001 mm, disregarding record order and cached normals, and retains BREP validity, dimensions, volume, watertightness and tessellation checks. The original runner did not publish its STL. The follow-up Linux run passed with the surface verifier described below. | Resolved — verified |
 | PCB-01 / A | KiCad plot attributed two paste flashes per socket in addition to two per diode. The schematic BOM also used the switch MPN at the socket reference. The release generator now supplies a 21-diode BOM for Diodes Inc. 1N4148W-7-F, matching bottom placements and a separately plotted stencil containing exactly 42 diode flashes checked against PCB coordinates. Purchasing and manual lists separate socket and plug-in switch while preserving references. Full KiCad paste stays available as a raw plot. | Resolved — verified |
 | PCB-02 / A | Fresh KiCad 10.0.6 cut ran ERC and DRC, accepted only the existing five spare ERC items and 45 exact footprint comparisons per half. PCB, netlist, CAM drills, Gerber inventory, placement and silkscreen checks are independent. Encoder slots and input reliability still depend on MEC-02 and ELEC-01. | Partially resolved |
 | BAT-01 / A/B | The layout's reference battery area is 12.5 × 31 mm; it is not a qualified hard envelope. The protected VCELL VP301230 is 12.5 × 32.5 mm at maximum before harness, and nominal 100 mA is about 0.91C. Its 110 mA maximum leaves only 10 mA for charger variation. The smaller DNK 75 mAh 301230 is specified for 37.5 mA maximum. Neither is approved. Need exact module revision and charge-current limits plus a pack and complete insulated drawing with positive tolerance/expansion margin. A supported lower-current charger or a deliberately revised envelope are both options. [VP301230](https://www.vcellpower-battery.com/3.7v/3-7v-110mah-301230-mini-lipo-battery-with-connector.html) · [DNK](https://www.fpbattery.com/wp-content/uploads/2023/10/301230-3.7V-75mAh-Specification.pdf) | Unresolved |
@@ -40,8 +40,8 @@ images and their temporarily developed CAD are outside this candidate.
 ## Gate determinations
 
 - **First-article fabrication: blocked for a complete keyboard.** Independent
-  plate and encoder coupons can proceed as scoped tests. Linux CAD
-  verification, the exact battery/protection design, encoder seating and
+  plate and magnet coupons can proceed as scoped tests. The exact
+  battery/protection design, encoder seating and
   contact load, and the coupled gasket and magnet force margin remain open.
 - **Controlled powered bring-up: blocked for complete battery operation.**
   The owner must identify the actual controller revision and obtain verified
@@ -115,3 +115,11 @@ fabrication. The Alps waveform confirms two closed phases at every
 other stable detent, and the Alps specification gives a separate
 minimum rating for encoder push. The bench plan measures both. The
 existing battery and encoder hardware holds remain in force.
+
+[Linux CAD run 47456012425](https://github.com/Cypherico/Hojicha44/actions/runs/47456012425)
+on `c1ef820` passed case regeneration, STEP and STL comparison, mesh
+regressions, bore and handedness checks, nominal component fit and the
+stock-lead interference control. The sampled surface deviation ranged
+from 0.000012 mm for both tubs to 0.005049 mm for the Right cover
+against the 0.020 mm limit. The result closes CAD-01 for this unchanged
+case geometry. It provides no physical fit or fabrication qualification.
