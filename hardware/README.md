@@ -10,23 +10,8 @@
 
 See the [engineering decision records](decisions/README.md) for rationale and the [changelog](../CHANGELOG.md) for previous revisions.
 
-For the v0.6.1 engineering candidate, use the [fabrication notes](pcb/MANUFACTURING.md) and [first-article checklist](spec/first-article.md).
-
-## Package the engineering candidate
-
-Use a fresh case build, the verified render cache installed at
-`media/renders/output/assets/`, a complete render gallery, and the build
-directory produced by the [firmware recipe](../firmware/README.md). Run the
-candidate gate from the repository root with the render Python environment.
-
-```sh
-hardware/case/.venv/bin/python hardware/release_candidate.py \
-  --case-build out/case-dev \
-  --firmware out/firmware-candidate/firmware \
-  --firmware-build-log out/firmware-candidate-build.log \
-  --output ../Hojicha44-v0.6.1-engineering-candidate.zip
-```
-
-The ZIP contains the fabrication, firmware and render artifacts and a
-unified hash manifest. See the [verification report](spec/verification-v0.6.1.md)
-before commissioning the first article.
+Use the [v0.6.6 hardware specification](spec/hardware.md),
+[assembly guide](spec/assembly.md) and [qualification register](spec/qualification.json)
+for the working design. The [local CAM and rebuild procedure](spec/remediation-v0.6.6.md)
+covers the current candidate's artifacts and verification. Older packages
+and engineering records document prior revisions.

@@ -52,16 +52,17 @@ Coding agents helped develop generators, explore design variants, and write chec
 | [Media](media/)                      | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
 | [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                            |
 
-**v0.6.4 engineering review candidate.** Hojicha44 retains its original
-name from the 44-key design. The current board has 42 physical switches
-plus two encoder presses.
+**v0.6.6 local engineering candidate.** The 42 switches and two encoder
+presses keep the existing Hojicha44 layout. The shallow battery tubs are
+available for inert fit evaluation. Complete fabrication and
+battery-connected bring-up remain on hold.
 
-[PCB fabrication and assembly files](hardware/pcb/releases/v0.6.4/) ·
-[Case print manifest](hardware/case/print/v0.6.4/MANIFEST.txt) ·
-[Plate files](hardware/plate/) · [Ordering BOM](hardware/pcb/BOM_ORDER.md) ·
-[Assembly and first-article checklist](hardware/spec/first-article.md) ·
-[Firmware build guide](firmware/README.md) ·
-[Qualification status](hardware/spec/remediation-v0.6.4.md)
+[Hardware specification](hardware/spec/hardware.md) ·
+[Assembly guide](hardware/spec/assembly.md) ·
+[Local CAM and BOM](hardware/pcb/releases/v0.6.6/) ·
+[Reference case and knob manifest](hardware/case/print/v0.6.6/MANIFEST.txt) ·
+[Firmware guide](firmware/README.md) ·
+[Engineering results and open issues](hardware/spec/remediation-v0.6.6.md)
 
 [Engineering decisions](hardware/decisions/README.md) · [Changelog](CHANGELOG.md)
 

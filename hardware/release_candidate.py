@@ -107,6 +107,8 @@ def main():
     assets = ROOT / "media/renders/output/assets"
     renders = ROOT / "media/renders/output" / tag
     pcb = ROOT / "hardware/pcb/releases" / tag
+    if make_release.manifest_value(make_release.manifest_lines(pcb), "working design sha256"):
+        raise ValueError("local working-tree CAM cannot be used for a release bundle")
     print_manifest = ROOT / "hardware/case/print" / tag / "MANIFEST.txt"
 
     for command in (

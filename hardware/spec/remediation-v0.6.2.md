@@ -1,5 +1,8 @@
 # v0.6.2 remediation and engineering hold
 
+Historical engineering record. Use the [current hardware specification](hardware.md)
+and [assembly guide](assembly.md) for the working design.
+
 Baseline: v0.6.1, commit `3e0afbb`. The working checkout also contained
 the separate low-profile render batch. The case and PCB geometry for the
 fabrication candidate remain the stock-shaft versions. The prototype

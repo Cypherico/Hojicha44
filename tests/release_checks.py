@@ -18,6 +18,13 @@ with TemporaryDirectory() as directory:
     manifest.write_text(original.replace(f"spec version: {spec_version()}", "spec version: 0.0.0"))
     assert any("manifest version" in finding for finding in verify_release(work))
     manifest.write_text(original)
+    if "working design sha256:" in original:
+        import re
+
+        manifest.write_text(re.sub(r"(?m)^working design sha256: [0-9a-f]{64}$",
+                                   "working design sha256: " + "0" * 64, original))
+        assert any("working design changed" in finding for finding in verify_release(work))
+        manifest.write_text(original)
     artifact = work / "Left/pos-smt.csv"
     contents = artifact.read_bytes()
     artifact.unlink()

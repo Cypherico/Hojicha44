@@ -37,7 +37,7 @@ encoder:
   per_side: 1 # status: fixed — one Elma E33 per half
   position: south of the inner column, clear of the MCU zone at top-inner
   plate_cutout: 16.2 x 14.0mm chamfered window with a 0.75mm shift toward the pins
-  footprint: Hojicha44:RotaryEncoder_Elma_E33-VT610-M01T
+  footprint: Hojicha44:RotaryEncoder_Elma_E33-VT6C2-M45T
   # The window belongs to the plate and case. The PCB retains the encoder pads.
 
 mcu:

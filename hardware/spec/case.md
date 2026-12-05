@@ -1,10 +1,12 @@
 # Case and plate specification
 
-The v0.6.4 tub has a keyed inward-exit battery well under the carrier.
-The clear pouch envelope is 35 × 23 × 6.10 mm with an 8 mm wire passage.
-The well floor sits 10.50 mm below the top of the PCB. The surrounding tub
-floor still sets lead clearance. Fit 5.85 mm or taller feet to the outer
-floor as a support plane. See the [battery assembly](remediation-v0.6.4.md).
+The Jauch reference tub has a 35 × 23 × 6.10 mm battery envelope,
+−10.50 mm well floor and a 5.85 mm external protrusion. The v0.6.6
+shallow tubs move the pack to the open area under the outer half of the
+PCB. They leave 1.70 mm of nominal floor and walls and use the same cover,
+gasket interfaces and plate. The LiPol and GlobTek mock-ups protrude
+1.65 mm and 1.25 mm respectively. Use the pack-specific dimensions,
+tolerances and limits in the [change record](remediation-v0.6.6.md).
 
 The [plate generator](../plate/gen_plate.py) derives the switch plate from the placed PCB. The DXFs are the cut files, the SVGs are previews, and the `lands.json` files locate the gasket tabs. Use fabrication files from the same revision for the first article.
 
@@ -17,7 +19,7 @@ Each half has eight plate tabs, 10 mm wide by 5 mm deep with 2 mm root fillets. 
 | Upper case | Magnetic cover. Pad contact at z = 3.20 mm, cover top at 6.40 mm, thumb lip at 5.20 mm. Underside pockets clear the JST header, TRRS body, and power-switch housing. |
 | Upper gaskets | Eight 7 × 4 mm pads, 1.50 mm free height, 1.00 mm seated (33% compression) |
 | Plate | 1.20 mm, from z = 1.00 to 2.20 mm. Through-cut plate, with diodes below the PCB. |
-| PCB | 1.60 mm carrier, with its top face at z = 0 |
+| PCB | 1.20 mm nominal and 1.32 mm maximum, with its top face at z = 0 |
 | Lower gaskets | Eight 7 × 4 mm pads, 3.00 mm free height, 2.55 mm seated (15% compression) |
 | Lower case | Tab shelf at z = −1.55 mm, floor top at −4.65 mm, slab 1.70 mm thick |
 
@@ -29,7 +31,7 @@ Attach both pad layers to the tabs. The 7 mm axis runs across each tab, and the 
 
 Use MJF PA12 for the reference case or 100%-infill PETG for a qualified self-print. For PETG, use at least four perimeters, a brim on the tub, and calibrated XY dimensions. Print the tub open-face-up and the cover underside-up. Qualify the fit and retention on the sample.
 
-The floor leaves 3.05 mm below the bare PCB. Modeled clearances are 1.18 mm under the Choc sockets, 1.25 mm under the JST pins, and 1.00 mm under the encoder leads. Trim the soldered Würth switch leads so the lead and solder project at most 3.25 mm below the PCB top. That leaves 1.40 mm at rest and 1.00 mm with 0.40 mm downward travel. Keep optional foam clear of all underside components and the full gasket travel. [Würth drawing](https://www.we-online.com/components/products/datasheet/450301014042.pdf)
+The normal floor leaves 3.45 mm below the 1.20 mm bare PCB at rest and 2.93 mm at full travel with the maximum 1.32 mm PCB. Modeled clearances are 1.18 mm under the Choc sockets, 1.25 mm under the JST pins, and 1.00 mm under the encoder leads. Trim the soldered Würth switch leads so the lead and solder project at most 3.25 mm below the PCB top. That leaves 1.40 mm at rest and 1.00 mm with 0.40 mm downward travel. Keep optional foam clear of all underside components and the full gasket travel. [Würth drawing](https://www.we-online.com/components/products/datasheet/450301014042.pdf)
 
 Use 1.2 mm polycarbonate as the reference plate. The generator also checks web limits for POM, aluminum, FR4 and carbon fiber. Re-run the plate and case gates for a material change and qualify Choc retention on a supplier coupon. Electrically isolate conductive plates from copper and keep metal and carbon fiber clear of the antenna. Do not laser-cut carbon fiber.
 

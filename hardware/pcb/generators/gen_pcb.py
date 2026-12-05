@@ -50,8 +50,7 @@ FP_SRC = {
     "SW": ("Hojicha44", "SW_Hotswap_Kailh_Choc_V1_1.00u"),
     "DIODE": ("Diode_SMD", "D_SOD-123"),
     "MCU": ("Hojicha44", "Socket_Strips_2x12_P2.54mm_NiceNano"),
-    "ENC": ("Hojicha44", "RotaryEncoder_Elma_E33-VT610-M01T"),
-    "PULL": ("Resistor_SMD", "R_0603_1608Metric"),
+    "ENC": ("Hojicha44", "RotaryEncoder_Elma_E33-VT6C2-M45T"),
     "TRRS": ("Hojicha44", "TRRS-PJ-320A"),
     "JST": ("Connector_JST", "JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal"),
     "PWR": ("Button_Switch_THT", "SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm"),
@@ -880,25 +879,6 @@ def top_level_items(s):
     return items
 
 
-def git_track_text(path):
-    """Committed content of path at HEAD; None if the path is not in HEAD.
-
-    Extraction reads the committed baseline, never the working file: a
-    failed build on disk (DRC rejects it after the write) would otherwise
-    become the next run's cut input and compound its damage — the failure
-    mode that churned kept-classification across this week's runs.
-    """
-    rel = os.path.relpath(path, os.path.dirname(REPO))
-    r = subprocess.run(["git", "cat-file", "-e", f"HEAD:{rel}"],
-                       capture_output=True, cwd=REPO)
-    if r.returncode != 0:
-        # The public tree moved under hardware/ after v0.5.4.
-        rel = os.path.relpath(path, REPO)
-    r = subprocess.run(["git", "show", f"HEAD:{rel}"],
-                       capture_output=True, text=True, cwd=REPO)
-    return r.stdout if r.returncode == 0 else None
-
-
 def extract_copper_text(s, name_code, label):
     """[(kind, raw_block)] of existing copper, net codes remapped by name.
 
@@ -1251,17 +1231,9 @@ def build_placements(tag, pts, pin_net):
                        ref_nets(pin_net, f"U_{tag}1")))
 
     ex, ey, _ = pts["encoder" if tag == "L" else "mirror_encoder"]
-    placements.append(("ENC", *FP_SRC["ENC"], f"ENC_{tag}1", "E33-VT610-M01T",
+    placements.append(("ENC", *FP_SRC["ENC"], f"ENC_{tag}1", "E33-VT6C2-M45T",
                        ex, ey, 0, False, False, False,
                        ref_nets(pin_net, f"ENC_{tag}1")))
-
-    pull_y = ey + 8.5 if tag == "L" else my - 6.0
-    spacing = 5.0 if tag == "L" else 4.0
-    for index, dx in enumerate((-spacing, 0.0, spacing), 1):
-        ref = f"R_{tag}{index}"
-        placements.append(("PULL", *FP_SRC["PULL"], ref, "10k",
-                           ex + dx, pull_y, 0, False, True, False,
-                           ref_nets(pin_net, ref)))
 
     tx, ty, _ = pts["trrs" if tag == "L" else "mirror_trrs"]
     # The physical jack opens at native local y=-2. After conversion to
@@ -1300,7 +1272,6 @@ def build_placements(tag, pts, pin_net):
     want = {f"SW_{tag}{i:02d}" for i in range(21)} | \
         {f"D_{tag}{i:02d}" for i in range(21)} | \
         {f"U_{tag}1", f"ENC_{tag}1", f"J_{tag}1", f"J_{tag}2", f"SW_{tag}PWR1"}
-    want.update(f"R_{tag}{i}" for i in range(1, 4))
     want.update(part.reference.format(tag) for part in PARTS)
     assert placed_refs == want, \
         f"placement refs drift: {sorted(placed_refs ^ want)}"
@@ -1352,24 +1323,19 @@ def build_board(tag, pts):
     path = os.path.join(PCB_DIR, PROJECT[tag] + ".kicad_pcb")
     blank = open(path).read()
     name_code = {n: c for c, n in nets}
-    # Copper comes from the committed baseline; the working preamble (same
-    # source-of-truth story as below: setup block survives local edits).
-    # The committed board may be design-frame (pre-v0.4.0) or the new
-    # y-negated storage frame; the copper signatures are design-frame, so
-    # convert before extraction.  The final board is reflected at the write
-    # boundary (see frame.py) — every builder above stays in design frame.
+    # Preserve explicitly listed hand copper in the working input board.
+    # Copper signatures are in the design frame.
     hand_copper = parse_hand_manifest(tag)
-    track = git_track_text(path) if hand_copper else None
-    if track is not None:
-        track = frame.to_design(track)
-    label = "HEAD:" + os.path.relpath(path, os.path.dirname(REPO))
-    copper = [] if track is None else extract_copper_text(track, name_code,
-                                                          label)
+    copper = extract_copper_text(frame.to_design(blank), name_code, path) if hand_copper else []
     import gen_route as router
     tag_now = f"placed+routed r{router.ROUTER_VERSION}"
     head = blank.split('(net 0 "")')[0] + '(net 0 "")\n'
     head = frame.set_frame(four_layer_stackup(head), frame.DESIGN)
     head = re.sub(r'\(comment 2 "[^"]*"\)', f'(comment 2 "{tag_now}")', head)
+    spec = os.path.join(REPO, "spec", "electronics.yaml")
+    with open(spec) as source:
+        revision = re.search(r"^version:\s*(\d+\.\d+\.\d+)", source.read(), re.M).group(1)
+    head = re.sub(r'\(rev "[^"]*"\)', f'(rev "{revision}")', head, count=1)
     for code, name in sorted(nets):
         if code == 0:
             continue
@@ -1429,7 +1395,7 @@ def build_board(tag, pts):
     # so the next run classified phase-2's output as GUI and churned the
     # board on every regen (observed: kept oscillated 0 -> 11 -> 15 -> 59
     # as the same copper was reclassified). Provenance instead: manifest
-    # items are preserved verbatim from the committed board; every other
+    # items are preserved verbatim from the working input board; every other
     # copper item is regenerated. The router may change freely — the
     # preserve set no longer depends on reproducing its output, so the
     # plan is a pure function of (netlist, placements, manifest).
@@ -1448,7 +1414,7 @@ def build_board(tag, pts):
     miss = [s2 for s2 in want if want[s2] > got[s2]]
     if miss:
         sys.exit(f"{PROJECT[tag]}: hand-copper.txt claims {len(miss)} items "
-                 f"the committed board does not contain — the manifest is "
+                 f"the input board does not contain — the manifest is "
                  f"authoritative and must match (first: "
                  + "; ".join(manifest_line(s2) for s2 in miss[:3])
                  + ")")
@@ -1643,74 +1609,53 @@ def check_drc_report(path, tag=None, *, native_choc=False, native_jst=False):
     return 1 if bad else 0
 
 
-def board_dirty(tag):
-    """True if the working .kicad_pcb differs from HEAD (hand edits?)."""
-    r = subprocess.run(
-        ["git", "status", "--porcelain", "--",
-         os.path.join("pcb", "kicad", PROJECT[tag] + ".kicad_pcb")],
-        capture_output=True, text=True, cwd=REPO)
-    return bool(r.stdout.strip())
-
-
 def main():
-    import datetime
-    pts = load_points()
-    stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    # Pre-regen hygiene: extraction reads HEAD, so uncommitted working-board
-    # edits would be silently overwritten by the regen write. Archive them
-    # first (hand copper flows into gen_pcb via hand-copper.txt, not by
-    # working-file persistence).
-    backup_dir = os.path.join(os.path.dirname(REPO), "archive", "pcb-backups")
-    os.makedirs(backup_dir, exist_ok=True)
-    dirty = {}
-    for tag in HALVES:
-        src = os.path.join(PCB_DIR, PROJECT[tag] + ".kicad_pcb")
-        dirty[tag] = board_dirty(tag)
-        if dirty[tag]:
-            dst = os.path.join(backup_dir,
-                               f"pre-regen-{tag}-{stamp}.kicad_pcb")
-            shutil.copyfile(src, dst)
-            print(f"{PROJECT[tag]}: uncommitted board edits archived to "
-                  f"{os.path.relpath(dst, REPO)} — if these are hand copper, "
-                  f"capture the items into hand-copper.txt; regen cuts from "
-                  f"the committed baseline")
-    for tag in HALVES:
-        build_board(tag, pts)
-    # Artifact gates (committed check_board.py — were /tmp scripts):
-    # outline topology, fiducials, notch openness, per built board file.
-    # DRC gate: placement must be clean modulo documented waivers
-    # (W1/W2 only — unconnected is NOT waived).
     import check_board
-    failed = set()
-    rc = 0
-    for tag in HALVES:
-        rcg = check_board.check(tag, pts)
-        rc |= rcg
-        if rcg:
-            failed.add(tag)
-    for tag in HALVES:
-        rcg = drc(tag)
-        rc |= rcg
-        if rcg:
-            failed.add(tag)
-    # Self-cleanup: a rejected board must never linger in the worktree to
-    # feed some future tooling by accident. Revert to the committed baseline
-    # (safe: if the tree was dirty pre-regen, the hand edits are archived
-    # above already, so only this run's output is being discarded).
-    for tag in sorted(failed):
-        path = os.path.join(PCB_DIR, PROJECT[tag] + ".kicad_pcb")
-        if dirty[tag]:
-            print(f"{PROJECT[tag]}: build rejected — board left as-built "
-                  f"(pre-regen archive above has the prior state)")
-        else:
-            dst = os.path.join(backup_dir,
-                               f"rejected-{tag}-{stamp}.kicad_pcb")
-            shutil.copyfile(path, dst)
-            subprocess.run(["git", "checkout", "--",
-                            os.path.relpath(path, REPO)], cwd=REPO)
-            print(f"{PROJECT[tag]}: build rejected — reverted to committed "
-                  f"baseline (rejected copy: {os.path.relpath(dst, REPO)})")
-    sys.exit(rc)
+    from pathlib import Path
+    from tempfile import TemporaryDirectory, mkdtemp
+
+    global PCB_DIR, HAND_FILE
+    source_dir = Path(PCB_DIR)
+    names = [PROJECT[tag] + ".kicad_pcb" for tag in HALVES]
+    original = {name: (source_dir / name).read_bytes() for name in names}
+    points = load_points()
+    with TemporaryDirectory(prefix=".pcb-generation-", dir=source_dir.parent) as directory:
+        scratch = Path(directory) / "kicad"
+        shutil.copytree(source_dir, scratch,
+                        ignore=shutil.ignore_patterns(".*", "*.kicad_prl", "~*"))
+        old_check_path = check_board.PCB_DIR
+        old_manifest = HAND_FILE
+        PCB_DIR = check_board.PCB_DIR = str(scratch)
+        HAND_FILE = str(scratch / "hand-copper.txt")
+        try:
+            for tag in HALVES:
+                build_board(tag, points)
+            results = [check_board.check(tag, points) | drc(tag) for tag in HALVES]
+            if any(results):
+                raise SystemExit("PCB generation failed verification. Working boards left intact.")
+        finally:
+            PCB_DIR = str(source_dir)
+            check_board.PCB_DIR = old_check_path
+            HAND_FILE = old_manifest
+
+        if any((source_dir / name).read_bytes() != content
+               for name, content in original.items()):
+            raise SystemExit("An input board changed during generation. Retry with the new inputs.")
+        archive = Path(REPO).parent / "archive/pcb-backups"
+        archive.mkdir(parents=True, exist_ok=True)
+        backup = Path(mkdtemp(prefix="pre-regen-", dir=archive))
+        for name, content in original.items():
+            (backup / name).write_bytes(content)
+        installed = []
+        try:
+            for name in names:
+                os.replace(scratch / name, source_dir / name)
+                installed.append(name)
+        except OSError:
+            for name in installed:
+                shutil.copyfile(backup / name, source_dir / name)
+            raise
+        print(f"Installed both verified boards. Previous inputs preserved in {backup}.")
 
 
 if __name__ == "__main__":

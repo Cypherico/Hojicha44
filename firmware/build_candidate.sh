@@ -5,13 +5,14 @@ root="$PWD"
 workspace="$(cd "$1" && pwd)"
 mkdir -p "$2"
 dest="$(cd "$2" && pwd)"
+receipt_args=("${@:3}")
 if [[ -e "$dest/config" || -e "$dest/firmware" || -e "$dest/build" ]]; then
   echo "Use an empty build directory: $dest" >&2
   exit 1
 fi
 python3 firmware/config/gen_keymap.py --check
 mkdir -p "$dest/firmware" "$dest/config"
-python3 firmware/source_receipt.py > "$dest/firmware/SOURCE.json"
+python3 firmware/source_receipt.py "${receipt_args[@]}" > "$dest/firmware/SOURCE.json"
 cp -R firmware/config/. "$dest/config/"
 cd "$workspace"
 pinned="$(awk '/^    revision:/ {print $2; exit}' "$dest/config/west.yml")"
@@ -60,4 +61,4 @@ cd "$dest/firmware"
 find . -name '*.uf2' -print | LC_ALL=C sort | while IFS= read -r file; do
   shasum -a 256 "$file"
 done > SHA256SUMS
-python3 "$root/firmware/source_receipt.py" | cmp "$dest/firmware/SOURCE.json" -
+python3 "$root/firmware/source_receipt.py" "${receipt_args[@]}" | cmp "$dest/firmware/SOURCE.json" -

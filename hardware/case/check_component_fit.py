@@ -18,7 +18,7 @@ import params
 
 REPO = Path(gen_case.REPO)
 sys.path.insert(0, str(REPO / "pcb" / "generators"))
-from check_board import committed_pads, dxf_polylines
+from check_board import board_instances, committed_pads, dxf_polylines
 
 
 def plate_overlap(header, half):
@@ -77,7 +77,7 @@ def diode_floor_clearance(tub, pins, side):
     return min(gaps)
 
 
-def check_encoder(half, pins, tub, cover):
+def check_encoder(half, pins, instances, tub, cover):
     """Gauge the Elma E33 body, leads, shaft and knob at full stack travel."""
     ref = f"ENC_{half[0]}1"
     x, y = pins[ref, "S2"]
@@ -85,20 +85,27 @@ def check_encoder(half, pins, tub, cover):
     travel = params.POWER_Z_TRAVEL
     lower = cq.Solid.makeBox(13.70, 13.55, 2.20, (x - 6.85, y - 7.60, 0))
     body = cq.Solid.makeBox(12.50, 11.70, 5.75, (x - 6.25, y - 5.85, 0))
-    stem = cq.Solid.makeCylinder(4.35, 27.30 - 5.55, (x, y, 5.55))
+    stem = cq.Solid.makeCylinder(4.35, 16.30 - 5.55, (x, y, 5.55))
     lead_gauge = cq.Solid.makeBox(13.70, 13.70, 3.70, (x - 6.85, y - 7.75, -3.70))
-    # 26.5 mm minimum shaft tip, 7.4 mm maximum engagement, 0.7 mm push.
-    knob = cq.Solid.makeCylinder(8.50, 10.50, (x, y, 18.40))
+    # Low knob including 0.40 mm dimensional allowance and 0.70 mm push.
+    knob_radius = params.ENC_KNOB_D / 2 + 0.20
+    knob_bottom = params.ENC_KNOB_SHOULDER_Z - 0.40 - 0.70
+    knob = cq.Solid.makeCylinder(knob_radius, params.ENC_KNOB_H + 1.70,
+                                 (x, y, knob_bottom))
+    cap_radius = math.hypot(params.CAP_FOOT_W / 2, params.CAP_FOOT_H / 2) + 0.30
+    nearest = min(math.dist((x, y), instances[f"SW_{half[0]}{i:02d}"][:2])
+                  for i in range(21))
+    print(f"{half} projected knob to keycap gap: {nearest - cap_radius - knob_radius:.3f} mm")
     interference = max(plate_overlap(lower, half), plate_overlap(body, half),
                        *(shape.translate((0, 0, dz)).intersect(case).Volume()
                          for dz in (-travel, travel)
                          for shape in (lower, body, stem, lead_gauge, knob)
                          for case in (tub, cover)))
     print(f"{half} Elma E33 and knob sweep: {interference:.3f} mm³ interference")
-    return interference < 1e-6
+    return interference < 1e-6 and nearest > cap_radius + knob_radius
 
 
-def check_half(half, header_model, lead_length):
+def check_half(half, header_model, lead_length, mockup_tub=None):
     side = half[0]
     board = REPO / "pcb" / "kicad" / f"Hojicha44-{half}.kicad_pcb"
     # The physical, top-view artwork uses x and -y from the KiCad board.
@@ -111,10 +118,9 @@ def check_half(half, header_model, lead_length):
     # In the physical STEP pin 1 is the origin and pin 2 lies along +X.
     angle = math.degrees(math.atan2(y2 - y, x2 - x))
     header = header_model.rotate((0, 0, 0), (0, 0, 1), angle).translate((x, y, 0))
-    tub, cover = (
-        cq.importers.importStep(str(Path(gen_case.OUT_DIR) / f"Hojicha44-{half}-{kind}.step")).val()
-        for kind in ("tub", "cover")
-    )
+    case_dir = Path(gen_case.OUT_DIR)
+    tub = cq.importers.importStep(str(mockup_tub or case_dir / f"Hojicha44-{half}-tub.step")).val()
+    cover = cq.importers.importStep(str(case_dir / f"Hojicha44-{half}-cover.step")).val()
     diode_gap = diode_floor_clearance(tub, pins, side)
     print(f"{half} bottom-side diode sweep to tub: {diode_gap:.3f} mm clearance")
     volumes = (plate_overlap(header, half), header.intersect(cover).Volume(),
@@ -194,7 +200,7 @@ def check_half(half, header_model, lead_length):
                            plug.translate((0, 0, dz)), dz == 0))
         interfaces.append((f"JST header at dz={dz:+.2f}",
                            header.translate((0, 0, dz)), False))
-    encoder_fits = check_encoder(half, pins, tub, cover)
+    encoder_fits = check_encoder(half, pins, board_instances(gen_case.frame.read_design(board)), tub, cover)
     fits = encoder_fits and boot_clears_pcb and switch_gap > 0.0 and liner_plate < 1e-6
     for name, envelope, check_plate in interfaces:
         overlaps = (plate_overlap(envelope, half) if check_plate else 0.0,
@@ -202,15 +208,16 @@ def check_half(half, header_model, lead_length):
         print(f"{half} {name}: max interference {max(overlaps):.3f} mm³")
         fits &= max(overlaps) < 1e-6
 
-    x0, y0, x1, y1 = gen_case.battery_bay(half)
-    pack_height = params.BATTERY_ENVELOPE[2]
-    pack = cq.Solid.makeBox(x1 - x0, y1 - y0, pack_height,
-                            (x0, y0, params.BATTERY_FLOOR_Z))
-    pack_interference = pack.intersect(tub).Volume()
-    overhead = -3.65 - params.POWER_Z_TRAVEL - (params.BATTERY_FLOOR_Z + pack_height)
-    print(f"{half} insulated battery bay: {pack_interference:.3f} mm³ case overlap, "
-          f"{overhead:.3f} mm above swollen envelope to deepest moving joint")
-    fits &= pack_interference < 1e-6 and overhead > 0.0
+    if mockup_tub is None:
+        x0, y0, x1, y1 = gen_case.battery_bay(half)
+        pack_height = params.BATTERY_ENVELOPE[2]
+        pack = cq.Solid.makeBox(x1 - x0, y1 - y0, pack_height,
+                               (x0, y0, params.BATTERY_FLOOR_Z))
+        pack_interference = pack.intersect(tub).Volume()
+        overhead = -3.65 - params.POWER_Z_TRAVEL - (params.BATTERY_FLOOR_Z + pack_height)
+        print(f"{half} insulated battery bay: {pack_interference:.3f} mm³ case overlap, "
+              f"{overhead:.3f} mm above swollen envelope to deepest moving joint")
+        fits &= pack_interference < 1e-6 and overhead > 0.0
 
     clearances = []
     for pin in ("2", "1", "3"):
@@ -234,13 +241,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("jst_step", type=Path)
     parser.add_argument("--switch-lead-mm", type=float, default=5.00)
+    parser.add_argument("--mockup", choices=("LiPol", "GlobTek"),
+                        help="check interfaces against the shallow tubs generated by battery_clearance.py")
+    parser.add_argument("--mockup-dir", type=Path, default=Path(gen_case.OUT_DIR))
     args = parser.parse_args()
     if not args.jst_step.is_file():
         parser.error(f"JST STEP file missing: {args.jst_step}")
     if not math.isfinite(args.switch_lead_mm) or args.switch_lead_mm <= 0:
         parser.error("--switch-lead-mm must be a positive finite length")
     model = cq.importers.importStep(str(args.jst_step)).val()
-    results = [check_half(half, model, args.switch_lead_mm) for half in ("Left", "Right")]
+    results = [
+        check_half(half, model, args.switch_lead_mm,
+                   args.mockup_dir / f"{half}-{args.mockup}.step" if args.mockup else None)
+        for half in ("Left", "Right")
+    ]
     return 0 if all(results) else 1
 
 

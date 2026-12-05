@@ -292,6 +292,8 @@ try {
     ...["tub", "cover"].flatMap((part) => ["step", "stl"].map(
       (format) => `hardware/case/out/Hojicha44-${half}-${part}.${format}`)),
   ]));
+  for (const format of ["step", "stl"])
+    expected.add(`hardware/case/print/v${version}/Hojicha44-E33-knob.${format}`);
   for (const line of txt.split("\n")) {
     if (!line.trim() || line.startsWith("#")) continue;
     const m = /^([0-9a-f]{64})\s+(\S+)$/.exec(line);
@@ -329,14 +331,14 @@ try {
 }
 
 // 7. title-block revision tracks the spec version (audit-3 A-01): the
-//    generators derive REV = spec MAJOR.MINOR, so a committed board/sch
+//    generators derive REV from the full electronics version, so a board/sch
 //    whose (rev …) lags the spec is exactly the drift A-01 caught — the
 //    gate pins the title blocks to the spec on every CI run.
 try {
   const ver =
     /^version: ([\d.]+)/m.exec(
       fs.readFileSync(path.join(REPO, "hardware/spec/electronics.yaml"), "utf8"))[1];
-  const want = ver.split(".").slice(0, 2).join(".");
+  const want = ver;
   const probs = [];
   for (const f of ["hardware/pcb/kicad/Hojicha44-Left.kicad_pcb",
                    "hardware/pcb/kicad/Hojicha44-Right.kicad_pcb",

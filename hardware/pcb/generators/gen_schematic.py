@@ -384,7 +384,7 @@ class Sch:
            "1N4001": "1N4148W",
            "nice_nano": "nice!nano v2",
            "R": "RC0603FR-0710KL",
-           "RotaryEncoder_Switch": "Elma E33-VT610-M01T",
+           "RotaryEncoder_Switch": "Elma E33-VT6C2-M45T",
            "AudioJack4": "XKB PJ-320A",
            "Conn_01x03_Socket": "JST S3B-PH-K-S",
            "SW_SPDT": "Wuerth 450301014042"}
@@ -493,8 +493,11 @@ def build_half(s, tag, nets, ox):
         for num, _name in cols:
             tx, ty = s.tip("nice_nano", mx, my, num)
             ex = mx + xoff - STUB if xoff < 0 else mx + xoff + STUB
-            s.wire(tx, ty, ex, ty)
-            s.label(nets[num], ex, ty)
+            if num == "21":
+                s.no_connect(tx, ty)
+            else:
+                s.wire(tx, ty, ex, ty)
+                s.label(nets[num], ex, ty)
 
     # --- matrix: 21 keys ---
     idx = 0
@@ -541,8 +544,8 @@ def build_half(s, tag, nets, ox):
 
     # --- encoder (below matrix) ---
     ex, ey = ox + 63.5, r2(oy + 4 * P + 25.4)
-    s.place("RotaryEncoder_Switch", f"ENC_{tag}1", "E33-VT610-M01T",
-            "Hojicha44:RotaryEncoder_Elma_E33-VT610-M01T",
+    s.place("RotaryEncoder_Switch", f"ENC_{tag}1", "E33-VT6C2-M45T",
+            "Hojicha44:RotaryEncoder_Elma_E33-VT6C2-M45T",
             ex, ey, props_at=ey - 15.24)
     for num, net in (("A", f"ENC_A_{tag}"), ("B", f"ENC_B_{tag}")):
         tx, ty = s.tip("RotaryEncoder_Switch", ex, ey, num)
@@ -557,17 +560,6 @@ def build_half(s, tag, nets, ox):
     s.label(f"ENC_SW_{tag}", sx1 + STUB, sy1)
     sx2, sy2 = s.tip("RotaryEncoder_Switch", ex, ey, "S2")
     s.gnd(sx2, sy2)
-
-    # The three contact loads use the module's external 3.3 V rail.
-    for index, signal in enumerate(("A", "B", "SW"), 1):
-        rx, ry = ox + 215.9 + 25.4 * index, ey
-        s.place("R", f"R_{tag}{index}", "10k",
-                "Resistor_SMD:R_0603_1608Metric", rx, ry, props_at=ry - 10.16)
-        for pin, net, direction in (("1", f"VCC3V3_{tag}", -1),
-                                    ("2", f"ENC_{signal}_{tag}", 1)):
-            px, py = s.tip("R", rx, ry, pin)
-            s.wire(px, py, px, py + direction * STUB)
-            s.label(net, px, py + direction * STUB)
 
     # --- TRRS ---
     jx, jy = ox + 139.7, r2(oy + 4 * P + 25.4)
@@ -699,11 +691,11 @@ def load_spec():
     assert m["rows"] * m["cols"] >= m["used"], "matrix too small"
     assert set(NETS_L) == {n for n, _ in MCU_LEFT + MCU_RIGHT}
     assert set(NETS_R) == set(NETS_L)
-    v = re.search(r"^version:\s*(\d+)\.(\d+)(?:\.\d+)?", s, re.M)
+    v = re.search(r"^version:\s*(\d+\.\d+\.\d+)", s, re.M)
     if not v:
         raise ValueError("spec missing version: expected MAJOR.MINOR.PATCH")
     global REV
-    REV = f"{v.group(1)}.{v.group(2)}"
+    REV = v.group(1)
     print(f"matrix {m['rows']}x{m['cols']}, {m['used']} used, "
           f"{m['rows']*m['cols']-m['used']} spare; pin maps OK (24 each); "
           f"rev {REV}")
@@ -863,8 +855,7 @@ def audit(sch_path, offs, tag):
     for c in (3, 4, 5):
         expect(f"COL{c}_{tag}", 4)
     for pre in ("ENC_A", "ENC_B", "ENC_SW"):
-        expect(f"{pre}_{tag}", 3)
-    expect(f"VCC3V3_{tag}", 4)
+        expect(f"{pre}_{tag}", 2)
     expect(f"VBAT_SW_{tag}", 2)  # throw + MCU RAW (switch splits BATT+)
     expect("TRRS_T", 2)  # this half's jack tip + its MCU TX/RX pin
     expect("TRRS_R1", 2)
@@ -873,7 +864,7 @@ def audit(sch_path, offs, tag):
     for net, base_pins in {
         "VBAT_IN": [f"J_{tag}2.1"], "PACK_ID": [f"J_{tag}2.3"],
         "VBAT_SAFE": [f"SW_{tag}PWR1.1"],
-        "VBAT_FUSED": [], "BAT_GATE": [], "BAT_SOURCE": [],
+        "VBAT_POLARITY": [], "BAT_GATE": [], "BAT_SOURCE": [],
         "BAT_ENABLE": [],
     }.items():
         expected = base_pins + [

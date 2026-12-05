@@ -6,13 +6,9 @@
 # is router-owned and regenerated wholesale on every run. The router may
 # change freely: the preserve set no longer depends on reproducing it.
 #
-# To hand-tune copper: edit the board, commit it, review the build log's
-# census, and capture the offending items' lines into this file (regen with
-# PCB_KEPT_DEBUG=1 prints dropped items paste-ready). A manifest line the
-# committed board does not contain is a hard error. Sections scope items to
-# a half ([Left]/[Right]); regen refuses nothing, but uncommitted
-# working-board changes are archived to opencode/ first; extraction reads
-# the committed baseline only.
+# To hand-tune copper, edit the working board and list the items to keep here.
+# A missing signature blocks regeneration. Both boards are staged and verified
+# before installation, with the pre-generation board files archived.
 #
 # The r14 Choc footprint correction relocates matrix pads and holes.
 # Both halves are fully rerouted. See the r13 revision of this file for

@@ -1,8 +1,9 @@
-# Hojicha44 — first-article checklist (hands + parts required)
+# Hojicha44 v0.6.6 first-article qualification
 
-For v0.6.4, use the [electrical remediation assembly and qualification record](remediation-v0.6.4.md)
-for the encoder, fuse, polarity circuit, controller rework and below-board
-battery. Keep the pouch disconnected until the simulator and temperature
+Use the [parts order list](../pcb/BOM_ORDER.md) and
+[matching fabrication files](../pcb/MANUFACTURING.md). Check the
+[qualification holds](qualification.json) before ordering or powering
+a sample. Keep the pack disconnected until the simulator and temperature
 qualification pass.
 
 Use matching PCB, plate and case files from a single revision. Confirm connector
@@ -25,7 +26,7 @@ See the [case specification](case.md) for the stack and clearances.
   cases (3–4 printed spares per design). Ten assembled halves use
   210 switches, 210 hotswap sockets and 210 diodes before spares.
   Allow 12–14 cells, 80 tub magnets and 80 cover magnets plus spares,
-  12 modules, and 20 polyfuses.
+  12 modules, and 20 PPTCs.
 - [ ] **Measure the finished underside before ordering the case.** The
   floor is 4.65mm below the nominal PCB top. The Würth switch has
   4.70–5.10mm stock leads below its seating surface. For this floor,
@@ -98,7 +99,7 @@ the pilot quantities.
   dimensions, including seam, PCM, insulation and wire exit. Dry-fit a
   gauge to that envelope before fitting the qualified pack. Reject a
   pack that needs force, seam compression or contact with pin tails to fit.
-- [ ] Dry-fit the E33-VT610-M01T on a 1.20 mm coupon. Inspect two
+- [ ] Dry-fit the E33-VT6C2-M45T on a 1.20 mm coupon. Inspect two
   finished plated 1.60 × 2.60 mm slots and five Ø1.00 mm holes. Solder the
   anchor clips after confirming flush seating and lug corner clearance.
   Pull-test the anchors and inspect the solder joints. [Elma mounting drawing](https://www.farnell.com/datasheets/3680775.pdf#page=3)
@@ -128,38 +129,38 @@ the pilot quantities.
   and the negative probe on the contact that mates with pin 2. Record
   a positive reading within the pack's specified voltage range. Check
   the unpowered board continuity from pin 2 to GND separately. Stop
-  on an unexpected reading. The carrier has no reverse-polarity
-  protection. Repeat for every replacement pack or harness.
-- [ ] Solder the slide switch before any other part, and re-verify:
-  on the unpowered PCB, JST pin 1 → RAW must measure <1Ω with the switch
-  ON and open with it OFF. Record and label the ON position on each half.
+  on an unexpected reading. Repeat for every replacement pack or harness.
+- [ ] With USB and the pack disconnected, verify continuity across the
+  switch common and RAW contacts in ON and isolation in OFF. Record
+  the ON position on each half. Verify the full JST-to-RAW path with the
+  battery simulator. The unpowered polarity MOSFETs block continuity.
 - [ ] On a real nice!nano (not yet soldered), meter on continuity beep:
   RAW↔B+ short (<1Ω), GND↔B− short (<1Ω), RAW↔VCC open (OL, no beep).
   Power must enter via RAW; B+/B− holes stay open.
 
-## 3. Assembly order (both halves)
+## 3. Assembly inspection
 
 - [ ] Fit 21 SOD-123 diodes per half on the underside. Match the band
   on each diode to its bottom silkscreen tick and verify the cathode
   connects to its row. Inspect solder and clearance before fitting sockets.
 - [ ] Measure the installed socket stack before inserting the cell.
   Caliper from carrier PCB top to module PCB underside with all pins
-  fully engaged. Accept a 4.5–5.0mm gap and check the usable space under
-  the module after accounting for solder, components and insulation.
-  Verify clearance for the actual cell and the USB plug, then record
-  the installed gap and the measured maximum pack thickness.
+  fully engaged. Accept a 4.5–5.0 mm gap and check clearance
+  over the top-side components and for the USB plug. Measure the pack
+  thickness separately for the lower bay.
 - [ ] **Solder and assembly order**
-  1. slide switch (installed in §2 as the charge disconnect)
+  1. Fit and test the slide switch as described above.
   2. diodes (D_Lxx/D_Rxx, cathode tick to the row)
   3. **Choc hotswap sockets** (B.Cu, under each switch)
-  4. **nice!nano machine-pin sockets** (the two 12-position headers)
+  4. Populate the carrier power SMT parts if omitted from factory
+     assembly. Check F1 is Littelfuse 1206L020/30YR and inspect Q1–Q4
+     orientation. Fit the two 12-position machine-pin socket strips.
   5. Solder the JST and Elma E33, plus the corrected jack if fitted.
      Trim the power-switch leads, inspect the joints and remove clippings.
-  6. Dry-fit the nice!nano and qualified pack with power disconnected.
-     Measure the socket gap and check the pouch, PCM and wire exit.
-  7. With USB disconnected and the switch OFF, insulate the pouch and
-     controller underside, secure the pack without compression and route
-     its leads beside the socket. Seat the module fully.
+  6. Dry-fit the module and battery-envelope gauge with power disconnected.
+     Measure the socket gap and check the PCM, wire exit and sensor space.
+  7. Follow the controller and harness instructions below. Check the lead
+     route in the lower well and leave the pack unplugged.
   8. Attach the bottom and top PORON pads to each tab. Clip each Choc
      switch into the plate with its pins aligned to the matching socket.
   9. Mate the PCB to the switches while supporting the underside of
@@ -167,7 +168,9 @@ the pilot quantities.
   10. Lower the plate and PCB onto the eight gasket shelves.
   11. Fit the polarity-tested magnets with faces flush and adhesive cured.
   12. Seat the cover. Check all pad pairs contact, the cover stays flush
-      and the PCB clears the floor throughout a firm keypress.
+      and the PCB clears the floor throughout a firm keypress. Fit the matched
+      type 45 knob with an ISO 14580 M2 × 4 screw. Verify the 4.65 mm square
+      recess seats and the screw engages before checking full push travel.
 - [ ] If a corrected debug jack is fitted, switch both halves OFF and
   disconnect both USB cables before inserting or removing a TRRS plug.
   The battery switches leave USB power available.
@@ -195,7 +198,21 @@ the pilot quantities.
   free foam this gives 0.95mm total compression. Measure the PCB's
   actual rest height, clearance under load and contact at every tab.
 
-### 3b. Service access
+Verify every part and battery-harness connection against the
+[current assembly guide](assembly.md). With USB and battery simulator
+disconnected, verify continuity from J2 pin 1 to the input sense branch,
+pin 2 to board ground, and pin 3 to its separate input sense branch.
+A semiconductor path has directional readings. Record both polarities
+with the expected switch position instead of treating the complete pack
+path as a passive short.
+
+Use the 35 × 23 × 6.10 mm gauge only for the deep-well Jauch reference.
+Use inert maximum-size gauges for the shallow tubs and record clearance
+through 0.40 mm downward travel, witness marks, wire bend radius,
+service loop and compressed foot height. Check the battery stack and
+case flex using the supplier-confirmed lifetime expansion allowance.
+
+### Service access
 
 - [ ] With power disconnected, practice accessing the module and cell.
   Lift the cover and suspended assembly as needed. Pull switches
@@ -203,13 +220,28 @@ the pilot quantities.
   against the plate. Record difficulty, damage, or excessive service
   time before approving the pilot.
 
-## 4. Power-on
+## 4. Simulator-only power qualification
+
+Capture pack-terminal and RAW voltage, MOSFET gate/source voltage, current
+and pulse energy during each contact sequence, with both USB states and
+switch positions. Include no-dwell reverse reinsertion and the positive
+sense contact opening 0.5 ms late. Check the pack-maker transient
+envelope and MOSFET safe operating area at the highest source voltage,
+the lowest credible pack impedance and response-temperature extremes.
+Measure OFF, sleep, idle and typical/sustained activity independently
+on each half. Test pouch sensor detachment and individual open and
+short failures. The electrical sensor circuit cannot detect attachment
+without a mechanically verified thermal interface.
 
 - [ ] Before connecting a pack, record its part number and revision,
   PCM, permitted charge limits, verified polarity and exact installed
-  carrier fuse. Measure the actual module's charge current on each
+  carrier PPTC. Measure the actual module's charge current on each
   half with a current-limited bench setup or battery simulator before
-  the first pack charge. Check it against the pack limit.
+  the first pack charge. Check it against the pack limit. Test normal,
+  absent and reversed pack states with USB present and absent. Verify
+  PPTC limiting and recovery with a current-limited source. Include a
+  disconnected temperature sensor and its cold and hot trips. Use a
+  simulator for fault tests.
 - [ ] Monitor the first charge of the qualified pack outside the
   enclosure. Record current, pack temperature, termination and
   resting voltage. Verify charging stops with the switch OFF. Check
@@ -226,23 +258,22 @@ the pilot quantities.
   clears the cover rim and the nearest cap through full rotation +
   full push (skirt ≥0.9mm off the cover at max travel).
 - [ ] Measure A/B and push contact current and static levels with the
-  10 kΩ loads and the controller rework installed. Check 32 clicks and
+  internal pulls and controller charging rework installed. Check 32 clicks and
   64 transitions per revolution in each direction on both halves.
   [Elma ratings](https://www.farnell.com/datasheets/3680775.pdf) · [Nordic GPIO specification](https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/gpio.html)
 - [ ] Stack height: verify the 4.5–5.0 mm mated controller spacing. Check the
   battery envelope and harness travel below the carrier separately.
 - [ ] BLE range with battery and case: with cells fitted and halves in
   the gasket case, each half links and types at the intended desk distance
-  (no dropouts); note the measured range. If range disappoints, try the
-  301228 fallback before re-spinning.
+  (no dropouts); note the measured range.
 
 - [ ] CPL: `pos.csv`/`pos-smt.csv` use KiCad convention (negated Y, board
   origin) — JLCPCB/PCBWay ingest KiCad CPL natively, do not flip axes.
 
 ## 5. Firmware bring-up (first flash)
 
-- [ ] Flash each stock nice!nano with the matching left/right UF2 via
-  its USB bootloader. Verify both halves pair and report their matrix
+- [ ] Flash each reworked nice!nano with the matching left/right UF2 via
+  its USB bootloader with the packs unplugged. Verify both halves pair and report their matrix
   keys. Document a verified programmer and bootloader recovery procedure
   before using a full chip erase.
 - [ ] Verify D16 is usable as GPIO on each half and check both encoder
@@ -259,7 +290,7 @@ the pilot quantities.
   [ZMK low-power states](https://zmk.dev/docs/features/low-power-states)
 - [ ] D10/P0.09 is spare and the keyboard assigns it no pull or behavior.
   If needed, check continuity at its unpowered header contact. Exercise
-  the populated D16 inputs with both encoder pushes after the stock UF2 flash.
+  the populated D16 inputs with both encoder pushes after flashing.
 
 ## 5b. Firmware keymap checks
 
@@ -335,8 +366,8 @@ Record the build revision and measured results. Resolve any failed check before 
   and a central pull fixture. Require at least 14.7 N with the gaskets fitted.
   Repeat from each corner, recording peak peel load and release displacement.
   Any cover lift during typing, plugging or normal handling blocks the pilot.
-- Use the Elma E33 type 01 shaft and check the 7.2 mm knob
-  engagement at its set screw. Turn through 360° at rest and full press with
+- Use the Elma E33 type 45 square shaft and verify the 5 mm nominal knob
+  engagement and axial screw retention. Turn through 360° at rest and full press with
   neighbouring caps both up and depressed. Verify the push returns at both
   ends of suspension travel and the shaft has no perceptible slip.
 - Confirm the cell manufacturer's charge limit at the minimum permitted
@@ -361,7 +392,7 @@ Record the build revision and measured results. Resolve any failed check before 
 
 ## Qualification record
 
-The [v0.6.4 remediation register](remediation-v0.6.4.md) controls the current hold.
+The [qualification register](qualification.json) controls the current holds.
 A coupon is an independent experiment. Start with unloaded and unpowered
 samples. Obtain sign-off on the applicable gates before assembling or
 energizing a complete keyboard.
@@ -396,8 +427,8 @@ reviewing the cover pocket depth and gasket loading together.
 ### Encoder contact loading without a battery
 
 The Elma E33 has the same manufacturer load limits for its gold-plated
-rotary and push contacts. Test each contact with its own 10 kΩ ±1% load
-and a current-limited supply at 1.70, 3.30 and 3.60 V. Connect the A/B
+rotary and push contacts. Test each contact at both 11 kΩ and 16 kΩ with a current-limited
+supply at 1.70, 3.30 and 3.60 V. Connect the A/B
 common and the push return to ground. Record each detent state, all
 transitions in both directions, low voltage under load, closed current and
 bounce. Repeat on the reworked carrier with USB and a simulated battery.

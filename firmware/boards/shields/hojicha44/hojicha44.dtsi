@@ -73,7 +73,7 @@
     enc_push_kscan: kscan_enc_push {
         compatible = "zmk,kscan-gpio-direct";
         wakeup-source;
-        input-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
+        input-gpios = <&gpio0 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
     };
 
     left_encoder: encoder_left {
@@ -81,8 +81,8 @@
            &left_encoder { status = "okay"; } and consumed by sensors below.
            The name is NOT a left-half leak — do NOT rename per half. */
         compatible = "alps,ec11";
-        a-gpios = <&gpio1 15 GPIO_ACTIVE_HIGH>;  /* A0 */
-        b-gpios = <&gpio0  2 GPIO_ACTIVE_HIGH>;  /* A1 */
+        a-gpios = <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;  /* A0 */
+        b-gpios = <&gpio0  2 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;  /* A1 */
         /* E33 gives 64 physical deltas and 32 detents per revolution.
          * ZMK v0.3's rotate behavior divides 360 by TPR using integers.
          * Use six decoder degrees per edge and 12 per event to preserve

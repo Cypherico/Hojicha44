@@ -30,6 +30,7 @@ jobs:
           python-version: "3.12"
       - run: python3 hardware/release_candidate.py --static
       - run: python3 tests/case_stl_checks.py
+      - run: python3 tests/power_bias_checks.py
 
   plate_gates:
     name: Plate geometry gates (stdlib only)
@@ -65,6 +66,24 @@ jobs:
       # W1 python probe, without needing KiCad
       - run: python3 hardware/pcb/generators/check_board.py
       - run: python3 hardware/pcb/generators/audit_silk.py
+
+  fresh_kicad:
+    name: Fresh KiCad design and fabrication gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+      - run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --volume "$PWD:/workspace:ro" --workdir /workspace --entrypoint /bin/bash \
+            ghcr.io/kicad/kicad:10.0.6-amd64-full@sha256:269c61b625c12f817f0ca1d7d1a23c30843118993090f5af0039f487f03b666d \
+            -ec 'export XDG_CONFIG_HOME="$(mktemp -d)" XDG_CACHE_HOME="$(mktemp -d)"
+                 export PYTHONDONTWRITEBYTECODE=1
+                 mkdir -p "$XDG_CONFIG_HOME/kicad/10.0"
+                 cp /usr/share/kicad/template/{sym-lib-table,fp-lib-table} "$XDG_CONFIG_HOME/kicad/10.0/"
+                 python3 -u tests/fresh_kicad_checks.py /usr/share/kicad'
 
   case_gates:
     name: Case geometry gates (CadQuery)
@@ -105,6 +124,8 @@ jobs:
       # the negative control (0.5mm Right translation) must still fail
       # whenever the gate is touched
       - run: python3 hardware/case/mirror_gate.py
+      - name: Screen battery placement and verify each shallow mock-up
+        run: python3 hardware/case/battery_clearance.py "$CASE_OUT/battery-screen"
       - name: Check component fit on recorded fabrication STEPs
         env:
           CASE_OUT: ${{ github.workspace }}/hardware/case/out
@@ -112,8 +133,12 @@ jobs:
           jst="$RUNNER_TEMP/jst-ph.step"
           curl --fail --location --retry 3 --output "$jst" \
             'https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.6/Connector_JST.3dshapes/JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal.step'
-          printf '%s  %s\n' 5343f72b9fe095ba999c44c2d42c2045032162dd11066bd4d36865caf3d1fba2 "$jst" | sha256sum --check
+          printf '%s  %s\n' 7e9becae7d5b98a52563a1a638b94fd3c90d7e56e71caedeb779862e91147739 "$jst" | sha256sum --check
           python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 3.25
+          for pack in LiPol GlobTek; do
+            python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 3.25 \
+              --mockup "$pack" --mockup-dir "$RUNNER_TEMP/hojicha-case/battery-screen"
+          done
           stock_log="$RUNNER_TEMP/hojicha-stock-switch.log"
           status=0
           python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 5.00 > "$stock_log" || status=$?

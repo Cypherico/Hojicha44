@@ -1,0 +1,48 @@
+Reference,Value,Footprint,MPN,Datasheet,QUANTITY,Assembly
+ENC_L1,E33-VT6C2-M45T,Hojicha44:RotaryEncoder_Elma_E33-VT6C2-M45T,Elma E33-VT6C2-M45T,,1,Hand
+J_L1,PJ-320A TRRS,Hojicha44:TRRS-PJ-320A,XKB PJ-320A,,1,Optional debug
+J_L2,BATT_LIPO,Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal,JST S3B-PH-K-S,,1,Hand
+SW_L00,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L00,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L01,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L01,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L02,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L02,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L03,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L03,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L04,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L04,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L05,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L05,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L06,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L06,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L07,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L07,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L08,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L08,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L09,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L09,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L10,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L10,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L11,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L11,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L12,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L12,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L13,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L13,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L14,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L14,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L15,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L15,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L16,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L16,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L17,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L17,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L18,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L18,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L19,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L19,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_L20,Choc v1 hotswap socket,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,CPG135001S30,,1,Hand
+SW_L20,Choc v1 plug-in switch,Hojicha44:SW_Hotswap_Kailh_Choc_V1_1.00u,Kailh PG1350,,1,Plug-in
+SW_LPWR1,PWR_SW,Button_Switch_THT:SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm,Wuerth 450301014042,,1,Hand
+U_L1,nice!nano v2,Hojicha44:Socket_Strips_2x12_P2.54mm_NiceNano,nice!nano v2,https://nicekeyboards.com/docs/nice-nano/,1,Hand

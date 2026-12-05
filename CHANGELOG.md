@@ -2,6 +2,13 @@
 
 Release numbers refer to fabrication sets. Earlier CAD development is summarized below.
 
+## v0.6.6 — local engineering candidate
+
+- Integrate the type 45 Elma encoder, screw-retained knob, internal GPIO pulls and resettable carrier PPTC.
+- Reduce the modeled polarity-circuit bias from 1.49 mA to 0.152 mA per half. Reverse hot-plug and the integrated charger redesign remain open.
+- Add shallow LiPol and GlobTek tub mock-ups, per-half clearance maps and CAD sections.
+- Regenerate and verify both boards, firmware and local CAM. The [engineering record](hardware/spec/remediation-v0.6.6.md) lists the fabrication and powered bring-up holds.
+
 ## v0.6.4 — gold-contact encoder candidate
 
 - Use the Elma E33-VT610-M01T and 10 kΩ external loads on the phase and push contacts.

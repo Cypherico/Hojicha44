@@ -13,6 +13,7 @@ Outputs stay tracked under hardware/pcb/releases/ (NOT gitignored — only
 layout/generated/, *-erc.rpt, *-drc.rpt, pcb/kicad/export/, out/ are).
 out/release/ remains scratch.
 """
+import argparse
 import csv
 import json
 import hashlib
@@ -250,14 +251,14 @@ def diode_stencil(half):
     return f"Hojicha44-{half}-diodes-only-B_Paste.gbr"
 
 
-def paste_flashes(path):
+def paste_flashes(path, side="Bot"):
     """Read the simple positive, component-attributed KiCad paste plot."""
     flashes = {}
     ref = aperture = None
     definitions = {}
     with open(path) as stream:
         lines = [line.strip() for line in stream]
-    for required in ("%TF.FileFunction,Paste,Bot*%", "%FSLAX46Y46*%", "%MOMM*%", "%LPD*%"):
+    for required in (f"%TF.FileFunction,Paste,{side}*%", "%FSLAX46Y46*%", "%MOMM*%", "%LPD*%"):
         if required not in lines:
             raise ValueError(f"{path}: unexpected stencil coordinate system or layer")
     macros = dict(re.findall(r"%AM([^*]+)\*([^%]+)%", "\n".join(lines)))
@@ -283,6 +284,13 @@ def paste_flashes(path):
         elif line == "%LPC*%" or re.search(r"D0[13]\*$|^G3[67]\*", line):
             raise ValueError(f"{path}: unsupported paste operation {line}")
     return flashes
+
+
+def top_smt_refs(half):
+    from battery_circuit import PARTS
+
+    side = half[0]
+    return {part.reference.format(side) for part in PARTS}
 
 
 def assembly_package(half, outdir, pcb, placements):
@@ -312,6 +320,16 @@ def assembly_package(half, outdir, pcb, placements):
                                "Optional debug" if ref == f"J_{half[0]}1" else "Hand"})
     write_csv(directory / "bom-purchasing.csv", purchasing)
     write_csv(directory / "bom-manual.csv", [r for r in purchasing if r["Assembly"] != "SMT"])
+    if tuple(map(int, spec_version().split("."))) >= (0, 6, 5):
+        full_refs = refs | top_smt_refs(half)
+        with open(directory / "pos.csv", newline="") as stream:
+            write_csv(directory / "pos-electronics.csv",
+                      [r for r in csv.DictReader(stream) if r["Ref"] in full_refs])
+        write_csv(directory / "bom-electronics.csv",
+                  [{**r, "Assembly": "SMT"} for r in purchasing if r["Reference"] in full_refs])
+        write_csv(directory / "bom-electronics-manual.csv",
+                  [r for r in purchasing if r["Reference"] not in full_refs])
+
 
     # Plot a separate stencil from a disposable board containing the same
     # coordinate frame and diode footprints. The production board is untouched.
@@ -368,6 +386,35 @@ def assembly_findings(half, directory, placements, pcb_path):
         if set(flashes) != refs or any(len(v) != 2 or sorted(v) != sorted(raw.get(ref, ()))
                                       for ref, v in flashes.items()):
             return ["diode stencil does not contain exactly the released diode pad flashes"]
+        if tuple(map(int, spec_version().split("."))) >= (0, 6, 5):
+            top = top_smt_refs(half)
+            full_refs = refs | top
+            full_pos = csv_rows("pos-electronics.csv")
+            if (full_pos != [r for r in all_placements if r["Ref"] in full_refs]
+                    or {r["Ref"] for r in full_pos if r["Side"] == "top"} != top):
+                return ["full electronics placements disagree with board or side"]
+            full_bom = csv_rows("bom-electronics.csv")
+            if (full_bom != [{**r, "Assembly": "SMT"} for r in purchasing
+                             if r["Reference"] in full_refs]
+                    or {r["Reference"] for r in full_bom} != full_refs
+                    or any(not r["MPN"] for r in full_bom)):
+                return ["full electronics BOM disagrees with placement"]
+            if csv_rows("bom-electronics-manual.csv") != [
+                    r for r in purchasing if r["Reference"] not in full_refs]:
+                return ["full electronics manual list disagrees with BOM"]
+            top_paste = paste_flashes(directory / f"Hojicha44-{half}-F_Paste.gtp", "Top")
+            if set(top_paste) != top:
+                return ["top stencil does not contain exactly the full electronics set"]
+            top_centers = {ref: [] for ref in top}
+            for ref, pad, x, y, *_ in committed_pads(pcb_path):
+                if ref in top and pad:
+                    top_centers[ref].append((round(x * 1e6), round(-y * 1e6)))
+            for ref, centers in top_centers.items():
+                stamps = top_paste[ref]
+                if len(centers) != len(stamps) or any(
+                        min(math.dist(center, stamp[:2]) for stamp in stamps) > 50
+                        for center in centers):
+                    return [f"top stencil flash does not register with {ref} pads"]
         expected = {}
         for ref, pad, x, y, *rest in committed_pads(pcb_path):
             if ref in refs and pad in {"1", "2"}:
@@ -608,7 +655,8 @@ def verify_release(reldir, with_manifest=True):
     if with_manifest:
         head = board_commit()
         cmt = manifest_value(lines, "git commit")
-        if cmt != head:
+        local_digest = manifest_value(lines, "working design sha256")
+        if local_digest is None and cmt != head:
             bad.append(f"manifest commit {cmt} != board-affecting HEAD {head} "
                        f"(- boards changed since the cut; re-run make_release)")
         # and it must certify the board BYTES it was cut from, so a local
@@ -627,39 +675,80 @@ def verify_release(reldir, with_manifest=True):
                     bad.append(
                         f"{half} board hash {got} != manifest {want} "
                         f"(board changed since the cut)")
+        if local_digest is not None and local_digest != working_design_digest():
+            bad.append("local working design changed since fabrication export")
+        if local_digest is not None and manifest_value(lines, "fabrication status") != (
+                "local engineering candidate, fabrication blocked"):
+            bad.append("local candidate must retain its fabrication hold in the manifest")
     return bad
 
 
+def working_design_digest():
+    """Hash the worktree inputs, including project-specific footprint files."""
+    from pathlib import Path
+
+    root = Path(REPO)
+    paths = [root / name for name in (
+        "spec/electronics.yaml", "layout/generated/v2/points/points.yaml",
+        "layout/generated/v2/outlines/board.dxf", "pcb/make_release.py",
+    )]
+    for directory, extensions in (
+        ("pcb/kicad", {".kicad_pcb", ".kicad_sch", ".kicad_pro", ".kicad_dru",
+                       ".kicad_mod", ".kicad_sym"}),
+        ("pcb/generators", {".py"}),
+        ("pcb/stock", {".kicad_mod"}),
+    ):
+        paths.extend(p for p in (root / directory).rglob("*")
+                     if p.suffix in extensions and not p.name.startswith("."))
+    paths.extend(root / "pcb/kicad" / name
+                 for name in ("hand-copper.txt", "fp-lib-table", "sym-lib-table"))
+    manifest = "".join(f"{sha256(p)}  {p.relative_to(root).as_posix()}\n"
+                       for p in sorted(paths))
+    return hashlib.sha256(manifest.encode()).hexdigest()
+
+
 def main():
-    check_only = "--check" in sys.argv
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--working-tree", action="store_true",
+                      help="cut a blocked local candidate with a working-design digest")
+    parser.add_argument("--directory", help="path for the local candidate or check")
+    args = parser.parse_args()
+    if args.directory and not (args.working_tree or args.check):
+        parser.error("--directory requires --working-tree or --check")
     ver = spec_version()
-    reldir = os.path.join(REPO, "pcb", "releases", f"v{ver}")
+    reldir = os.path.abspath(args.directory or os.path.join(REPO, "pcb", "releases", f"v{ver}"))
     bhead = board_commit()
-    if check_only:
+    if args.check:
         bad = verify_release(reldir)
         print(f"release {reldir}: "
               f"{'CLEAN' if not bad else 'FAIL'} (boards @{bhead[:12]})")
         for b in bad:
             print(f"  !! {b}")
         sys.exit(1 if bad else 0)
+    if (args.working_tree and os.path.exists(reldir)
+            and not manifest_value(manifest_lines(reldir), "working design sha256")):
+        sys.exit("Working-tree export requires an empty destination or an existing local candidate")
     # refuse a dirty tree: the manifest certifies committed sources only.
     # Untracked junk cannot be referenced by any generator input, so it
     # only warrants a note; a modified tracked file would silently ship.
     st = subprocess.run(["git", "status", "--porcelain"], capture_output=True,
                         text=True, cwd=REPO).stdout.splitlines()
     mod = [l for l in st if not l.startswith("??")]
-    if mod:
+    if mod and not args.working_tree:
         sys.exit("release cut refused: committed tree is dirty "
                  "(commit first — the manifest certifies committed "
                  "sources):\n" + "\n".join(mod[:12]))
     if st:
         print(f"  note: {len(st)} untracked file(s) present (not certified)")
-    _, tree_stamp = git_info()
+    tree_stamp = "local working tree" if args.working_tree else git_info()[1]
+    design_digest = working_design_digest() if args.working_tree else None
     parent = os.path.dirname(reldir)
     os.makedirs(parent, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".cut-", dir=parent) as temp:
         staged = os.path.join(temp, "staged")
-        cli, router = cut_release(staged, ver, bhead, tree_stamp)
+        cli, router = cut_release(staged, ver, bhead, tree_stamp, design_digest=design_digest)
         backup = os.path.join(temp, "previous")
         if os.path.exists(reldir):
             os.rename(reldir, backup)
@@ -674,7 +763,7 @@ def main():
     print("  CLEAN: 11 gerbers + job + split drills + pos + pos-smt + bom + erc + drc per half")
 
 
-def cut_release(reldir, ver, bhead, tree_stamp):
+def cut_release(reldir, ver, bhead, tree_stamp, *, design_digest=None):
     cli, router = tool_versions()
     for half in ("Left", "Right"):
         export_half(half, os.path.join(reldir, half))
@@ -712,6 +801,11 @@ def cut_release(reldir, ver, bhead, tree_stamp):
         "geometry, same project rules) at cut time",
         "",
     ]
+    if design_digest is not None:
+        if design_digest != working_design_digest():
+            raise ValueError("working design changed during fabrication export")
+        lines[1:1] = ["fabrication status: local engineering candidate, fabrication blocked",
+                      f"working design sha256: {design_digest}"]
     for half in ("Left", "Right"):
         d = os.path.join(reldir, half)
         files = sorted(os.listdir(d))

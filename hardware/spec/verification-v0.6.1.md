@@ -1,5 +1,8 @@
 # Hojicha44 v0.6.1 engineering verification
 
+Historical engineering record. Use the [current hardware specification](hardware.md)
+and [assembly guide](assembly.md) for the working design.
+
 The 42-key geometry, three thumbs per half, lowered pinkies and 319.5 mm
 reflection spacing remain canonical. Physical first-article qualification
 is required before any pilot order.

@@ -654,7 +654,7 @@ def battery_well(tag, outside=False):
             (x1 + wall, y1 + wall), (x0 - wall, y1 + wall)]
 
 
-def build_half(tag):
+def build_half(tag, *, include_battery_well=True):
     P = params
     dxf = os.path.join(PLATE_DIR, f"Hojicha44-{tag}-plate.dxf")
     lands = json.load(open(os.path.join(
@@ -682,10 +682,11 @@ def build_half(tag):
     skin = resample_ring(offset_pts(rim, P.CASE_OUTSET), P.SKIN_STEP)
     solid = prism(skin, z_bot, P.TOP_LIP_Z)
     solid = solid.cut(prism(cav_poly, P.FLOOR_Z, P.TOP_LIP_Z))
-    battery_bottom = P.BATTERY_FLOOR_Z - P.FLOOR_T
-    solid = solid.fuse(prism(battery_well(tag, outside=True), battery_bottom,
-                             P.FLOOR_Z - 0.05))
-    solid = solid.cut(prism(battery_well(tag), P.BATTERY_FLOOR_Z, P.FLOOR_Z + 0.05))
+    if include_battery_well:
+        battery_bottom = P.BATTERY_FLOOR_Z - P.FLOOR_T
+        solid = solid.fuse(prism(battery_well(tag, outside=True), battery_bottom,
+                                 P.FLOOR_Z - 0.05))
+        solid = solid.cut(prism(battery_well(tag), P.BATTERY_FLOOR_Z, P.FLOOR_Z + 0.05))
 
     # shelf/pocket per tab (fully interior). Adaptive nose rule lives in
     # pocket_layout (shared with gen_cover.py): straight rims carry the
