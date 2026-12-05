@@ -10,7 +10,7 @@ The v0.6.4 carrier uses four copper layers, 1.2 mm nominal FR-4, ±10% and ENIG.
 
 ## PCB fabrication
 
-Upload each half as a separate design. Include its nine Gerber layers, Gerber job file, and both Excellon drill files. Keep the release manifest, placement files, BOM, and ERC/DRC reports with the build record.
+Upload each half as a separate design. Include its 11 Gerber layers, Gerber job file, and both Excellon drill files. Keep the release manifest, placement files, BOM, and ERC/DRC reports with the build record.
 
 | Quote field | Setting |
 |---|---|

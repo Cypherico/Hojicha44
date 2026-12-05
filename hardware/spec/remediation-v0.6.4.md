@@ -2,7 +2,7 @@
 
 The assignment started at `50f166ed8efc7ad07729dc35a3a50cf403406518`.
 The v0.6.4 [fabrication manifest](../pcb/releases/v0.6.4/MANIFEST.txt) records
-its board-source commit. The electrical prototype requires a reworked controller
+its board-source commit, `23795414ea91234e7986c01bd1dc65d9fe6cd41e`. The electrical prototype requires a reworked controller
 and a purpose-built battery and temperature harness on each half. Keep the pack
 disconnected during carrier bring-up.
 
@@ -103,12 +103,21 @@ fabrication order are historical.
   connecting a cell. USB powers the module in either switch position.
   The cell can charge and supplement USB with the switch ON. OFF opens
   the pack path even with USB connected. [TI charger behavior](https://www.ti.com/lit/ds/symlink/bq24079.pdf)
-- The 0467.250NRHF protects against sustained downstream shorts. At 100 mA,
-  0.565 Ω nominal produces about 57 mV drop and 5.7 mW of heat. Charging
-  and battery discharge alternate direction through the fuse. The cell's
-  PCM threshold is 1–6 A and cannot establish the available fault current
-  if the PCM has failed. Measure peak and startup currents, and verify the
-  fuse curve and pack protection coordinate at temperature with a simulator.
+- The 0603 0467.250NRHF protects against sustained downstream shorts.
+  The normal charge ceiling and conservative discharge design budget are
+  each 100 mA. The discharge budget is an acceptance limit for the reworked
+  module, and includes the 1.10 mA worst-case encoder load and the sense
+  circuits. Charging and supplement discharging run in opposite directions
+  through the fuse. Littelfuse's 70 °C example gives a conservative 150 mA
+  continuous limit for this part. The fuse is rated to open within 5 s at
+  500 mA and within 0.2 s at 750 mA at 25 °C. A nominal 0.565 Ω cold fuse
+  drops 57 mV and dissipates 5.7 mW at 100 mA. The 1.85 A brief insertion
+  model gave 1.94 × 10⁻⁵ A²s over the first 100 µs, compared with the fuse's
+  0.0014 A²s nominal melting integral. The pack PCM threshold is 1–6 A.
+  Obtain the available fault current with a failed PCM and verify pulse
+  energy, normal peaks and protection coordination at temperature before
+  battery use. An opened fuse is replaced after correcting the fault.
+  [Littelfuse fuse limits and curves](https://www.littelfuse.com/assetdocs/fuse-467-datasheet?assetguid=4a59f034-1cca-460e-a5ba-e1e66247c76d)
 - The common-source opposed PMOS pair conducts both ways when the fused
   positive and separate PACK_ID are high. The gates are returned to the
   shared source when either sense fails. The static reverse state can apply
@@ -118,9 +127,36 @@ fabrication order are historical.
   current directions and isolation of RAW with reversed or absent battery.
   The reversed connector still sources about 0.42 mA through its passive
   detector. The nominal skew and reversed reinsertion cases produced about
-  13 and 20 mA pulses respectively. Physical simulator tests must cover
+  13.2 and 20.3 mA pulses respectively in the rerun. Physical simulator tests must cover
   transient inrush and hot insertion, stuck FETs, interrupted sense and fuse
   coordination before any real pack fault test.
+
+## Digital verification
+
+- KiCad 10.0.6 reported zero ERC errors and four documented isolated-spare
+  warnings per half. DRC reported zero unwaived violations and zero
+  unconnected nets, with the exact set of 50 checked footprint comparisons
+  per half. PCB and schematic comparisons matched all 151 physical pin
+  assignments across 52 named nets per half.
+- Static checks, PCB outline and footprint checks, silk audit and the
+  release negative controls passed. The released CAM contains both inner
+  copper layers, separate plated and non-plated drill files and the two
+  encoder slots on each half. The fabrication gate validated placement,
+  purchasing BOM and the diode-only solder paste subset.
+- The regenerated plate artifacts matched source. All four fresh STEP
+  models matched the recorded CAD within the existing volume tolerance.
+  Solid, surface, bore and mirror checks passed. The encoder and knob
+  gauges showed zero interference at both travel limits. The battery
+  gauge showed zero case overlap and 0.35 mm clearance to the deepest
+  moving joint. The trim-length switch fit passed and the stock-lead
+  negative control interfered in both tubs.
+- The ZMK decoder calculation returned 3,200 detent events after 100
+  turns in each direction with zero accumulated error. The engineering
+  review archive records the fresh per-variant firmware builds and hashes.
+- The rerun of the unchanged protection model returned 100.89 mA in the
+  discharge scenario, 94.23 mA in the charging scenario, and 0.420 mA
+  detector draw with reversed battery. The carrier battery node stayed
+  at 4.141 V with USB and about −0.53 mV without USB in the reverse cases.
 
 ## Disposition
 

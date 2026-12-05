@@ -563,7 +563,7 @@ def verify_release(reldir, with_manifest=True):
                 bad.append(f"{half}: current release requires separate PTH and NPTH drill files")
             if with_manifest:
                 findings = choc_drill_findings(half, drills[-1]) + component_drill_findings(
-                    half, drills, encoder_slots=(tuple(map(int, spec_version().split("."))) >= (0, 6, 3)))
+                    half, drills, encoder=encoder_for_release())
                 if findings:
                     bad.append(f"{half}: {len(findings)} component drill findings "
                                f"(first: {findings[0]})")

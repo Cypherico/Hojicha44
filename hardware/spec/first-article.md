@@ -3,8 +3,7 @@
 For v0.6.4, use the [electrical remediation assembly and qualification record](remediation-v0.6.4.md)
 for the encoder, fuse, polarity circuit, controller rework and below-board
 battery. Keep the pouch disconnected until the simulator and temperature
-qualification pass. References below to a 301230 pack under the controller
-or a stock charger describe the previous configuration.
+qualification pass.
 
 Use matching PCB, plate and case files from a single revision. Confirm connector
 seating, cable fit and switch lead clearance on the first pair.
@@ -180,7 +179,7 @@ the pilot quantities.
   If using optional case foam, cut it away around the diodes and sockets.
   Verify the foam stays off those parts and does not limit gasket motion.
 - [ ] Plate fit (DXFs in `hardware/plate/`): 1:1 print over the real PCB —
-  every 14×14 cutout frames its switch footprint, the 16.2×12.4 window frames
+  every 14×14 cutout frames its switch footprint, the 16.2 × 14.0 mm window frames
   the encoder body, W1/W2 windows clear switch/module/JST/TRRS bodies,
   outline matches edge-for-edge including the USB notch. Seat one real
   Choc switch per region (corner/edge/thumb): clips engage, no rock.
@@ -208,7 +207,7 @@ the pilot quantities.
 
 - [ ] Before connecting a pack, record its part number and revision,
   PCM, permitted charge limits, verified polarity and exact installed
-  harness PPTC. Measure the actual module's charge current on each
+  carrier fuse. Measure the actual module's charge current on each
   half with a current-limited bench setup or battery simulator before
   the first pack charge. Check it against the pack limit.
 - [ ] Monitor the first charge of the qualified pack outside the
@@ -360,9 +359,9 @@ Record the build revision and measured results. Resolve any failed check before 
   and the modules at their installed offsets. Compare with open cases and
   keep the build on hold if intended use shows missed or delayed input.
 
-## v0.6.2 qualification record
+## Qualification record
 
-The [remediation register](remediation-v0.6.2.md) controls the current hold.
+The [v0.6.4 remediation register](remediation-v0.6.4.md) controls the current hold.
 A coupon is an independent experiment. Start with unloaded and unpowered
 samples. Obtain sign-off on the applicable gates before assembling or
 energizing a complete keyboard.
@@ -378,7 +377,7 @@ the result as characterization and keep the corresponding gate closed.
 | --- | --- | --- |
 | Battery enclosure, nonconductive gauge, calipers | Start with a dummy at the supplier's maximum wrapped, protected and insulated size. Include the seam, wire exit and required expansion allowance. Sweep the full travel about measured equilibrium and verify that installation and removal leave the pouch free of pressure, abrasion, exposed leads and pinched wires. | Rework cell selection, insulation or the socket and harness envelope before fitting a cell. |
 | Charger and switch, battery simulator and current meter | With a current-limited simulator at verified JST polarity, record both switch states for USB on/off at the selected pack's simulated low, nominal and CV voltages. Verify that actual current, terminal voltage and isolation agree with the selected module and pack limits before using a real pack. Record temperature in subsequent supervised charging. | Stop if any limit is exceeded or an OFF path carries unexpected charge. Review charger hardware, polarity protection and connector wiring. |
-| Encoder seating and input, calipers, scope, force gauge and event logger | Dry-fit on the encoder footprint coupon and record shoulder-to-PCB seating. Characterize A/B active current and idle level, verify the selected contact-load specification and count 30 events per full revolution in both directions, slow, fast and with reversals. Log push events and repeat through service cycles. | Correct mounting slots or contact-load design before installing it on a keyboard PCB. |
+| Encoder seating and input, calipers, scope, force gauge and event logger | Dry-fit on the encoder footprint coupon and record shoulder-to-PCB seating. Characterize A/B active current and idle level, verify the selected contact-load specification and count 32 events per full revolution in both directions, slow, fast and with reversals. Log push events and repeat through service cycles. | Correct mounting slots or contact-load design before installing it on a keyboard PCB. |
 | Power switch, straightedge and depth gauge | Inspect all three soldered leads under magnification. Measure from the PCB top to the lowest lead or solder point, maximum 3.25 mm. Confirm 1.00 mm after 0.40 mm downward travel in the finished stack. | Remove excess projection, then inspect solder quality and repeat the travel test. |
 | Magnetic cover, force gauge and fixed tub | Record pull at centre and at each corner with and without the plate. Measure part and recess depth, face separation and polarity. Require ≥14.7 N loaded straight pull, and no lift during typing, plug extraction or normal handling. Repeat after a recorded opening-cycle plan. | Review magnet thickness/spacing, pocket floors, adhesive, seating and restoring load together. |
 | Gasket stack, displacement indicator and force gauge | Measure pad and adhesive thickness, preload and equilibrium. Sweep at least ±0.40 mm or to the first stop, centrally and at end thumbs. Record loading/unloading curves and recovery after dwell, hard contacts, cover lift and residual set. | Adjust gasket grade/preload or stop and enclosure clearances. Repeat magnet tests. |
@@ -398,7 +397,7 @@ reviewing the cover pocket depth and gasket loading together.
 
 The Elma E33 has the same manufacturer load limits for its gold-plated
 rotary and push contacts. Test each contact with its own 10 kΩ ±1% load
-and a current-limited supply at 2.50, 3.30 and 3.60 V. Connect the A/B
+and a current-limited supply at 1.70, 3.30 and 3.60 V. Connect the A/B
 common and the push return to ground. Record each detent state, all
 transitions in both directions, low voltage under load, closed current and
 bounce. Repeat on the reworked carrier with USB and a simulated battery.

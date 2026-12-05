@@ -1,0 +1,59 @@
+Hojicha44 release manifest
+spec version: 0.6.4
+git commit: 23795414ea91234e7986c01bd1dc65d9fe6cd41e
+git tag: pcb-baseline-r10-205-g2379541
+router: gen_route.py r19
+kicad-cli: 10.0.6
+board sha256: Left 7aa586baa9a8d13223f8210ef4689e2a14cbfa703e808abfadd6258b29fb5757  Right c6e38d2d38581fc38217edf66cf0736fea4fdf867f2098b6352effe6e328e295
+ERC: 0 errors + 4 documented spare warnings/half (check_erc_report gate)
+DRC: 0 non-waived (exact W1 set asserted: Left 50, Right 50); unconnected NOT waived; PTH/NPTH-in-courtyard = error
+reports: ERC on the exported schematic; DRC on the design-frame reflection of the exported y-negated board (same physical geometry, same project rules) at cut time
+
+[Left] 23 files
+  5fa7e7eed2231031c0d31ca5d6042cbf2b0f03e95622c9b1a9b31f5e1157d946  Hojicha44-Left-B_Cu.gbl
+  57e4fd7248d86f0e68e62dbb1422f3caf2147940902567a64c47094ce30b0f77  Hojicha44-Left-B_Mask.gbs
+  2368d37e117af33ae787a440e6cd44f8750babc98cbab5d7bfcfec2993a41469  Hojicha44-Left-B_Paste.gbp
+  0bbcdf713daf628a26f1266e4bffa7cac0cc370beb84a58859d490a8153b25cf  Hojicha44-Left-B_Silkscreen.gbo
+  8fe3e124b4d9f27b514db8aaf45f3b8134af6874a93c09d49d3f86712d7dd0ec  Hojicha44-Left-Edge_Cuts.gm1
+  e8577224240df6d33f48bce1087dcb8d6d0c38d52d474c0cdb84cd88e3e95061  Hojicha44-Left-F_Cu.gtl
+  966ea2c94ae68dbca9c373eb7fe974da08e0a5a67e77d63a50b10362e77c31b5  Hojicha44-Left-F_Mask.gts
+  d0117e86b003310772f97460f9ebc3abc939baabb2216a0073a236a74086395a  Hojicha44-Left-F_Paste.gtp
+  66da47d64e26dbe6b371c913017b8cd6e5ef7d82ea00cbffd399f87ab8dc0ab1  Hojicha44-Left-F_Silkscreen.gto
+  728c13b5096dd553c74eadc7b0b8edcc9a9ff601bb29b2835a362327d433f3e9  Hojicha44-Left-In1_Cu.g1
+  3092084a64697bf449fe4c51c8c67dc6e0b44ee5ce8579a9c7a4763acd9c1172  Hojicha44-Left-In2_Cu.g2
+  2f14802a0ffc50f8e0745aadb6f06f02d41e364b09dfbebf77af5a5a14a20ab8  Hojicha44-Left-NPTH.drl
+  b724712b6e49a8e37cce64b4c42b6217fb940c19546231a0fe5992a77cc8aeb3  Hojicha44-Left-PTH.drl
+  a269b758d2d7ac9708a4893420948e5df1cff901bd94fe4867e32196df63d45a  Hojicha44-Left-diodes-only-B_Paste.gbr
+  2b68ffb0ac2bffb4639a5ade6ec508bc8323415605b22b8fc822d8f08116109b  Hojicha44-Left-drc.rpt
+  2b5d1beab1709ac4d2d9c9664aa41fa62596e32838af195ae56f1644e9716615  Hojicha44-Left-erc.rpt
+  d5d562156a4f2d9c5f4a1a33318a34d635cf33e533f72a5ef964dc1ced5dfe3a  Hojicha44-Left-job.gbrjob
+  f0d8ad9bb4911304a6b6c0aca8c0bed6928e75725fa3bcd47612621089355751  bom-manual.csv
+  b66af1de38cc98c968074e5d69b42a2b9734c7d24373b4889be62ee6b856cb2d  bom-purchasing.csv
+  0ae3913e8a71048025abf9035611e89bb16d86da9475ea09096a9ca89542b337  bom-smt.csv
+  874c393f9667bd8fdc807cad3008eff890ac53d9c1189f2d62fb66710fe93eef  bom.csv
+  6b458e38b146ce8d344eb683bd1f06f2d5583424a61f03c38a08986445055218  pos-smt.csv
+  83da4b3cfb44144608b6c2ec6c85351ab79c936b98fc102885eed70ef048e137  pos.csv
+[Right] 23 files
+  9d39c8171ef0414fa292dfe724302ae39a255900c468f32cf05fbe83cefd9677  Hojicha44-Right-B_Cu.gbl
+  241cc2eed1bbadc7cef6b3afd15909770c1ffc8891786f2befa293f85e0131cd  Hojicha44-Right-B_Mask.gbs
+  564ca88d762459bb2e8dcda887d5e8011841435f7fe7b82b3b0233f2dec10647  Hojicha44-Right-B_Paste.gbp
+  f6e9d28bca72e9b63d82649b64442e425027348604f0b4590ea644253325f6ee  Hojicha44-Right-B_Silkscreen.gbo
+  e522b0de57a24bfe05285df96d8f8356f1a68ddcc0ea390472eb5b5e1f1c93b9  Hojicha44-Right-Edge_Cuts.gm1
+  44304437246280a845a1ab9fe76c5b65d4b47e8e7524b57a8fe25c7b25c0f03c  Hojicha44-Right-F_Cu.gtl
+  0d83f84ab4caa653fd3736e3929137b1d936cba08a4435a80402507f7f1c6ec5  Hojicha44-Right-F_Mask.gts
+  a47ff2190f9db6121f3aa253fd2ea337b47311af220601761bd273e9dd515db4  Hojicha44-Right-F_Paste.gtp
+  af6e5ed2b8aad198500caa8e3946b465e017c761a35b88310fcef307ae3084a7  Hojicha44-Right-F_Silkscreen.gto
+  47cc4e6dbcc7d2812a80ffb83ebaac13e3631fa69e70ef29d844542b9449c1d9  Hojicha44-Right-In1_Cu.g1
+  2e0ab493232e4faecc068d734d8bb0d37a87b583fba0c109648734870fe17fab  Hojicha44-Right-In2_Cu.g2
+  94a5011382e60c68ecde6bc4934c48de41907004a0de9fd2e297e38d2fef9315  Hojicha44-Right-NPTH.drl
+  e4c6fe3fcb339cfc38a18ad65cf78ce52fd05e1e7156e00a2f6526497f67e09f  Hojicha44-Right-PTH.drl
+  8fd52539ea4f72e9ada3d55f72ae7c7173b32211d650808a4bd6430752c0ee9e  Hojicha44-Right-diodes-only-B_Paste.gbr
+  eeff2486dfba42c6856fe27f848363c5103ae8ceb22e63398742dd9b8535cecf  Hojicha44-Right-drc.rpt
+  2de5c5064a427724a3495b7c04f17f4880a6e15063415fbddc237a778b46b13c  Hojicha44-Right-erc.rpt
+  c70287e74e87ab07732be7e2fce2efc33266eb428da4f9bab336495f83bd5f24  Hojicha44-Right-job.gbrjob
+  7d1cbba507fb6aa0d6e70cff2d098ed04d688de3fe1503157d010ac13fa69d22  bom-manual.csv
+  ca0240c23f8d2bd8082f44bbf532b3dcf5f7c8365436e318f375e0beada3a5bc  bom-purchasing.csv
+  280605d39b82d12381667066ea7ded10f438bc525af941bfc385861774c9d08a  bom-smt.csv
+  6c06303e319b2a02350cdb70d998e2405142d8de35523f42d7722aab06614f59  bom.csv
+  5f1a614ac8e9a861757db05fd09d84fba4a386b3a5c0c1812312410d70f6d579  pos-smt.csv
+  0cb1ed100bcc789ed3dc411eb54b8a77d9feb6ea02fcbcf89b3f5b7833882967  pos.csv
