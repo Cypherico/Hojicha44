@@ -42,13 +42,12 @@ VERTICAL_TOLERANCE_MM = 0.25
 AIR_MM = 0.35
 STACK_ALLOWANCE = INSULATION_MM + ADHESIVE_MM + VERTICAL_TOLERANCE_MM + AIR_MM
 EXPANSION_MM = 0.30  # CAD design reserve only, supplier limit pending
-PACKS = {
-    "LiPol": (48.0, 22.5, 3.0),
-    "GlobTek": (37.0, 16.5, 2.8),
-}
-# The supplier's second LP272247 listing says 3.2 mm. Use the larger
-# envelope for the two physical mock-ups until LiPol settles the discrepancy.
-MOCKUP_PACKS = {"LiPol": (48.0, 22.5, 3.2), "GlobTek": PACKS["GlobTek"]}
+MAX_PROTRUSION_MM = 1.65
+MAX_KEYCAP_HEIGHT_MM = 19.54
+PACK_NAME = "LiPol"
+# Use the larger published LP272247 thickness for both the search and
+# the inert gauge until LiPol confirms the order-specific drawing.
+PACK_ENVELOPE = (48.0, 22.5, 3.2)
 LEFT_CENTER = (56.0, -18.5)
 LEFT_ANGLE = -15.0
 LEFT_FEET = ((5.0, 28.0), (92.0, 33.0), (8.0, -18.0), (124.0, -40.0))
@@ -196,7 +195,7 @@ def screen(xx, yy, ceiling, length, width, thickness):
             # Prefer interior locations with additional lateral placement freedom.
             ij = np.unravel_index(ndimage.distance_transform_edt(good).argmax(), good.shape)
             plan = translate(local, xx[ij], yy[ij])
-            drop = max(0.0, P.FLOOR_Z + thickness + STACK_ALLOWANCE - z)
+            drop = max(0.0, P.FLOOR_Z + thickness + EXPANSION_MM + STACK_ALLOWANCE - z)
             options.append((drop, float(xx[ij]), float(yy[ij]), angle, plan))
             break
     return sorted(options, key=lambda option: option[:4])
@@ -208,10 +207,10 @@ def verify_pose(tub, obstacles, thickness, option):
             if part.plan.intersects(plan)]
     upper, closest = min(near, default=(P.PLATE_UNDER - P.POWER_Z_TRAVEL, "plate"))
     # Round the recess upward to the next 0.05 mm.
-    drop = math.ceil(max(drop, P.FLOOR_Z + thickness + STACK_ALLOWANCE - upper, 0)
+    drop = math.ceil(max(drop, P.FLOOR_Z + thickness + EXPANSION_MM + STACK_ALLOWANCE - upper, 0)
                      * 20 - 1e-6) / 20
     floor = P.FLOOR_Z - drop
-    top = floor + thickness + STACK_ALLOWANCE
+    top = floor + thickness + EXPANSION_MM + STACK_ALLOWANCE
     cut = gen_case.prism(outline(plan), floor, P.FLOOR_Z + 0.02) if drop else None
     test_tub = tub.cut(cut) if cut else tub
     gauge = gen_case.prism(outline(plan), floor, top)
@@ -220,7 +219,7 @@ def verify_pose(tub, obstacles, thickness, option):
     return {
         "x": x, "y": y, "angle_deg": angle, "protrusion_mm": drop,
         "floor_z": floor, "pack_stack_top_z": top,
-        "available_above_pack_plus_0.70_mm": upper - floor - thickness - 0.70,
+        "min_air_after_stack_tolerance_mm": round(upper - top + AIR_MM, 2),
         "limiting_obstruction": closest, "moving_upper_z": upper,
     }, plan
 
@@ -296,8 +295,9 @@ def largest_rectangles(xx, yy, ceiling):
     return result
 
 
-def make_mockup(out, half, name, tub, info, obstacles, field):
-    length, width, thickness = MOCKUP_PACKS[name]
+def make_mockup(out, half, tub, info, obstacles, field):
+    name = PACK_NAME
+    length, width, thickness = PACK_ENVELOPE
     x, y = LEFT_CENTER
     angle = LEFT_ANGLE
     if half == "Right":
@@ -353,6 +353,15 @@ def make_mockup(out, half, name, tub, info, obstacles, field):
         if outside.intersects(Point(fx, fy).buffer(4.0 + CASE_MARGIN)):
             raise ValueError(f"{half} {name}: foot landing crosses the recess wall")
 
+    drop = round(P.FLOOR_Z - floor, 2)
+    if drop > MAX_PROTRUSION_MM:
+        raise ValueError(f"{half}: battery protrusion {drop:.2f} mm exceeds the accepted limit")
+    support = drop + 0.40  # compressed foot height including desk clearance reserve
+    pcb_to_desk = -P.FLOOR_Z + P.FLOOR_T + support
+    keycap_height = round(REFERENCE_CAP_TOP_Z + pcb_to_desk, 2)
+    if keycap_height > MAX_KEYCAP_HEIGHT_MM:
+        raise ValueError(f"{half}: keycap height {keycap_height:.2f} mm exceeds the accepted limit")
+
     base = out / f"{half}-{name}"
     from export_case_stls import export_and_check
     step = base.with_suffix(".step")
@@ -376,9 +385,6 @@ def make_mockup(out, half, name, tub, info, obstacles, field):
     pcb_section = pcb.intersection(LineString([(start, y), (stop, y)]))
     write_section(base, start, stop, y, section, body, pcb_section, installed_bottom,
                   floor, ceiling, thickness, name)
-    drop = round(P.FLOOR_Z - floor, 2)
-    support = drop + 0.40  # compressed foot height including desk clearance reserve
-    pcb_to_desk = -P.FLOOR_Z + P.FLOOR_T + support
     lead_start = place(Point(length/2 + 2.5, 0))
     # Candidate transition around the board edge toward the existing JST.
     # The final vertical turn and service loop need their own physical check.
@@ -391,7 +397,7 @@ def make_mockup(out, half, name, tub, info, obstacles, field):
             ceiling - stack.BoundingBox().zmax + AIR_MM, 2),
         "vertical_expansion_reserve_mm": EXPANSION_MM,
         "floor_and_wall_mm": P.FLOOR_T, "protrusion_mm": drop,
-        "compressed_foot_mm": support, "keycap_height_mm": round(REFERENCE_CAP_TOP_Z + pcb_to_desk, 2),
+        "compressed_foot_mm": support, "keycap_height_mm": keycap_height,
         "foot_diameter_mm": 8.0, "foot_positions_mm": feet,
         "knob_height_mm": round(P.ENC_KNOB_SHOULDER_Z + P.ENC_KNOB_H + pcb_to_desk, 2),
         "closest_component": min((round(part.plan.distance(pocket), 3), part.ref)
@@ -485,20 +491,20 @@ def scan_half(out, half):
     np.savez_compressed(out / f"{half}-clearance.npz", x=xx, y=yy, ceiling=ceiling,
                         flat_floor_z=P.FLOOR_Z)
     candidates = {}
-    for name, (length, width, thickness) in PACKS.items():
-        options = screen(xx, yy, ceiling, length + 2 * SIDE_MARGIN,
-                         width + 2 * SIDE_MARGIN, thickness)
-        for option in options:
-            verified = verify_pose(tub, obstacles, thickness, option)
-            if verified:
-                candidates[name] = verified
-                break
+    length, width, thickness = PACK_ENVELOPE
+    options = screen(xx, yy, ceiling, length + 2 * SIDE_MARGIN,
+                     width + 2 * SIDE_MARGIN, thickness)
+    for option in options:
+        verified = verify_pose(tub, obstacles, thickness, option)
+        if verified:
+            candidates[PACK_NAME] = verified
+            break
     save_map(out / f"{half}-clearance.svg", xx, yy, ceiling, candidates)
     summary = {name: result for name, (result, _) in candidates.items()}
     summary["largest_rectangles"] = largest_rectangles(xx, yy, ceiling)
-    summary["mockups"] = {name: make_mockup(out, half, name, tub, info, obstacles,
-                                            (xx, yy, ceiling))
-                          for name in MOCKUP_PACKS}
+    summary["mockups"] = {
+        PACK_NAME: make_mockup(out, half, tub, info, obstacles, (xx, yy, ceiling))
+    }
     print(half, json.dumps(summary), flush=True)
     return summary
 

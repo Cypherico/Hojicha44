@@ -53,10 +53,8 @@ Get part-specific PCBA and MJF quotes before setting a purchase budget.
 | SMT and manual rework allowance | $40–95 | $18–43 |
 | **Total** | **$308–572** | **$209–379** |
 
-The module benchmark is $25 each. The GlobTek sample listing showed $9.97
-each in the US and ground shipping constraints. LiPol and the enclosure
-require quotes. Module pricing, distributor stock and factory assembly
-availability can change. [nice!nano price](https://typeractive.xyz/products/nice-nano)
-· [GlobTek listing](https://www.digikey.com/en/products/detail/globtek-inc/BL0105F2635161S1PCAT/10187616)
+The reference module benchmark is $25 each. The LP272247 and the enclosure
+require quotes. These allowances describe the v0.6.6 reference electronics.
+[nice!nano price](https://typeractive.xyz/products/nice-nano)
 · [Elma listing](https://au.element14.com/elma/e33-vt6c2-m45t/rotary-encoder-mechanical-incremental/dp/3935226)
 · [JLC3DP MJF](https://jlc3dp.com/)

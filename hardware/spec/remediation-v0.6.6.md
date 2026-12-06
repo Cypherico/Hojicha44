@@ -1,5 +1,8 @@
 # v0.6.6 battery and power engineering record
 
+Historical engineering record. See the [current hardware specification](hardware.md)
+for the designated pack and release holds.
+
 The local working tree contained v0.6.4 boards and a separate v0.6.5 review
 archive. The v0.6.5 type 45 encoder, internal GPIO pulls, screw-retained knob
 and PPTC were incorporated into the working sources and regenerated.

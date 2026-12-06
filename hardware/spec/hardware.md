@@ -11,7 +11,7 @@ bring-up, pilot and distribution are blocked. [Qualification register](qualifica
 | Carrier | Four-layer ENIG, 1 oz each layer. Exact connection, GPIO and footprint specifications are in the source files. |
 | Power | Socketed genuine nice!nano v2 with BQ24079 charger configuration, protected pack, 1206L020/30YR PPTC, polarity disconnect and separate pouch temperature circuit. Local v0.6.6 lowers the protection bias. |
 | Reference pack | Jauch 2464844 in the 35 × 23 mm deep well. It provides the retained electrical reference for simulator development. |
-| Low-profile packaging | 260 mAh LiPol LP272247 is the preferred inert gauge and supplier qualification candidate. GlobTek BL0105F2635161S1PCAT is the compact fallback. The two shallow tubs are mechanically evaluated samples with independent electrical qualification pending. |
+| Low-profile packaging | 260 mAh LiPol LP272247 is the sole designated pack for the integrated redesign. The shallow tub remains qualified for inert fit trials only. See the [battery and integration requirements](remediation-v0.6.7.md). |
 | Firmware | Pinned ZMK, BLE split, left central and right peripheral, existing keymap variants, battery reporting and native left USB HID. Both USB-C ports retain power, charging and bootloader access. |
 
 [Electronics source](electronics.yaml) · [Geometry and materials](case.md) ·

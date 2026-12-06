@@ -1,0 +1,48 @@
+* Experimental bilateral battery disconnect for current-limited bench review.
+* Ports: pack power, independent pack-positive sense, protected port, ground.
+* Q1/Q2: DMP1045U-7. D1/D2: BAS116H,115. U1: TLV7032DGKR.
+* U2: SN74HCS00DR, first NAND used, unused inputs grounded, outputs open.
+* F1: 1206L020/30YR retained; R1 ERJ-P08F2R20V pulse ballast (qualification pending).
+* U1/U2 are behavioral, not vendor macromodels. F1 is cold resistance only.
+.subckt battery_disconnect pack id protected ret params: lag=3u drive=85 iq=1u fuse=0.65 ballast=2.2 fault_q1=1e12
+XQ1 pack gate common DMP1045U
+Rshort_q1 pack common {fault_q1}
+XQ2 series gate common DMP1045U
+Rballast series fused {ballast}
+Rfuse fused protected {fuse}
+Rinput_power pack diode_power 1k
+Rinput_id id diode_id 1k
+D1 diode_power sense_power BAS116_APPROX
+D2 diode_id sense_id BAS116_APPROX
+* TLV7032 input clamp and signal pin capacitance, approximate.
+Dclamp_power ret sense_power CLAMP_APPROX
+Dclamp_id ret sense_id CLAMP_APPROX
+.model CLAMP_APPROX D(IS=10p N=1.1 CJO=2p)
+Cin_power sense_power ret 3p
+Cin_id sense_id ret 3p
+Rpower sense_power ret 2.2meg
+Rid sense_id ret 2.2meg
+Rref_top common reference 4.7meg
+Rref_bottom reference ret 1meg
+Roff common gate 10meg
+* D3: BAT54H,115. C3 holds the control rail during a short input collapse.
+D3 common logic BAT54_APPROX
+Cdec_cmp logic ret 100n
+Cdec_logic logic ret 100n
+Chold logic ret 1u
+.model BAT54_APPROX D(IS=20n N=1.1 RS=1 CJO=10p BV=30)
+* Comparator POR is low; the NAND commands OFF with either input invalid.
+* The -20 mV decision shift is adverse to turn-off and represents a corner.
+Bpower cmd_power ret V=0.5*(1+tanh((v(sense_power,reference)+0.02)/0.015))
+Bid cmd_id ret V=0.5*(1+tanh((v(sense_id,reference)+0.02)/0.015))
+Rdelay_power cmd_power valid_power 1k
+Rdelay_id cmd_id valid_id 1k
+Cdelay_power valid_power ret {lag/693}
+Cdelay_id valid_id ret {lag/693}
+Bvalid decision ret V=0.5*(1+tanh((min(v(valid_power,ret),v(valid_id,ret))-0.5)/0.02))*0.5*(1+tanh((v(logic,ret)-2)/0.03))
+* Drive transistors draw gate charging current from the common-source rail.
+Bpu logic gate I=v(logic,gate)*(1-v(decision,ret))/{drive}
+Bpd gate ret I=v(gate,ret)*v(decision,ret)/{drive}
+Bbias logic ret I={iq}*0.5*(1+tanh((v(logic,ret)-1)/0.1))
+.model BAS116_APPROX D(IS=3p N=1.6 RS=1 CJO=2p TT=800n BV=85)
+.ends battery_disconnect

@@ -4,9 +4,9 @@ The Jauch reference tub has a 35 × 23 × 6.10 mm battery envelope,
 −10.50 mm well floor and a 5.85 mm external protrusion. The v0.6.6
 shallow tubs move the pack to the open area under the outer half of the
 PCB. They leave 1.70 mm of nominal floor and walls and use the same cover,
-gasket interfaces and plate. The LiPol and GlobTek mock-ups protrude
-1.65 mm and 1.25 mm respectively. Use the pack-specific dimensions,
-tolerances and limits in the [change record](remediation-v0.6.6.md).
+gasket interfaces and plate. The sole designated LP272247 mock-up
+protrudes 1.65 mm. See the [current battery requirements](remediation-v0.6.7.md)
+for the envelope and tolerance limits.
 
 The [plate generator](../plate/gen_plate.py) derives the switch plate from the placed PCB. The DXFs are the cut files, the SVGs are previews, and the `lands.json` files locate the gasket tabs. Use fabrication files from the same revision for the first article.
 

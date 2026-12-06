@@ -28,8 +28,8 @@ pack. [Hardware specification](hardware.md) · [Qualification register](qualific
    5.85 mm below the surrounding underside. Use wear-resistant insulation,
    smooth edges, strain relief and a relaxed lead around the inward PCB edge.
    Fit the powered reference only after the battery and fault gates close.
-   For an inert LiPol or GlobTek fit trial, use the matching shallow mock-up
-   and compressed feet of 2.05 mm or 1.65 mm respectively. [Case specification](case.md)
+   For an inert LP272247 fit trial, use the LiPol shallow tub and
+   2.05 mm compressed feet. [Case specification](case.md)
 
 ## Reference controller and harness
 
@@ -74,7 +74,7 @@ The resistor paths are live with a correctly connected reference pack in OFF.
   per-half UF2 from one keymap variant. Confirm the right joins the left
   over BLE, then test host BLE and left USB HID. The reset UF2 is a separate
   service image. [Firmware guide](../../firmware/README.md)
-- Keep the narrow-pack mock-ups unpowered while the finished pack envelope,
+- Keep LP272247 fit trials unpowered while the finished pack envelope,
   wire path, connector and charger compatibility are being qualified.
-  The stock LiPol JST SH and GlobTek Hirose DF65 cannot mate with the
-  reference carrier JST PH.
+  The listed LiPol JST SH plug requires a different mating header from
+  the reference carrier JST PH.

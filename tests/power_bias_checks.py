@@ -78,10 +78,14 @@ Bstress stress 0 V=i(Vbat)*i(Vbat)
         path = Path(folder) / "protection.cir"
         path.write_text(deck)
         run = subprocess.run(["ngspice", "-b", str(path)], text=True, capture_output=True)
-    if run.returncode:
-        raise RuntimeError(run.stderr.split("doAnalyses:")[-1].strip())
-    return {name: float(value) for name, value in
-            re.findall(r"^(\w+)\s+=\s+([+\-\d.eE]+)", run.stdout, re.MULTILINE)}
+    readings = {name: float(value) for name, value in
+                re.findall(r"^(\w+)\s+=\s+([+\-\d.eE]+)", run.stdout, re.MULTILINE)}
+    expected = {"total", "raw_min", "raw_final", "peak_reverse", "stress_i2t"}
+    missing = expected - readings.keys()
+    if run.returncode or missing or re.search(r"aborted|timestep too small", run.stderr, re.I):
+        raise RuntimeError(f"ngspice exit {run.returncode}, missing {sorted(missing)}: "
+                           f"{run.stderr.strip()}")
+    return {name: readings[name] for name in sorted(expected)}
 
 
 def main():
@@ -99,6 +103,7 @@ def main():
     if not args.spice_models:
         return
     pm, nm = [path.resolve(strict=True) for path in args.spice_models]
+    failures = []
     for temp in (-10, 25, 60):
         for scenario in ("off", "operating", "reverse-skew"):
             readings = []
@@ -106,9 +111,9 @@ def main():
                 try:
                     result = spice(pm, nm, parts, scenario, temp)
                 except RuntimeError as error:
-                    print(f"{temp:+} °C {scenario} {name}: integration failed: {error}")
-                    if scenario != "reverse-skew" or temp != 60:
-                        raise
+                    failure = f"{temp:+} °C {scenario} {name}: integration failed: {error}"
+                    print(failure)
+                    failures.append(failure)
                     continue
                 print(f"{temp:+} °C {scenario} {name}: {result}")
                 readings.append(result)
@@ -125,6 +130,8 @@ def main():
                 assert after["stress_i2t"] <= before["stress_i2t"] * 1.05
                 if after["peak_reverse"] > 0.26:
                     print("  QUALIFICATION HOLD: transient exceeds normal LiPol discharge rating.")
+    if failures:
+        raise SystemExit(f"Electrical simulation incomplete: {len(failures)} failed runs")
 
 
 if __name__ == "__main__":

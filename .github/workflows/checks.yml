@@ -135,10 +135,8 @@ jobs:
             'https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/10.0.6/Connector_JST.3dshapes/JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal.step'
           printf '%s  %s\n' 7e9becae7d5b98a52563a1a638b94fd3c90d7e56e71caedeb779862e91147739 "$jst" | sha256sum --check
           python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 3.25
-          for pack in LiPol GlobTek; do
-            python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 3.25 \
-              --mockup "$pack" --mockup-dir "$RUNNER_TEMP/hojicha-case/battery-screen"
-          done
+          python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 3.25 \
+            --mockup LiPol --mockup-dir "$RUNNER_TEMP/hojicha-case/battery-screen"
           stock_log="$RUNNER_TEMP/hojicha-stock-switch.log"
           status=0
           python3 hardware/case/check_component_fit.py "$jst" --switch-lead-mm 5.00 > "$stock_log" || status=$?
