@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Hojicha44") (type "KiCad") (uri "${KIPRJMOD}/../../kicad/Hojicha44.pretty") (options "") (descr "")) (lib (name "HojichaIntegrated") (type "KiCad") (uri "${KIPRJMOD}/HojichaIntegrated.pretty") (options "") (descr "")))

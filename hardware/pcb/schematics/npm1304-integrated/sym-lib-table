@@ -1,0 +1,4 @@
+(sym_lib_table (version 7)
+ (lib (name "HojichaIntegrated") (type "KiCad") (uri "${KIPRJMOD}/HojichaIntegrated.kicad_sym") (options "") (descr ""))
+ (lib (name "HojichaProtection") (type "KiCad") (uri "${KIPRJMOD}/BatteryProtection.kicad_sym") (options "") (descr ""))
+)
