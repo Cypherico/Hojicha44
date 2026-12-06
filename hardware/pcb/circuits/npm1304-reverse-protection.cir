@@ -1,0 +1,69 @@
+* Hojicha44 LP272247 / nPM1304 high-side disconnect.
+* PACK_WITNESS is a separate tap of adapter battery negative through R1.
+.subckt protect pack gnd pilot vbat params: rg=220k cg=82n cg1=10n cdec=100n ibias=2.4u inp_leak=0 inm_leak=0 r2=1.2meg
++ vref=1.242 q4vt=1.3 vtrip=.012 porch=1.9m rpu=4.7meg ron=.045 vt=.55 beta=15 cf=1 leak=0
++ q1short=1e12 q2short=1e12 q3short=1e12 q4short=1e12 bypass=1e12 forced_on=0
+XQ1 pack gate1 mid pmos params: ron={ron} vt={vt} beta={beta} cf={cf} leak={leak}
+XQ3 mid gate common pmos params: ron={ron} vt={vt} beta={beta} cf={cf} leak={leak}
+XQ2 vbat gate common pmos params: ron={ron} vt={vt} beta={beta} cf={cf}
+Rfault1 pack mid {q1short}
+Rfault3 mid common {q3short}
+Rfault2 vbat common {q2short}
+Rnegative_control pack vbat {bypass}
+* If the Kelvin return opens, pull it to PACK+ and deny permission.
+R2 pack pilot {r2}
+R3 pack in_minus 3.3meg
+R4 ref in_minus 787k
+R5 in_minus gnd 3.3meg
+R6 pilot in_plus 12meg
+R7 ref in_plus 2.4meg
+Iin_plus in_plus gnd {inp_leak}
+Iin_minus in_minus gnd {inm_leak}
+Cstray1 in_plus gnd 5p
+Cstray2 in_minus gnd 5p
+* Typical ESD clamps; injection analytically bounded by the input resistors.
+Dinput1 gnd in_plus esd
+Dinput2 gnd in_minus esd
+R10 common supply 100
+C1 supply gnd {cdec}
+R8 common gate {rpu}
+R9 out gate {rg}
+C2 gate common {cg}
+R11 mid gate1 1.5meg
+R12 sink1 gate1 {rg}
+* Q4 independently sinks Q1 gate only with a positive PACK-to-PILOT voltage.
+D2 sink1 guard bas70
+M4 guard pack pilot pilot bss138
+.model bss138 NMOS (LEVEL=1 VTO={q4vt} KP=.24 RS=1 RD=1 CGSO=20n CGDO=5n)
+Rfault4 guard pilot {q4short}
+D1 gnd gate1 bas116
+C3 gate1 mid {cg1}
+* TLV3011BIDBVR open drain, high impedance during POR and brownout.
+Bready pwr gnd V=min(max((V(supply,gnd)-1.65)*50,0),1)
+Rpor pwr ready {porch/.693/1n}
+Cpor ready gnd 1n
+Bref ref gnd V={vref}*min(max(V(supply,gnd)/1.65,0),1)
+Bvalid valid gnd V=max({forced_on},min(max((V(ready,gnd)-.49)*50,0),1)
++ *min(max((V(in_minus,in_plus)-{vtrip})*500,0),1))
+Bopen_drain out gnd I=V(out,gnd)*(1p+.005*V(valid,gnd))
+Bbias supply gnd I={ibias}*min(max(V(supply,gnd)/1.65,0),1)
+.ends protect
+.model bas116 D(IS=25f N=1.65 RS=2 CJO=2p TT=900n BV=85 IBV=5u)
+.model bas70 D(IS=3n N=1.35 RS=3 CJO=2p BV=70 IBV=10u)
+.model esd D(IS=1p N=1.05)
+
+* Datasheet envelope surrogate, not a vendor model. Body diode is D -> S.
+* Symmetric smooth channel with package/channel resistance in series.
+.subckt pmos d g s params: ron=.05 vt=.55 beta=10 cf=1 leak=0
+Rseries d dch {ron}
+Bchannel dch s I=V(dch,s)*{beta}*max(V(s,g)-{vt},0)
++ /(1+abs(V(dch,s))/max(max(V(s,g)-{vt},0),.001))
+Dbody d s pbody
+Cgs g s {1.45n*cf}
+Cgd g d {270p*cf}
+Cds d s {320p*cf}
+* Conservative artificial hot off leakage, separately parameterized.
+Bleak s d I={leak}*min(max(V(s,d)/.1,0),1)
+.ends pmos
+
+.model pbody D(IS=5n N=1.45 RS=.07 CJO=80p TT=20n BV=20 IBV=250u)
