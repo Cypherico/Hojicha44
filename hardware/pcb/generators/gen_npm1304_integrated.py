@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+import csv
 
 import gen_schematic as legacy
 from gen_npm1304_reverse_protection import COMPARATOR, CMP_LIB, comparator_symbol
@@ -18,6 +19,7 @@ CHIP_LIB = "HojichaIntegrated"
 R0603 = "Resistor_SMD:R_0603_1608Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"
 C0402 = "Capacitor_SMD:C_0402_1005Metric"
+RN0402 = "Resistor_SMD:R_Array_Convex_2x0402"
 SH = "Connector_JST:JST_SH_"
 USB = "USB_C_Receptacle_USB2.0_16P"
 RAYTAC = "MDBT50Q-1MV2"
@@ -48,11 +50,12 @@ PMIC_PINS = (
 ).split()
 PMIC_NETS = (
     "VDD_2V2 PGND1 BUCK_SW VSYS - GND - PMIC_IRQ - - - VDD_2V2 SDA SCL SHPHLD "
-    "GND VSET1 NTC VBAT VSYS USB_VBUS USB_PHY_VBUS CC1 CC2 - - - GND GND GND GND VSYS GND"
+    "GND VSET1 NTC VBAT VSYS USB_VBUS PMIC_VBUSOUT CC1 CC2 - - - GND GND GND GND VSYS GND"
 ).split()
 
 STOCK = {
-    "R":"Device", "C":"Device", "L":"Device", "Crystal":"Device", "Thermistor_NTC":"Device",
+    "R":"Device", "R_Pack02":"Device", "C":"Device", "L":"Device",
+    "Crystal":"Device", "Thermistor_NTC":"Device",
     "NetTie_2":"Device", "SW_Push":"Switch", "1N4001":"Diode", "D_Schottky":"Device",
     "Q_PMOS_GSD":"Transistor_FET", "Q_NMOS_GSD":"Transistor_FET",
     "RotaryEncoder_Switch":"Device", "PWR_FLAG":"power", "AudioJack4":"Connector_Audio",
@@ -138,6 +141,8 @@ class Design(legacy.Sch):
                       90: (0, 5.08), 270: (0, -5.08)}[self.angles[sym][pin]]
             if sym == RAYTAC and pin in ("28", "30", "32"):
                 dy = {"28": -7.62, "30": -12.7, "32": -17.78}[pin]
+            if sym == "R_Pack02" and pin in ("2", "3"):
+                dy *= 2
             self.wire(px, py, px + dx, py + dy)
             self.label(net, px + dx, py + dy)
             self.expected[ref, pin] = net
@@ -244,6 +249,24 @@ def build(side, root, pins):
     s.capacitor("C102","10p","XL2","GND",147.32,167.64,"GRM1555C1H100JA01D",C0402)
     s.capacitor("C103","10u","VDD_2V2","GND",190.5,167.64,"GRM188R61C106MA73D")
 
+    s.text("USB PHY POWER AND OVERVOLTAGE LOCKOUT", 616.0, 41.91, 2)
+    s.box("TPS259631", ("GND","DVDT","EN","IN","OUT","FLT","ILM","OVLO","EP"),
+          ("GND","IN"), ("OUT",))
+    s.part("U104","TPS259631","TPS259631DDAR","Package_SO:TI_SO-PowerPAD-8_ThermalVias",
+           ("GND","USB_SLEW","USB_UV","USB_VBUS","USB_PHY_VBUS",None,
+            "USB_ILM","USB_OV","GND"), 674.37,60.96)
+    for ref, value, high, low, x, y, mpn in (
+        ("R108","28.7k","USB_VBUS","USB_UV",627.38,111.76,"RT0603BRD0728K7L"),
+        ("R109","6.04k","USB_UV","USB_OV",670.56,111.76,"RT0603BRD076K04L"),
+        ("R110","9.31k","USB_OV","GND",713.74,111.76,"RT0603BRD079K31L"),
+        ("R111","7.87k","USB_ILM","GND",756.92,111.76,"RC0603FR-077K87L"),
+        ("R112","100k","USB_PHY_VBUS","GND",627.38,152.4,"RC0603FR-07100KL"),
+    ):
+        s.part(ref,"R",value,R0603,(high,low),x,y,mpn)
+    s.capacitor("C111","3.3n","USB_SLEW","GND",670.56,152.4,"GRM188R71H332KA01D")
+    s.capacitor("C112","2.2u","USB_PHY_VBUS","GND",713.74,152.4,"GRM188R71A225KE15D")
+    s.capacitor("C113","100n","USB_VBUS","GND",756.92,152.4,"GRM188R71E104KA01D")
+
     s.text("KEY MATRIX   |   4 ROWS, 6 COLUMNS, 21 SWITCHES, COL2ROW", 294.64, 41.91, 2)
     matrix(s)
     s.text("BATTERY INPUT AND VERIFIED REVERSE PROTECTION", 17.78, 191.77, 2)
@@ -272,7 +295,7 @@ def build(side, root, pins):
            ("PGND1","GND"),556.26,246.38)
     for i, (val,a,b,mpn) in enumerate((
         ("1u","USB_VBUS","GND","GRM188R71E105KA12D"),
-        ("1u","USB_PHY_VBUS","GND","GRM188R71C105KA12D"),
+        ("1u","PMIC_VBUSOUT","GND","GRM188R71C105KA12D"),
         ("2.2u","VBAT","GND","GRM188R71A225KE15D"),
         ("10u","VSYS","GND","GRM188R61C106MA73D"),
         ("10u","VSYS","PGND1","GRM188R61C106MA73D"),
@@ -281,12 +304,14 @@ def build(side, root, pins):
     )):
         s.capacitor(f"C{i+104}",val,a,b, 434.34+38.1*(i%4), 292.1+43.18*(i//4),mpn)
     s.resistor("R103","100k","VSET1","GND",556.26,335.28,"100K")
-    s.resistor("R104","4.7k","VDD_2V2","SDA",233.68,345.44,"4K7")
-    s.resistor("R105","4.7k","VDD_2V2","SCL",276.86,345.44,"4K7")
+    s.part("RN104","R_Pack02","2 x 4.7k",RN0402,
+           ("SDA","SCL","VDD_2V2","VDD_2V2"), 251.46,345.44,"EXB-24V472JX")
 
     s.text("ENCODER, PROGRAMMING AND SERVICE", 17.78, 378.46, 2)
     s.part("ENC101","RotaryEncoder_Switch","E33-VT6C2-M45T","Hojicha44:RotaryEncoder_Elma_E33-VT6C2-M45T",
            {"A":"ENC_A","B":"ENC_B","C":"GND","S1":"ENC_SW","S2":"GND"}, 46.99, 402.59)
+    s.part("RN107","R_Pack02","2 x 68k",RN0402,
+           ("ENC_A","ENC_B","VDD_2V2","VDD_2V2"), 416.56,402.59,"EXB-24V683JX")
     s.part("J103",SWD,"TC2030-IDC-NL","Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical",
            ("VDD_2V2","SWDIO","RESET_N","SWDCLK","GND",None), 129.54, 402.59)
     s.part("J104","AudioJack4","PJ-320A debug only","Hojicha44:TRRS-PJ-320A",
@@ -297,7 +322,6 @@ def build(side, root, pins):
            299.72,402.59,"TL3342F160QG")
     s.part("SW103","SW_Push","PMIC wake","Button_Switch_SMD:SW_SPST_TL3342",("SHPHLD","GND"),
            369.57,402.59,"TL3342F160QG")
-    s.resistor("R107","100k","VDD_2V2","RESET_N",416.56,402.59,"100K")
     for i, net in enumerate(("GND","PGND1","SUPPLY","VBAT","USB_VBUS")):
         s.part(f"#FLG{101+i}","PWR_FLAG","PWR_FLAG","",(net,), 38.1+i*73.66,444.5)
     return s
@@ -350,6 +374,13 @@ def verify(s,path,scratch):
                             capture_output=True,text=True)
     if result.returncode:
         raise RuntimeError(report.read_text() if report.exists() else result.stderr)
+    with path.with_suffix(".bom.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(("Reference", "Value", "MPN", "Footprint"))
+        for part in netlist.findall("./components/comp"):
+            writer.writerow((part.get("ref"), part.findtext("value"),
+                             part.findtext("fields/field[@name='MPN']", ""),
+                             part.findtext("footprint", "")))
     print(f"{path.stem}: {len(expected)} connected pins, {len(set(expected.values()))} nets, zero ERC violations")
 
 
