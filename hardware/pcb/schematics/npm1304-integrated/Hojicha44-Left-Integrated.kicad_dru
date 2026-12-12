@@ -1,0 +1,16 @@
+(version 1)
+
+(rule "Normal hole to copper spacing"
+    (constraint hole_clearance (min 0.25mm)))
+
+# GCT USB4805 recommended land pattern, 0.11 mm between locating
+# holes and the adjacent ground lands. Retain its exact pad geometry.
+(rule "USB4805 locating hole to adjacent lands"
+    (condition "A.memberOfFootprint('J101') && B.memberOfFootprint('J101')")
+    (constraint hole_clearance (min 0.10mm)))
+
+# The eFuse divider trace passes the edge of U104's grounded thermal pad.
+# This local outer-layer spacing is above ordinary 1 oz fabrication limits.
+(rule "eFuse UV divider to exposed ground pad"
+    (condition "A.NetName == '/USB_UV' && B.memberOfFootprint('U104') && B.NetName == '/GND'")
+    (constraint clearance (min 0.125mm)))

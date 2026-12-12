@@ -26,7 +26,7 @@ RAYTAC = "MDBT50Q-1MV2"
 SWD = "Conn_ARM_SWD_TagConnect_TC2030"
 PMIC = "nPM1304-QEAA"
 ESD = "TPD4E05U06"
-PWR_SW = "1201M2S3CBE2"
+PWR_SW = "CL-SB-22B-02T"
 
 RAY_PINS = (
     "GND GND P1.10 P1.11 P1.12 P1.13 P1.14 P1.15 P0.03 P0.29 P0.02 P0.31 P0.28 P0.30 "
@@ -235,7 +235,7 @@ def build(side, root, pins):
     usb_assignment = {"A1":"GND","A4":"USB_VBUS","A5":"CC1","B5":"CC2",
                       "A6":"USB_DP","B6":"USB_DP","A7":"USB_DM","B7":"USB_DM",
                       "SH":"GND","A8":None,"B8":None,"A9":"USB_VBUS","B4":"USB_VBUS","B9":"USB_VBUS","A12":"GND","B1":"GND","B12":"GND"}
-    s.part("J101", USB, "USB4105-GF-A", "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+    s.part("J101", USB, "USB4805-03-A", "HojichaIntegrated:USB4805-03-A",
            usb_assignment, 190.5, 68.58)
     s.box(ESD, "D1+ D1- GND D2+ D2- - - GND - -".split())
     s.part("U103", ESD, "TPD4E05U06DQAR", "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
@@ -278,7 +278,7 @@ def build(side, root, pins):
     # Position 1 connects the pilot (1–2). Position 2 clamps GATE to
     # COMMON (5–6), switching off Q2/Q3 without breaking the current path.
     s.box(PWR_SW, ("ON_A","COM_A","OFF_A","ON_B","COM_B","OFF_B"))
-    s.part("SW101",PWR_SW,PWR_SW,"",
+    s.part("SW101",PWR_SW,PWR_SW,"HojichaIntegrated:CL-SB-22B-02T",
            ("PILOT_HARNESS","PILOT",None,None,"GATE","COMMON"), 351.79, 215.9)
     s.text("OFF opens pilot and clamps the Q2/Q3 gates to their sources.", 284.48, 232.41, 1.5)
     s.text("USB can still power the board. Pack is isolated electronically.", 284.48, 237.49, 1.5)
@@ -331,13 +331,13 @@ def harness():
     s = Design("Hojicha44-LP272247-Pack-Harness")
     s.text("LP272247 FACTORY TWO-WIRE PACK   |   FIVE-POSITION ADAPTER", 25.4,25.4, 3)
     s.part("J201","Conn_01x02_Socket","LP272247 mating header",
-           SH+"BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical",("PACK_POS","PACK_NEG"),
-           60.96,68.58,"BM02B-SRSS-TB")
+           "Connector_JST:JST_ACH_BM02B-ACHSS-GAN-ETF_1x02-1MP_P1.20mm_Vertical",("PACK_POS","PACK_NEG"),
+           60.96,68.58,"BM02B-ACHSS-GAN-ETF")
     s.resistor("R1","100k","PACK_NEG","PILOT",124.46,68.58,"100K")
     s.part("TH201","Thermistor_NTC","10k 3380K insulated pouch sensor",
-           "Resistor_SMD:R_0402_1005Metric",("TEMP_A","TEMP_B"),185.42,68.58,"NCP15XH103F03RC")
+           "HojichaIntegrated:ThermistorWire_2",("TEMP_A","TEMP_B"),185.42,68.58,"NXRT15XH103FA1B030")
     s.part("J202","Conn_01x05_Socket","Mate to carrier J102",
-           "",("PACK_POS","TEMP_A","PILOT","TEMP_B","PACK_NEG"),269.24,68.58,"SHR-05V-S-B")
+           "HojichaIntegrated:BatteryHarnessWire_5",("PACK_POS","TEMP_A","PILOT","TEMP_B","PACK_NEG"),269.24,68.58,"SHR-05V-S-B")
     s.text("R1 is at the pack end after PCM. Verify J201 polarity on the ordered pack.",25.4,102.87,1.6)
     s.text("Insulate both sensor leads and bond the sensor to the pouch. TEMP_B is independent of PACK_NEG in this adapter.",25.4,110.49,1.6)
     return s
@@ -346,7 +346,12 @@ def harness():
 def write(s, out):
     out.mkdir(parents=True,exist_ok=True)
     path = out / (s.project + ".kicad_sch")
-    path.write_text(legacy.render(s).replace('(paper "A2")','(paper "A1")').replace('(rev "0.0")','(rev "Integration 1")'))
+    rendered = (legacy.render(s).replace('(paper "A2")', '(paper "A1")')
+                .replace('(rev "0.0")', '(rev "Integration 1")'))
+    # A verification run must keep the identities used by the linked PCBs.
+    uuid = re.compile(r"\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b")
+    if not path.exists() or uuid.sub('', path.read_text()) != uuid.sub('', rendered):
+        path.write_text(rendered)
     project = path.with_suffix(".kicad_pro")
     if not project.exists():
         project.write_text("{}\n")

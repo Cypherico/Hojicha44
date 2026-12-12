@@ -25,6 +25,7 @@ top face instead of sitting flush with a 3.0mm ring.
 Outputs (gitignored scratch): $CASE_OUT (default case/out)
   Hojicha44-{half}-cover.step/.stl
 """
+import argparse
 import json
 import math
 import os
@@ -133,7 +134,7 @@ def port_rim_relief(port, sections):
     return cq.Solid.makeLoft(wires, ruled=True)
 
 
-def build_cover(tag):
+def build_cover(tag, integrated=False):
     P = params
     dxf = os.path.join(G.PLATE_DIR, f"Hojicha44-{tag}-plate.dxf")
     lands = json.load(open(os.path.join(
@@ -174,9 +175,14 @@ def build_cover(tag):
                   0.0, z0 - 1.0, z1 + 1.0)
         cutter = cutter.fuse(s)
     solid = solid.cut(cutter)
+    switch_pocket = P.PWRSW_WIN
+    if integrated:
+        # Preserve the exterior actuator opening and blind pocket roof.
+        x0, y0, x1, y1 = switch_pocket
+        switch_pocket = (x0, y0 - 0.40, x1, y1 + 0.40)
     for bounds, ceiling in ((P.JST_WIN, P.JST_POCKET_CEILING),
                             (P.TRRS_BODY_WIN, P.TRRS_POCKET_CEILING),
-                            (P.PWRSW_WIN, P.PWRSW_POCKET_CEILING)):
+                            (switch_pocket, P.PWRSW_POCKET_CEILING)):
         x0, y0, x1, y1 = win2(tag, bounds)
         pocket = rrect(x1 - x0, y1 - y0, 0.35, (x0 + x1) / 2, (y0 + y1) / 2,
                        0.0, z0 - 1.0, ceiling)
@@ -404,10 +410,16 @@ def check_cover(tag, solid, info):
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
-    halves = sys.argv[1:] or ["Left", "Right"]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("halves", nargs="*", metavar="HALF")
+    parser.add_argument("--integrated", action="store_true",
+                        help="Allow the wider integrated DPDT body in the blind pocket")
+    args = parser.parse_args()
+    if set(args.halves) - {"Left", "Right"}:
+        parser.error("half must be Left or Right")
     rc = 0
-    for tag in halves:
-        solid, info = build_cover(tag)
+    for tag in args.halves or ("Left", "Right"):
+        solid, info = build_cover(tag, integrated=args.integrated)
         bad = check_cover(tag, solid, info)
         if bad:
             print(f"{tag} FAIL:")

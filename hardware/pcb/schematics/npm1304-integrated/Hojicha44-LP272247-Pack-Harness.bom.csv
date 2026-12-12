@@ -1,5 +1,5 @@
 Reference,Value,MPN,Footprint
-J201,LP272247 mating header,BM02B-SRSS-TB,Connector_JST:JST_SH_BM02B-SRSS-TB_1x02-1MP_P1.00mm_Vertical
-J202,Mate to carrier J102,SHR-05V-S-B,
+J201,LP272247 mating header,BM02B-ACHSS-GAN-ETF,Connector_JST:JST_ACH_BM02B-ACHSS-GAN-ETF_1x02-1MP_P1.20mm_Vertical
+J202,Mate to carrier J102,SHR-05V-S-B,HojichaIntegrated:BatteryHarnessWire_5
 R1,100k,RC0603FR-07100KL,Resistor_SMD:R_0603_1608Metric
-TH201,10k 3380K insulated pouch sensor,NCP15XH103F03RC,Resistor_SMD:R_0402_1005Metric
+TH201,10k 3380K insulated pouch sensor,NXRT15XH103FA1B030,HojichaIntegrated:ThermistorWire_2

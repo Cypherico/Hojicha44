@@ -1,4 +1,4 @@
-# Hojicha44 integrated Raytac and nPM1304 schematic
+# Hojicha44 integrated Raytac and nPM1304
 
 Open the [left](../pcb/schematics/npm1304-integrated/Hojicha44-Left-Integrated.kicad_sch),
 [right](../pcb/schematics/npm1304-integrated/Hojicha44-Right-Integrated.kicad_sch)
@@ -6,6 +6,41 @@ and [LP272247 adapter](../pcb/schematics/npm1304-integrated/Hojicha44-LP272247-P
 projects in KiCad. The [generator](../pcb/generators/gen_npm1304_integrated.py) is
 the source for these sheets. This is an engineering revision under the existing
 [fabrication and live-battery holds](qualification.json).
+
+## PCB and assembly
+
+The [left carrier](../pcb/schematics/npm1304-integrated/Hojicha44-Left-Integrated.kicad_pcb),
+[right carrier](../pcb/schematics/npm1304-integrated/Hojicha44-Right-Integrated.kicad_pcb)
+and [pack adapter](../pcb/schematics/npm1304-integrated/Hojicha44-LP272247-Pack-Harness.kicad_pcb)
+are the KiCad board sources. Use the 1.10 mm four-layer carrier stack and the
+0.60 mm two-layer adapter. In1 is the ground reference on both carriers.
+The Raytac antenna window extends to the edge on all four copper layers.
+The USB4805 uses 0.10 mm minimum clearance at its locating holes. The left
+eFuse divider uses 0.125 mm minimum spacing to its exposed ground pad.
+Confirm the locating-hole clearance, retention slot tolerances and
+stack-up with the fabricator before release. [GCT USB4805 drawing](https://gct.co/connector/usb4805)
+
+The raised USB receptacles fit the existing openings. Generate the covers
+with `gen_cover.py --integrated` for the wider blind switch pockets. Secure
+the insulated adapter to the tub floor at (123.0, 7.0) on the left and
+(196.5, 7.0) on the right. Place the sensor against the pouch at its lead
+exit and secure the insulated leads in the floor corridor. Specify 100 mm
+battery leads with an ACH plug and retain a service loop at J102. Confirm
+wire, strain relief and temperature response on the first article.
+[JST ACH drawing](https://www.jst-mfg.com/product/index.php?lang=2&series=9)
+· [Nidec switch drawing](https://www.nidec-components.com/e/catalog/switch/cl-sb.pdf)
+
+Program via J103 while the carrier is exposed. USB uses short full-speed
+data routes with layer transitions. Verify enumeration in both orientations,
+the eye and emissions, radio performance, charging behavior and pack
+safety under the existing qualification holds.
+
+The [CAD check](../case/check_npm1304_fit.py) cleared both sides over
+0.40 mm of travel. It found 0.29 mm between the installed adapter envelope
+and the carrier at full travel, with lead corridors of 53.51 mm on the left
+and 56.15 mm on the right. The established LP272247 case stack uses a
+1.65 mm protrusion, 19.54 mm desk-to-keycap height and 1.70 mm nominal
+floor and walls.
 
 ## Power, USB and pack
 
@@ -33,18 +68,19 @@ the source for these sheets. This is an engineering revision under the existing
   and system power. [TI eFuse specification](https://www.ti.com/lit/ds/symlink/tps2596.pdf)
   · [Nordic VBUSOUT guidance](https://docs.nordicsemi.com/r/bundle/nwp_050/page/wp/nwp_050/vbusout_capacitor.html)
 - Use only the protected LiPol LP272247, 260 mAh. Its two factory leads enter
-  J201. Verify the connector and polarity against the ordered pack drawing
-  and measure the mating harness before connecting. J202/J102 are keyed JST
-  SH 1.0 mm, pins 1–5 respectively PACK+, TEMP_A, PILOT, TEMP_B and PACK−.
+  J201, the low-profile JST ACH battery receptacle. Verify the ordered pack
+  drawing and confirm the harness polarity before connecting. J202 is the
+  soldered end of the five-wire pigtail that mates with JST SH J102. Its pins
+  1–5 carry PACK+, TEMP_A, PILOT, TEMP_B and PACK− in that order.
   On the adapter R1 taps PACK− after the PCM through 100 kΩ. TH201 must be
   held thermally against the pouch with insulated leads and strain relief.
   Its return stays separate from PACK− to the controller. Murata
-  NCP15XH103F03RC is 10 kΩ ±1%, B25/50 3380 K ±1%, matching the PMIC's
+  NXRT15XH103FA1B030 is 10 kΩ ±1%, B25/50 3380 K ±1%, matching the PMIC's
   supported curve. [LP272247 sheet](https://www.lipobatteries.net/wp-content/uploads/2022/02/LP272247_3.7V_260mAh.pdf)
-  · [Murata thermistor](https://www.murata.com/products/productdata/8828036513822/SPEC-NCP15.pdf)
+  · [Murata thermistor](https://www.murata.com/en-us/products/productdetail?partno=NXRT15XH103FA1B030)
 - The [provisional protection](npm1304-reverse-protection.md) keeps its parts
   and nets. Its output reaches U102.19, with Nordic's specified 2.2 µF at VBAT.
-  SW101 is a gold-contact C&K 1201M2S3CBE2. ON closes pins 1–2 to connect
+  SW101 is a gold-contact Nidec CL-SB-22B-02T. ON closes pins 1–2 to connect
   PILOT and leaves the gate shunt open. OFF opens PILOT and closes pins 5–6
   to clamp Q2/Q3 gate-to-source, isolating the battery electronically. USB
   can still power the half. Opening only PILOT left the load supplied during
