@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check USB-C and PJ-320A plug paths, top-side JST, encoder and Würth switch fit.
+"""Check USB-C plug path, top-side JST, encoder and Würth switch fit.
 
 Pass the KiCad JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal.step as the first
 argument. CASE_OUT selects the tub and cover STEP directory. The stock
@@ -21,8 +21,8 @@ sys.path.insert(0, str(REPO / "pcb" / "generators"))
 from check_board import board_instances, committed_pads, dxf_polylines
 
 
-def plate_overlap(header, half):
-    base = REPO / "plate" / f"Hojicha44-{half}"
+def plate_overlap(header, half, plate_dir=None):
+    base = (plate_dir or REPO / "plate") / f"Hojicha44-{half}"
     layers = dxf_polylines(f"{base}-plate.dxf")
     outline, = [points for layer, points in layers if layer == "OUTLINE"]
     underside = params.PLATE_UNDER
@@ -39,24 +39,6 @@ def plate_overlap(header, half):
             continue
         overlap = overlap.cut(gen_case.prism(points, underside, params.PLATE_TOP))
     return overlap.Volume()
-
-
-def check_jack(half, pins):
-    jack = f"J_{half[0]}1"
-    if not any(ref == jack for ref, _ in pins):
-        print(f"{half} has no {jack} jack footprint")
-        return True
-    # When the inline contacts progress to the right in the manufacturer's
-    # top view, the lone contact lies below the row. The sign is invariant
-    # under an in-plane rotation.
-    front, rear, sleeve = (pins[jack, name] for name in ("R2", "T", "S"))
-    dx, dy = rear[0] - front[0], rear[1] - front[1]
-    length = math.hypot(dx, dy)
-    if length == 0:
-        raise ValueError(f"{jack} has coincident T and R2 contacts")
-    offset = (dx * (sleeve[1] - front[1]) - dy * (sleeve[0] - front[0])) / length
-    print(f"{half} jack signed contact offset: {offset:+.3f} mm (top-side part expects negative)")
-    return offset < 0
 
 
 def diode_floor_clearance(tub, pins, side):
@@ -110,7 +92,6 @@ def check_half(half, header_model, lead_length, mockup_tub=None):
     board = REPO / "pcb" / "kicad" / f"Hojicha44-{half}.kicad_pcb"
     # The physical, top-view artwork uses x and -y from the KiCad board.
     pins = {(ref, pin): (x, -y) for ref, pin, x, y, *_ in committed_pads(board)}
-    jack_handedness_ok = check_jack(half, pins)
     x, y = pins[f"J_{side}2", "1"]
     x2, y2 = pins[f"J_{side}2", "2"]
     if not math.isclose(math.hypot(x2 - x, y2 - y), 2.0, abs_tol=0.01):
@@ -129,12 +110,6 @@ def check_half(half, header_model, lead_length, mockup_tub=None):
           + ", ".join(f"{volume:.3f}" for volume in volumes))
 
     facing = 1 if half == "Left" else -1
-    mouth_x, mouth_y = params.PORTS[half]["trrs"]
-    jack_path = REPO / "pcb/kicad/Hojicha44.3dshapes/PJ-320A.step"
-    jack_body = (cq.importers.importStep(str(jack_path)).val()
-                 .rotate((0, 0, 0), (1, 1, 1), 120)
-                 .rotate((0, 0, 0), (0, 0, 1), 0 if facing > 0 else 180)
-                 .translate((mouth_x - 2 * facing, mouth_y, 0)))
     interfaces = []
     usb_x, usb_y = params.PORTS[half]["usb"]
     # A rectangular swept gauge includes the plastic overmold over the
@@ -169,24 +144,6 @@ def check_half(half, header_model, lead_length, mockup_tub=None):
                       for dx in (-travel_z, 0.0, travel_z)
                       for dz in (-travel_z, 0.0, travel_z))
     print(f"{half} USB liner to suspended plate: {liner_plate:.3f} mm³ max interference")
-    # Gauge the entire boot path from its seating face out of the case.
-    pcb = gen_case.prism(gen_case.read_pcb_outline(str(board)),
-                         -params.PCB_THICK_MAX, 0)
-    boot_clears_pcb = True
-    for dz in (-params.POWER_Z_TRAVEL, 0, params.POWER_Z_TRAVEL):
-        boot = cq.Solid.makeCylinder(params.TRRS_BOOT_D / 2, 16,
-                                     (mouth_x, mouth_y, params.TRRS_JACK_AXIS_Z + dz),
-                                     (facing, 0, 0))
-        # The board, plate and jack move together. Test the board profile
-        # at the nominal relative position and the case at each travel limit.
-        if dz == 0:
-            pcb_overlap = boot.intersect(pcb).Volume()
-            print(f"{half} TRRS boot to PCB edge: {pcb_overlap:.3f} mm³ interference")
-            boot_clears_pcb = pcb_overlap < 1e-6
-        interfaces.append((f"TRRS Ø9.50 boot gauge at dz={dz:+.2f}",
-                           boot, dz == 0))
-        interfaces.append((f"PJ-320A body at dz={dz:+.2f}",
-                           jack_body.translate((0, 0, dz)), dz == 0))
     # 4.5 mm wide plug, wire tail and removal envelope beyond the housing.
     # A bounding gauge leaves the specific plug and tool to physical fitting.
     end_x = x + facing * 6.25
@@ -201,7 +158,7 @@ def check_half(half, header_model, lead_length, mockup_tub=None):
         interfaces.append((f"JST header at dz={dz:+.2f}",
                            header.translate((0, 0, dz)), False))
     encoder_fits = check_encoder(half, pins, board_instances(gen_case.frame.read_design(board)), tub, cover)
-    fits = encoder_fits and boot_clears_pcb and switch_gap > 0.0 and liner_plate < 1e-6
+    fits = encoder_fits and switch_gap > 0.0 and liner_plate < 1e-6
     for name, envelope, check_plate in interfaces:
         overlaps = (plate_overlap(envelope, half) if check_plate else 0.0,
                     envelope.intersect(cover).Volume(), envelope.intersect(tub).Volume())
@@ -232,7 +189,7 @@ def check_half(half, header_model, lead_length, mockup_tub=None):
     if not finished_lead_ok:
         print(f"{half} lead and solder projection {lead_length:.2f} mm exceeds "
               f"the finished limit of {params.POWER_LEAD_MAX:.2f} mm")
-    return (finished_lead_ok and jack_handedness_ok and max(volumes) < 1e-6 and fits
+    return (finished_lead_ok and max(volumes) < 1e-6 and fits
             and diode_gap >= params.FLOOR_CLEAR - 1e-5
             and min(clearances) >= params.FLOOR_CLEAR + params.POWER_Z_TRAVEL - 1e-5)
 

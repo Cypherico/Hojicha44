@@ -1,0 +1,76 @@
+{
+ "half": "Right",
+ "units": "mm (KiCad board frame)",
+ "plate": "1.2mm PC",
+ "gap": 1.0,
+ "poron": {
+  "spec": "PORON 4701-30 Very Soft 240kg/m3, 3mm adhesive (-40 strips / -50 fallback, drop-in)",
+  "pad": [
+   7.0,
+   4.0
+  ],
+  "faces": [
+   "top",
+   "bottom"
+  ],
+  "center": "tab root center + 2.0 outward (fully on tongue)"
+ },
+ "tabs": [
+  {
+   "x": 333.5,
+   "y": -5.52,
+   "angle": -0.0,
+   "width": 10.0,
+   "protrusion": 5.0
+  },
+  {
+   "x": 300.31,
+   "y": 49.97,
+   "angle": 70.44,
+   "width": 10.0,
+   "protrusion": 5.0
+  },
+  {
+   "x": 263.38,
+   "y": 60.0,
+   "angle": 90.0,
+   "width": 10.0,
+   "protrusion": 5.0
+  },
+  {
+   "x": 224.45,
+   "y": 57.81,
+   "angle": 85.24,
+   "width": 10.0,
+   "protrusion": 5.0
+  },
+  {
+   "x": 187.85,
+   "y": 40.57,
+   "angle": -180.0,
+   "width": 10.0,
+   "protrusion": 5.0
+  },
+  {
+   "x": 185.39,
+   "y": 3.57,
+   "angle": 167.86,
+   "width": 10.0,
+   "protrusion": 5.0
+  },
+  {
+   "x": 202.22,
+   "y": -57.92,
+   "angle": -61.39,
+   "width": 10.0,
+   "protrusion": 5.0
+  },
+  {
+   "x": 274.96,
+   "y": -32.54,
+   "angle": -80.32,
+   "width": 10.0,
+   "protrusion": 5.0
+  }
+ ]
+}

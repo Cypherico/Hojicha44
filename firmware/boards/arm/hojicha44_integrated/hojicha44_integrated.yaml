@@ -1,0 +1,14 @@
+identifier: hojicha44_integrated
+name: Hojicha44 integrated
+type: mcu
+arch: arm
+ram: 256
+flash: 1024
+toolchain:
+  - gnuarmemb
+  - zephyr
+supported:
+  - gpio
+  - i2c
+  - usb_device
+  - ble

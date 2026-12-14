@@ -1,6 +1,5 @@
 /*
  * The default right half is the BLE peripheral.
- * Both PCBs have a debug jack. The stock firmware disables UART on both.
  */
 #include "hojicha44.dtsi"
 
@@ -13,8 +12,4 @@
 
 &left_encoder {
     status = "okay";
-};
-
-&uart0 {
-    status = "disabled";
 };

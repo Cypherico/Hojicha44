@@ -1,0 +1,72 @@
+{
+  "Left": {
+    "Accepted shallow": {
+      "largest local length mm": 56.9,
+      "largest local width mm": 26.9,
+      "protrusion below common skin mm": 1.65,
+      "internal pocket relief mm": 1.65,
+      "floor thickness mm": 1.7,
+      "max combined shell thickness mm": 14.4,
+      "front lower thumb lip from desk mm": 13.6,
+      "rear cover from desk mm": 14.8,
+      "full travel battery air mm": 0.38
+    },
+    "v0.6.8": {
+      "largest local length mm": 56.9,
+      "largest local width mm": 26.9,
+      "protrusion below common skin mm": 2.1,
+      "internal pocket relief mm": 2.1,
+      "floor thickness mm": 1.7,
+      "max combined shell thickness mm": 14.85,
+      "front lower thumb lip from desk mm": 14.05,
+      "rear cover from desk mm": 15.25,
+      "full travel battery air mm": 0.83
+    },
+    "Integrated shallow": {
+      "largest local length mm": 56.9,
+      "largest local width mm": 26.9,
+      "protrusion below common skin mm": 1.65,
+      "internal pocket relief mm": 1.65,
+      "floor thickness mm": 1.7,
+      "max combined shell thickness mm": 14.4,
+      "front lower thumb lip from desk mm": 13.6,
+      "rear cover from desk mm": 14.8,
+      "full travel battery air mm": 0.58
+    }
+  },
+  "Right": {
+    "Accepted shallow": {
+      "largest local length mm": 56.9,
+      "largest local width mm": 26.9,
+      "protrusion below common skin mm": 1.65,
+      "internal pocket relief mm": 1.65,
+      "floor thickness mm": 1.7,
+      "max combined shell thickness mm": 14.4,
+      "front lower thumb lip from desk mm": 13.6,
+      "rear cover from desk mm": 14.8,
+      "full travel battery air mm": 0.38
+    },
+    "v0.6.8": {
+      "largest local length mm": 56.9,
+      "largest local width mm": 26.9,
+      "protrusion below common skin mm": 2.1,
+      "internal pocket relief mm": 2.1,
+      "floor thickness mm": 1.7,
+      "max combined shell thickness mm": 14.85,
+      "front lower thumb lip from desk mm": 14.05,
+      "rear cover from desk mm": 15.25,
+      "full travel battery air mm": 0.83
+    },
+    "Integrated shallow": {
+      "largest local length mm": 56.9,
+      "largest local width mm": 26.9,
+      "protrusion below common skin mm": 1.65,
+      "internal pocket relief mm": 1.65,
+      "floor thickness mm": 1.7,
+      "max combined shell thickness mm": 14.4,
+      "front lower thumb lip from desk mm": 13.6,
+      "rear cover from desk mm": 14.8,
+      "full travel battery air mm": 0.58
+    }
+  }
+}

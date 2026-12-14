@@ -8,14 +8,7 @@ or this script and regenerate:
 
 Two sheets, one per half: Hojicha44-Left / Hojicha44-Right, each its own
 KiCad project (hence its own .kicad_pcb — a split keyboard is two PCBs).
-Halves are electrically identical except the TRRS crossover (straight cable,
-TX/RX swap at the right MCU). Each sheet carries its own GND and its own
-TRRS_T / TRRS_R1 (2 nodes each: this half's jack + the crossed MCU pin);
-the cable joins the sheets. Anything NOT per-half-pair must stay that way —
-in particular the battery rails: VBAT_SW_L and VBAT_SW_R are separate,
-because PJ-320A ring2 is deliberately no-connected (see the TRRS block in
-build_half). Wiring ring2 would join both LiPos through the cable into the
-charger MOSFETs and damage the boards, so there is no VBAT_SHARED net.
+Each half has independent power, USB and a BLE split link.
 
 Matrix per half: 4 rows x 6 cols, COL2ROW (col -> switch -> diode A -> diode K
 -> row). R0-R2 x C0-C5 fingers, R3 x C0-C3 thumbs, R3C3-C5 unplaced spares.
@@ -91,7 +84,6 @@ NEED = [
     ("Transistor_FET.kicad_sym", "Q_NMOS_GSD", ["1", "2", "3"]),
     ("Device.kicad_sym", "R", ["1", "2"]),
     ("Device.kicad_sym", "RotaryEncoder_Switch", ["A", "B", "C", "S1", "S2"]),
-    ("Connector_Audio.kicad_sym", "AudioJack4", ["T", "R1", "R2", "S"]),
     ("Connector.kicad_sym", "Conn_01x03_Socket", ["1", "2", "3"]),
     ("power.kicad_sym", "GND", ["1"]),
     ("power.kicad_sym", "VCC", ["1"]),
@@ -108,7 +100,6 @@ LIB_IDS = {
     "Q_NMOS_GSD": "Transistor_FET:Q_NMOS_GSD",
     "R": "Device:R",
     "RotaryEncoder_Switch": "Device:RotaryEncoder_Switch",
-    "AudioJack4": "Connector_Audio:AudioJack4",
     "Conn_01x03_Socket": "Connector:Conn_01x03_Socket",
     "GND": "power:GND",
     "VCC": "power:VCC",
@@ -133,20 +124,17 @@ MCU_RIGHT = [("13", "D10"), ("14", "D16"), ("15", "D14"), ("16", "D15"),
              ("17", "A0"), ("18", "A1"), ("19", "A2"), ("20", "A3"),
              ("21", "VCC"), ("22", "RST"), ("23", "GND"), ("24", "RAW")]
 
-# net per pin number. Right half: same except D1/D0 swapped (straight TRRS
-# cable: T carries left-TX, R1 carries right-TX).
+# Net per connected or labeled pin. D1, D0 and VCC have no carrier connection.
 NETS_L = {
-    "1": "TRRS_T", "2": "TRRS_R1", "3": "GND", "4": "GND",
+    "3": "GND", "4": "GND",
     "5": "COL2_L", "6": "COL3_L", "7": "ROW0_L", "8": "ROW1_L",
     "9": "ROW2_L", "10": "ROW3_L", "11": "COL0_L", "12": "COL1_L",
     "13": "D10_L", "14": "ENC_SW_L", "15": "COL4_L", "16": "COL5_L",
     "17": "ENC_A_L", "18": "ENC_B_L", "19": "A2_L", "20": "A3_L",
-    "21": "VCC3V3_L", "22": "RST_L", "23": "GND", "24": "VBAT_SW_L",
+    "22": "RST_L", "23": "GND", "24": "VBAT_SW_L",
 }
 NETS_R = {n: (v[:-2] + "_R" if v.endswith("_L") else v)
           for n, v in NETS_L.items()}
-NETS_R["1"] = "TRRS_R1"   # right TX rides ring1 (straight cable crossover)
-NETS_R["2"] = "TRRS_T"
 
 
 # ---------------------------------------------------------------- helpers
@@ -385,7 +373,6 @@ class Sch:
            "nice_nano": "nice!nano v2",
            "R": "RC0603FR-0710KL",
            "RotaryEncoder_Switch": "Elma E33-VT6C2-M45T",
-           "AudioJack4": "XKB PJ-320A",
            "Conn_01x03_Socket": "JST S3B-PH-K-S",
            "SW_SPDT": "Wuerth 450301014042"}
     DATASHEET = {"nice_nano": "https://nicekeyboards.com/docs/nice-nano/"}
@@ -493,7 +480,7 @@ def build_half(s, tag, nets, ox):
         for num, _name in cols:
             tx, ty = s.tip("nice_nano", mx, my, num)
             ex = mx + xoff - STUB if xoff < 0 else mx + xoff + STUB
-            if num == "21":
+            if num not in nets:
                 s.no_connect(tx, ty)
             else:
                 s.wire(tx, ty, ex, ty)
@@ -560,25 +547,6 @@ def build_half(s, tag, nets, ox):
     s.label(f"ENC_SW_{tag}", sx1 + STUB, sy1)
     sx2, sy2 = s.tip("RotaryEncoder_Switch", ex, ey, "S2")
     s.gnd(sx2, sy2)
-
-    # --- TRRS ---
-    jx, jy = ox + 139.7, r2(oy + 4 * P + 25.4)
-    s.place("AudioJack4", f"J_{tag}1", "PJ-320A TRRS",
-            "Hojicha44:TRRS-PJ-320A",
-            jx, jy, props_at=jy - 15.24)
-    # ring2 intentionally unconnected (leaving it wired would join both
-    # batteries through the cable into the charger MOSFETs — board damage)
-    for num, net in (("T", "TRRS_T"), ("R1", "TRRS_R1")):
-        tx, ty = s.tip("AudioJack4", jx, jy, num)
-        s.wire(tx, ty, tx + STUB, ty)
-        s.label(net, tx + STUB, ty)
-    rx, ry = s.tip("AudioJack4", jx, jy, "R2")
-    s.no_connect(rx, ry)
-    gx, gy = s.tip("AudioJack4", jx, jy, "S")
-    # sleeve GND rides a long stub past the T/R1/R2 labels AND the long
-    # VBAT_SHARED label, so its symbol texts stay clear of both
-    s.wire(gx, gy, gx + 30.48, gy)
-    s.gnd(gx + 30.48, gy)
 
     # --- battery + power switch (near MCU) ---
     # Pack positive reaches the switch through the fuse and opposed FETs.
@@ -689,7 +657,7 @@ def load_spec():
 
     m = {"rows": num("rows"), "cols": num("cols"), "used": num("used")}
     assert m["rows"] * m["cols"] >= m["used"], "matrix too small"
-    assert set(NETS_L) == {n for n, _ in MCU_LEFT + MCU_RIGHT}
+    assert set(NETS_L) == {n for n, _ in MCU_LEFT + MCU_RIGHT} - {"1", "2", "21"}
     assert set(NETS_R) == set(NETS_L)
     v = re.search(r"^version:\s*(\d+\.\d+\.\d+)", s, re.M)
     if not v:
@@ -845,8 +813,7 @@ def audit(sch_path, offs, tag):
         got = len(popis.get(net, []))
         assert got == n, f"audit: {net} has {got} pins, want {n} ({popis.get(net)})"
 
-    # One sheet per half: every net is local to that half. TRRS_T/TRRS_R1 carry
-    # this half's jack + the crossed MCU pin; the cable joins the two sheets.
+    # One independent sheet per half.
     for r in range(3):
         expect(f"ROW{r}_{tag}", 7)
     expect(f"ROW3_{tag}", 4)
@@ -857,10 +824,8 @@ def audit(sch_path, offs, tag):
     for pre in ("ENC_A", "ENC_B", "ENC_SW"):
         expect(f"{pre}_{tag}", 2)
     expect(f"VBAT_SW_{tag}", 2)  # throw + MCU RAW (switch splits BATT+)
-    expect("TRRS_T", 2)  # this half's jack tip + its MCU TX/RX pin
-    expect("TRRS_R1", 2)
-    # (no VBAT_SHARED: ring2 is intentionally unconnected — see TRRS block)
-    expect("GND", 14)
+    assert nc_pins == {(f"U_{tag}1", n) for n in ("1", "2", "21")} | {(f"SW_{tag}PWR1", "3")}, nc_pins
+    expect("GND", 12)
     for net, base_pins in {
         "VBAT_IN": [f"J_{tag}2.1"], "PACK_ID": [f"J_{tag}2.3"],
         "VBAT_SAFE": [f"SW_{tag}PWR1.1"],
@@ -1040,7 +1005,6 @@ def build_project_file(tag):
     # DRC severities enforced by the generator (not left to GUI state):
     # PTH/NPTH inside courtyard = error so the tooling-hole gate stays armed
     # (pick_tooling() in gen_pcb.py is courtyard-aware). missing_courtyard
-    # stays ignore: the vendored TRRS-PJ-320A has no courtyard by design.
     rs = pro["board"]["design_settings"].setdefault("rule_severities", {})
     rs["npth_inside_courtyard"] = "error"
     rs["pth_inside_courtyard"] = "error"
@@ -1067,7 +1031,7 @@ def build_project_file(tag):
     pat = {"pattern": "/VBAT_SW_*", "netclass": "POWER"}
     # The JST battery pigtail is the same rail family (B+ pigtail); the
     # auto-net name is Net-(J_<ref>-Pin_1) and *2 locks the wildcard to the
-    # JSTs (the TRRS is J_<half>1 and must NOT pick the class up).
+    # Battery JSTs.
     pat2 = {"pattern": "Net-(J_*2-Pin_1)", "netclass": "POWER"}
     have = {p.get("pattern") for p in ns["netclass_patterns"]}
     for p in (pat, pat2):
@@ -1096,8 +1060,7 @@ def build_half_project(tag):
     # regression guards (per sheet): all diodes SOD-123 (the stock diode
     # symbol's default footprint is DO-41 and must never leak through);
     # exactly one PWR_FLAG (paralleling trips pin_to_pin ERC); no VBAT_SHARED
-    # net (each half has its own cell; joining them via TRRS ring2 damages
-    # the charger MOSFETs); the guarded column-major MCU socket.
+    # net; the guarded column-major MCU socket.
     placed_diode_fps = re.findall(
         r'\(symbol \(lib_id "Diode:[^"]+"\).*?'
         r'\(property "Footprint" "([^"]+)"', sch_text, re.S)

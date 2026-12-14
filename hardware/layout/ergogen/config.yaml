@@ -140,16 +140,6 @@ points:
       anchor:
         ref: matrix_inner_top
         shift: [9.3, 14]
-    # PJ-320A anchor used by the PCB placement generator. The v0.5.2
-    # jack opens on native local -Y. Its assembled mouth faces the split
-    # gap at x=134.55 / 156.95 (22.40 mm between the two mouths).
-    trrs:
-      key:
-        tags:
-          - helper
-      anchor:
-        ref: matrix_inner_bottom
-        shift: [35.5, -21]
   mirror:
     ref: matrix_inner_top
     # Allow separate case walls around the two innermost thumb keys.
@@ -312,11 +302,6 @@ outlines:
       where: [pwrsw, mirror_pwrsw]
       size: [13, 5]
       fillet: 0.5
-  _trrs:
-    - what: rectangle
-      where: [trrs, mirror_trrs]
-      size: [17, 7]
-      fillet: 0.5
   _usb:
     - what: rectangle
       where: [usb, mirror_usb]
@@ -347,9 +332,6 @@ outlines:
       operation: stack
     - what: outline
       name: _pwrsw
-      operation: stack
-    - what: outline
-      name: _trrs
       operation: stack
     - what: outline
       name: _usb

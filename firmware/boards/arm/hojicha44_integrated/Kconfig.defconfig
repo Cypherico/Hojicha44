@@ -1,0 +1,12 @@
+if BOARD_HOJICHA44_INTEGRATED
+
+config BOARD
+    default "hojicha44_integrated"
+
+config USB_NRFX
+    default y if USB_DEVICE_STACK
+
+config BT_CTLR
+    default BT
+
+endif

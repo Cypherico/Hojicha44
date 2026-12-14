@@ -1,0 +1,211 @@
+Cold fuse resistance 1.1 ohm
+reverse_insert -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 0.309952, 'high': 4.10222, 'reverse': 0.000537226, 'discharge': 1.01047e-09, 'final_i': 0.000254647, 'final_v': 4.1, 'exposure': 6.73644e-12, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.08075e-07, 'fet_vds': 8.17159, 'fet_vgs': 4.41576e-09, 'fet_i': 0.000107576, 'fet_energy': 6.37867e-10, 'input_tvs_energy': 0.0}
+reverse_insert -20 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: {'low': 0.560801, 'high': 4.10284, 'reverse': 0.000537191, 'discharge': 9.29925e-10, 'final_i': 0.000254647, 'final_v': 4.1, 'exposure': 6.73632e-12, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.08077e-07, 'fet_vds': 8.17161, 'fet_vgs': 4.3423e-09, 'fet_i': 0.000107616, 'fet_energy': 6.30484e-10, 'input_tvs_energy': 0.0}
+reverse_insert -20 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: {'low': 0.309952, 'high': 4.10222, 'reverse': 0.000537226, 'discharge': 1.01047e-09, 'final_i': 0.000254647, 'final_v': 4.1, 'exposure': 6.73645e-12, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.08075e-07, 'fet_vds': 8.17161, 'fet_vgs': 4.29134e-09, 'fet_i': 0.000107571, 'fet_energy': 6.38039e-10, 'input_tvs_energy': 0.0}
+reverse_insert -20 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: simulation failed: Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Error: Transient op failed, timestep too small
+
+
+Error: The operating point could not be simulated successfully.
+    Any of the following steps may fail.!
+
+
+Error: Finding the operating point for transient simulation failed 
+
+doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with node "guarded"
+
+
+run simulation(s) aborted
+
+reverse_while_on -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 2.86357, 'high': 4.09887, 'reverse': 2.48335, 'discharge': -0.0173029, 'final_i': 0.000254647, 'final_v': 4.09814, 'exposure': 9.48086e-06, 'width': 2.30202e-06, 'clamp_energy': 1.20415e-06, 'pack_energy': 1.6741e-05, 'fet_vds': 9.67116, 'fet_vgs': 6.0, 'fet_i': 2.48319, 'fet_energy': 6.28106e-07, 'input_tvs_energy': 0.0} HOLD: pack pulse requires time/energy limit
+reverse_while_on -20 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: {'low': 0.713639, 'high': 4.09839, 'reverse': 2.63142, 'discharge': -0.0185148, 'final_i': 0.000254647, 'final_v': 4.09814, 'exposure': 2.35305e-05, 'width': 4.30183e-06, 'clamp_energy': 4.63878e-06, 'pack_energy': 3.90339e-05, 'fet_vds': 8.37059, 'fet_vgs': 6.0, 'fet_i': 2.63125, 'fet_energy': 1.23579e-06, 'input_tvs_energy': 0.0} HOLD: pack pulse requires time/energy limit
+reverse_while_on -20 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: {'low': 2.00924, 'high': 4.09861, 'reverse': 2.64916, 'discharge': -0.0181586, 'final_i': 0.000254647, 'final_v': 4.09814, 'exposure': 2.41338e-05, 'width': 4.30213e-06, 'clamp_energy': 3.74643e-06, 'pack_energy': 3.95275e-05, 'fet_vds': 9.17165, 'fet_vgs': 6.0, 'fet_i': 2.649, 'fet_energy': 1.27733e-06, 'input_tvs_energy': 0.0} HOLD: pack pulse requires time/energy limit
+reverse_while_on -20 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: {'low': 0.355829, 'high': 4.09843, 'reverse': 2.62711, 'discharge': -0.0714773, 'final_i': 0.000254647, 'final_v': 4.09814, 'exposure': 2.93699e-05, 'width': 5.17343e-06, 'clamp_energy': 6.19823e-06, 'pack_energy': 4.93e-05, 'fet_vds': 10.0286, 'fet_vgs': 6.0, 'fet_i': 2.62694, 'fet_energy': 1.53222e-06, 'input_tvs_energy': 7.15939e-07} HOLD: pack pulse requires time/energy limit
+reverse_while_on_no_usb -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': -1.89553e-09, 'high': 3.71996, 'reverse': 2.4753, 'discharge': -0.0172913, 'final_i': 0.000254647, 'final_v': -1.87877e-09, 'exposure': 9.3233e-06, 'width': 2.18628e-06, 'clamp_energy': 1.26564e-06, 'pack_energy': 1.64205e-05, 'fet_vds': 9.46397, 'fet_vgs': 6.0, 'fet_i': 2.47514, 'fet_energy': 6.16131e-07, 'input_tvs_energy': 0.0} HOLD: pack pulse requires time/energy limit
+reverse_while_on_no_usb -20 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: {'low': -2.52953e-08, 'high': 3.72164, 'reverse': 2.62162, 'discharge': -0.0187346, 'final_i': 0.000254647, 'final_v': -6.02255e-09, 'exposure': 2.33254e-05, 'width': 4.18749e-06, 'clamp_energy': 4.80971e-06, 'pack_energy': 3.86823e-05, 'fet_vds': 8.32901, 'fet_vgs': 6.0, 'fet_i': 2.62145, 'fet_energy': 1.22616e-06, 'input_tvs_energy': 0.0} HOLD: pack pulse requires time/energy limit
+reverse_while_on_no_usb -20 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: {'low': -1.94428e-09, 'high': 3.72164, 'reverse': 2.64011, 'discharge': -0.0181211, 'final_i': 0.000254647, 'final_v': -1.93075e-09, 'exposure': 2.39035e-05, 'width': 4.18635e-06, 'clamp_energy': 3.90956e-06, 'pack_energy': 3.91553e-05, 'fet_vds': 8.97541, 'fet_vgs': 6.0, 'fet_i': 2.63995, 'fet_energy': 1.26235e-06, 'input_tvs_energy': 0.0} HOLD: pack pulse requires time/energy limit
+reverse_while_on_no_usb -20 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: {'low': -1.94946e-09, 'high': 3.72164, 'reverse': 2.62389, 'discharge': -0.0724619, 'final_i': 0.000254647, 'final_v': -1.9347e-09, 'exposure': 2.91684e-05, 'width': 5.23691e-06, 'clamp_energy': 6.42315e-06, 'pack_energy': 4.89537e-05, 'fet_vds': 9.86346, 'fet_vgs': 6.0, 'fet_i': 2.62372, 'fet_energy': 1.52324e-06, 'input_tvs_energy': 7.10923e-07} HOLD: pack pulse requires time/energy limit
+intermittent -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 3.59593, 'high': 4.09815, 'reverse': 0.317728, 'discharge': -0.000586903, 'final_i': 0.0278603, 'final_v': 3.93397, 'exposure': 2.09923e-07, 'width': 1.41928e-06, 'clamp_energy': 0.0, 'pack_energy': 2.51514e-06, 'fet_vds': 3.85582, 'fet_vgs': 6.0, 'fet_i': 0.317962, 'fet_energy': 1.46137e-08, 'input_tvs_energy': 0.0} HOLD: reconnect pulse requires pack characterization
+charge -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 3.8194, 'high': 3.8194, 'reverse': 0.0457424, 'discharge': 0.0457424, 'final_i': 0.0457424, 'final_v': 3.8194, 'exposure': 2.11329e-07, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.66319e-05, 'fet_vds': 0.0010286, 'fet_vgs': 6.0, 'fet_i': 0.0459962, 'fet_energy': 9.55688e-09, 'input_tvs_energy': 0.0}
+discharge_low -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 2.56913, 'high': 2.56913, 'reverse': -0.0380347, 'discharge': -0.0380347, 'final_i': -0.0380347, 'final_v': 2.56913, 'exposure': 1.4611e-07, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.05641e-05, 'fet_vds': 0.000844947, 'fet_vgs': 6.0, 'fet_i': 0.0377839, 'fet_energy': 6.44889e-09, 'input_tvs_energy': 0.0}
+absent_usb -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 4.1, 'high': 4.1, 'reverse': 4.99299e-17, 'discharge': 4.98812e-17, 'final_i': 4.9915e-17, 'final_v': 4.1, 'exposure': 2.51645e-37, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 0.0, 'fet_vds': 4.01974, 'fet_vgs': 4.77812e-14, 'fet_i': 4.11559e-11, 'fet_energy': 5.20197e-15, 'input_tvs_energy': 0.0}
+off_usb -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 4.1, 'high': 4.1, 'reverse': -3.79998e-09, 'discharge': -3.79998e-09, 'final_i': -3.79998e-09, 'final_v': 4.1, 'exposure': 1.45843e-21, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.45843e-12, 'fet_vds': 4.0197, 'fet_vgs': 5.81063e-14, 'fet_i': 4.3601e-11, 'fet_energy': 5.21008e-15, 'input_tvs_energy': 0.0}
+off_battery -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 1.54454e-10, 'high': 1.54466e-10, 'reverse': -3.79998e-09, 'discharge': -3.79998e-09, 'final_i': -3.79998e-09, 'final_v': 1.54454e-10, 'exposure': 1.45843e-21, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.45843e-12, 'fet_vds': 7.56585e-06, 'fet_vgs': 6.68055e-18, 'fet_i': 1.74918e-16, 'fet_energy': 2.64115e-25, 'input_tvs_energy': 0.0}
+downstream_short -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 0.0434951, 'high': 0.0434951, 'reverse': -0.870154, 'discharge': -0.870154, 'final_i': -0.870154, 'final_v': 0.0434951, 'exposure': 0.031801, 'width': 0.042, 'clamp_energy': 0.0, 'pack_energy': 0.153495, 'fet_vds': 0.0194556, 'fet_vgs': 6.0, 'fet_i': 0.869902, 'fet_energy': 0.00142152, 'input_tvs_energy': 0.0, 'fuse_adiabatic_reference_s': 0.0007263909882992293} HOLD: requires actual fuse clearing and guard SOA test
+guard_output_short -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 0.14049, 'high': 0.14049, 'reverse': -2.80988, 'discharge': -2.80988, 'final_i': -2.80988, 'final_v': 0.14049, 'exposure': 0.331607, 'width': 0.042, 'clamp_energy': 0.0, 'pack_energy': 0.495662, 'fet_vds': 0.06286, 'fet_vgs': 6.0, 'fet_i': 2.80981, 'fet_energy': 0.0148319, 'input_tvs_energy': 0.0, 'fuse_adiabatic_reference_s': 6.96605891640455e-05} HOLD: requires actual fuse clearing and guard SOA test
+inrush -20 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 1.76486e-26, 'high': 4.11036, 'reverse': 1.94036e-30, 'discharge': -0.598387, 'final_i': -0.0189422, 'final_v': 4.11036, 'exposure': 3.42467e-06, 'width': 1.57721e-05, 'clamp_energy': 0.0, 'pack_energy': 0.000111134, 'fet_vds': 5.09239, 'fet_vgs': 6.0, 'fet_i': 0.598136, 'fet_energy': 4.97911e-06, 'input_tvs_energy': 0.0} HOLD: inrush pulse requires pack characterization
+reverse_insert +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 0.211911, 'high': 4.10002, 'reverse': 0.000656168, 'discharge': 3.32197e-09, 'final_i': 0.000254648, 'final_v': 4.1, 'exposure': 6.87487e-12, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.08331e-07, 'fet_vds': 8.27784, 'fet_vgs': 3.7489e-09, 'fet_i': 0.000254087, 'fet_energy': 1.39421e-09, 'input_tvs_energy': 0.0}
+reverse_insert +25 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: {'low': 0.466758, 'high': 4.10343, 'reverse': 0.000655279, 'discharge': 3.06908e-09, 'final_i': 0.000254648, 'final_v': 4.1, 'exposure': 6.87512e-12, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.08329e-07, 'fet_vds': 8.27786, 'fet_vgs': 3.65511e-09, 'fet_i': 0.00025327, 'fet_energy': 1.39848e-09, 'input_tvs_energy': 0.0}
+reverse_insert +25 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: {'low': 0.216007, 'high': 4.10031, 'reverse': 0.000654819, 'discharge': 3.32142e-09, 'final_i': 0.000254648, 'final_v': 4.1, 'exposure': 6.87553e-12, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.08332e-07, 'fet_vds': 8.27786, 'fet_vgs': 3.6223e-09, 'fet_i': 0.00025392, 'fet_energy': 1.39605e-09, 'input_tvs_energy': 0.0}
+reverse_insert +25 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: {'low': 0.466758, 'high': 4.10343, 'reverse': 0.000656266, 'discharge': 3.06913e-09, 'final_i': 0.000254648, 'final_v': 4.1, 'exposure': 6.87583e-12, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.08329e-07, 'fet_vds': 8.27786, 'fet_vgs': 3.80964e-09, 'fet_i': 0.000257767, 'fet_energy': 1.41869e-09, 'input_tvs_energy': 0.0}
+reverse_while_on +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 2.87816, 'high': 4.09865, 'reverse': 2.55779, 'discharge': -0.0978405, 'final_i': 0.000254648, 'final_v': 4.09814, 'exposure': 1.01833e-05, 'width': 2.31642e-06, 'clamp_energy': 1.09819e-06, 'pack_energy': 1.74939e-05, 'fet_vds': 12.6254, 'fet_vgs': 6.0, 'fet_i': 2.55765, 'fet_energy': 6.13878e-07, 'input_tvs_energy': 1.57608e-07} HOLD: pack pulse requires time/energy limit
+reverse_while_on +25 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: {'low': 0.78544, 'high': 4.09854, 'reverse': 2.71094, 'discharge': -0.10834, 'final_i': 0.000254648, 'final_v': 4.09814, 'exposure': 2.51403e-05, 'width': 4.31657e-06, 'clamp_energy': 4.19892e-06, 'pack_energy': 4.05049e-05, 'fet_vds': 10.612, 'fet_vgs': 6.0, 'fet_i': 2.71078, 'fet_energy': 1.32793e-06, 'input_tvs_energy': 1.66263e-07} HOLD: pack pulse requires time/energy limit
+reverse_while_on +25 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: {'low': 2.04937, 'high': 4.09905, 'reverse': 2.72812, 'discharge': -0.108406, 'final_i': 0.000254648, 'final_v': 4.09814, 'exposure': 2.57501e-05, 'width': 4.31677e-06, 'clamp_energy': 3.39296e-06, 'pack_energy': 4.09876e-05, 'fet_vds': 11.8529, 'fet_vgs': 6.0, 'fet_i': 2.72798, 'fet_energy': 1.36964e-06, 'input_tvs_energy': 1.67921e-07} HOLD: pack pulse requires time/energy limit
+reverse_while_on +25 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: {'low': 0.438976, 'high': 4.09879, 'reverse': 2.70653, 'discharge': -0.067681, 'final_i': 0.000254648, 'final_v': 4.09814, 'exposure': 3.13623e-05, 'width': 5.1999e-06, 'clamp_energy': 5.59472e-06, 'pack_energy': 5.10801e-05, 'fet_vds': 10.915, 'fet_vgs': 6.0, 'fet_i': 2.70637, 'fet_energy': 1.70669e-06, 'input_tvs_energy': 8.73623e-07} HOLD: pack pulse requires time/energy limit
+reverse_while_on_no_usb +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': -1.34182e-07, 'high': 3.71992, 'reverse': 2.54964, 'discharge': -0.0978908, 'final_i': 0.000254648, 'final_v': -1.33746e-07, 'exposure': 1.00443e-05, 'width': 2.20179e-06, 'clamp_energy': 1.15842e-06, 'pack_energy': 1.71968e-05, 'fet_vds': 12.4256, 'fet_vgs': 6.0, 'fet_i': 2.54949, 'fet_energy': 6.05066e-07, 'input_tvs_energy': 1.57267e-07} HOLD: pack pulse requires time/energy limit
+reverse_while_on_no_usb +25 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: {'low': -2.25984e-07, 'high': 3.7216, 'reverse': 2.70291, 'discharge': -0.108368, 'final_i': 0.000254648, 'final_v': -1.46456e-07, 'exposure': 2.49516e-05, 'width': 4.20326e-06, 'clamp_energy': 4.36015e-06, 'pack_energy': 4.01704e-05, 'fet_vds': 10.4431, 'fet_vgs': 6.0, 'fet_i': 2.70275, 'fet_energy': 1.3162e-06, 'input_tvs_energy': 1.66032e-07} HOLD: pack pulse requires time/energy limit
+reverse_while_on_no_usb +25 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: {'low': -1.44543e-07, 'high': 3.7216, 'reverse': 2.72003, 'discharge': -0.108383, 'final_i': 0.000254648, 'final_v': -1.44499e-07, 'exposure': 2.55389e-05, 'width': 4.20213e-06, 'clamp_energy': 3.5479e-06, 'pack_energy': 4.06369e-05, 'fet_vds': 11.6681, 'fet_vgs': 6.0, 'fet_i': 2.71988, 'fet_energy': 1.35721e-06, 'input_tvs_energy': 1.67683e-07} HOLD: pack pulse requires time/energy limit
+reverse_while_on_no_usb +25 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: {'low': -2.30528e-07, 'high': 3.7216, 'reverse': 2.70381, 'discharge': -0.0666597, 'final_i': 0.000254648, 'final_v': -1.46458e-07, 'exposure': 3.11262e-05, 'width': 5.26188e-06, 'clamp_energy': 5.79795e-06, 'pack_energy': 5.06957e-05, 'fet_vds': 10.7409, 'fet_vgs': 6.0, 'fet_i': 2.70365, 'fet_energy': 1.69074e-06, 'input_tvs_energy': 8.71892e-07} HOLD: pack pulse requires time/energy limit
+intermittent +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 3.59575, 'high': 4.09816, 'reverse': 0.317606, 'discharge': -0.000721596, 'final_i': 0.0278527, 'final_v': 3.934, 'exposure': 2.09964e-07, 'width': 1.4221e-06, 'clamp_energy': 0.0, 'pack_energy': 2.51597e-06, 'fet_vds': 3.96231, 'fet_vgs': 6.0, 'fet_i': 0.31784, 'fet_energy': 1.60502e-08, 'input_tvs_energy': 0.0} HOLD: reconnect pulse requires pack characterization
+charge +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 3.81947, 'high': 3.81947, 'reverse': 0.0457349, 'discharge': 0.0457349, 'final_i': 0.0457349, 'final_v': 3.81947, 'exposure': 2.1126e-07, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.66292e-05, 'fet_vds': 0.00106865, 'fet_vgs': 6.0, 'fet_i': 0.0459888, 'fet_energy': 9.92739e-09, 'input_tvs_energy': 0.0}
+discharge_low +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 2.56906, 'high': 2.56906, 'reverse': -0.038041, 'discharge': -0.038041, 'final_i': -0.038041, 'final_v': 2.56906, 'exposure': 1.46159e-07, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.05659e-05, 'fet_vds': 0.000878137, 'fet_vgs': 6.0, 'fet_i': 0.0377902, 'fet_energy': 6.70333e-09, 'input_tvs_energy': 0.0}
+absent_usb +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 4.1, 'high': 4.1, 'reverse': 2.79748e-15, 'discharge': 2.79745e-15, 'final_i': 2.79748e-15, 'final_v': 4.1, 'exposure': 7.90409e-34, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 0.0, 'fet_vds': 4.07966, 'fet_vgs': 1.42421e-14, 'fet_i': 7.02591e-10, 'fet_energy': 2.9092e-13, 'input_tvs_energy': 0.0}
+off_usb +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 4.1, 'high': 4.1, 'reverse': -3.79998e-09, 'discharge': -3.79998e-09, 'final_i': -3.79998e-09, 'final_v': 4.1, 'exposure': 1.45842e-21, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.45843e-12, 'fet_vds': 4.07965, 'fet_vgs': 1.39229e-14, 'fet_i': 7.02604e-10, 'fet_energy': 2.90915e-13, 'input_tvs_energy': 0.0}
+off_battery +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 6.41967e-10, 'high': 6.41968e-10, 'reverse': -3.79998e-09, 'discharge': -3.79998e-09, 'final_i': -3.79998e-09, 'final_v': 6.41968e-10, 'exposure': 1.45843e-21, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.45843e-12, 'fet_vds': 7.56595e-06, 'fet_vgs': 5.36002e-18, 'fet_i': 1.80535e-13, 'fet_energy': 2.75878e-22, 'input_tvs_energy': 0.0}
+downstream_short +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 0.0434792, 'high': 0.0434792, 'reverse': -0.869844, 'discharge': -0.869844, 'final_i': -0.869844, 'final_v': 0.0434792, 'exposure': 0.0317784, 'width': 0.042, 'clamp_energy': 0.0, 'pack_energy': 0.15344, 'fet_vds': 0.0202101, 'fet_vgs': 6.0, 'fet_i': 0.869592, 'fet_energy': 0.00147606, 'input_tvs_energy': 0.0, 'fuse_adiabatic_reference_s': 0.0007269088313424844} HOLD: requires actual fuse clearing and guard SOA test
+guard_output_short +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 0.140325, 'high': 0.140325, 'reverse': -2.80659, 'discharge': -2.80659, 'final_i': -2.80659, 'final_v': 0.140325, 'exposure': 0.330832, 'width': 0.042, 'clamp_energy': 0.0, 'pack_energy': 0.495083, 'fet_vds': 0.0652505, 'fet_vgs': 6.0, 'fet_i': 2.80653, 'fet_energy': 0.015376, 'input_tvs_energy': 0.0, 'fuse_adiabatic_reference_s': 6.982400289202713e-05} HOLD: requires actual fuse clearing and guard SOA test
+inrush +25 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': -6.5176e-07, 'high': 4.11032, 'reverse': 1.59944e-31, 'discharge': -0.572265, 'final_i': -0.0189494, 'final_v': 4.11032, 'exposure': 3.34446e-06, 'width': 1.3621e-05, 'clamp_energy': 3.33194e-21, 'pack_energy': 0.000111584, 'fet_vds': 4.7547, 'fet_vgs': 6.0, 'fet_i': 0.572017, 'fet_energy': 5.40504e-06, 'input_tvs_energy': 0.0} HOLD: inrush pulse requires pack characterization
+reverse_insert +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1
+
+
+run simulation(s) aborted
+
+reverse_insert +60 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: simulation failed: Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Error: Transient op failed, timestep too small
+
+
+Error: The operating point could not be simulated successfully.
+    Any of the following steps may fail.!
+
+
+Error: Finding the operating point for transient simulation failed 
+
+doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1
+
+
+run simulation(s) aborted
+
+reverse_insert +60 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: simulation failed: Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Error: Transient op failed, timestep too small
+
+
+Error: The operating point could not be simulated successfully.
+    Any of the following steps may fail.!
+
+
+Error: Finding the operating point for transient simulation failed 
+
+doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1
+
+
+run simulation(s) aborted
+
+reverse_insert +60 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: simulation failed: Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Error: Transient op failed, timestep too small
+
+
+Error: The operating point could not be simulated successfully.
+    Any of the following steps may fail.!
+
+
+Error: Finding the operating point for transient simulation failed 
+
+doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1
+
+
+run simulation(s) aborted
+
+reverse_while_on +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.00100033, timestep = 2.5e-18: trouble with node "exposure"
+
+
+run simulation(s) aborted
+
+reverse_while_on +60 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.00100033, timestep = 2.5e-18: trouble with node "exposure"
+
+
+run simulation(s) aborted
+
+reverse_while_on +60 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.00100033, timestep = 2.5e-18: trouble with node "exposure"
+
+
+run simulation(s) aborted
+
+reverse_while_on +60 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.00100045, timestep = 2.5e-18: trouble with node "exposure"
+
+
+run simulation(s) aborted
+
+reverse_while_on_no_usb +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.0010004, timestep = 2.5e-18: trouble with node "exposure"
+
+
+run simulation(s) aborted
+
+reverse_while_on_no_usb +60 C 4 us / 0.1 ohm / 1.0 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.0010003, timestep = 2.5e-18: trouble with node "exposure"
+
+
+run simulation(s) aborted
+
+reverse_while_on_no_usb +60 C 4 us / 0.1 ohm / 2.2 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.0010004, timestep = 2.5e-18: trouble with node "exposure"
+
+
+run simulation(s) aborted
+
+reverse_while_on_no_usb +60 C 5 us / 0.1 ohm / 1.0 uF / 300 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.00100039, timestep = 2.5e-18: trouble with node "exposure"
+
+
+run simulation(s) aborted
+
+intermittent +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.00100398, timestep = 2.5e-18: trouble with node "fet_power"
+
+
+run simulation(s) aborted
+
+charge +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 3.81833, 'high': 3.81833, 'reverse': 0.0449022, 'discharge': 0.0449022, 'final_i': 0.0449022, 'final_v': 3.81833, 'exposure': 2.03637e-07, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.63265e-05, 'fet_vds': 0.00108122, 'fet_vgs': 6.0, 'fet_i': 0.0451561, 'fet_energy': 9.86225e-09, 'input_tvs_energy': 0.0}
+discharge_low +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 2.56788, 'high': 2.56788, 'reverse': -0.0388564, 'discharge': -0.0388564, 'final_i': -0.0388564, 'final_v': 2.56788, 'exposure': 1.52492e-07, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.07924e-05, 'fet_vds': 0.000924371, 'fet_vgs': 6.0, 'fet_i': 0.0386056, 'fet_energy': 7.2085e-09, 'input_tvs_energy': 0.0}
+absent_usb +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1
+
+
+run simulation(s) aborted
+
+off_usb +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1
+
+
+run simulation(s) aborted
+
+off_battery +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: {'low': 4.30965e-10, 'high': 4.30966e-10, 'reverse': -3.79998e-09, 'discharge': -3.79998e-09, 'final_i': -3.79998e-09, 'final_v': 4.30965e-10, 'exposure': 1.45843e-21, 'width': 0.0, 'clamp_energy': 0.0, 'pack_energy': 1.45843e-12, 'fet_vds': 7.54207e-06, 'fet_vgs': 5.45405e-18, 'fet_i': 1.21893e-11, 'fet_energy': 1.85682e-20, 'input_tvs_energy': 0.0}
+downstream_short +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1
+
+
+run simulation(s) aborted
+
+guard_output_short +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1
+
+
+run simulation(s) aborted
+
+inrush +60 C 2 us / 0.2 ohm / 2.2 uF / 100 nH: simulation failed: doAnalyses: TRAN:  Timestep too small; time = 0.000999, timestep = 2.5e-18: trouble with x2:dlim-instance d.x2.d1
+
+
+run simulation(s) aborted
+
+43 fault cases require closure

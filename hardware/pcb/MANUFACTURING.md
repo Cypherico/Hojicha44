@@ -1,12 +1,12 @@
 # Manufacturing order guide
 
-The v0.6.6 [PCB package](releases/v0.6.6/), [ordering list](BOM_ORDER.md)
-and [case and plate manifest](../case/print/v0.6.6/MANIFEST.txt) are
+The v0.6.8 [PCB package](releases/v0.6.8/), [ordering list](BOM_ORDER.md)
+and [case and plate manifest](../case/print/v0.6.8/MANIFEST.txt) are
 engineering review files. The [qualification register](../spec/qualification.json)
 blocks a complete keyboard order. Order only separately scoped test coupons
 while those blockers remain open. Earlier packages are historical. The print manifest covers the deep-well reference. The shallow fit mock-ups are generated separately.
 
-The v0.6.6 carrier uses four copper layers, 1.2 mm nominal FR-4, ±10% and ENIG. Quote all copper layers from the Gerber job.
+The v0.6.8 carrier uses four copper layers, 1.2 mm nominal FR-4, ±10% and ENIG. Quote all copper layers from the Gerber job.
 
 ## PCB fabrication
 
@@ -29,8 +29,8 @@ Each half is about 163.4 × 122.6 mm. Confirm quantities, availability, and pric
 
 Review both drill layers and the routed profile before approval:
 
-- Confirm 24 plated 0.90 × 1.30 mm controller slots per half and four plated 0.90 × 1.80 mm PJ-320A contact slots. These G85 slots must be routed end to end. Choc post holes and jack locating holes are non-plated.
-- Confirm the USB-C and TRRS reliefs and verify tab placement.
+- Confirm 24 plated 0.90 × 1.30 mm controller slots per half. These G85 slots must be routed end to end. Choc post holes are non-plated.
+- Confirm the USB-C reliefs and verify tab placement.
 - Add this note to the order: **Concave outline. Tab-route only. No V-cut or V-score.**
 
 [PCB views](../../media/renders/output/v0.6.1/README.md#pcb) · [JLCPCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) · [Production file approval](https://jlcpcb.com/help/article/how-to-confirm-the-production-file)
@@ -59,7 +59,7 @@ and pouch sensor remain manual operations.
 For diode-only assembly use `bom-purchasing.csv` and `bom-manual.csv` for
 post-SMT operations. The Choc switch and its CPG135001S30 socket share a
 reference for traceability and are separate buying lines. Hand-solder
-the sockets. Leave the optional TRRS debug jacks unpopulated by default.
+the sockets.
 The schematic `bom.csv` and full `pos.csv` are engineering records.
 Automated socket assembly is outside this configuration.
 

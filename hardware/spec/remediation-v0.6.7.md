@@ -1,5 +1,8 @@
 # v0.6.7 engineering work in progress
 
+Historical engineering record. The [v0.6.8 handover](remediation-v0.6.8.md)
+records the active candidate and qualification status.
+
 The checked-in v0.6.6 electrical reference remains the only generated
 PCB and firmware design. Fabrication, live battery bring-up, pilot and
 distribution remain blocked. Use the [hardware specification](hardware.md)

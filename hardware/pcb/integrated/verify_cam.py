@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Check the exported prototype CAM data and the USB trace geometry."""
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generators"))
+from audit_silk import footprints, split_top
+
+
+GERBERS = {
+    "gtl": "Copper,L1,Top", "g1": "Copper,L2,Inr",
+    "g2": "Copper,L3,Inr", "gbl": "Copper,L4,Bot",
+    "gts": "Soldermask,Top", "gbs": "Soldermask,Bot",
+    "gto": "Legend,Top", "gbo": "Legend,Bot",
+    "gtp": "Paste,Top", "gbp": "Paste,Bot", "gm1": "Profile,NP",
+}
+# Absolute CAM coordinates in mm. Use the signed Y from the production drill
+# files, which is the inverse of the KiCad board editor's Y coordinate.
+CRITICAL_CAM = {
+    "Left": {
+        "qfn": {(125.6, 43.5), (125.6, 44.5), (126.5, 44.5)},
+        "bypass_drill": (119.725, 15.325),
+        "bypass_paste": {(119.725, 14.5), (121.275, 14.5)},
+    },
+    "Right": {
+        "qfn": {(210.6, 43.5), (211.5, 43.5), (212.4, 43.5)},
+        "bypass_drill": (213.45, 12.725),
+        "bypass_paste": {(214.5, 12.725), (214.5, 14.275)},
+    },
+}
+PLANE_SAMPLE_MM = 0.05
+
+
+def check_cam(directory, prefix, half):
+    result = {}
+    critical = CRITICAL_CAM[half]
+    for extension, function in GERBERS.items():
+        (path,) = directory.glob(f"{prefix}-*.{extension}")
+        text = path.read_text()
+        assert f"%TF.FileFunction,{function}*%" in text and text.rstrip().endswith("M02*"), path
+        assert "%TF.SameCoordinates,Original*%" in text and ",0.7.2*%" in text, path
+        result[path.name] = function
+        if extension == "gtp":
+            assert "%FSLAX46Y46*%" in text and "%MOMM*%" in text, path
+            flashes = {(int(x) / 1e6, int(y) / 1e6)
+                       for x, y in re.findall(r"(?m)^X(-?\d+)Y(-?\d+)D03\*$", text)}
+            assert critical["bypass_paste"] <= flashes, (path, "missing C11 stencil apertures")
+    for kind, plating in (("PTH", "Plated"), ("NPTH", "NonPlated")):
+        path = directory / f"{prefix}-{kind}.drl"
+        text = path.read_text()
+        assert text.startswith("M48") and text.rstrip().endswith("M30"), path
+        assert "METRIC" in text and "absolute / metric / decimal" in text, path
+        assert f"TF.FileFunction,{plating},1,4,{kind}" in text, path
+        tools = {tool: float(size) for tool, size in re.findall(r"(?m)^(T\d+)C([.\d]+)$", text)}
+        assert tools, path
+        result[path.name] = tools
+        if kind == "PTH":
+            points = set()
+            for tool, lines in re.findall(r"(?m)^(T\d+)\n((?:[XY].*\n)+)", text):
+                if tools[tool] == 0.25:
+                    points.update((float(x), float(y)) for x, y in
+                                  re.findall(r"(?m)^X(-?[.\d]+)Y(-?[.\d]+)$", lines))
+            assert critical["qfn"] | {critical["bypass_drill"]} <= points, (path, "missing 0.25 mm vias")
+    path = directory / f"{prefix}.d356"
+    ipc = path.read_text()
+    assert ipc.rstrip().endswith("999"), path
+    for net, pin in (("BAT_ON", 1), ("GND", 2)):
+        assert re.search(rf"(?m)^327/{net}\s+C_{half[0]}11\s*-{pin}\s", ipc), (path, net, pin)
+    assert not re.search(r"(?i)nice.?nano|trrs", ipc), path
+    result["critical_export_checks"] = {
+        "qfn_fill_and_cap_PTH_mm": sorted(critical["qfn"]),
+        "bypass_ground_PTH_mm": critical["bypass_drill"],
+        "bypass_TOP_paste_mm": sorted(critical["bypass_paste"]),
+        "IPC_D_356_C11": {"1": "BAT_ON", "2": "GND"},
+    }
+    return result
+
+
+def point_in_polygon(x, y, polygon):
+    crossings = sum((y0 > y) != (y1 > y) and x < x0 + (x1 - x0) * (y - y0) / (y1 - y0)
+                    for (x0, y0), (x1, y1) in zip(polygon, polygon[1:] + polygon[:1]))
+    return crossings % 2
+
+
+def usb_geometry(pcb):
+    items = split_top(pcb.read_text())
+    ground = []
+    for kind, zone in items:
+        if kind != "zone" or '(net "/GND")' not in zone:
+            continue
+        for node, shape in split_top(zone):
+            if node == "filled_polygon" and '(layer "In1.Cu")' in shape:
+                coords = re.findall(r"\(xy ([-.\d]+) ([-.\d]+)\)", shape)
+                ground.append([(float(x), float(y)) for x, y in coords])
+    assert ground, f"Refill the ground plane and save {pcb} before checking CAM"
+    nets = {net: {"segment length totals mm by layer": {}, "via count": 0,
+                  "centerline outside In1 ground projection mm": 0.0}
+            for net in ("USB_DP", "USB_DM")}
+    strips = {net: [] for net in nets}
+    for kind, item in items:
+        if kind not in {"segment", "via"}:
+            continue
+        net = re.search(r'\(net (?:\d+ )?"/(USB_D[PM])"\)', item)
+        if not net:
+            continue
+        data = nets[net[1]]
+        if kind == "via":
+            data["via count"] += 1
+            continue
+        layer = re.search(r'\(layer "([^"]+)"\)', item)[1]
+        ends = [tuple(map(float, re.search(rf"\({side} ([-.\d]+) ([-.\d]+)\)", item).groups()))
+                for side in ("start", "end")]
+        lengths = data["segment length totals mm by layer"]
+        length = math.dist(*ends)
+        lengths[layer] = lengths.get(layer, 0) + length
+        if layer == "F.Cu":
+            width = float(re.search(r"\(width ([-.\d]+)\)", item)[1])
+            strips[net[1]].append((*ends, width))
+            n = max(1, math.ceil(length / PLANE_SAMPLE_MM))
+            (x0, y0), (x1, y1) = ends
+            for i in range(n):
+                s = (i + 0.5) / n
+                x, y = x0 + s * (x1 - x0), y0 + s * (y1 - y0)
+                if not any(point_in_polygon(x, y, shape) for shape in ground):
+                    data["centerline outside In1 ground projection mm"] += length / n
+    for data in nets.values():
+        lengths = data["segment length totals mm by layer"]
+        assert lengths, f"Missing routed USB traces in {pcb}"
+        for layer, length in lengths.items():
+            lengths[layer] = round(length, 3)
+        key = "centerline outside In1 ground projection mm"
+        data[key] = round(data[key], 3)
+        assert data["via count"] == 0 and data[key] == 0 and set(lengths) == {"F.Cu"}, data
+    nets["straight_parallel_sections"] = impedance_sections(strips)
+    return nets
+
+
+def impedance_sections(strips):
+    stack = json.loads(Path(__file__).with_name("stackup.json").read_text())
+    h = stack["layers"][2]["mm"]
+    er = stack["layers"][2]["er"]
+    copper = stack["layers"][1]["mm"]
+    result = []
+    for start, end, width in strips["USB_DP"]:
+        length = math.dist(start, end)
+        dx, dy = ((b - a) / length for a, b in zip(start, end))
+        for a, b, other_width in strips["USB_DM"]:
+            if abs((b[0] - a[0]) * dy - (b[1] - a[1]) * dx) > 0.002:
+                continue
+            projections = sorted(((x - start[0]) * dx + (y - start[1]) * dy) for x, y in (a, b))
+            overlap = min(length, projections[1]) - max(0, projections[0])
+            pitch = abs((a[0] - start[0]) * dy - (a[1] - start[1]) * dx)
+            gap = pitch - (width + other_width) / 2
+            if overlap < 0.5 or gap <= 0 or pitch > 1.5:
+                continue
+            # Closed-form edge-coupled microstrip screen. Heterogeneous mask,
+            # copper etch and short connector fan-out need a shop field solve.
+            single = [87 / math.sqrt(er + 1.41) * math.log(5.98 * h / (0.8 * w + copper))
+                      for w in (width, other_width)]
+            impedance = sum(single) * (1 - 0.48 * math.exp(-0.96 * gap / h))
+            result.append({"overlap_mm": round(overlap, 3), "gap_mm": round(gap, 3),
+                           "widths_mm": [width, other_width], "unmasked_approx_ohms": round(impedance, 1)})
+    assert result, "Missing coupled USB segments"
+    return sorted(result, key=lambda section: -section["overlap_mm"])
+
+
+def check_assembly(stem, directory, half):
+    def read_csv(path):
+        with path.open(newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    side = half[0]
+    hand_fit = {f"ENC_{side}1", f"SW_{side}PWR1"}
+    netlist = ET.parse(stem.with_suffix(".xml"))
+    items = {comp.get("ref"): comp.findtext("./fields/field[@name='MPN']")
+             for comp in netlist.findall("./components/comp")
+             if comp.find("./property[@name='exclude_from_bom']") is None}
+    assert all(items.values()), (half, "empty MPN")
+    bom = read_csv(directory / f"{half}-BOM.csv")
+    positions = read_csv(directory / f"{half}-positions.csv")
+    bom_items = {}
+    for row in bom:
+        refs = []
+        for group in row["Refs"].split(","):
+            first, sep, last = group.partition("-")
+            if not sep:
+                refs.append(first)
+                continue
+            start = re.fullmatch(r"(\D+)(\d+)", first)
+            end = re.fullmatch(r"(\D+)(\d+)", last)
+            assert start and end and start[1] == end[1], (half, group)
+            refs.extend(f"{start[1]}{n:0{len(start[2])}d}" for n in range(int(start[2]), int(end[2]) + 1))
+        assert len(refs) == int(row["Qty"]) and not set(refs).intersection(bom_items), (half, row)
+        bom_items.update(dict.fromkeys(refs, row["MPN"]))
+    assert bom_items == items, (half, "BOM part mismatches", bom_items.items() ^ items.items())
+    assert not any(re.search(r"(?i)nice.?nano|trrs", row["Value"] + row["MPN"]) for row in bom), half
+    pcb = {ref: (x, y, angle, block)
+           for ref, x, y, angle, block in footprints(stem.with_suffix(".kicad_pcb"))}
+    machine = {row["Ref"] for row in positions if not row["Ref"].startswith("FID_")}
+    assert machine == items.keys() - hand_fit, (half, machine ^ (items.keys() - hand_fit))
+    assert len(positions) == len({row["Ref"] for row in positions}), (half, "duplicate placement")
+    for row in positions:
+        ref = row["Ref"]
+        x, y, angle, block = pcb[ref]
+        side_in_pcb = "top" if re.search(r'\(layer "F.Cu"\)', block.split('(property "Reference"')[0]) else "bottom"
+        assert row["Side"] == side_in_pcb, (half, ref, "assembly side")
+        assert math.isclose(x, float(row["PosX"]), abs_tol=0.001), (half, ref, "placement X origin")
+        assert math.isclose(-y, float(row["PosY"]), abs_tol=0.001), (half, ref, "placement Y origin")
+        assert abs((float(row["Rot"]) - angle + 180) % 360 - 180) <= 0.001, (half, ref, "rotation")
+    return {"bom_parts": len(items), "smt_parts": len(machine), "manual_through_hole": sorted(hand_fit),
+            "fiducials_in_machine_data": len(positions) - len(machine)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("boards", type=Path)
+    parser.add_argument("cam", type=Path, help="directory with Left and Right export folders")
+    parser.add_argument("--assembly", type=Path, help="directory with Left and Right BOM and placement exports")
+    args = parser.parse_args()
+    result = {}
+    for half in ("Left", "Right"):
+        prefix = f"Hojicha44-Integrated-{half}"
+        result[half] = {
+            "usb_draft_geometry": usb_geometry(args.boards / f"{prefix}.kicad_pcb"),
+            "exported_CAM": check_cam(args.cam / half, prefix, half),
+        }
+        if args.assembly:
+            result[half]["checked_assembly"] = check_assembly(args.boards / prefix, args.assembly / half, half)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

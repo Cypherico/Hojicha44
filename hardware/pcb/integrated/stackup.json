@@ -1,0 +1,18 @@
+{
+  "source": "https://cart.jlcpcb.com/client/template/placeOrder/impedance.html",
+  "process": "JLCPCB 1.2 mm four-layer JLC3313, 1 oz outer, 0.5 oz inner, ENIG",
+  "finished_nominal_mm": 1.2,
+  "finished_max_mm": 1.32,
+  "target_usb_differential_ohms": 90,
+  "layers": [
+    {"name": "F.Mask", "type": "Top Solder Mask", "mm": 0.01},
+    {"name": "F.Cu", "type": "copper", "mm": 0.035},
+    {"name": "dielectric 1", "type": "prepreg", "mm": 0.0994, "material": "3313", "er": 4.1, "loss_tangent": 0.02},
+    {"name": "In1.Cu", "type": "copper", "mm": 0.0152},
+    {"name": "dielectric 2", "type": "core", "mm": 0.865, "material": "FR4", "er": 4.5, "loss_tangent": 0.02},
+    {"name": "In2.Cu", "type": "copper", "mm": 0.0152},
+    {"name": "dielectric 3", "type": "prepreg", "mm": 0.0994, "material": "3313", "er": 4.1, "loss_tangent": 0.02},
+    {"name": "B.Cu", "type": "copper", "mm": 0.035},
+    {"name": "B.Mask", "type": "Bottom Solder Mask", "mm": 0.01}
+  ]
+}

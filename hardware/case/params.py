@@ -59,7 +59,7 @@ FLOOR_T   = 1.7   # floor slab (MJF PA12; flat, braced by tab pockets)
 
 # ---- outer skin (v3: uniform dilation, Sofle/Corne/Lily lesson) ----
 # ONE constant offset of the PCB RIM (gen_case.py). Notches shallower
-# than the offset (USB ~5.45 deep, TRRS channel) fill in and vanish
+# than the offset (USB ~5.45 deep) fill in and vanish
 # from the silhouette — breaching them is the port slots' job.
 # STRENGTH HISTORY: at 6.0 the wall over every tab tip measured 0.5
 # (skin rim+6.0 vs cavity tab tip rim+5.5) — 1-2 FDM extrusion lines
@@ -97,7 +97,7 @@ TOP_LIP_Z = 3.20    # lip at plate top + TOP_GAP (2.20 + 1.00):
 # Rev-1 tub: friction fit (plate + poron preload holds the assembly).
 # Future top cover: recessed magnets or internal clips — decided at
 # cover-design time, NOT screws/bosses through the skin.
-#   OPEN (cover): cover MUST carry the W1/W2 windows + USB notch + TRRS
+#   OPEN (cover): cover MUST carry the W1/W2 windows + USB notch
 #   channel openings (they exist in the plate outline today; do not lose
 #   them in the cover) AND the plug passages above the slots — the USB
 #   overmold tops ~3.2 and the socketed module ~7.7, both above the lip;
@@ -131,22 +131,6 @@ USB_LINER_INSET = 1.80    # fills the recess behind the plug seating face
 USB_PLATE_GAP = 0.60      # plate-to-liner distance on each side
 
 # The plug boot enters an open bay. The case floor stays continuous.
-TRRS_BAY_W = 10.5
-TRRS_BAY_Z0 = -2.85
-TRRS_BAY_R = 0.60
-TRRS_JACK_AXIS_Z = 2.50
-TRRS_BOOT_D = 9.50
-TRRS_COVER_CLEARANCE = 0.10
-TRRS_BODY_WIN = (119.70, -25.60, 135.30, -18.40)
-
-# ---- power-switch actuator window (v3.5, north rim) ----
-# WS-SLTV (450301014042, Wuerth datasheet + KiCad footprint name
-# 10x2.5x6.4): body 10 x 2.5, body top z 5.0 above the PCB, red
-# actuator 1.4 tall on top (z 5.0..6.4), slide travel 0.8/side along
-# the 10mm axis, flick = fingernail entering the aperture from above.
-# v0.5.3 moves the footprint and cover slot together, 2 mm away from
-# USB-C. The lower tub keeps its original reserved strip around the
-# north rim to preserve the gasket and magnet positions.
 PWRSW_MOUTH_W = 5.0    # lever (~3 swept with throw) + nail entry; ALSO
 #   the ring-safety cap: (7.0 band - w)/2 >= 1.0 web.
 PWRSW_MOUTH_Z0 = 4.3   # 0.7 below the body top for nail entry angle.
@@ -161,7 +145,7 @@ PWRSW_MOUTH_R = 0.8    # bottom fillets (molded look, matches USB)
 
 # ---- plug envelopes the census prints against (gen_case.py table) ----
 # Same sources as the port comments above: USB housing from the plug
-# stack math, boot/face from the vendored PJ-320A STEP, lever from the
+# stack math, lever from the
 # Wuerth WS-SLTV datasheet (blade ~2.0 + travel 1.6; verify first art.)
 USB_HOUSING_W = 12.35       # overmold body widest around the axis
 USB_HOUSING_H = 6.50
@@ -215,20 +199,13 @@ MAG_MIN_STATIONS = 8   # retention gate on station count (audit: the doc
 # keep-rects (plate/gen_plate.py asserts every anchor sits inside
 # its keep-rect — the two files cannot drift apart silently).
 # usb   = points.yaml helper usb / mirror_usb (mcu + [0,17.95])
-# trrs  = jack MOUTH centres derived from the layout trrs anchor
-#         (130.5/-22) via the PCB placement chain: anchor ± 2.05
-#         (gen_pcb.py TRRS rot-90 dX) + physical mouth at native y=-2.0
-#         -> 134.55 (L) / 184.95 (R), rounded.
 # pwrsw = switch x with the north-rim reference y, 7 mm outboard of the
 #         PCB footprint. The lower tub reserves its historical strip.
 # Slots are explicit rects whose outer extent is measured to actually
 # breach the skin.
-# The trrs pair is mirror-exact to 0.01 (the 2026-10-21 audit found the
-# 1-decimal rounding had broken the mirror by 0.1mm: 134.6 <-> 156.9,
-# not 157.0 — the derived pair is 134.55 / 184.95).
-PORTS = {"Left": {"usb": (118.0, 49.95), "trrs": (134.55, -22.0),
+PORTS = {"Left": {"usb": (118.0, 49.95),
                   "pwrsw": (104.3, 58.0)},
-         "Right": {"usb": (201.5, 49.95), "trrs": (184.95, -22.0),
+         "Right": {"usb": (201.5, 49.95),
                    "pwrsw": (215.2, 58.0)}}
 
 # Reserved strip in the lower tub. The switch is accessed from the lid,
@@ -237,8 +214,7 @@ PWRSW_TUB_KEEPOUT_X = {"Left": 106.3, "Right": 213.2}
 
 # ---- ring cover (v3.5: flush bezel ring on the lip) ----
 # The underside presses the top Poron at TOP_LIP_Z. The flat top stays
-# below the raised caps. USB-C and TRRS plug envelopes cross the top
-# plane, and the underside recesses clear the bodies behind them.
+# below the raised caps. The USB-C plug envelope crosses the top plane.
 COVER_T = 3.20          # 3.20..6.40, including the roofs over the recesses
 # ---- top-cover openings (thin top plate, gen_cover.py) ----
 # The cover is no longer a bare rim ring: it also spans the key field,
@@ -251,9 +227,7 @@ COVER_T = 3.20          # 3.20..6.40, including the roofs over the recesses
 #               y=12.25 so the cover is >=3mm (in 3D) from the antenna
 #               centre at (118, 15.55) (ANT_CASE_CLEAR)
 #   encoder   = Elma E33 cover-band body and bushing clearance
-#   USB/TRRS  = the SAME compute_ports passages as the tub (shared
-#               anchors; TRRS is now an edge notch because the lip is
-#               below the bore top)
+#   USB       = shared passage with the tub
 #   pwrsw     = underside body pocket and a small top actuator slot
 CAP_FOOT_W = 17.48     # KLP Saddle / Thumb plan footprint (measured)
 CAP_FOOT_H = 16.48
@@ -273,7 +247,6 @@ JST_SERVICE_L = 7.00  # plug, wires and straight withdrawal beyond header face
 JST_PLATE_WIN = (115.85, 3.30, 131.65, 10.65)
 JST_WIN = (116.15, 2.55, 131.85, 11.45)  # underside header and wire pocket
 JST_POCKET_CEILING = 5.40  # service envelope at upper travel reaches 5.25
-TRRS_POCKET_CEILING = 5.55  # body reaches 5.40 at upper travel
 MCU_WIN = (107.05, 12.25, 127.95, 48.6)  # courtyard, antenna and USB access
 ENC_KNOB_D = 16.80
 ENC_KNOB_H = 7.40

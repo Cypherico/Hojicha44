@@ -1,0 +1,42 @@
+* Two-wire LTC4368-1 breaker candidate. SW1 is a physical pack disconnect.
+* Q1 faces the pack; Q2 and Q3 face the PMIC so either can block
+* charger-to-reversed-pack current after the other has shorted.
+* R1 is the bidirectional current shunt. The controller below is an envelope
+* model, not ADI's LTspice model. It cannot qualify restart timing or SOA.
+.subckt battery_breaker vin out ret params: ron=0.048 threshold=0.65 lag=18u iq=227u fault=0 icharg=35u
+Rf sense out 0.27
+XQ1 vin gate common ret NMOS_SCREEN rds={ron} vt={threshold}
+XQ2 intermediate gate common ret NMOS_SCREEN rds={ron} vt={threshold}
+XQ3 sense gate intermediate ret NMOS_SCREEN rds={ron} vt={threshold}
+Rshort2 intermediate common {fault == 2 ? 0.001 : 1e12}
+Rshort3 sense intermediate {fault == 3 ? 0.001 : 1e12}
+Rshort1 vin common {fault == 1 ? 0.001 : 1e12}
+Cvin vin ret 100n
+Cslew gate common 47n
+* POR/qualification and forward latch simplified. The driver supplies a
+* limited charging current, and reverse polarity pulls GATE to VIN.
+Bready ready ret V=0.5*(1+tanh((v(vin,ret)-2.5)/0.02))
+Rpor ready por 1k
+Cpor por ret 45u
+Btrip trip ret V=0.5*(1+tanh((abs(v(sense,out))-0.04)/0.004))
+Rtrip trip tripped 1k
+Ctrip tripped ret {lag/693}
+Blatch ret lat I=1m*0.5*(1+tanh((v(tripped,ret)-0.5)/0.02))
+Clatch lat ret 1n
+Rlat lat ret 100meg
+Benable en ret V=0.5*(1+tanh((v(por,ret)-0.5)/0.02))*0.5*(1-tanh((v(lat,ret)-0.5)/0.02))
+Bdriver ret gate I={icharg}*v(en,ret)*0.5*(1+tanh((v(out,gate)+3)/0.05))
+Boff gate ret I=(1-v(en,ret))*v(gate,ret)*0.5*(1+tanh((v(vin,ret)+0.1)/0.03))/100
+Brev gate vin I=0.5*(1-tanh((v(vin,ret)+0.1)/0.03))*v(gate,vin)/20
+Biq vin ret I={iq}*v(ready,ret)
+.ends battery_breaker
+
+* Bounded ohmic channel and conservative body capacitance. Does not replicate
+* nonlinear Miller plateau, junction recovery, avalanche, or breakdown.
+.subckt NMOS_SCREEN d g s ret params: rds=0.048 vt=0.65
+Bchannel d s I=v(d,s)/{rds}*0.5*(1+tanh((v(g,s)-{vt})/0.1))
+Dbody s d BODY_SCREEN
+Cgs g s 800p
+Cgd g d 80p
+.model BODY_SCREEN D(IS=1n N=1.3 RS=0.08 CJO=100p)
+.ends NMOS_SCREEN

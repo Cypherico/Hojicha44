@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Exercise the integrated carrier's battery path with bounded SPICE models.
+
+The gate waveform is a sweep input derived from the LTC4365 delay and drive
+assumptions, not a prediction of internal IC behavior. A limit failure stays
+a blocker under --accept. Use a simulator for the physical replay.
+"""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+from design import GUARD_BYPASS_NF, GUARD_DIVIDER_OHM
+
+# PMIC design bounds, deliberately inside the upper absolute maximum.
+BAT_MIN = -0.3
+BAT_MAX = 4.65
+R_PACK = 0.20
+R_SWITCH = 0.10
+R_FUSE = 1.10  # Littelfuse 466 datasheet nominal cold resistance
+R_FILTER = 3.30
+FUSE_NOMINAL_MELT_I2T = 0.00055
+FET_LIMITS = {"vds": 20, "vgs": 8, "pulse_a": 22}
+FET_VDS_DESIGN_MAX = 16.0
+V071_DIVIDER_OHM = (715_000, 68_100, 100_000)
+METRICS = ("low", "high", "reverse", "discharge", "final_i", "final_v", "exposure",
+           "width", "clamp_energy", "pack_energy", "fet_vds", "fet_vgs", "fet_i", "fet_energy",
+           "input_tvs_energy", "fet_power_peak", "bypass_stress_v", "bypass_peak_a")
+
+SCENARIOS = {
+    # Reverse connects with the guard already off after a separate
+    # invalid-contact interval. Prebias is supplied by the USB charger.
+    "reverse_insert": ("PWL(0 0 999u 0 1m -4.2)", "0", 1, "1e12"),
+    # Forced polarity change while conducting, with threshold/turn-off delay.
+    "reverse_while_on": ("PWL(0 3.8 1m 3.8 1.001m -4.2)", "late", 1, "220"),
+    "reverse_while_on_no_usb": ("PWL(0 3.8 1m 3.8 1.001m -4.2)", "late", 0, "220"),
+    "intermittent": ("PWL(0 3.8 1m 3.8 1.010m 0 1.5m 0 1.510m 3.8)", "gap", 1, "220"),
+    "charge": ("3.60", "6", 1, "1e12"),
+    "discharge_low": ("2.75", "6", 0, "68"),
+    "absent_usb": ("0", "0", 1, "1e12"),
+    "off_usb": ("3.8", "0", 1, "1e12"),
+    "off_battery": ("3.8", "0", 0, "1e12"),
+    "downstream_short": ("4.20", "6", 0, "0.05"),
+    "guard_output_short": ("4.20", "6", 0, "1e12"),
+    "inrush": ("PWL(0 0 999u 0 1m 4.2)", "start", 0, "220"),
+}
+
+
+def deck(scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_ohms, fet_model=None,
+         normalize_body=False, bypass_nf=GUARD_BYPASS_NF, bypass_nh=3):
+    source, gate, usb, load = SCENARIOS[scenario]
+    if gate == "late":
+        drop = 1000.2 + delay_us
+        gate = f"PWL(0 6 {drop}u 6 {drop + 0.25}u 0)"
+    elif gate == "gap":
+        gate = "PWL(0 6 1003u 6 1005u 0 38m 0 38.010m 6)"
+    elif gate == "start":
+        gate = "PWL(0 0 27m 0 27.400m 6)"
+    elif scenario == "discharge_low":
+        gate = "1.5"
+    off_switch = 1e9 if scenario.startswith("off_") or scenario == "absent_usb" else R_SWITCH
+    initial = ".nodeset v(vbat)=4.1 v(guarded)=4.1" if scenario in {"reverse_insert", "absent_usb", "off_usb"} else ""
+    if scenario.endswith("_short"):
+        window = ("0", "42m")
+    elif scenario == "inrush":
+        window = ("27m", "28m")
+    else:
+        window = ("999u", "1.100m")
+    window_from, window_to = window
+    ron = 0.085 if scenario == "discharge_low" else 0.022
+    guard = f"""* Low RDS corner screens maximum fault current. The low-battery
+* supply case uses the higher datasheet RDS bound at 1.5 V gate drive.
+S1 d1 common gate common channel
+S2 d2 common gate common channel
+.model channel SW(Ron={ron*(1+0.006*(temp-25))} Roff=100meg Vt=1.0 Vh=0.03)
+D1 common d1 body
+D2 common d2 body
+.model body D(Is=1n Rs=0.073 N=1.13 Cjo=223p Bv=20)"""
+    if fet_model:
+        if normalize_body:
+            # Diagnostic only. Isolate the vendor DSUB diode's temperature
+            # extrapolation from the rest of the model. Preserve its room
+            # temperature parameters at each test temperature.
+            fet_model, count = re.subn(r"(?mi)^(\.model DSUB D) ", rf"\1 TNOM={temp} ", fet_model)
+            if count != 1:
+                raise ValueError("Expected one vendor DSUB body-diode model")
+        guard = f"""{fet_model}
+X1 d1 gate common DMN2056U
+X2 d2 gate common DMN2056U"""
+    bypass = f"""Llocal vin c11_esr {bypass_nh}n
+Rlocal c11_esr c11 0.030
+C11 c11 0 {bypass_nf}n""" if bypass_nf else """Vlocal c11 0 0"""
+    bypass_current = "abs(i(Llocal))" if bypass_nf else "0"
+    divider = GUARD_DIVIDER_OHM if bypass_nf else V071_DIVIDER_OHM
+    return f"""Hojicha44 integrated guard {scenario}, {temp} C, {delay_us} us
+Vcell cell 0 {source}
+Rpack cell rlead {source_ohms}
+Llead rlead connector {lead_nh}n
+Rfuse connector pack_sw {fuse_ohms}
+Rswitch pack_sw vin {off_switch}
+Rbias vin 0 {sum(divider)}
+{bypass}
+* PESD5V0S1BA high-side screen: 10 V at 1 A, 14 V at 12 A.
+* Include the specified 45 pF maximum at zero bias.
+Rtv_leak vin 0 1000meg
+Ctv vin 0 45p
+Ltv vin tv_series 5n
+Rtv tv_series tv_sense 50m
+Vtv tv_sense tv 0
+Btv tv 0 I={{sgn(v(tv))*max(0,(abs(v(tv))-9.64)/0.364)}}
+* ADI VIN reverse protection draws current; stylized 250uA positive bias.
+Biq vin 0 I=250u*tanh(v(vin))
+Vgate gate common {gate}
+Vsense1 vin d1 0
+Vsense2 guarded d2 0
+{guard}
+Dclamp 0 clamp clamp_model
+Vclamp clamp guarded 0
+.model clamp_model D(Is=10u Rs=0.16 N=1.03 Cjo=150p Bv=20)
+Rfilter guarded vbat {R_FILTER * (0.99 if "reverse" in scenario else 1.01)}
+Rshort guarded 0 {0.05 if scenario == "guard_output_short" else 1e12}
+Cbat vbat 0 {bat_cap_uf}u
+* The CV source cannot push past 4.10 V. A finite PMIC battery input load
+* keeps the absent-battery node well conditioned above the CV setpoint.
+Bchg 0 vbat I={{ {usb} * max(0,min(46m,(4.1-v(vbat))*10)) }}
+Rpmic vbat 0 1meg
+Rload vbat 0 {load}
+Bexp exposure 0 V=i(Vcell)^2
+Bwidth width 0 V=u(abs(i(Vcell))-0.260)
+Bclamp cl_power 0 V=max(0,-v(guarded))*max(0,i(Vclamp))
+Bcell cell_power 0 V=abs(v(cell)*i(Vcell))
+Bvds fet_vds 0 V=max(abs(v(d1,common)),abs(v(d2,common)))
+Bvgs fet_vgs 0 V=abs(v(gate,common))
+Bfet fet_i 0 V=max(abs(i(Vsense1)),abs(i(Vsense2)))
+Bfetp fet_power 0 V=abs(v(d1,common)*i(Vsense1))+abs(v(d2,common)*i(Vsense2))
+Bcapv cap_v 0 V=abs(v(c11))
+Bcapi cap_i 0 V={{{bypass_current}}}
+Btvp tv_power 0 V=abs(v(tv)*i(Vtv))
+.options method=gear reltol=.002
+{initial}
+.temp {temp}
+.tran 0.25u 42m 0 2u
+.meas tran low MIN v(vbat)
+.meas tran high MAX v(vbat)
+.meas tran reverse MAX i(Vcell) from=999u to=2m
+.meas tran discharge MIN i(Vcell) from=999u to=42m
+.meas tran final_i AVG i(Vcell) from=41m to=42m
+.meas tran final_v AVG v(vbat) from=41m to=42m
+.meas tran exposure INTEG v(exposure) from={window_from} to={window_to}
+.meas tran width INTEG v(width) from={window_from} to={window_to}
+.meas tran clamp_energy INTEG v(cl_power) from={window_from} to={window_to}
+.meas tran pack_energy INTEG v(cell_power) from={window_from} to={window_to}
+.meas tran fet_vds MAX v(fet_vds)
+.meas tran fet_vgs MAX v(fet_vgs)
+.meas tran fet_i MAX v(fet_i)
+.meas tran fet_energy INTEG v(fet_power) from={window_from} to={window_to}
+.meas tran input_tvs_energy INTEG v(tv_power) from={window_from} to={window_to}
+.meas tran fet_power_peak MAX v(fet_power) from={window_from} to={window_to}
+.meas tran bypass_stress_v MAX v(cap_v)
+.meas tran bypass_peak_a MAX v(cap_i)
+.end
+"""
+
+
+def test(path, scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_ohms, fet_model,
+         normalize_body=False, bypass_nf=GUARD_BYPASS_NF, bypass_nh=3):
+    path.write_text(deck(scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_ohms,
+                         fet_model, normalize_body, bypass_nf, bypass_nh))
+    run = subprocess.run(["ngspice", "-b", str(path)], capture_output=True, text=True)
+    measured = {(m[1]): float(m[2]) for m in re.finditer(
+        rf"(?m)^({'|'.join(METRICS)})\s+=\s+([e.\d+-]+)",
+        run.stdout)}
+    if run.returncode or len(measured) != len(METRICS) or "aborted" in run.stderr:
+        raise RuntimeError(run.stderr or run.stdout[-1000:])
+    failures = []
+    if not BAT_MIN <= measured["low"] <= measured["high"] <= BAT_MAX:
+        failures.append("VBAT excursion")
+    if (measured["fet_vds"] >= FET_LIMITS["vds"] or measured["fet_vgs"] >= FET_LIMITS["vgs"] or
+        measured["fet_i"] >= FET_LIMITS["pulse_a"]):
+        failures.append("FET absolute maximum screen")
+    if bypass_nf and measured["fet_vds"] > FET_VDS_DESIGN_MAX:
+        failures.append("FET voltage design margin below 4 V")
+    if scenario.startswith("off_") and abs(measured["final_i"]) > 10e-6:
+        failures.append("board OFF >10 μA")
+    if scenario == "charge" and not 0.040 <= measured["final_i"] <= 0.050:
+        failures.append("charge current")
+    if scenario in {"intermittent", "discharge_low", "inrush"} and measured["final_v"] < 2.3:
+        failures.append("battery-powered recovery")
+    if scenario == "inrush" and measured["discharge"] < -0.260:
+        failures.append("inrush pulse requires pack characterization")
+    if scenario == "intermittent" and max(measured["reverse"], -measured["discharge"]) > 0.260:
+        failures.append("reconnect pulse requires pack characterization")
+    if "reverse" in scenario and measured["reverse"] > 0.260:
+        failures.append("pack pulse requires time/energy limit")
+    if scenario.endswith("_short"):
+        # Compare with the melting reference only. This static resistance
+        # model cannot predict clearing time at a few times rated current.
+        measured["fuse_adiabatic_reference_s"] = FUSE_NOMINAL_MELT_I2T / measured["final_i"]**2
+        failures.append("requires actual fuse clearing and guard SOA test")
+    return measured, failures
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--accept", action="store_true")
+    ap.add_argument("--fuse-ohms", type=float, default=R_FUSE, help="cold fuse resistance for sensitivity analysis")
+    ap.add_argument("--vendor-fet-model", type=Path, help="cross-check with Diodes' DMN2056U SPICE model")
+    ap.add_argument("--vendor-dsub-diagnostic", action="store_true",
+                    help="isolate vendor body-diode temperature extrapolation, never for acceptance")
+    ap.add_argument("--legacy-v071", action="store_true", help="omit C11 and use the v0.7.1 divider")
+    ap.add_argument("--extended", action="store_true",
+                    help="include fast-path parasitic and slow-turn-off reverse corners")
+    args = ap.parse_args()
+    if not args.fuse_ohms > 0:
+        ap.error("fuse resistance must be positive")
+    if args.vendor_dsub_diagnostic and (not args.vendor_fet_model or args.accept):
+        ap.error("DSUB normalization requires the vendor model and is diagnostic only")
+    print(f"Cold fuse resistance {args.fuse_ohms:g} ohm")
+    fet_model = None
+    if args.vendor_fet_model:
+        source = args.vendor_fet_model.read_text(encoding="utf-8-sig")
+        match = re.search(r"^\.subckt\s+DMN2056U\s+10\s+20\s+30[^\n]*\n.*?^\.ends[^\n]*",
+                          source, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
+        if not match:
+            ap.error("expected the Diodes DMN2056U (drain, gate, source) subcircuit")
+        fet_model = match[0]
+    if args.vendor_dsub_diagnostic:
+        print("Diagnostic: DSUB nominal temperature tracks ambient. Use unchanged model for acceptance.")
+    default_bypass = 0 if args.legacy_v071 else GUARD_BYPASS_NF
+    holds = []
+    with TemporaryDirectory() as folder:
+        path = Path(folder) / "guard.cir"
+        for temp in (-20, 25, 60):
+            for scenario in SCENARIOS:
+                cases = [(2, R_PACK, 2.2, 100)]
+                if "reverse" in scenario:
+                    cases += [(4, 0.10, 1.0, 100), (4, 0.10, 2.2, 100), (5, 0.10, 1.0, 300)]
+                cases = [(*case, default_bypass, 3) for case in cases]
+                if args.extended and "reverse" in scenario and default_bypass:
+                    # ±6% covers manufacturing and the C0G temperature term.
+                    # The loop inductance and timing bounds are fixture assumptions.
+                    cases += [(8, 0.05, 1.0, 500, default_bypass * 0.94, 10),
+                              (12, 0.05, 2.2, 500, default_bypass * 0.94, 15),
+                              (5, 0.05, 2.64, 300, default_bypass * 1.06, 2)]
+                for delay, source, cap, nh, bypass_nf, bypass_nh in cases:
+                    name = (f"{scenario} {temp:+} C {delay} us / {source} ohm / {cap} uF / {nh} nH"
+                            f" / C11 {bypass_nf:g} nF, loop {bypass_nh:g} nH")
+                    try:
+                        data, failures = test(path, scenario, temp, delay, source, cap, nh,
+                                              args.fuse_ohms, fet_model, args.vendor_dsub_diagnostic,
+                                              bypass_nf, bypass_nh)
+                    except RuntimeError as error:
+                        holds.append(name)
+                        print(f"{name}: simulation failed: {error}")
+                        continue
+                    print(f"{name}: {data}" + (f" HOLD: {', '.join(failures)}" if failures else ""))
+                    if failures:
+                        holds.append(name)
+    print(f"{len(holds)} fault cases require closure")
+    if holds and args.accept:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

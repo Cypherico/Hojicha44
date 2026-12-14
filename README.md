@@ -29,7 +29,7 @@ Hojicha44 has a 42-key column-staggered layout with three thumb keys per half. T
 
 The base layer keeps QWERTY familiar; the thumb layers then bring numbers, symbols, navigation, and media controls into reach via ZMK layers. Both knobs turn for volume, scroll, or track control by layer, and press to mute. I also included home-row mods (though, with a higher learning curve, these are optional).
 
-Each half runs ZMK on a nice!nano v2, with Choc v1 hotswap sockets and a Bluetooth link between the halves. The central half also supports USB HID. The TRRS jacks are reserved for bench debugging. Stock firmware leaves UART disabled on both halves.
+Each half runs ZMK with Choc v1 hotswap sockets and a Bluetooth link between the halves. The central half also supports USB HID. The historical carrier uses a nice!nano v2 with USB bootloader recovery. The integrated carrier uses a soldered nRF52840 radio module and has dedicated SWD pads.
 
 ![Top view of the 42-key layout](hardware/layout/generated/v2/keymap.png)
 
@@ -52,17 +52,24 @@ Coding agents helped develop generators, explore design variants, and write chec
 | [Media](media/)                      | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
 | [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                            |
 
-**v0.6.6 local engineering candidate.** The 42 switches and two encoder
-presses keep the existing Hojicha44 layout. The shallow battery tubs are
-available for inert fit evaluation. Complete fabrication and
-battery-connected bring-up remain on hold.
+**v0.7.2 integrated engineering candidate.** The new controller and battery
+circuits live on the keyboard PCBs. The development case uses the original
+1.65 mm battery hump. The [qualification register](hardware/spec/qualification.json)
+tracks the fabrication, bring-up, assembly, pilot and distribution holds.
+
+[Integrated schematics, PCB sources and engineering results](hardware/pcb/integrated/README.md)
+
+[Engineering fabrication package](hardware/pcb/releases/v0.7.2/Hojicha44-v0.7.2-engineering.zip) ·
+[Package checksum](hardware/pcb/releases/v0.7.2/Hojicha44-v0.7.2-engineering.zip.sha256)
+
+v0.6.8 historical carrier and build reference
 
 [Hardware specification](hardware/spec/hardware.md) ·
 [Assembly guide](hardware/spec/assembly.md) ·
-[Local CAM and BOM](hardware/pcb/releases/v0.6.6/) ·
-[Reference case and knob manifest](hardware/case/print/v0.6.6/MANIFEST.txt) ·
+[Local CAM and BOM](hardware/pcb/releases/v0.6.8/) ·
+[Reference case and knob manifest](hardware/case/print/v0.6.8/MANIFEST.txt) ·
 [Firmware guide](firmware/README.md) ·
-[Engineering results and open issues](hardware/spec/remediation-v0.6.6.md)
+[Engineering results and open issues](hardware/spec/remediation-v0.6.8.md)
 
 [Engineering decisions](hardware/decisions/README.md) · [Changelog](CHANGELOG.md)
 

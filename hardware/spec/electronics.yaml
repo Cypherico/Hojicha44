@@ -1,16 +1,16 @@
 # Electronics specification (source of truth for schematic/PCB).
 # Statuses: fixed | provisional | candidate | measured | undecided.
 
-version: 0.6.6
-status: provisional
+version: 0.6.8
+status: engineering candidate, fabrication blocked
   # Pending physical qualification. See hardware/decisions/README.md for rationale.
 
 architecture:
   controller: nice!nano x2          # status: fixed — one per half, ZMK/BLE
   module_retention: PCB-retained, not module-retained
     # The socket retains the module. Keep the cover clear of the module body.
-  split_link: BLE                   # status: fixed — TRRS pads are bench debug only
-    # UART is disabled on both halves in the candidate firmware.
+  split_link: BLE                   # independent USB and battery power per half
+  recovery: USB UF2 bootloader and module underside SWD pads
   firmware: ZMK                    # status: fixed
 
 power:
@@ -93,28 +93,6 @@ encoder_per_half:
   finished_contact_drill_mm: 1.00
   status: Digital design checked. Qualify contact bounce and seating on the first article.
 
-split_connector:
-  part: PJ-320A TRRS 3.5mm 4-pole, THT  # status: fixed (keebio-tested part)
-  symbol: Connector_Audio:AudioJack4
-  footprint: Hojicha44:TRRS-PJ-320A  # vendored, pads renamed to T/R1/R2/S
-  pad_map: {T: Tip, R1: Ring1, R2: Ring2, S: Sleeve}
-      # verified against
-    # keebio fab intent + XKB datasheet terminal spacing (3.0/4.0mm)
-  pinout:                          # status: fixed — straight cable, PCB cross-wiring
-    tip: left TX / right RX
-    ring1: left RX / right TX
-    ring2: UNCONNECTED
-        # status: fixed — SAFETY: wiring ring2 would
-      # join both batteries through the cable into the charger MOSFETs
-      # (splitkb documents MCU damage from this). Debug carries TX/RX/GND only.
-    sleeve: GND
-  plug_type: Right-angle 3.5mm TRRS service cable
-    # Jack mouths are 50.40 mm apart in the nominal assembly. Qualify
-    # actual plug insertion, hood shape, orientation and bend on both halves.
-  hotplug: plug TRRS before switching either half ON, with USB unplugged from both
-    # Disconnect both USB cables as well as switching off both batteries.
-    # Use the TRRS link only for debug.
-
 mcu_symbol: Hojicha44:nice_nano    # project-local lib (24 pins, unique numbers)
 mcu_footprint: Hojicha44:Socket_Strips_2x12_P2.54mm_NiceNano
   # Column-major Pro Micro pin numbering, 2.54mm pitch and 15.24mm row
@@ -133,12 +111,8 @@ pin_map:                           # status: fixed — see pcb_gate below
   rows: {R0: D4, R1: D5, R2: D6, R3: D7}
   cols: {C0: D8, C1: D9, C2: D2, C3: D3, C4: D14, C5: D15}
   encoder: {ENC_A: A0, ENC_B: A1, ENC_SW: D16}
-  split: {left_TX: D1, left_RX: D0, right_TX: D1, right_RX: D0}
-  spare_gpio: [A2, A3, D10]
-  note: >-
-    right half crosses TX/RX in copper (D1->RING1, D0->TIP), so both
-    halves use identical UART pinctrl (TX=P0.06, RX=P0.08) — no firmware
-    swap. Full nRF/pin/net table: firmware/gpio-map.md (machine-generated).
+  spare_gpio: [D1, D0, A2, A3, D10]
+  note: D1 and D0 end at isolated module socket pads. See firmware/gpio-map.md.
   nrf_mapping:                      # genuine nice!nano v2, per official pinout
     D0: P0.08
     D1: P0.06
@@ -158,7 +132,7 @@ pin_map:                           # status: fixed — see pcb_gate below
     A1: P0.02
     A2: P0.29
     A3: P0.31
-  gpio_accounting: 15 used + 3 spare = 18 footprint GPIOs, 0 shortfall
+  gpio_accounting: 13 used + 5 spare = 18 footprint GPIOs, 0 shortfall
   firmware_note: >-
     D10 (spare) and D16 (encoder push) are NFC pins P0.09/P0.10;
     ZMK needs `nfct-pins-as-gpios` in the board UICR overlay (one line,
@@ -166,25 +140,20 @@ pin_map:                           # status: fixed — see pcb_gate below
     A1/A2/A3 are low-drive only — fine for scanned GPIO, no PWM use.
   pcb_gate: >-
     Check continuity for all 24 pins on each half and check the firmware
-    overlays against the matrix, UART pin map and diode direction.
+    overlays against the matrix, encoder inputs and diode direction.
 
 schematic:
   source: hardware/pcb/generators/gen_schematic.py  # never hand-edit the .kicad_sch
   projects:
     - hardware/pcb/kicad/Hojicha44-Left.kicad_sch  (+ .kicad_pro, -erc.rpt)
     - hardware/pcb/kicad/Hojicha44-Right.kicad_sch (+ .kicad_pro, -erc.rpt)
-  split_link_nets: >-
-    The crossover is in the right PCB copper (D1 to Ring 1, D0 to Tip).
-    Both halves use the same UART pin configuration. In the straight-through
-    debug cable, Tip connects left TX to right RX and Ring 1 connects left
-    RX to right TX. Sleeve is ground and Ring 2 is unconnected.
   erc: >-
     0 errors; warnings limited to the 4 documented single-pin spares (RST,
     A3, A2, D10 per half, as isolated_pin_label). Spares stay labeled
     (future use + UICR) — no_connect markers deliberately not applied.
     Enforced by check_erc_report() via SPARE_LABELS in gen_schematic.py.
-  audit: generator union-find checks 29 named nets / 111 named pins per sheet
-    (+21 anon switch-diode segments + 2 NCs per sheet)
+  audit: generator union-find checks 26 named nets and 98 named pins per sheet,
+    including power symbols, plus 21 switch-diode segments and four no-connects.
   guards: per sheet — 21x D_SOD-123 (stock DO-41 must never leak), exactly
     1x PWR_FLAG, no VBAT_SHARED net, exactly 1x guarded column-major MCU
     socket, and no foreign-half refs; title-block rev derives from spec
@@ -193,28 +162,22 @@ schematic:
 pcb:
   files: >-
     one placed .kicad_pcb per project, generated (never hand-edited):
-    `python3 hardware/pcb/generators/gen_pcb.py` — 64 footprints / 52 nets per half (62 placement entries)
-    (21 switches + 21 diodes + MCU + encoder + TRRS + JST + PWR + 3 fiducials
-    + 2 tooling holes + 3 encoder pull-ups + 9 pack protection parts) from points/points.yaml, outline from
+    `python3 hardware/pcb/generators/gen_pcb.py` — 60 footprints per half including fiducials and tooling holes
+    (21 switches + 21 diodes + MCU + encoder + JST + PWR + 3 fiducials
+    + 2 tooling holes + 9 pack protection parts) from points/points.yaml, outline from
     outlines/board.dxf, nets from the per-half netlist export. Routed by the
     deterministic router (hardware/pcb/generators/gen_route.py, four-layer A*); GUI
     copper preserved by normalized dedupe.
-  gates: pad-containment self-check (every numbered pad inside its outline —
-    would have caught the TRRS mouth-end pads going off-board, which DRC
-    does not check; now also gated at commit level in check_board.py with
-    via containment, the antenna-keepout re-measure, the TRRS crossover
-    pin-map, W1 pad-content equality vs the vendored stock, and a
-    silk-to-edge clearance floor) + DRC clean modulo documented waiver W1
-    (design-frame footprint comparison, exact expected set asserted per half, each
-    waived ref's pads content-checked) / W2 predicate armed but
-    0 on routed boards (Choc B.SilkS-vs-own-pad2 vendor marginality). gen_schematic.py never clobbers a placed board.
-  stackup: 4-layer, 1.2mm nominal, 35um copper, ENIG  # status: provisional
+  gates: pad and via containment, isolated D0 and D1, antenna clearance,
+    footprint pad-content equality, silk-to-edge clearance and exact KiCad DRC
+    waiver set. The release drill check verifies the controller and encoder slots.
+  stackup: 4-layer, 1.2mm nominal, 35um copper, ENIG  # status: engineering candidate, fabrication blocked
   design_rules: >-
     0.25mm track, 0.20mm clearance, 0.30mm signal drills in 0.65mm pads,
     and 0.50mm power drills in 1.00mm pads.
   ground: >-
-    routed 0.25mm GND chains, no pours on this 2-layer rev; pour only if
-    BLE range disappoints (first-article gate).
+    Routed ground on the four-layer carrier. The controller module carries
+    native USB and the RF circuit. Qualify RF range and switching return paths.
   switch_orientation: in the vendored orientation — switch on top (F.Cu cutout),
     hotswap socket soldered beneath (B.Cu pads), diodes SMD on the underside.
     Confirmed by part geometry (switch pins and socket pads not co-planar).
@@ -240,7 +203,6 @@ mechanical:
       gen_pcb.py in clearance-searched spots (edge/pad/courtyard aware);
       positions print every build. Gasket mounting itself uses no PCB holes.
     - Choc socket (bottom) vs SOD-123 keepout checked — no courtyard overlap
-    - TRRS T/R1/S continuity checked against PJ-320A datasheet terminals 2-5
     - Choc v1 hotswap in the vendored orientation — switch on top (F.Cu cutout +
       F.Fab/F.SilkS), socket soldered beneath (B.Cu pads + B.Fab/B.SilkS
       body). Sockets must not hang off the back of the PCB; all 42 SOD-123
@@ -255,8 +217,3 @@ sources:  # vendored inputs, pinned; see README for attribution
   choc_hotswap_fp:
     src: kiswitch/keyswitch-kicad-library@9edbd5e (CC-BY-SA-4.0)
     file: library/footprints/Switch_Keyboard_Hotswap_Kailh.pretty/SW_Hotswap_Kailh_Choc_V1_1.00u.kicad_mod
-  trrs_fp:
-    src: keebio/Keebio-Parts.pretty@1486bef (MIT)
-    file: TRRS-PJ-320A.kicad_mod (pads renamed 1/2/3/4 to S/T/R1/R2, 3D model ref stripped)
-  trrs_xcheck: nathanhborger/PJ-320A_KiCad_Library@10fad92 (CC0, mapping reference only)
-  pj320a_datasheet: XKB PJ-320A (XKB INDUSTRIAL PRECISION CO., terminals 2-5, 3.0/4.0mm spacing)

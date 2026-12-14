@@ -42,12 +42,9 @@ VERTICAL_TOLERANCE_MM = 0.25
 AIR_MM = 0.35
 STACK_ALLOWANCE = INSULATION_MM + ADHESIVE_MM + VERTICAL_TOLERANCE_MM + AIR_MM
 EXPANSION_MM = 0.30  # CAD design reserve only, supplier limit pending
-MAX_PROTRUSION_MM = 1.65
-MAX_KEYCAP_HEIGHT_MM = 19.54
+EXTRA_AIR_MM = 0.20  # production design reserve beyond the installation stack
+SENSITIVITY_MM = (3.00, 3.10, 3.20, 3.30, 3.40)
 PACK_NAME = "LiPol"
-# Use the larger published LP272247 thickness for both the search and
-# the inert gauge until LiPol confirms the order-specific drawing.
-PACK_ENVELOPE = (48.0, 22.5, 3.2)
 LEFT_CENTER = (56.0, -18.5)
 LEFT_ANGLE = -15.0
 LEFT_FEET = ((5.0, 28.0), (92.0, 33.0), (8.0, -18.0), (124.0, -40.0))
@@ -58,6 +55,21 @@ class Obstacle:
     ref: str
     plan: Polygon
     z: float
+
+
+@dataclass(frozen=True)
+class PackFit:
+    envelope: tuple[float, float, float]
+    floor: float
+    protrusion_limit: float
+    keycap_height_limit: float
+
+
+LEGACY_FIT = PackFit((48.0, 22.5, 3.20), -6.75, 2.10, 19.99)
+# FD_2247_73 limits the standard body to 3.00 mm. This is a hard
+# procurement limit for the protected, factory-sensored assembly. Its
+# finished drawing and lead fit still require supplier confirmation.
+INTEGRATED_FIT = PackFit((48.0, 22.5, 3.00), -6.30, 1.65, 19.54)
 
 
 def outline(poly):
@@ -75,8 +87,8 @@ def switch_shapes():
             yield plan, points[:, 2].min() - (P.PCB_THICK_MAX - 1.20) - 0.10
 
 
-def moving_geometry(half):
-    path = ROOT / "pcb/kicad" / f"Hojicha44-{half}.kicad_pcb"
+def moving_geometry(half, path=None):
+    path = path or ROOT / "pcb/kicad" / f"Hojicha44-{half}.kicad_pcb"
     pcb = Polygon(gen_case.read_pcb_outline(path))
     shapes = [Obstacle("PCB", pcb.buffer(XY_MARGIN), -P.PCB_THICK_MAX)]
     pins = defaultdict(list)
@@ -91,7 +103,7 @@ def moving_geometry(half):
                 placed = translate(rotate(plan, angle, origin=(0, 0)), x, -y)
                 shapes.append(Obstacle(ref + " socket/switch", placed.buffer(XY_MARGIN), z))
             depth = 3.57
-        elif ref.startswith("D_"):
+        elif re.fullmatch(r"D_[LR]\d{2}", ref):
             # SOD-123 terminal span from check_component_fit.py. This circular
             # envelope also covers package rotation and solder at either end.
             center = unary_union(pins[ref]).centroid
@@ -295,9 +307,9 @@ def largest_rectangles(xx, yy, ceiling):
     return result
 
 
-def make_mockup(out, half, tub, info, obstacles, field):
+def make_mockup(out, half, tub, info, obstacles, field, fit, board):
     name = PACK_NAME
-    length, width, thickness = PACK_ENVELOPE
+    length, width, thickness = fit.envelope
     x, y = LEFT_CENTER
     angle = LEFT_ANGLE
     if half == "Right":
@@ -318,10 +330,14 @@ def make_mockup(out, half, tub, info, obstacles, field):
     near = [(part.z - P.POWER_Z_TRAVEL, part.ref)
             for part in obstacles if part.plan.intersects(pocket)]
     ceiling, ref = min(near, default=(P.PLATE_UNDER - P.POWER_Z_TRAVEL, "plate"))
-    floor = P.FLOOR_Z - math.ceil(20 * (
-        thickness + EXPANSION_MM + STACK_ALLOWANCE - (ceiling - P.FLOOR_Z)) - 1e-8) / 20
-    if floor >= P.FLOOR_Z:
-        raise ValueError("Mock-up should use the flat tub for a zero-depth pocket")
+    # Keep the screening recess fixed. Changing the pack or the board
+    # must fail this check before increasing the enclosure depth.
+    floor = fit.floor
+    stack_top = floor + thickness + EXPANSION_MM + STACK_ALLOWANCE
+    residual_air = ceiling - stack_top
+    if residual_air < EXTRA_AIR_MM - 1e-6:
+        raise ValueError(f"{half} {name}: {residual_air:.2f} mm extra air "
+                         f"at full travel, requires {EXTRA_AIR_MM:.2f} mm")
 
     shell = tub.fuse(gen_case.prism(outline(outside), floor - P.FLOOR_T,
                                     P.FLOOR_Z - 0.05))
@@ -331,10 +347,13 @@ def make_mockup(out, half, tub, info, obstacles, field):
 
     installed_bottom = floor + INSULATION_MM/2 + ADHESIVE_MM
     pack = gen_case.prism(outline(body), installed_bottom, installed_bottom + thickness)
-    stack = gen_case.prism(outline(pocket), floor,
-                          floor + thickness + EXPANSION_MM + STACK_ALLOWANCE)
-    if stack.intersect(shell).Volume() > 1e-5 or stack.BoundingBox().zmax > ceiling + 1e-6:
+    stack = gen_case.prism(outline(pocket), floor, stack_top)
+    if stack.intersect(shell).Volume() > 1e-5:
         raise ValueError(f"{half} {name}: stack collides at full travel")
+    tail_top = floor + 1.35  # provisional bundle plus placement allowance
+    if any(part.plan.intersects(tail) and part.z - P.POWER_Z_TRAVEL < tail_top
+           for part in obstacles):
+        raise ValueError(f"{half} {name}: moving component intersects the lead pocket")
     # Check the independently constructed floor and wall volumes, including
     # that the same battery gauge fails against a tub with no recess.
     floor_volume = gen_case.prism(outline(cavity), floor - P.FLOOR_T, floor)
@@ -354,12 +373,12 @@ def make_mockup(out, half, tub, info, obstacles, field):
             raise ValueError(f"{half} {name}: foot landing crosses the recess wall")
 
     drop = round(P.FLOOR_Z - floor, 2)
-    if drop > MAX_PROTRUSION_MM:
+    if drop > fit.protrusion_limit:
         raise ValueError(f"{half}: battery protrusion {drop:.2f} mm exceeds the accepted limit")
     support = drop + 0.40  # compressed foot height including desk clearance reserve
     pcb_to_desk = -P.FLOOR_Z + P.FLOOR_T + support
     keycap_height = round(REFERENCE_CAP_TOP_Z + pcb_to_desk, 2)
-    if keycap_height > MAX_KEYCAP_HEIGHT_MM:
+    if keycap_height > fit.keycap_height_limit:
         raise ValueError(f"{half}: keycap height {keycap_height:.2f} mm exceeds the accepted limit")
 
     base = out / f"{half}-{name}"
@@ -372,7 +391,6 @@ def make_mockup(out, half, tub, info, obstacles, field):
     # Export solid section edges for inspection and generate the dimensioned
     # view from those same edges.
     section = cq.Workplane("XZ", origin=(0, y, 0)).add(shell).section().val()
-    board = ROOT / "pcb/kicad" / f"Hojicha44-{half}.kicad_pcb"
     pcb = Polygon(gen_case.read_pcb_outline(board))
     start, stop = body.bounds[0] - 7, body.bounds[2] + 7
     for label, shapes in (
@@ -385,6 +403,40 @@ def make_mockup(out, half, tub, info, obstacles, field):
     pcb_section = pcb.intersection(LineString([(start, y), (stop, y)]))
     write_section(base, start, stop, y, section, body, pcb_section, installed_bottom,
                   floor, ceiling, thickness, name)
+    sensitivity = {}
+    if fit is INTEGRATED_FIT:
+        minimum_air = AIR_MM + EXTRA_AIR_MM
+        installed_allowance = STACK_ALLOWANCE - AIR_MM + EXPANSION_MM
+        max_finished = round(ceiling - floor - installed_allowance - minimum_air, 6)
+        for test_thickness in (*SENSITIVITY_MM, max_finished):
+            height = test_thickness + installed_allowance
+            trial = gen_case.prism(outline(pocket), floor, floor + height)
+            overlap = trial.intersect(shell).Volume()
+            air = ceiling - floor - height
+            sensitivity[f"{test_thickness:.2f}"] = {
+                "residual_air_mm": round(air, 3),
+                "required_air_mm": minimum_air,
+                "tub_overlap_mm3": round(overlap, 6),
+                "passes": overlap <= 1e-5 and air >= minimum_air - 1e-6,
+            }
+        gauge_height = max_finished + installed_allowance
+        # Separate a realistic lead-pocket probe from the finished-pack
+        # planform. The gauge represents the entire installed stack.
+        local_body = box(-length / 2, -width / 2, length / 2, width / 2)
+        lead_probe = box(length / 2 - 0.4, -2.5, length / 2 + 4.5, 2.5)
+        gauge = gen_case.prism(outline(local_body), 0, gauge_height).fuse(
+            gen_case.prism(outline(lead_probe), 0, 1.35)).clean()
+        installed_gauge = gauge.rotate((0, 0, 0), (0, 0, 1), angle).translate((x, y, floor))
+        if not gauge.isValid() or len(gauge.Solids()) != 1 or installed_gauge.intersect(shell).Volume() > 1e-5:
+            raise ValueError(f"{half}: inert stack gauge interferes with tub")
+        gauge_step = out / f"{half}-inert-battery-gauge.step"
+        cq.exporters.export(gauge, str(gauge_step))
+        export_and_check(gauge_step, gauge_step.with_suffix(".stl"))
+        sensitivity = {"finished_thickness_cases_mm": sensitivity,
+                       "max_finished_pack_mm": [length, width, max_finished],
+                       "inert_gauge_body_mm": [length, width, round(gauge_height, 3)],
+                       "inert_gauge_lead_probe_mm": [4.5, 5, 1.35],
+                       "minimum_air_mm": minimum_air}
     lead_start = place(Point(length/2 + 2.5, 0))
     # Candidate transition around the board edge toward the existing JST.
     # The final vertical turn and service loop need their own physical check.
@@ -393,10 +445,12 @@ def make_mockup(out, half, tub, info, obstacles, field):
     return {
         "center_mm": [x, y], "angle_deg": angle, "pack_mm": [length, width, thickness],
         "pocket_z_mm": floor, "full_travel_ceiling_z_mm": ceiling,
-        "limiting_obstruction": ref, "min_air_after_stack_tolerance_mm": round(
-            ceiling - stack.BoundingBox().zmax + AIR_MM, 2),
+        "limiting_obstruction": ref,
+        "min_air_after_stack_tolerance_mm": round(residual_air + AIR_MM, 2),
+        "residual_air_beyond_stack_mm": round(residual_air, 2),
         "vertical_expansion_reserve_mm": EXPANSION_MM,
         "floor_and_wall_mm": P.FLOOR_T, "protrusion_mm": drop,
+        **sensitivity,
         "compressed_foot_mm": support, "keycap_height_mm": keycap_height,
         "foot_diameter_mm": 8.0, "foot_positions_mm": feet,
         "knob_height_mm": round(P.ENC_KNOB_SHOULDER_Z + P.ENC_KNOB_H + pcb_to_desk, 2),
@@ -484,14 +538,16 @@ def save_map(path, xx, yy, ceiling, candidates):
     path.write_text("\n".join(svg + ["</svg>"]))
 
 
-def scan_half(out, half):
+def scan_half(out, half, board=None):
+    fit = INTEGRATED_FIT if board else LEGACY_FIT
     tub, info = gen_case.build_half(half, include_battery_well=False)
-    obstacles = moving_geometry(half)
+    obstacles = moving_geometry(half, board)
+    outline_board = board or ROOT / "pcb/kicad" / f"Hojicha44-{half}.kicad_pcb"
     xx, yy, ceiling = map_height(tub, info, obstacles)
     np.savez_compressed(out / f"{half}-clearance.npz", x=xx, y=yy, ceiling=ceiling,
                         flat_floor_z=P.FLOOR_Z)
     candidates = {}
-    length, width, thickness = PACK_ENVELOPE
+    length, width, thickness = fit.envelope
     options = screen(xx, yy, ceiling, length + 2 * SIDE_MARGIN,
                      width + 2 * SIDE_MARGIN, thickness)
     for option in options:
@@ -503,7 +559,7 @@ def scan_half(out, half):
     summary = {name: result for name, (result, _) in candidates.items()}
     summary["largest_rectangles"] = largest_rectangles(xx, yy, ceiling)
     summary["mockups"] = {
-        PACK_NAME: make_mockup(out, half, tub, info, obstacles, (xx, yy, ceiling))
+        PACK_NAME: make_mockup(out, half, tub, info, obstacles, (xx, yy, ceiling), fit, outline_board)
     }
     print(half, json.dumps(summary), flush=True)
     return summary
@@ -512,9 +568,13 @@ def scan_half(out, half):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--boards", type=Path, help="directory containing the integrated PCBs")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    results = {half: scan_half(args.out, half) for half in ("Left", "Right")}
+    results = {}
+    for half in ("Left", "Right"):
+        board = args.boards / f"Hojicha44-Integrated-{half}.kicad_pcb" if args.boards else None
+        results[half] = scan_half(args.out, half, board)
     (args.out / "clearance.json").write_text(json.dumps(results, indent=2) + "\n")
 
 

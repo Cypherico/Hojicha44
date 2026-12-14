@@ -7,10 +7,6 @@ Vendored for `pcb render` eye candy. Placement/copper stay generator-owned.
   CC-BY-SA 4.0 (footprint exception waives share-alike for board files).
   Our footprint pads are coordinate-identical to the paired kiswitch
   footprint, so the vendor identity transform is used verbatim.
-- `PJ-320A.step` — XKB TRRS jack shell, from Keebio/Keebio-Parts.pretty
-  (`3dmodels/PJ-320A.step`), MIT. Our pad coords match the paired Keebio
-  footprint; vendor rotate (-90, 0, 180) kept. Verify shell orientation
-  in the iso render after any footprint touch.
 - `nice-nano-envelope.wrl` — hand-drawn bounding box (34.1 x 18.3 x 3.2mm
   per retailer dims), NOT a detailed module model. Proves keepout/stack
   envelope only. USB end toward footprint pad 1.

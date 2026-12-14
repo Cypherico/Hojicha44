@@ -28,8 +28,9 @@ def check_half(half, cli, scratch):
     }
     board = {(ref, pin): net for ref, pin, _, _, _, _, _, net, *_ in
              committed_pads(project.with_suffix(".kicad_pcb")) if pin and net}
-    if len(schematic) != 145 or len(set(schematic.values())) != 52:
-        raise ValueError(f"{half}: unexpected schematic pin or net count")
+    counts = len(schematic), len(set(schematic.values()))
+    if counts != (141, 51):
+        raise ValueError(f"{half}: schematic pins/nets {counts}, expected (141, 51)")
     if board != schematic:
         differences = [f"{ref}.{pin}: PCB={board.get((ref, pin))!r} "
                        f"schematic={schematic.get((ref, pin))!r}"

@@ -1,4 +1,4 @@
-# Hojicha44 v0.6.6 first-article qualification
+# Hojicha44 v0.6.8 first-article qualification
 
 Use the [parts order list](../pcb/BOM_ORDER.md) and
 [matching fabrication files](../pcb/MANUFACTURING.md). Check the
@@ -36,8 +36,8 @@ See the [case specification](case.md) for the stack and clearances.
   motion. Keep the area directly below the switch free of foam. Check the
   encoder, JST, sockets and actual gasket travel before adding foam.
 
-Order the plate and encoder coupons, one PCB pair, and one tub/cover
-set as the engineering sample. Complete this checklist before ordering
+After the applicable gates clear, order plate and encoder coupons, one PCB
+pair, and one tub/cover set as the engineering sample. Complete this checklist before ordering
 the pilot quantities.
 
 ## 1. Paper fit test (before ordering the batch)
@@ -73,10 +73,7 @@ the pilot quantities.
 - [ ] **Case port bores.** Seat the actual USB-C plug and its full
   overmold through the 14.0mm passage in a matching printed tub and
   cover slice. Test the low and high module positions and the full
-  measured gasket motion. If debug TRRS is populated, check both plugs.
-  Measure shaft reach, boot clearance at both ends and cable bend at the
-  planned half spacing. Verify each routed PCB relief is behind the
-  jack face with the actual fitted jack.
+  measured gasket motion. Confirm the seam is closed on both halves.
 - [ ] **Power-switch aperture.** With the real switch installed, check that the
   cover seats against the tub without contacting the switch body and
   that the actuator is reachable across its full travel on both halves.
@@ -103,10 +100,6 @@ the pilot quantities.
   finished plated 1.60 × 2.60 mm slots and five Ø1.00 mm holes. Solder the
   anchor clips after confirming flush seating and lug corner clearance.
   Pull-test the anchors and inspect the solder joints. [Elma mounting drawing](https://www.farnell.com/datasheets/3680775.pdf#page=3)
-- [ ] If TRRS is retained, compare the revised drilling at 1:1 with the
-  actual jack and verify each contact with an inserted plug. At the nominal
-  50.40mm face-to-face spacing, check both mating depths, boot fit in the
-  10.5mm open bays, and cable routing.
 - [ ] Remove the magnetic cover and test mating and unplugging the battery
   harness. If needed, lift the suspended assembly for access. Refit
   the cover and check the wire exit and bend. Test continuity
@@ -116,8 +109,8 @@ the pilot quantities.
   spacing with the fabricator. Confirm signal vias of 0.30 mm in
   0.65 mm pads and power vias of 0.50 mm in 1.00 mm pads.
 - [ ] Approve the manufacturer's CAM for the two drill files. Confirm
-  the controller and jack G85 slots are routed end to end and plated.
-  Confirm the Choc and jack locator holes are non-plated. [Order guide](../pcb/MANUFACTURING.md)
+  the controller and encoder G85 slots are routed end to end and plated.
+  Confirm the Choc locator holes are non-plated. [Order guide](../pcb/MANUFACTURING.md)
 - [ ] Approve the paper and CAM checks before placing the PCB order.
   Complete the bench checks on the sample before ordering the pilot.
 
@@ -155,7 +148,7 @@ the pilot quantities.
   4. Populate the carrier power SMT parts if omitted from factory
      assembly. Check F1 is Littelfuse 1206L020/30YR and inspect Q1–Q4
      orientation. Fit the two 12-position machine-pin socket strips.
-  5. Solder the JST and Elma E33, plus the corrected jack if fitted.
+  5. Solder the JST and Elma E33.
      Trim the power-switch leads, inspect the joints and remove clippings.
   6. Dry-fit the module and battery-envelope gauge with power disconnected.
      Measure the socket gap and check the PCM, wire exit and sensor space.
@@ -171,9 +164,6 @@ the pilot quantities.
       and the PCB clears the floor throughout a firm keypress. Fit the matched
       type 45 knob with an ISO 14580 M2 × 4 screw. Verify the 4.65 mm square
       recess seats and the screw engages before checking full push travel.
-- [ ] If a corrected debug jack is fitted, switch both halves OFF and
-  disconnect both USB cables before inserting or removing a TRRS plug.
-  The battery switches leave USB power available.
 - [ ] Antenna end: 5mm copper-free respected, no case material within 3mm.
   Case shell near the antenna end must be plastic/wood — no metal, no
   carbon fibre (both detune/kill 2.4GHz).
@@ -183,7 +173,7 @@ the pilot quantities.
   Verify the foam stays off those parts and does not limit gasket motion.
 - [ ] Plate fit (DXFs in `hardware/plate/`): 1:1 print over the real PCB —
   every 14×14 cutout frames its switch footprint, the 16.2 × 14.0 mm window frames
-  the encoder body, W1/W2 windows clear switch/module/JST/TRRS bodies,
+  the encoder body, and the component window clears switch/module/JST bodies.
   outline matches edge-for-edge including the USB notch. Seat one real
   Choc switch per region (corner/edge/thumb): clips engage, no rock.
   (Laser kerf enlarges cutouts ~0.1–0.2mm, so expect a slip fit, not
@@ -247,13 +237,10 @@ without a mechanically verified thermal interface.
   resting voltage. Verify charging stops with the switch OFF. Check
   installed clearance, restraint and abrasion through full gasket
   travel before enclosing the cell.
-- [ ] If TRRS debug jacks are installed, check continuity over a straight
-  cable. Left TIP→right TIP, left RING1→right RING1 and sleeve→sleeve
-  must measure <1Ω each. RING2 must remain open on both ends.
-- [ ] Inspect solder, mask and edge registration at the USB notch
-  shoulders and TRRS reliefs. Compare the physical boards with the
-  matching-revision CAM preview. On printed covers, inspect the TRRS relief for
-  cracking or permanent distortion after cable mating.
+- [ ] Inspect solder, mask and edge registration at the USB notch shoulders.
+  Compare the physical boards with the matching CAM preview and verify D0
+  and D1 are isolated. Exercise USB UF2 recovery and confirm underside SWD
+  access with each module removed. [Firmware recovery guide](../../firmware/README.md#recovery)
 - [ ] ×2 Encoder: spin both directions + push click register; knob
   clears the cover rim and the nearest cap through full rotation +
   full push (skirt ≥0.9mm off the cover at max travel).
@@ -342,7 +329,6 @@ Layers and chord:
 ## 6. Case labels (apply before daily use)
 
 - [ ] Each half, at the switch: `CHARGE ONLY WHEN ON`.
-- [ ] Each half, at the TRRS jack: `TRRS: POWER OFF + USB OUT BOTH SIDES`.
 - [ ] Inside the battery bay: `+ RED PIN1 — METER BEFORE PLUG-IN`.
 
 ## 7. Review the sample

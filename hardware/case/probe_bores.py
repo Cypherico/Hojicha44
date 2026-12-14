@@ -35,7 +35,7 @@ def probe(tag, name, solid, o, u, v, b, t, z, want):
               f"{'solid' if want else 'void'}")
 
 
-def check_plug_clearance(tag, ports, tub, cover):
+def check_plug_clearance(tag, tub, cover):
     travel = params.POWER_Z_TRAVEL
     usb_x, usb_y = params.PORTS[tag]["usb"]
     usb_width = params.USB_HOUSING_W
@@ -44,27 +44,12 @@ def check_plug_clearance(tag, ports, tub, cover):
     usb = cq.Solid.makeBox(usb_width, params.USB_HOUSING_REACH, usb_height,
                            (usb_x - usb_width / 2, usb_y, usb_bottom))
 
-    jack = ports["trrs"]
-    x, y = params.PORTS[tag]["trrs"]
-    z = params.TRRS_JACK_AXIS_Z
-    radius = params.TRRS_BOOT_D / 2
-    reach = jack["out"] + 1.0
-    direction = (*jack["u"], 0.0)
-    lower = cq.Solid.makeCylinder(radius, reach, (x, y, z - travel), direction)
-    upper = cq.Solid.makeCylinder(radius, reach, (x, y, z + travel), direction)
-    # The span between the end circles completes the vertical sweep.
-    x_min = min(x, x + reach * direction[0])
-    span = cq.Solid.makeBox(reach, 2 * radius, 2 * travel,
-                            (x_min, y - radius, z - travel))
-    trrs = lower.fuse(upper, span)
-
-    for plug, envelope in (("USB-C", usb), ("TRRS", trrs)):
-        for part, shape in (("tub", tub), ("cover", cover)):
-            overlap = envelope.intersect(shape).Volume()
-            if overlap > VOLUME_TOL:
-                fails.append(f"{tag} {plug} plug sweep hits {part}: {overlap:.3f} mm³")
-            else:
-                print(f"  ok {tag} {plug} plug sweep clears {part}")
+    for part, shape in (("tub", tub), ("cover", cover)):
+        overlap = usb.intersect(shape).Volume()
+        if overlap > VOLUME_TOL:
+            fails.append(f"{tag} USB-C plug sweep hits {part}: {overlap:.3f} mm³")
+        else:
+            print(f"  ok {tag} USB-C plug sweep clears {part}")
 
 
 for tag in ("Left", "Right"):
@@ -77,8 +62,16 @@ for tag in ("Left", "Right"):
         cq.importers.importStep(os.path.join(G.OUT_DIR, f"Hojicha44-{tag}-{part}.step")).val()
         for part in ("tub", "cover")
     )
-    check_plug_clearance(tag, ports, solid, cover)
-    for name in ("usb", "trrs", "pwrsw"):
+    check_plug_clearance(tag, solid, cover)
+    # Sample the former jack opening across its width, in the wall band.
+    facing = 1 if tag == "Left" else -1
+    x = 134.55 if tag == "Left" else 2 * params.MIRROR_AX - 134.55
+    for offset in (-3.5, 0.0, 3.5):
+        probe(tag, "closed seam", solid, (x, -22.0), (facing, 0), (0, 1),
+              offset, 4.5, 0.0, True)
+        probe(tag, "closed seam", cover, (x, -22.0), (facing, 0), (0, 1),
+              offset, 4.5, params.TOP_LIP_Z + 0.5, True)
+    for name in ("usb", "pwrsw"):
         pr = ports[name]
         o, u, v = pr["o"], pr["u"], pr["v"]
         if name == "usb":
@@ -103,16 +96,6 @@ for tag in ("Left", "Right"):
                       sign * (w / 2 - 0.10), depth, near_lip, False)
                 probe(tag, name + "/flank", solid, o, u, v,
                       sign * (w / 2 + 0.30), depth, near_lip, True)
-        elif name == "trrs":
-            depth = 6.0
-            for z in (-2.0, 0.0, params.TOP_LIP_Z - 0.1):
-                for sign in (-1, 1):
-                    probe(tag, name + "/bay", solid, o, u, v,
-                          sign * (pr["w"] / 2 - 0.1), depth, z, False)
-                    probe(tag, name + "/wall", solid, o, u, v,
-                          sign * (pr["w"] / 2 + 0.3), depth, z, True)
-            probe(tag, name + "/sill", solid, o, u, v,
-                  0.0, depth, params.TRRS_BAY_Z0 - 0.1, True)
         elif name == "pwrsw":
             if pr.get("skipped") or pr.get("kind") == "none":
                 # thin-cover lip: the pwrsw port lives entirely ABOVE

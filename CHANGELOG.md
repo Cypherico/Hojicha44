@@ -2,6 +2,18 @@
 
 Release numbers refer to fabrication sets. Earlier CAD development is summarized below.
 
+## v0.7.2 — integrated engineering candidate
+
+- Integrate the Raytac nRF52840 module, Nordic nPM1304, USB-C and SWD on both keyboard PCBs.
+- Add a local battery-guard bypass capacitor and precision threshold divider. Preserve the 1.65 mm battery hump and include an inert fit gauge.
+- Package fabrication data and charging-disabled firmware for conditional first-article review. [Qualification register](hardware/spec/qualification.json) · [Engineering package](hardware/pcb/releases/v0.7.2/Hojicha44-v0.7.2-engineering.zip)
+
+## v0.6.8 — held engineering candidate
+
+- Remove the external audio jack, associated GPIO routing and enclosure openings. Keep BLE split, USB and module recovery.
+- Regenerate PCB, CAM, plate and enclosure files. Increase full-travel air around the shallow LP272247 inert gauge from 0.38 to 0.83 mm.
+- Record the reverse-contact fault results and separate the prototype fabrication, powered bring-up, complete sample, pilot and distribution gates. [P0 handover](hardware/spec/remediation-v0.6.8.md)
+
 ## v0.6.6 — local engineering candidate
 
 - Integrate the type 45 Elma encoder, screw-retained knob, internal GPIO pulls and resettable carrier PPTC.

@@ -136,11 +136,9 @@ def encoder_for_release():
 
 def component_drill_findings(half, drills, *, encoder=None):
     """Check plated component holes and routing slots in the fabrication files."""
-    from check_board import case_ports, committed_pads
+    from check_board import committed_pads
 
-    x, y = case_ports()[half]["trrs"]
-    facing = 1 if half == "Left" else -1
-    slots, encoder_lugs, encoder_pins, pegs, bad = [], [], [], [], []
+    slots, encoder_lugs, encoder_pins, bad = [], [], [], []
     encoder_drill = 1.00 if encoder == "elma" else 1.05
     lug_drill = 1.60 if encoder == "elma" else 1.55
     for drill in drills:
@@ -167,22 +165,9 @@ def component_drill_findings(half, drills, *, encoder=None):
                 elif diameter == encoder_drill and plating:
                     if match := re.fullmatch(r"X([-\d.]+)Y([-\d.]+)", line):
                         encoder_pins.append(tuple(map(float, match.groups())))
-                elif diameter == 1.20 and plating is False:
-                    if match := re.fullmatch(r"X([-\d.]+)Y([-\d.]+)", line):
-                        pegs.append(tuple(map(float, match.groups())))
 
-    for setback in (3.6, 10.6):
-        point = (x - facing * setback, y)
-        if not any(math.dist(point, p) <= 0.01 for p in pegs):
-            bad.append(f"PJ-320A 1.20 NPTH peg missing at {point}")
-    for setback, side in ((5.2, -1), (8.2, -1), (12.2, -1), (13.2, 1)):
-        point = (x - facing * setback, y + facing * side * 2.4)
-        if not any(
-            abs(a[1] - b[1]) <= 0.01 and abs(math.dist(a, b) - 0.90) <= 0.01
-            and math.dist(point, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) <= 0.01
-            for a, b in slots
-        ):
-            bad.append(f"PJ-320A 0.90 × 1.80 plated axial slot missing at {point}")
+    if len(slots) != 24:
+        bad.append(f"expected 24 plated 0.90 mm controller slots, found {len(slots)}")
     board = os.path.join(PCB_DIR, f"Hojicha44-{half}.kicad_pcb")
     controller = [p for p in committed_pads(board) if p[0] == f"U_{half[0]}1"]
     if len(controller) != 24:
@@ -316,8 +301,7 @@ def assembly_package(half, outdir, pcb, placements):
         elif ref in refs:
             purchasing.append({**machine_by_ref[ref], "Assembly": "SMT"})
         else:
-            purchasing.append({**row, "Assembly":
-                               "Optional debug" if ref == f"J_{half[0]}1" else "Hand"})
+            purchasing.append({**row, "Assembly": "Hand"})
     write_csv(directory / "bom-purchasing.csv", purchasing)
     write_csv(directory / "bom-manual.csv", [r for r in purchasing if r["Assembly"] != "SMT"])
     if tuple(map(int, spec_version().split("."))) >= (0, 6, 5):
@@ -692,10 +676,13 @@ def working_design_digest():
         "spec/electronics.yaml", "layout/generated/v2/points/points.yaml",
         "layout/generated/v2/outlines/board.dxf", "pcb/make_release.py",
     )]
+    paths.extend(root / "pcb/generators" / name for name in (
+        "audit_silk.py", "battery_circuit.py", "check_board.py", "check_netlist.py",
+        "frame.py", "gen_pcb.py", "gen_route.py", "gen_schematic.py",
+    ))
     for directory, extensions in (
         ("pcb/kicad", {".kicad_pcb", ".kicad_sch", ".kicad_pro", ".kicad_dru",
-                       ".kicad_mod", ".kicad_sym"}),
-        ("pcb/generators", {".py"}),
+                       ".kicad_mod", ".kicad_sym", ".net"}),
         ("pcb/stock", {".kicad_mod"}),
     ):
         paths.extend(p for p in (root / directory).rglob("*")

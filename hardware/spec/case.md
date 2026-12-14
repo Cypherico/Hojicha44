@@ -1,12 +1,13 @@
 # Case and plate specification
 
 The Jauch reference tub has a 35 × 23 × 6.10 mm battery envelope,
-−10.50 mm well floor and a 5.85 mm external protrusion. The v0.6.6
-shallow tubs move the pack to the open area under the outer half of the
-PCB. They leave 1.70 mm of nominal floor and walls and use the same cover,
-gasket interfaces and plate. The sole designated LP272247 mock-up
-protrudes 1.65 mm. See the [current battery requirements](remediation-v0.6.7.md)
-for the envelope and tolerance limits.
+−10.50 mm well floor and a 5.85 mm external protrusion. The parallel
+LP272247 inert fit design moves the pouch under a component-free area of
+the PCB with a 2.10 mm local protrusion, a 1.70 mm nominal floor and
+walls, and 0.83 mm modeled post-tolerance air at full gasket travel.
+The shallow shell uses the same cover, gasket interfaces and plate.
+See the [engineering handover](remediation-v0.6.8.md) for the remaining
+pack and enclosure qualification.
 
 The [plate generator](../plate/gen_plate.py) derives the switch plate from the placed PCB. The DXFs are the cut files, the SVGs are previews, and the `lands.json` files locate the gasket tabs. Use fabrication files from the same revision for the first article.
 
@@ -16,7 +17,7 @@ Each half has eight plate tabs, 10 mm wide by 5 mm deep with 2 mm root fillets. 
 
 | Part | Target per half |
 |---|---|
-| Upper case | Magnetic cover. Pad contact at z = 3.20 mm, cover top at 6.40 mm, thumb lip at 5.20 mm. Underside pockets clear the JST header, TRRS body, and power-switch housing. |
+| Upper case | Magnetic cover. Pad contact at z = 3.20 mm, cover top at 6.40 mm, thumb lip at 5.20 mm. Underside pockets clear the JST header and power-switch housing. |
 | Upper gaskets | Eight 7 × 4 mm pads, 1.50 mm free height, 1.00 mm seated (33% compression) |
 | Plate | 1.20 mm, from z = 1.00 to 2.20 mm. Through-cut plate, with diodes below the PCB. |
 | PCB | 1.20 mm nominal and 1.32 mm maximum, with its top face at z = 0 |
@@ -39,7 +40,7 @@ Use 1.2 mm polycarbonate as the reference plate. The generator also checks web l
 
 - **Switches.** Use 21 × 14.0 mm square cutouts per half. The 13.8 mm switch body has nominal 0.10 mm clearance per side and the 15.0 mm clips overlap the edges by 0.50 mm per side. The lower clip band is z = 0.9–1.3 mm and the switch ears sit at z = 2.20 mm. Verify a plate thickness of at most 1.25 mm and confirm that switches seat and retain on the [first-article coupon](first-article.md#1-paper-fit-test-before-ordering-the-batch).
 - **Encoder.** The 16.2 × 14.0 mm window, shifted 0.75 mm toward the signal pin row, clears the Elma E33 mounting clips and bent contacts at plate height. The plate generator checks at least 0.20 mm clearance per side. Measure the actual terminal blocks and check the knob against the cover at full press and the nearest cap through a full turn.
-- **Component windows.** Provide clearance for the power-switch strip and the controller, cell, USB, and JST region. If the debug jack is fitted, its opening and channel must clear the plug to the split-gap edge.
+- **Component windows.** Provide clearance for the power-switch strip and the controller, cell, USB, and JST region.
 
 ## Ports and antenna
 
@@ -48,7 +49,6 @@ The case generator extends each bore until its outer face clears the skin. Keep 
 | Port | Current geometry and fit check |
 |---|---|
 | USB-C | 14.0 mm lined passage, 1.2 mm lower fillets, sill at z = 1.25 mm. Check the full 12.35 × 6.50 mm plug envelope across the socket stack and gasket travel. |
-| TRRS | Ø9.50 mm tub boot envelope and Ø6.0 mm roofed cover bore. Check both plug ends, shaft reach, and the relief in the PCB behind the jack face. |
 | Power switch | 5.0 mm actuator slot, with 0.8 mm lower fillets. Verify full switch travel with the cover seated. |
 
 Keep case material at least 3 mm from the antenna keepout and preserve the 5 mm copper keepout. Verify BLE range in the assembled case.

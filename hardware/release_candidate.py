@@ -86,13 +86,18 @@ def main():
     qualification = json.loads((ROOT / "hardware/spec/qualification.json").read_text())
     if qualification.get("candidate") != tag:
         raise ValueError("qualification status is for a different release")
-    gates = {"first_article_fabrication", "controlled_powered_bringup",
-             "pilot", "public_distribution"}
-    if set(qualification["blockers"]) != gates:
+    gates = ("first_article_fabrication", "controlled_powered_bringup",
+             "complete_sample_assembly", "pilot", "public_distribution")
+    if set(qualification["blockers"]) != set(gates):
         raise ValueError("qualification record must account for every release gate")
-    for gate, blockers in qualification["blockers"].items():
+    prerequisite_blocked = False
+    for gate in gates:
+        blockers = qualification["blockers"][gate]
         if blockers and qualification.get(gate) != "blocked":
             raise ValueError(f"{gate}: open blockers require blocked qualification status")
+        if prerequisite_blocked and qualification.get(gate) != "blocked":
+            raise ValueError(f"{gate}: earlier qualification gate is still blocked")
+        prerequisite_blocked = qualification.get(gate) == "blocked"
     if args.static:
         for command in (["npm", "test"],
                         [sys.executable, "hardware/pcb/make_release.py", "--check"],

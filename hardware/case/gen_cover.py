@@ -9,8 +9,7 @@ the lip that
     matrix and rotated cutouts for the thumb keys,
   * covers the MCU/encoder wiring strip between the key field and the
     inner skin, with openings for the nice!nano, EC11 and slide actuator,
-  * roofs over the battery header and TRRS housing and leaves the USB-C
-    and TRRS plug passages open,
+  * roofs over the battery header and leaves the USB-C passage open,
   * keeps the 8 recessed magnet pockets (Ø4x1.0 in a 1.2 pocket, 1.3
     floor) whose faces still meet the tub's at the lip plane.
 
@@ -175,7 +174,6 @@ def build_cover(tag):
         cutter = cutter.fuse(s)
     solid = solid.cut(cutter)
     for bounds, ceiling in ((P.JST_WIN, P.JST_POCKET_CEILING),
-                            (P.TRRS_BODY_WIN, P.TRRS_POCKET_CEILING),
                             (P.PWRSW_WIN, P.PWRSW_POCKET_CEILING)):
         x0, y0, x1, y1 = win2(tag, bounds)
         pocket = rrect(x1 - x0, y1 - y0, 0.35, (x0 + x1) / 2, (y0 + y1) / 2,
@@ -197,20 +195,6 @@ def build_cover(tag):
         (z1 - 0.70, 0.0, usb_half, 0.45),
         (z1, 0.0, usb_half + 0.65, 1.1),
         (z1 + 1.0, 0.0, usb_half + 0.65, 1.1),
-    )))
-    # Follow the circular boot from the jack face outwards. The rounded
-    # profile leaves more cover over the sides of the bay.
-    pr = ports["trrs"]
-    relief_radius = P.TRRS_BOOT_D / 2 + P.POWER_Z_TRAVEL + P.TRRS_COVER_CLEARANCE
-    passage = cq.Solid.makeCylinder(relief_radius, pr["out"] + 1.0,
-                                   (*pr["o"], P.TRRS_JACK_AXIS_Z), (*pr["u"], 0.0))
-    solid = solid.cut(passage)
-    relief_base = z1 - 0.80
-    relief_half = math.sqrt(relief_radius**2 - (relief_base - P.TRRS_JACK_AXIS_Z)**2)
-    solid = solid.cut(port_rim_relief(pr, (
-        (relief_base, 0.18, relief_half, 0.55),
-        (z1, -0.42, relief_half + 0.12, 1.30),
-        (z1 + 1.0, -0.42, relief_half + 0.12, 1.30),
     )))
     # ---- magnets: cut UP from the underside (faces flush at z0) --------
     for (cx, cy) in stations:
@@ -302,7 +286,7 @@ def check_cover(tag, solid, info):
     for si in range(0, len(skin), max(1, len(skin) // 24)):
         sp = skin[si]
         if min(G.rect_d(sp, info["ports"][n]["rect"])
-               for n in ("usb", "trrs", "pwrsw")) < 1.8:
+               for n in ("usb", "pwrsw")) < 1.8:
             continue
         px = sp[0] - snorm[si][0] * 0.6
         py = sp[1] - snorm[si][1] * 0.6
@@ -335,12 +319,10 @@ def check_cover(tag, solid, info):
     for dy in (-1.35, 0.0, 1.35):
         for web_z in (z0 + 0.2, 5.50):
             expect("web separating the switch from USB-C", web_mid, poy + dy, web_z, True)
-    for base, ceiling, name in ((P.JST_WIN, P.JST_POCKET_CEILING, "battery header"),
-                                (P.TRRS_BODY_WIN, P.TRRS_POCKET_CEILING, "audio jack")):
-        x0, y0, x1, y1 = win2(tag, base)
-        px, py = (x0 + x1) / 2, (y0 + y1) / 2
-        expect(f"{name} pocket", px, py, ceiling - 0.15, False)
-        expect(f"{name} roof", px, py, z1 - 0.35, True)
+    x0, y0, x1, y1 = win2(tag, P.JST_WIN)
+    px, py = (x0 + x1) / 2, (y0 + y1) / 2
+    expect("battery header pocket", px, py, P.JST_POCKET_CEILING - 0.15, False)
+    expect("battery header roof", px, py, z1 - 0.35, True)
     # cover material between the component windows and the key field
     # (probe just outside each window edge; void here means an opening
     # merged the window into the key field — the plate must keep the
@@ -352,19 +334,14 @@ def check_cover(tag, solid, info):
     expect("enc/key-field web solid", key_side(tag, ew),
            (ew[1] + ew[3]) / 2, mid, True)
 
-    # 4. port passages: void through the band, air beyond, and the TRRS
-    #    notch is open at the top (the straight-plug fix)
-    for name in ("usb", "trrs"):
-        pr = info["ports"][name]
-        o, u = pr["o"], pr["u"]
-        dt = P.CASE_OUTSET / 2.0
-        zbs = (z0 + 0.4, z1 - 0.4) if name == "usb" else \
-            (z0 + 0.3, z0 + 1.0)
-        for zb in zbs:
-            expect(f"{name} passage void", o[0] + u[0] * dt,
-                   o[1] + u[1] * dt, zb, False)
-        expect(f"{name} air beyond", o[0] + u[0] * (pr["out"] + 3.0),
-               o[1] + u[1] * (pr["out"] + 3.0), mid, False)
+    # 4. USB passage stays open throughout the cover band.
+    pr = info["ports"]["usb"]
+    o, u = pr["o"], pr["u"]
+    dt = P.CASE_OUTSET / 2.0
+    for zb in (z0 + 0.4, z1 - 0.4):
+        expect("usb passage void", o[0] + u[0] * dt, o[1] + u[1] * dt, zb, False)
+    expect("usb air beyond", o[0] + u[0] * (pr["out"] + 3.0),
+           o[1] + u[1] * (pr["out"] + 3.0), mid, False)
     # 5. magnets: real recesses that mirror the tub's stations
     stn = info["mag_stations"]
     if len(stn) < P.MAG_MIN_STATIONS:

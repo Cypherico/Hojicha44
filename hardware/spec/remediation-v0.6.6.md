@@ -1,5 +1,8 @@
 # v0.6.6 battery and power engineering record
 
+Historical engineering record. The [v0.6.8 handover](remediation-v0.6.8.md)
+records the active candidate and qualification status.
+
 Historical engineering record. See the [current hardware specification](hardware.md)
 for the designated pack and release holds.
 

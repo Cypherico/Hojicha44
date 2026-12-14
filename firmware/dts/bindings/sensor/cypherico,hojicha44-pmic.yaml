@@ -1,0 +1,3 @@
+description: nPM1304 battery reporting on the Hojicha44 integrated carrier
+compatible: "cypherico,hojicha44-pmic"
+include: [sensor-device.yaml, i2c-device.yaml]

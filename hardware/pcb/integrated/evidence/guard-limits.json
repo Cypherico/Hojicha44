@@ -1,0 +1,71 @@
+{
+  "v0.7.1_guard_V": {
+    "UV trip": [
+      2.51619,
+      2.7412
+    ],
+    "UV recover": [
+      2.61883,
+      2.91332
+    ],
+    "OV trip": [
+      4.22426,
+      4.61388
+    ],
+    "OV recover": [
+      3.94883,
+      4.43265
+    ]
+  },
+  "v0.7.2_guard_V": {
+    "UV trip": [
+      2.60109,
+      2.73554
+    ],
+    "UV recover": [
+      2.70718,
+      2.9073
+    ],
+    "OV trip": [
+      4.29087,
+      4.5093
+    ],
+    "OV recover": [
+      4.0111,
+      4.33218
+    ]
+  },
+  "worst_case_UV_reserve_above_2p5V_V": 0.10109,
+  "resistor_corner_including_aging_fraction": 0.003625,
+  "resistor_drift_sensitivity_at_0p5pct_V": {
+    "UV trip": [
+      2.58424,
+      2.75339
+    ],
+    "UV recover": [
+      2.68965,
+      2.92627
+    ],
+    "OV trip": [
+      4.26054,
+      4.54138
+    ],
+    "OV recover": [
+      3.98275,
+      4.363
+    ]
+  },
+  "engineering_transient_bounds": {
+    "startup_capacitor_max_J": 2.1344400000000002e-05,
+    "C11_stored_energy_at_16V_J": 1.3568e-06,
+    "harness_inductance_energy_at_unfiltered_short_J": 4.41e-06,
+    "short_initial_upper_A_guards_on": {
+      "before_R11": 4.2,
+      "after_R11": 0.984298101710804
+    },
+    "R11_short_initial_W": 3.1652092741538853,
+    "R11_constant_current_energy_J_at_0.2s": 0.6330418548307771,
+    "datasheet_25C_fuse_max_s_at_300pct": 0.2,
+    "note": "Stored and initial energy bounds do not predict clearing or repetitive SOA. The 0.2 s is a table condition at 25 C, not a switch or pack limit."
+  }
+}

@@ -58,7 +58,6 @@ try {
   fail("spec-parse", e.message);
 }
 
-// 2. TRRS placement is checked against released drills by make_release.py.
 // 3. NEED has no duplicate (lib, symbol) entries
 {
   const src = fs.readFileSync(
@@ -185,6 +184,11 @@ try {
     "firmware/boards/shields/hojicha44/hojicha44_right.overlay",
     "firmware/boards/shields/hojicha44/hojicha44.dtsi"]) {
     if (/wired-split|wired_split/.test(strip(d(f)))) problems.push(`${f} still enables wired split`);
+  }
+  if (!/&uart0\s*\{\s*status\s*=\s*"disabled";\s*\}/.test(dtsi) ||
+      /&uart0\b/.test(rovl) ||
+      /&uart0\b/.test(strip(d("firmware/boards/shields/hojicha44/hojicha44_left.overlay")))) {
+    problems.push("UART must be disabled for both halves by the common overlay");
   }
   const conf = strip(d("firmware/config/hojicha44.conf"));
   if (/SPLIT_WIRED/.test(conf)) problems.push("conf still sets SPLIT_WIRED");

@@ -1,0 +1,70 @@
+/dts-v1/;
+#include <nordic/nrf52840_qiaa.dtsi>
+#include <zephyr/dt-bindings/pinctrl/nrf-pinctrl.h>
+
+/ {
+    model = "Hojicha44 integrated";
+    compatible = "cypherico,hojicha44-integrated";
+
+    chosen {
+        zephyr,sram = &sram0;
+        zephyr,flash = &flash0;
+        zmk,battery = &pmic;
+    };
+};
+
+&uicr {
+    gpio-as-nreset;
+    nfct-pins-as-gpios;
+};
+
+&gpio0 { status = "okay"; };
+&gpio1 { status = "okay"; };
+&gpiote { status = "okay"; };
+&uart0 { status = "disabled"; };
+&uart1 { status = "disabled"; };
+&usbd {
+    compatible = "nordic,nrf-usbd";
+    status = "okay";
+};
+zephyr_udc0: &usbd {};
+
+&pinctrl {
+    pmic_default: pmic_default {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SCL, 0, 26)>, <NRF_PSEL(TWIM_SDA, 0, 27)>;
+        };
+    };
+    pmic_sleep: pmic_sleep {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SCL, 0, 26)>, <NRF_PSEL(TWIM_SDA, 0, 27)>;
+            low-power-enable;
+        };
+    };
+};
+
+&i2c0 {
+    compatible = "nordic,nrf-twim";
+    status = "okay";
+    pinctrl-0 = <&pmic_default>;
+    pinctrl-1 = <&pmic_sleep>;
+    pinctrl-names = "default", "sleep";
+    clock-frequency = <100000>;
+
+    pmic: pmic@6b {
+        compatible = "cypherico,hojicha44-pmic";
+        reg = <0x6b>;
+    };
+};
+
+&flash0 {
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+        storage_partition: partition@f8000 {
+            label = "storage";
+            reg = <0x000f8000 0x00008000>;
+        };
+    };
+};

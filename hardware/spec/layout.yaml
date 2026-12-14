@@ -57,14 +57,6 @@ non-key anchors:  # PCB-phase mechanical envelope (status: fixed; see config)
   jst:    three-position JST-PH carrier header at the original center anchor
   pwrsw:  WS-SLTV slide switch on the north edge, west of the USB notch;
     outline `_pwrsw` (13x5), case slot over the actuator
-  trrs: >-
-    PJ-320A points into the split gap. Jack centres are (122.45,-22) and
-    (197.05,-22), with plastic mouths at x=134.55 and x=184.95.
-    Each jack is through-hole, with the pin row inboard.
-
-split_width:
-  mirror_distance: 4.5kx + 44
-  trrs_mouth_gap: 50.40mm in the design frame
   case_gap: 4.27mm between the case solids in the design frame
   battery_antenna_overlap: >-
     The battery bay sits below the carrier and outside the antenna keepout.

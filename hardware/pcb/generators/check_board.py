@@ -16,17 +16,13 @@ builders that produced it (fix.md §5.1 items 3-5):
     hole would leave the outer edge above it — and no pad copper comes
     within 0.5mm of that bite floor inside the window (fix.md §2.1).
  4. pad + via containment: every pad centre and every via centre inside
-    the outline — footprint-library drift that walks a TRRS THT pin past
-    the board edge must fail the committed gate, not just the builders.
+    the outline.
  5. antenna keepout: committed pad copper keeps ANT_R_MM clearance
     (edge-measured), via centres meet the r=5.0 build rule, and every
     committed TRACK keeps its edge outside the keepout — a preserved
     board passing GUI DRC (the keepout is not a stock KiCad constraint)
     must still fail here.
- 6. TRRS crossover pin-map: identical UART pinctrl on both halves means
-    the right half's copper must carry the crossing (D1->RING1, D0->TIP,
-    electronics.yaml split_link_nets) — asserted on the committed board's
-    own pad nets, and again on the netlist it was built from.
+ 6. D1/D0 isolation in the schematic and on both routed boards.
  7. W1 content: each waived ref's committed pads (number, size, drill,
     type, layers, LOCAL position) must equal the vendored stock source.
     The exact-28 waiver gate proves WHICH refs mismatch, never WHAT — a
@@ -44,8 +40,7 @@ builders that produced it (fix.md §5.1 items 3-5):
     SOD-123 cathode graphics — the tick is the ONLY polarity mark on 42
     diodes, and CI never runs the builder that creates it.
 10. silk-to-edge: no F.SilkS graphics nearer the board edge than the
-    floor below (measured floor 0.24 = the TRRS jack outline silk, whose
-    aperture IS the edge there; label silks 0.49/0.78).
+    floor below.
 
 Also runs inside gen_pcb.main, so the committed pipeline enforces it.
 """
@@ -68,13 +63,7 @@ NOTCH_HALF_W = 5.5  # config USB subtract size [11, 10.8]
 NOTCH_INNER = 4.5  # strictly inside the bite, clear of the border walls
 FID_EDGE_MM = 3.0
 PAD_NOTCH_MM = 0.5
-SILK_EDGE_MM = 0.20  # measured floor 2026-10-20: TRRS jack outline silk
-                     # runs 0.24 from the Edge.Cuts (the jack aperture is
-                     # the edge there); label silk floors: 0.49 (TRRS
-                     # label) / 0.78 (MCU) — 0.20 catches real undercutting
-                     # (a moved reference/label, drifted notch silk).
-UART_L = ("/TRRS_T", "/TRRS_R1")   # U_L1 pin1 (TX) / pin2 (RX)
-UART_R = ("/TRRS_R1", "/TRRS_T")   # U_R1 pin1 / pin2 — the CROSSED half
+SILK_EDGE_MM = 0.20
 DRIFT_POS_MM = 0.01   # committed-vs-model position tolerance (KiCad
                        # writes 3 decimals; the model rounds to 4)
 DRIFT_SIZE_MM = 0.002  # size / drill tolerance
@@ -626,39 +615,32 @@ def _check_design(tag, pts, path, txt):
           f"{npad} pads / {ntrk} tracks / {len(committed_vias(txt))} vias "
           f"must clear r={G.ANT_R_MM}")
 
-    # 6. TRRS crossover pin-map — on the COMMITTED board's own pad nets
-    #    (the netlist alone cannot see a hand edit of the board).
-    jref = f"J_{tag}1"
+    # D1 and D0 must end at their controller socket pads on both boards.
+    import audit_silk as A
     uref = f"U_{tag}1"
-    jmap = {}
-    umap = {}
-    for p in cpads:
-        if p[0] == jref:
-            jmap[p[1]] = p[7]
-        if p[0] == uref:
-            umap[p[1]] = p[7]
-    if jmap.get("T") != "/TRRS_T" or jmap.get("R1") != "/TRRS_R1" \
-            or jmap.get("S") != "GND":
-        bad.append(f"{jref} jack pads not on the split-link nets (board): "
-                   f"{jmap}")
-    want = UART_L if tag == "L" else UART_R
-    if (umap.get("1"), umap.get("2")) != want:
-        bad.append(f"{uref} pins 1/2 = {(umap.get('1'), umap.get('2'))} "
-                   f"want {want} (split-link crossover, committed board)")
-    # and again on the netlist the board was built from
-    jn = {p: n for (r, p), (c, n) in pin_net.items() if r == jref}
-    un = [pin_net.get((uref, "1"), (None, None))[1],
-          pin_net.get((uref, "2"), (None, None))[1]]
-    if jn.get("T") != "/TRRS_T" or jn.get("R1") != "/TRRS_R1" \
-            or jn.get("S") != "GND" or tuple(un) != want:
-        bad.append(f"split-link netlist mismatch: jack {jn}, uart {un}, "
-                   f"want {want}")
-    print(f"  uart {tag}: board U pin1 {umap.get('1')}, pin2 {umap.get('2')}"
-          f"; jack T/R1 {jmap.get('T')}/{jmap.get('R1')}")
+    if any(p[0] == f"J_{tag}1" for p in cpads) or re.search(r"TRRS|PJ-320A", txt):
+        bad.append("legacy audio connector or copper present")
+    copper_nets = {
+        match[1] for kind, block in A.split_top(txt)
+        if kind in {"segment", "via", "arc", "zone"}
+        if (match := re.search(r'\(net (\d+)\)', block))
+    }
+    for pin, gpio in (("1", "D1"), ("2", "D0")):
+        board_nets = [p[7] for p in cpads if (p[0], p[1]) == (uref, pin)]
+        schematic_net = pin_net.get((uref, pin), (None, ""))[1]
+        expected = f"unconnected-({uref}-{gpio}-Pad{pin})"
+        if board_nets != [expected] or schematic_net.lstrip("/") != expected:
+            bad.append(f"{uref}.{pin}: expected isolated GPIO, got {board_nets}, {schematic_net}")
+        if schematic_net and sum(net == schematic_net for _, net in pin_net.values()) != 1:
+            bad.append(f"{uref}.{pin}: schematic net has another endpoint")
+        if sum(p[7] == expected for p in cpads) != 1:
+            bad.append(f"{uref}.{pin}: expected one physical pad on the isolated net")
+        board_code = re.search(rf'^\s*\(net (\d+) "{re.escape(expected)}"\)$', txt, re.M)
+        if board_code is None or board_code[1] in copper_nets:
+            bad.append(f"{uref}.{pin}: isolated net missing or has routed copper")
 
     # 7. W1 content: waived refs' committed pads must equal vendored stock
     #    (position included — a moved pad inside a waived ref is drift)
-    import audit_silk as A
     committed = {r: blk for r, x, y, rot, blk in A.footprints(path)}
     libof = {r: (kind, lib, name)
              for kind, lib, name, r, *rest in placements}
@@ -1173,14 +1155,11 @@ def check_frame(tag, pts, reldir=None):
     ports = case_ports()[half]
     usb_want = (pts["usb" if tag == "L" else "mirror_usb"][0],
                 pts["usb" if tag == "L" else "mirror_usb"][1])
-    trrs = inst.get(f"J_{tag}1")
     pwr = inst.get(f"SW_{tag}PWR1")
     got = {"usb": usb_want}
-    if trrs:
-        got["trrs"] = (trrs[0] + (2.0 if tag == "L" else -2.0), trrs[1])
     if pwr:
         got["pwrsw"] = (pwr[0], pwr[1] + 7.0)
-    for name in ("usb", "trrs", "pwrsw"):
+    for name in ("usb", "pwrsw"):
         if name not in got:
             bad.append(f"port {name}: source footprint missing")
             continue
@@ -1325,11 +1304,8 @@ def frame_selftest(reldir=None):
                        f"fail")
         # port perturbation: the real anchors pass, a 0.5mm nudge must not.
         ports = case_ports()[half]
-        trrs = inst[f"J_{tag}1"]
         pwr = inst[f"SW_{tag}PWR1"]
         anchors = {"usb": (ux, uy),
-                   "trrs": (trrs[0] + (2.0 if tag == "L" else -2.0),
-                            trrs[1]),
                    "pwrsw": (pwr[0], pwr[1] + 7.0)}
         for name, a in anchors.items():
             if math.hypot(ports[name][0] - a[0],

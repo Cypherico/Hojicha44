@@ -1,6 +1,6 @@
 # Parts order list
 
-Quantities cover one 42-key v0.6.6 split. Use the [manufacturing guide](MANUFACTURING.md) for the engineering files and scope of the fabrication hold.
+Quantities cover one 42-key v0.6.8 split. Use the [manufacturing guide](MANUFACTURING.md) for the engineering files and scope of the fabrication hold.
 
 | Qty | Part | Qualification |
 |---|---|---|
@@ -22,9 +22,7 @@ Quantities cover one 42-key v0.6.6 split. Use the [manufacturing guide](MANUFACT
 | 42 + spares | Kailh PG1350 Choc v1 switches | Choose the preferred switch feel. |
 | 42 + spares | Kailh CPG135001S30 hotswap sockets | Order separately from the switches. [Kailh drawing](https://www.kailhswitch.com/Content/upload/pdf/202115927/CPG135001S30-data-sheet.pdf) |
 | 42 + spares | KLP Lamé Normal Tilted, Choc stem and Choc size | Reference fit and renders. Qualify MBK PBT independently if substituted. |
-| 2 optional | XKB PJ-320A jacks | Debug only. Distributor reference LCSC C2884926. |
-| 1 optional | Straight-through TRRS cable with right-angle plugs | Verify both ends against the installed jacks and PCB reliefs. |
-| 2 | 1.2 mm polycarbonate switch plates | One per half. Order from the matched DXFs in the [v0.6.6 print manifest](../case/print/v0.6.6/MANIFEST.txt). |
+| 2 | 1.2 mm polycarbonate switch plates | One per half. Order from the matched DXFs in the [v0.6.8 print manifest](../case/print/v0.6.8/MANIFEST.txt). |
 | 2 each | MJF PA12 tubs and covers | Order from the STEP files listed in the same manifest. |
 | 16 of each thickness | 7 × 4 mm PORON pads | Target 3.0 mm bottom and 1.5 mm top, including adhesive. Qualify thickness and compression. |
 | 16 of each size + spares | Axially magnetized N52 Ø4 × 2 mm and Ø4 × 0.5 mm discs | Tub and cover respectively. Qualify pull force with the selected adhesive. |
@@ -54,7 +52,7 @@ Get part-specific PCBA and MJF quotes before setting a purchase budget.
 | **Total** | **$308–572** | **$209–379** |
 
 The reference module benchmark is $25 each. The LP272247 and the enclosure
-require quotes. These allowances describe the v0.6.6 reference electronics.
+require quotes. These allowances describe the v0.6.8 reference electronics.
 [nice!nano price](https://typeractive.xyz/products/nice-nano)
 · [Elma listing](https://au.element14.com/elma/e33-vt6c2-m45t/rotary-encoder-mechanical-incremental/dp/3935226)
 · [JLC3DP MJF](https://jlc3dp.com/)

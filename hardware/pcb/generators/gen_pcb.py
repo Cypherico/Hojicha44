@@ -51,7 +51,6 @@ FP_SRC = {
     "DIODE": ("Diode_SMD", "D_SOD-123"),
     "MCU": ("Hojicha44", "Socket_Strips_2x12_P2.54mm_NiceNano"),
     "ENC": ("Hojicha44", "RotaryEncoder_Elma_E33-VT6C2-M45T"),
-    "TRRS": ("Hojicha44", "TRRS-PJ-320A"),
     "JST": ("Connector_JST", "JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal"),
     "PWR": ("Button_Switch_THT", "SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm"),
     "FID": ("Fiducial", "Fiducial_1mm_Mask3mm"),
@@ -103,7 +102,11 @@ def load_points():
             r"^([A-Za-z0-9_]+):\n  x: ([-\d.]+)\n  'y': ([-\d.]+)\n  r: ([-\d.]+)",
             t, re.M):
         out[m.group(1)] = (float(m.group(2)), float(m.group(3)), float(m.group(4)))
-    assert len(out) >= 58, f"points: {len(out)} entries, want >= 58"
+    required = {f"{prefix}{name}" for prefix in ("", "mirror_")
+                for name in ("mcu", "encoder", "jst", "pwrsw", "usb", "antenna",
+                             *(f"matrix_{col}_{row}" for col in COLS for row in ROW_OF_R.values()),
+                             *(f"thumbs_{thumb}_cluster" for thumb in THUMBS))}
+    assert required <= out.keys(), f"points missing: {sorted(required - out.keys())}"
     return out
 
 
@@ -257,7 +260,7 @@ def arc_segments(cx, cy, r, a1, a2, max_step=6.0):
             if math.hypot(p2[0] - p1[0], p2[1] - p1[1]) >= 1e-3]
 
 
-def outline_segments(side, *, relieve_trrs=True):
+def outline_segments(side):
     """Design-frame perimeter shared by Edge.Cuts and copper containment."""
     segments = []
     for kind, *values in load_dxf_entities():
@@ -270,42 +273,7 @@ def outline_segments(side, *, relieve_trrs=True):
             cx, cy, radius, first, last = values
             if (cx < MIRROR_AXIS) == (side == "L"):
                 segments.extend(arc_segments(cx, cy, radius, first, last))
-    if relieve_trrs:
-        segments = trrs_edge_relief(side, segments)
     return [(tuple(map(r2, a)), tuple(map(r2, b))) for a, b in segments]
-
-
-def trrs_edge_relief(side, segments):
-    """Route a mirrored scallop behind the PJ-320A mating face."""
-    direction = 1 if side == "L" else -1
-    mouth_x = 134.55 if side == "L" else 2 * MIRROR_AXIS - 134.55
-    low, high = -27.25, -16.75
-    floor = mouth_x - 0.50 * direction
-    radius = 0.80
-    for index, (a, b) in enumerate(segments):
-        if (min(a[1], b[1]) < low < high < max(a[1], b[1])
-                and all(abs(point[0] - mouth_x) < 5 for point in (a, b))):
-            break
-    else:
-        raise ValueError(f"{side}: missing straight rim at TRRS relief")
-
-    def edge_x(y):
-        return a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])
-
-    # Build the arcs in the left-hand frame, then reflect the right.
-    tangent = floor + direction * radius
-    points = [(edge_x(low), low)]
-    for y, start, stop in ((low + radius, -90, -180),
-                           (high - radius, 180, 90)):
-        for angle in range(start, stop - 1, -15):
-            r = math.radians(angle)
-            points.append((tangent + direction * radius * math.cos(r),
-                           y + radius * math.sin(r)))
-    points.append((edge_x(high), high))
-    if a[1] > b[1]:
-        points.reverse()
-    chain = [a, *points, b]
-    return [*segments[:index], *zip(chain, chain[1:]), *segments[index + 1:]]
 
 
 def outline_graphics(side):
@@ -349,7 +317,7 @@ def fp_source(lib, name):
         p = v if os.path.exists(v) else \
             os.path.join(STOCK_FP, lib + ".pretty", name + ".kicad_mod")
     source = open(p).read()
-    if (lib, name) in (FP_SRC["SW"], FP_SRC["TRRS"], FP_SRC["JST"], FP_SRC["ENC"],
+    if (lib, name) in (FP_SRC["SW"], FP_SRC["JST"], FP_SRC["ENC"],
                        ("Package_TO_SOT_SMD", "SOT-23")):
         # Routing uses the y-up design frame. Convert asymmetric native
         # KiCad local coordinates before placing it. to_storage() converts
@@ -358,8 +326,7 @@ def fp_source(lib, name):
     return source
 
 
-# KiCad footprint rotation is CLOCKWISE-positive (verified: stock TRRS at
-# rot=270 maps local (-2.3,11.3) to global offset (-11.3,-2.3), i.e. CW270).
+# KiCad footprint rotation is clockwise-positive in the design frame.
 # Ergogen r is CCW-positive (makerjs). Same visual orientation therefore
 # needs KiCad rot = -ergogen_r. Gets this wrong and every rotated footprint
 # tilts the mirror image (plus a lib_footprint_mismatch warning per part).
@@ -436,9 +403,9 @@ def embed(src, libref, ref, value, x, y, rot, pin_nets, hide_ref=False,
                f'(property "Value" "{value}"', s, count=1)
 
     def padsub(blk, num):
-        if num and (cathode_tick or libref == "Hojicha44:TRRS-PJ-320A"):
+        if num and cathode_tick:
             # KiCad board pad angles are absolute. Turn the long axis
-            # of the contact slots and diode lands with their bodies.
+            # of the diode lands with their bodies.
             blk = re.sub(r'(\(at [-\d.]+ [-\d.]+)\)', rf'\1 {rot})', blk, count=1)
         if num and num in pin_nets and "(net " not in blk:
             code, name = pin_nets[num]
@@ -649,7 +616,6 @@ def courtyard_segments(src, circle_steps=16):
 def check_containment(tag, placements):
     """Every numbered pad must sit inside its half's outline.
 
-    Would have caught the original TRRS error (mouth-end pads off-board)
     which DRC does not check.
     """
     loops = outline_loops(tag)
@@ -1235,16 +1201,7 @@ def build_placements(tag, pts, pin_net):
                        ex, ey, 0, False, False, False,
                        ref_nets(pin_net, f"ENC_{tag}1")))
 
-    tx, ty, _ = pts["trrs" if tag == "L" else "mirror_trrs"]
-    # The physical jack opens at native local y=-2. After conversion to
-    # the design frame it faces +X on Left and -X on Right.
     facing = 1 if tag == "L" else -1
-    placements.append(("TRRS", *FP_SRC["TRRS"], f"J_{tag}1",
-                       "PJ-320A TRRS", tx + facing * 2.05, ty,
-                       90 if tag == "L" else 270,
-                       False, False, False,
-                       ref_nets(pin_net, f"J_{tag}1")))
-
     jx, jy, _ = pts["jst" if tag == "L" else "mirror_jst"]
     placements.append(("JST", *FP_SRC["JST"], f"J_{tag}2", "BATT_LIPO",
                        jx, jy - 2 * facing, 270 if tag == "L" else 90, False, True, True,
@@ -1271,7 +1228,7 @@ def build_placements(tag, pts, pin_net):
     # 47 expected schematic footprints are present.
     want = {f"SW_{tag}{i:02d}" for i in range(21)} | \
         {f"D_{tag}{i:02d}" for i in range(21)} | \
-        {f"U_{tag}1", f"ENC_{tag}1", f"J_{tag}1", f"J_{tag}2", f"SW_{tag}PWR1"}
+        {f"U_{tag}1", f"ENC_{tag}1", f"J_{tag}2", f"SW_{tag}PWR1"}
     want.update(part.reference.format(tag) for part in PARTS)
     assert placed_refs == want, \
         f"placement refs drift: {sorted(placed_refs ^ want)}"
@@ -1548,8 +1505,7 @@ def w1_want(tag, *, native_choc=False, native_jst=False):
         {("D_SOD-123", f"D_{tag}{i:02d}") for i in range(21)}
         | {("SW_Hotswap_Kailh_Choc_V1_1.00u", f"SW_{tag}{i:02d}")
            for i in switch_ids}
-        | {("Socket_Strips_2x12_P2.54mm_NiceNano", f"U_{tag}1"),
-           ("TRRS-PJ-320A", f"J_{tag}1")}
+        | {("Socket_Strips_2x12_P2.54mm_NiceNano", f"U_{tag}1")}
         | ({(FP_SRC["JST"][1], f"J_{tag}2")} if native_jst else set())
         | ({(FP_SRC["ENC"][1], f"ENC_{tag}1")}
            | {("SOT-23", f"Q_{tag}{i}") for i in range(1, 5)}
@@ -1616,7 +1572,7 @@ def main():
 
     global PCB_DIR, HAND_FILE
     source_dir = Path(PCB_DIR)
-    names = [PROJECT[tag] + ".kicad_pcb" for tag in HALVES]
+    names = [PROJECT[tag] + suffix for tag in HALVES for suffix in (".kicad_pcb", ".net")]
     original = {name: (source_dir / name).read_bytes() for name in names}
     points = load_points()
     with TemporaryDirectory(prefix=".pcb-generation-", dir=source_dir.parent) as directory:
@@ -1624,8 +1580,10 @@ def main():
         shutil.copytree(source_dir, scratch,
                         ignore=shutil.ignore_patterns(".*", "*.kicad_prl", "~*"))
         old_check_path = check_board.PCB_DIR
+        old_check_generator_path = check_board.G.PCB_DIR
         old_manifest = HAND_FILE
         PCB_DIR = check_board.PCB_DIR = str(scratch)
+        check_board.G.PCB_DIR = str(scratch)
         HAND_FILE = str(scratch / "hand-copper.txt")
         try:
             for tag in HALVES:
@@ -1636,6 +1594,7 @@ def main():
         finally:
             PCB_DIR = str(source_dir)
             check_board.PCB_DIR = old_check_path
+            check_board.G.PCB_DIR = old_check_generator_path
             HAND_FILE = old_manifest
 
         if any((source_dir / name).read_bytes() != content
@@ -1655,7 +1614,7 @@ def main():
             for name in installed:
                 shutil.copyfile(backup / name, source_dir / name)
             raise
-        print(f"Installed both verified boards. Previous inputs preserved in {backup}.")
+        print(f"Installed both verified boards and netlists. Previous inputs preserved in {backup}.")
 
 
 if __name__ == "__main__":

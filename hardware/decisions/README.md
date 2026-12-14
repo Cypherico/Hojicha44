@@ -2,6 +2,13 @@
 
 These records explain design choices. The [current specifications](../spec/) and [fabrication records](../pcb/MANUFACTURING.md) define the sample. The [changelog](../../CHANGELOG.md) records when the geometry and releases changed.
 
+## v0.6.8 P0 decisions
+
+The [P0 handover](../spec/remediation-v0.6.8.md) records audio-jack removal,
+the fixed-depth inert LiPol pocket, the preferred integrated charger and
+radio, and the remaining battery and release decisions. The entries below
+record decisions made during earlier development.
+
 ## Enclosure and fabrication
 
 **Decision.** Suspend a 1.2 mm switch plate on discrete PORON pads and enclose it with a low, magnetically retained cover. Use MJF PA12 as the reference case process and qualify 100%-infill PETG for self-printed tubs and covers.

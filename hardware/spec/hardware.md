@@ -1,4 +1,4 @@
-# Hojicha44 v0.6.6 hardware specification
+# Hojicha44 v0.6.8 hardware specification
 
 **Local engineering candidate.** Complete fabrication, battery-connected
 bring-up, pilot and distribution are blocked. [Qualification register](qualification.json)
@@ -9,13 +9,13 @@ bring-up, pilot and distribution are blocked. [Qualification register](qualifica
 | Encoder | Elma E33-VT6C2-M45T and generated Ø16.8 × 7.4 mm knob, axial ISO 14580 M2 × 4 screw. The carrier has finished 2.60 × 1.60 mm plated slots and 1.00 mm signal drills. A/B/push use internal pulls. |
 | Suspension | 1.20 mm polycarbonate plate, magnetic enclosure and 0.40 mm downward travel. PCB top is z = 0. Plate spans +1.00 to +2.20 mm, PCB thickness is 1.20 mm nominal and 1.32 mm maximum. |
 | Carrier | Four-layer ENIG, 1 oz each layer. Exact connection, GPIO and footprint specifications are in the source files. |
-| Power | Socketed genuine nice!nano v2 with BQ24079 charger configuration, protected pack, 1206L020/30YR PPTC, polarity disconnect and separate pouch temperature circuit. Local v0.6.6 lowers the protection bias. |
+| Power | Socketed genuine nice!nano v2 with BQ24079 charger configuration, protected pack, 1206L020/30YR PPTC, polarity disconnect and separate pouch temperature circuit. The protection circuit still draws current with the switch off. |
 | Reference pack | Jauch 2464844 in the 35 × 23 mm deep well. It provides the retained electrical reference for simulator development. |
 | Low-profile packaging | 260 mAh LiPol LP272247 is the sole designated pack for the integrated redesign. The shallow tub remains qualified for inert fit trials only. See the [battery and integration requirements](remediation-v0.6.7.md). |
 | Firmware | Pinned ZMK, BLE split, left central and right peripheral, existing keymap variants, battery reporting and native left USB HID. Both USB-C ports retain power, charging and bootloader access. |
 
 [Electronics source](electronics.yaml) · [Geometry and materials](case.md) ·
-[Assembly guide](assembly.md) · [Change and verification record](remediation-v0.6.6.md)
+[Assembly guide](assembly.md) · [Change and verification record](remediation-v0.6.8.md)
 
 ## Host operation
 
@@ -27,7 +27,7 @@ bring-up, pilot and distribution are blocked. [Qualification register](qualifica
 | Both USB-C ports connected | Each half is powered independently. Left remains the sole USB HID endpoint. |
 | USB connected, switch OFF or pack absent | USB can power that half and load its bootloader. OFF opens the charge and discharge path to the pack. |
 | USB absent, switch OFF | The controller is off. The protection bias still draws from a correctly inserted pack. |
-| Split debug jack | The optional PJ-320A is an unpowered bench UART footprint. The shipped firmware leaves the link disabled. |
+| Service and recovery | USB-C UF2 on both modules. The module’s underside SWD pads are accessible after removing it from the socket. |
 | Recovery | Use each nice!nano UF2 bootloader and the matching per-half image. Use the reset image to clear persistent pairing state on both halves. |
 
 The [firmware guide](../../firmware/README.md) covers output selection, builds

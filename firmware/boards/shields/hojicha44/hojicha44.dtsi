@@ -2,11 +2,9 @@
  * Hojicha44 shared devicetree — compiled by CI against zmkfirmware/zmk
  * v0.3.0 (board nice_nano_v2, see .github/workflows/build.yml).
  *
- * Covers both halves: 4x6 matrix (R3C3-C5 unpopulated), EC11 on A0/A1 with
- * push on D16, NFC pins as GPIO. Per-half differences (UART only — see
- * hojicha44_{left,right}.overlay) live in the half overlays. The board
- * file provides vbatt/VDDH sensing (chosen zmk,battery is set there, so
- * this file must not redefine it) and defaults uart0 off.
+ * Both halves have a 4x6 matrix, an Elma E33 on A0/A1 with push on D16,
+ * NFC pins as GPIO, and D0/D1 unconnected on the carrier. The board
+ * file supplies VDDH battery sensing.
  *
  * Verify with: west build -b nice_nano_v2 -- -DSHIELD=hojicha44_left
  * (needs a zmk-config wrapper providing the shield + board files).
@@ -102,4 +100,8 @@
  * Verify on the first article with the documented flashing procedure. */
 &uicr {
     nfct-pins-as-gpios;
+};
+
+&uart0 {
+    status = "disabled";
 };

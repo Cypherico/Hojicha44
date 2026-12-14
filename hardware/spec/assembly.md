@@ -1,4 +1,4 @@
-# Hojicha44 v0.6.6 assembly guide
+# Hojicha44 v0.6.8 assembly guide
 
 The current package is for engineering review. Use inert battery gauges for the
 shallow tubs and a current-limited simulator for electrical bring-up. Follow
@@ -16,7 +16,7 @@ pack. [Hardware specification](hardware.md) · [Qualification register](qualific
    assembly option. The hotswap sockets, headers and other through-hole parts
    are fitted separately. [CAM and order guide](../pcb/MANUFACTURING.md)
 3. Install the Choc sockets and check the contacts and locating posts. Fit
-   the side-entry JST, slide switch, optional debug jack, controller sockets
+   the side-entry JST, slide switch, controller sockets
    and type 45 encoder. Pin 1 at the JST is positive. Trim slide-switch
    leads to a finished projection of at most 3.25 mm below the PCB top.
 4. Fit the plate and switches with the clips engaged. Seat the magnet
@@ -29,11 +29,11 @@ pack. [Hardware specification](hardware.md) · [Qualification register](qualific
    smooth edges, strain relief and a relaxed lead around the inward PCB edge.
    Fit the powered reference only after the battery and fault gates close.
    For an inert LP272247 fit trial, use the LiPol shallow tub and
-   2.05 mm compressed feet. [Case specification](case.md)
+   2.50 mm compressed feet. [Case specification](case.md)
 
 ## Reference controller and harness
 
-This applies to the v0.6.6 simulator and Jauch electrical reference. Use a
+This applies to the retained simulator and Jauch electrical reference. Use a
 genuine nice!nano v2. Identify the physical module revision and trace the
 connections before work. Disconnect USB and pack power.
 

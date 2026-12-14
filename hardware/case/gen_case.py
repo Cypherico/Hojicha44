@@ -3,7 +3,7 @@
 
 Derives the tub from the plate + PCB: plate outline and tab roots from
 plate/Hojicha44-{half}-plate.dxf (OUTLINE) and -lands.json, and the nominal
-Ergogen board perimeter before the local TRRS relief.
+Ergogen board perimeter.
 Never hand-drawn; one generic build_half() routine, both halves.
 
   case/.venv/bin/python case/gen_case.py            # both halves -> case/out/
@@ -19,8 +19,7 @@ Construction (z=0 is the PCB top; see params.py for sources):
                (the board zone drops to the floor step)
   3. pillars = tab-sized blocks re-added FLOOR_Z..SHELF_Z (tab support)
   4. pockets = tab slots cut SHELF_Z..lip (receive tab + both foams)
-  5. port mouths = USB/TRRS/pwrsw shaped bores (bottom-filleted slots,
-                round TRRS bore) whose outer extent is measured to
+  5. port mouths = USB and power-switch passages (bottom-filleted slots) whose outer extent is measured to
                 actually breach the skin (v3.3) and whose z bands are
                 sized to the real plugs/actuator (v3.4, params.py)
   6. magnets = Ø4.3x2.2 recessed pockets in the wall-band top face at
@@ -40,6 +39,7 @@ tolerance census print, volume tripwire.
 import json
 import math
 import os
+import re
 import sys
 
 import cadquery as cq
@@ -49,6 +49,7 @@ import params
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "pcb", "generators"))
 import frame
+from audit_silk import split_top
 
 PLATE_DIR = os.path.join(REPO, "plate")
 # Order-vs-dev split: the v0.5.0 order record hashes case/out, so a design
@@ -153,16 +154,15 @@ def segd(pt, a, b):
 
 def read_pcb_outline(path):
     """Read the actual routed PCB perimeter, including local reliefs."""
-    import re as _re
     segs = []
     # PCB storage is y-negated; the case is authored in the plate/design
     # frame, so convert before chaining the rim (frame.py).
-    for m in _re.finditer(
-            r'\(gr_line \(start (-?[\d.]+) (-?[\d.]+)\) '
-            r'\(end (-?[\d.]+) (-?[\d.]+)\) \(layer "Edge\.Cuts"',
-            frame.read_design(path)):
-        segs.append(((float(m.group(1)), float(m.group(2))),
-                     (float(m.group(3)), float(m.group(4)))))
+    for kind, block in split_top(frame.read_design(path)):
+        if kind != "gr_line" or '(layer "Edge.Cuts")' not in block:
+            continue
+        segs.append(tuple(tuple(map(float, re.search(
+            rf"\({end}\s+(-?[\d.]+)\s+(-?[\d.]+)\)", block).groups()))
+                          for end in ("start", "end")))
     return chain_rim(segs)
 
 
@@ -170,7 +170,7 @@ def read_case_rim(tag):
     """Use the Ergogen perimeter before the local PCB relief at the jack."""
     from gen_pcb import outline_segments
 
-    return chain_rim(outline_segments(tag[0], relieve_trrs=False))
+    return chain_rim(outline_segments(tag[0]))
 
 
 def chain_rim(segs):
@@ -361,7 +361,7 @@ def pocket_layout(tabs, sksegs, P):
 
 
 def compute_ports(tag, rim_ring, rnorm, skin, P):
-    """Measured-breach port set for one half: usb, trrs, pwrsw.
+    """Measured-breach port set for one half: usb and pwrsw.
 
     BOTH build_half (tub cuts) and gen_cover.py (passages) MUST come
     through here so the two parts share anchors, widths and the
@@ -383,27 +383,20 @@ def compute_ports(tag, rim_ring, rnorm, skin, P):
     probes at two z planes, air beyond, slab solid under each bore).
     """
     ports = {}
-    for name in ("usb", "trrs", "pwrsw"):
+    for name in ("usb", "pwrsw"):
         anchor = PORTS[tag][name]
         if name == "pwrsw":
             # Reserve the original lower-tub strip for the suspension.
             # The cover carries the separate, PCB-aligned actuator.
             o = (P.PWRSW_TUB_KEEPOUT_X[tag], anchor[1])
             u = (0.0, 1.0)
-        elif name == "trrs":
-            o, u = anchor, (1.0 if tag == "Left" else -1.0, 0.0)
         else:
             rim_center, _, _ = slot_frame(rim_ring, rnorm, anchor)
             # The receptacle is aligned with the socket pin rows; the
             # sampled rim supplies depth but must not shift the channel.
             o, u = (anchor[0], rim_center[1]), (0.0, 1.0)
         v = (-u[1], u[0])
-        if name == "usb":
-            w = P.USB_MOUTH_W
-        elif name == "pwrsw":
-            w = P.PWRSW_MOUTH_W
-        else:
-            w = P.TRRS_BAY_W
+        w = P.USB_MOUTH_W if name == "usb" else P.PWRSW_MOUTH_W
 
         def face_pts(a):
             return [(o[0] + u[0] * a + v[0] * b,
@@ -423,28 +416,22 @@ def compute_ports(tag, rim_ring, rnorm, skin, P):
         travel = P.SLOT_IN + 1.0 + out + 1.0
         base = (o[0] - u[0] * (P.SLOT_IN + 1.0),
                 o[1] - u[1] * (P.SLOT_IN + 1.0))
-        if name == "trrs":
-            z0 = P.TRRS_BAY_Z0
-            z1 = P.TOP_LIP_Z + P.SLOT_PAST_TOP
-            cut = fillet_slot(base, v, u, w, z0, z1, P.TRRS_BAY_R, travel)
-            d = {"kind": "fillet", "z0": z0, "z1": z1, "r": P.TRRS_BAY_R}
+        # bottom-filleted slot with a flat top PAST the case top
+        # plane (the mouth's top face becomes the solid's own top
+        # face, no coincident-face seam), rounded under.
+        z0 = P.USB_MOUTH_Z0 if name == "usb" else P.PWRSW_MOUTH_Z0
+        r = P.USB_MOUTH_R if name == "usb" else P.PWRSW_MOUTH_R
+        z1 = P.TOP_LIP_Z + P.SLOT_PAST_TOP
+        if z0 >= P.TOP_LIP_Z:
+            # thin-cover lip: this port lives entirely ABOVE the tub
+            # (pwrsw body top 5.0 > lip 3.48) — nothing to cut here;
+            # the COVER carries the window (PWRSW_WIN + nail slot).
+            cut = None
+            d = {"kind": "none", "z0": z0, "z1": z1, "r": r,
+                 "skipped": True}
         else:
-            # bottom-filleted slot with a flat top PAST the case top
-            # plane (the mouth's top face becomes the solid's own top
-            # face, no coincident-face seam), rounded under.
-            z0 = P.USB_MOUTH_Z0 if name == "usb" else P.PWRSW_MOUTH_Z0
-            r = P.USB_MOUTH_R if name == "usb" else P.PWRSW_MOUTH_R
-            z1 = P.TOP_LIP_Z + P.SLOT_PAST_TOP
-            if z0 >= P.TOP_LIP_Z:
-                # thin-cover lip: this port lives entirely ABOVE the tub
-                # (pwrsw body top 5.0 > lip 3.48) — nothing to cut here;
-                # the COVER carries the window (PWRSW_WIN + nail slot).
-                cut = None
-                d = {"kind": "none", "z0": z0, "z1": z1, "r": r,
-                     "skipped": True}
-            else:
-                cut = fillet_slot(base, v, u, w, z0, z1, r, travel)
-                d = {"kind": "fillet", "z0": z0, "z1": z1, "r": r}
+            cut = fillet_slot(base, v, u, w, z0, z1, r, travel)
+            d = {"kind": "fillet", "z0": z0, "z1": z1, "r": r}
         d.update(o=o, u=u, v=v, w=w, out=out, cut=cut)
         d["rect"] = rect_in_frame(o, u, v, -P.SLOT_IN, out, -w / 2, w / 2)
         ports[name] = d
@@ -543,7 +530,7 @@ def magnet_stations(P, tag, skin, cav, pocket_rects, ports):
             tot += math.hypot(b[0] - a[0], b[1] - a[1])
             arcs[i] = tot
         obstructions = list(pocket_rects) + [
-            ports[k]["rect"] for k in ("usb", "trrs", "pwrsw")]
+            ports[k]["rect"] for k in ("usb", "pwrsw")]
         cands = []
         for i in range(n):
             c = cav_ring[i]
@@ -603,7 +590,7 @@ def magnet_stations(P, tag, skin, cav, pocket_rects, ports):
             f"station code")
     mir_x = 2 * P.MIRROR_AX
     obstructions = list(pocket_rects) + [
-        ports[k]["rect"] for k in ("usb", "trrs", "pwrsw")]
+        ports[k]["rect"] for k in ("usb", "pwrsw")]
     stations, bands, webs, fails = [], [], [], []
     for (x, y), d_l, w_l in left:
         mir = (mir_x - x, y)
@@ -674,7 +661,7 @@ def build_half(tag, *, include_battery_well=True):
     # outline includes the tab tongues, and dilating it gave the case
     # eight bulges. Dilating the rim keeps the wall uniformly thick
     # everywhere; tabs live in internal pockets inside the band.
-    # Notches shallower than CASE_OUTSET (USB ~5.45 deep, TRRS channel)
+    # Notches shallower than CASE_OUTSET (USB ~5.45 deep)
     # fill in and vanish from the silhouette; ports breach via explicit
     # slots (outer extent measured, see below).
     rim_ring = resample_ring(rim, P.SKIN_STEP)
@@ -719,7 +706,7 @@ def build_half(tag, *, include_battery_well=True):
         pocket_centers.append((o[0] + u[0] * (t["protrusion"] / 2),
                                o[1] + u[1] * (t["protrusion"] / 2)))
 
-    # port mouths: shaped bores at USB + TRRS + pwrsw via compute_ports
+    # port mouths: shaped bores at USB and pwrsw via compute_ports
     # (anchors, plug-shaped z bands and the MEASURED breach march live
     # there; the ring cover reuses the exact same dicts so both parts
     # agree on every opening). check_half re-proves the breach on the
@@ -735,7 +722,7 @@ def build_half(tag, *, include_battery_well=True):
                          -P.USB_LINER_HALF_W, P.USB_LINER_HALF_W)
     liner = prism(liner, P.USB_LINER_BOTTOM_Z, P.TOP_LIP_Z)
     solid = solid.fuse(liner.intersect(prism(skin, z_bot, P.TOP_LIP_Z)))
-    for name in ("usb", "trrs", "pwrsw"):
+    for name in ("usb", "pwrsw"):
         cut = ports[name].pop("cut")
         if cut is not None:
             solid = solid.cut(cut)
@@ -888,7 +875,7 @@ def check_half(tag, solid, info):
         _gx += 3.0
     # bore cross-section half-width at height z (ground truth for the
     # probe battery below — must mirror exactly what build_half cut:
-    # "circle" = round TRRS bore, "fillet" = bottom-filleted USB slot
+    # "fillet" = bottom-filleted USB slot
     # with a flat top at z1, full width above the bottom fillet)
     def bore_hw(name, z):
         pr = info["ports"][name]
@@ -918,7 +905,7 @@ def check_half(tag, solid, info):
         if min(math.hypot(px - t["x"], py - t["y"])
                for t in info["tabs"]) > 12.0:
             in_bore = False
-            for name in ("usb", "trrs", "pwrsw"):
+            for name in ("usb", "pwrsw"):
                 pr = info["ports"][name]
                 rx, ry = px - pr["o"][0], py - pr["o"][1]
                 t_along = rx * pr["u"][0] + ry * pr["u"][1]
@@ -937,7 +924,7 @@ def check_half(tag, solid, info):
     # air just beyond the face must stay air, and the slab under each
     # bore stays solid (v3.1's through-cut made two holes in the case
     # bottom).
-    for name in ("usb", "trrs", "pwrsw"):
+    for name in ("usb", "pwrsw"):
         pr = info["ports"][name]
         o, u, v, aout = pr["o"], pr["u"], pr["v"], pr["out"]
         # wall band mid-depth probe at the bore's own mid z (circle
@@ -1021,7 +1008,7 @@ def check_half(tag, solid, info):
                 gaps.append(max(min(pb) - max(pa), min(pa) - max(pb)))
         return max(gaps)
 
-    for name in ("usb", "trrs", "pwrsw"):
+    for name in ("usb", "pwrsw"):
         bore = info["ports"][name]["rect"]
         for rect in info["pocket_rects"]:
             sep = rect_sep_gap(bore, rect)
@@ -1056,14 +1043,14 @@ def check_half(tag, solid, info):
     # volume band: analytic estimate ±12% (offset joins differ slightly)
     vol = solid.Volume()
     outs = ", ".join(f"{n} out={info['ports'][n]['out']:.2f}"
-                     for n in ("usb", "trrs", "pwrsw"))
+                     for n in ("usb", "pwrsw"))
     print(f"  {tag}: volume {vol / 1000:.1f} cm3, "
           f"bbox z [{bb.zmin:.1f}, {bb.zmax:.1f}], "
           f"wall_min {wall_min:.2f}, pocket_web_min {min_web:.2f} "
           f"({outs})")
     # per-port tolerance census (the "perfect, not too big, not too
     # tight" port contract as numbers, printed every build).
-    for name in ("usb", "trrs", "pwrsw"):
+    for name in ("usb", "pwrsw"):
         sep = min(rect_sep_gap(info["ports"][name]["rect"], rect)
                   for rect in info["pocket_rects"])
         if name == "usb":
@@ -1073,8 +1060,6 @@ def check_half(tag, solid, info):
                      f"({(P.USB_MOUTH_W - P.USB_HOUSING_W) / 2:.2f}/side),"
                      f" plug bottom {plug_bottom:.2f} ({plug_bottom - P.USB_MOUTH_Z0:+.2f} "
                      f"to z0)")
-        elif name == "trrs":
-            shape = f"open plug bay {P.TRRS_BAY_W:.1f}w, sill z={P.TRRS_BAY_Z0:.2f}"
         else:
             shape = (f"slot {P.PWRSW_MOUTH_W:.1f}w z"
                      f"{P.PWRSW_MOUTH_Z0:+.1f}..lip vs lever sweep "

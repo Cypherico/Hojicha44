@@ -1,0 +1,3691 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/Users/martinchen/Desktop/Project/kbd/hardware/pcb/integrated/kicad/Hojicha44-Integrated-Right.kicad_sch</source>
+    <date>2026-12-14T08:27:50</date>
+    <tool>Eeschema 10.0.6</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Hojicha44 Hojicha44-Integrated-Right</title>
+        <company>BitPeppr</company>
+        <rev>0.7.2</rev>
+        <date>2026-12-14</date>
+        <source>Hojicha44-Integrated-Right.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C_R1">
+      <value>GRM188R61E105KA12D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R61E105KA12D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C1" description=""/>
+      <property name="MPN" value="GRM188R61E105KA12D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9593a026-3692-494d-af92-58fa2b0ce5ae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R2">
+      <value>GRM188R61A225KE34D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R61A225KE34D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C2" description=""/>
+      <property name="MPN" value="GRM188R61A225KE34D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0c1acb2d-1627-41a9-a722-c896e7a54bb5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R3">
+      <value>GRM188R61C106MA73D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R61C106MA73D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C3" description=""/>
+      <property name="MPN" value="GRM188R61C106MA73D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>95fb0f47-8d9e-4987-815a-aec5da52cc9d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R4">
+      <value>GRM188R61C106MA73D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R61C106MA73D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C4" description=""/>
+      <property name="MPN" value="GRM188R61C106MA73D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b9171066-6074-4a80-a47b-c81ea1f432ef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R5">
+      <value>GRM188R61C106MA73D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R61C106MA73D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C5" description=""/>
+      <property name="MPN" value="GRM188R61C106MA73D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>be483de8-1ab5-430b-b569-60b950817d2a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R6">
+      <value>GRM188R61A105KA61D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R61A105KA61D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C6" description=""/>
+      <property name="MPN" value="GRM188R61A105KA61D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2018c918-8563-49d8-ac17-41088eb093e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R7">
+      <value>GRM188R71C104KA01D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71C104KA01D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C7" description=""/>
+      <property name="MPN" value="GRM188R71C104KA01D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>785196f4-c939-47c4-8919-6c31adc38fbf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R8">
+      <value>GRM188R61A225KE34D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R61A225KE34D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C8" description=""/>
+      <property name="MPN" value="GRM188R61A225KE34D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3050f7a-1071-438b-80f4-b1c014c06ea3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R10">
+      <value>GRM188R71C104KA01D</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM188R71C104KA01D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C10" description=""/>
+      <property name="MPN" value="GRM188R71C104KA01D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c7a33a89-1cc7-48be-b8b2-da4f87be8b81</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R11">
+      <value>GRM1885C1H103JA01J</value>
+      <footprint>Integrated:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">GRM1885C1H103JA01J</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C11" description=""/>
+      <property name="MPN" value="GRM1885C1H103JA01J"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e7d32679-5fd9-4bce-b68a-b876027c6b86</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="DS_R1">
+      <value>PMEG2010ER,115</value>
+      <footprint>Integrated:Nexperia_CFP3_SOD-123W</footprint>
+      <fields>
+        <field name="MPN">PMEG2010ER,115</field>
+        <field name="Footprint">Integrated:Nexperia_CFP3_SOD-123W</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="DS1" description=""/>
+      <property name="MPN" value="PMEG2010ER,115"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aa245da8-a3ba-4093-a560-9aabcb7208fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="DS_R2">
+      <value>PESD5V0S1BA,115</value>
+      <footprint>Integrated:D_SOD-323</footprint>
+      <fields>
+        <field name="MPN">PESD5V0S1BA,115</field>
+        <field name="Footprint">Integrated:D_SOD-323</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="DS2" description=""/>
+      <property name="MPN" value="PESD5V0S1BA,115"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7f895cca-fb7a-437a-952a-84240aead2b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="DS_R3">
+      <value>TPD2E2U06DCKR</value>
+      <footprint>Integrated:SOT-323_SC-70</footprint>
+      <fields>
+        <field name="MPN">TPD2E2U06DCKR</field>
+        <field name="Footprint">Integrated:SOT-323_SC-70</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="DS3" description=""/>
+      <property name="MPN" value="TPD2E2U06DCKR"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39c7d1ec-f991-4255-a089-3cdb676e9979</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R00">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bee9cf5d-3b74-449a-9ed9-fa5dd767b8a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R01">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>deac2721-3a67-464f-8a53-8ab7264626cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R02">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bdbec84e-dee6-45b9-823c-2ff3dda58020</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R03">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f65816ed-aec7-4a20-993c-58432315534f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R04">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>634e2949-7657-42e6-92cd-724764525876</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R05">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>516e62b7-bc6b-4cdd-8193-ea36fefe6719</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R06">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d85bb133-3777-4b3f-b3f1-521a21cd119d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R07">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30f86dad-f78e-4897-bb9d-03fe49b9fd46</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R08">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79cd0bfe-349e-4ab4-b928-9979ca72a5f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R09">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4411e965-79a1-4ca9-8d8f-e8df1fb05b9c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R10">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>65ae6cd3-e0cc-4674-815c-3acd25e10487</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R11">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9855e096-268c-43c1-9861-af251c8a80f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R12">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cac9f108-1919-4fe9-9c4e-d002c8718713</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R13">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3693a5ef-22cf-4ca3-b6c5-af354b2b22a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R14">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec3c0d10-78b5-4d05-a722-d282ec2f8f62</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R15">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d57c5780-ddbd-48cd-9ace-8029fc147205</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R16">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4abfec54-9a22-4d73-a9ba-ef7174b8e750</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R17">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8787b47e-d39f-4280-9d4f-4f9584a6e67d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R18">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4dcaccdf-a365-4a55-a899-b93f1854d09b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R19">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>672d1b90-e098-4581-9501-b26d02b014cd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D_R20">
+      <value>1N4148W</value>
+      <footprint>Integrated:D_SOD-123</footprint>
+      <fields>
+        <field name="MPN">1N4148W-7-F</field>
+        <field name="Footprint">Integrated:D_SOD-123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>20f70bc0-cd2f-4f0f-838b-8ce386598ede</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="ENC_R1">
+      <value>E33-VT6C2-M45T</value>
+      <footprint>Integrated:RotaryEncoder_Elma_E33-VT6C2-M45T</footprint>
+      <fields>
+        <field name="MPN">E33-VT6C2-M45T</field>
+        <field name="Footprint">Integrated:RotaryEncoder_Elma_E33-VT6C2-M45T</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="RotaryEncoder_Switch" description="Rotary encoder, dual channel, incremental quadrate outputs, with switch"/>
+      <property name="MPN" value="E33-VT6C2-M45T"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="rotary switch encoder switch push button"/>
+      <property name="ki_fp_filters" value="RotaryEncoder*Switch*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>55e8151e-a9d6-4f27-8693-4ec3063f3edd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A"/>
+            <pin num="C"/>
+            <pin num="B"/>
+            <pin num="S1"/>
+            <pin num="S2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FID_R1">
+      <value>FIDUCIAL</value>
+      <footprint>Integrated:Fiducial_1mm_Mask3mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Integrated:Fiducial_1mm_Mask3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="Fiducial" description="Fiducial Marker"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="fiducial marker"/>
+      <property name="ki_fp_filters" value="Fiducial*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>78f47b5f-7de1-49ea-8121-b4e8d34c97dd</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FID_R2">
+      <value>FIDUCIAL</value>
+      <footprint>Integrated:Fiducial_1mm_Mask3mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Integrated:Fiducial_1mm_Mask3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="Fiducial" description="Fiducial Marker"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="fiducial marker"/>
+      <property name="ki_fp_filters" value="Fiducial*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>51ab4584-76d7-4c45-9f2d-a1cfcadc466f</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FID_R3">
+      <value>FIDUCIAL</value>
+      <footprint>Integrated:Fiducial_1mm_Mask3mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Integrated:Fiducial_1mm_Mask3mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="Fiducial" description="Fiducial Marker"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="fiducial marker"/>
+      <property name="ki_fp_filters" value="Fiducial*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f926f772-657c-4857-9dcf-988ad7c04b38</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F_R1">
+      <value>0466.200NRHF</value>
+      <footprint>Integrated:Fuse_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">0466.200NRHF</field>
+        <field name="Footprint">Integrated:Fuse_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="F1" description=""/>
+      <property name="MPN" value="0466.200NRHF"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0074ab79-4026-410a-8fef-a0f65155d53c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J_R1">
+      <value>USB4105-GF-A</value>
+      <footprint>Integrated:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
+      <fields>
+        <field name="MPN">USB4105-GF-A</field>
+        <field name="Footprint">Integrated:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="J1" description=""/>
+      <property name="MPN" value="USB4105-GF-A"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9904644-7a7e-4ec9-a7c4-0532e2fc6d48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A1"/>
+            <pin num="A4"/>
+            <pin num="A5"/>
+            <pin num="A6"/>
+            <pin num="A7"/>
+            <pin num="A8"/>
+            <pin num="A9"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B4"/>
+            <pin num="B5"/>
+            <pin num="B6"/>
+            <pin num="B7"/>
+            <pin num="B8"/>
+            <pin num="B9"/>
+            <pin num="B12"/>
+            <pin num="SH"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J_R2">
+      <value>SM04B-SRSS-TB(LF)(SN)</value>
+      <footprint>Integrated:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">SM04B-SRSS-TB(LF)(SN)</field>
+        <field name="Footprint">Integrated:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="J2" description=""/>
+      <property name="MPN" value="SM04B-SRSS-TB(LF)(SN)"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c0dc5d0-5d37-4ed9-8380-f8bf6b46b360</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="MP"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L_R1">
+      <value>DFE201612E-2R2M=P2</value>
+      <footprint>Integrated:L_Murata_DFE201610P</footprint>
+      <fields>
+        <field name="MPN">DFE201612E-2R2M=P2</field>
+        <field name="Footprint">Integrated:L_Murata_DFE201610P</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="L1" description=""/>
+      <property name="MPN" value="DFE201612E-2R2M=P2"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0f63618-fd18-47bf-94f4-af453c2716eb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="MT_R1">
+      <value>TOOLING</value>
+      <footprint>Integrated:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Integrated:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bdad3053-d730-4b9f-acd3-047ef1ba50c2</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="MT_R2">
+      <value>TOOLING</value>
+      <footprint>Integrated:MountingHole_3.2mm_M3</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Integrated:MountingHole_3.2mm_M3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Mechanical" part="MountingHole" description="Mounting Hole without connection"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="mounting hole"/>
+      <property name="ki_fp_filters" value="MountingHole*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f6391bc6-794d-48b9-a1d1-48133392fab5</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q_R1">
+      <value>DMN2056U-7</value>
+      <footprint>Integrated:SOT-23</footprint>
+      <fields>
+        <field name="MPN">DMN2056U-7</field>
+        <field name="Footprint">Integrated:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="Q1" description=""/>
+      <property name="MPN" value="DMN2056U-7"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3c427314-566e-4f71-a0fd-3e3cffa28dc4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q_R2">
+      <value>DMN2056U-7</value>
+      <footprint>Integrated:SOT-23</footprint>
+      <fields>
+        <field name="MPN">DMN2056U-7</field>
+        <field name="Footprint">Integrated:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="Q2" description=""/>
+      <property name="MPN" value="DMN2056U-7"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90114b4b-7f06-4805-9842-3757a50e7557</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R1">
+      <value>RN73H1JTTD7153B25</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RN73H1JTTD7153B25</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R1" description=""/>
+      <property name="MPN" value="RN73H1JTTD7153B25"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>377d86bf-e98a-4634-b3a5-108436db2f95</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R2">
+      <value>RN73H1JTTD6492B25</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RN73H1JTTD6492B25</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R2" description=""/>
+      <property name="MPN" value="RN73H1JTTD6492B25"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe840e83-1f58-46a6-806a-91c88657f76d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R3">
+      <value>RN73H1JTTD1003B25</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RN73H1JTTD1003B25</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R3" description=""/>
+      <property name="MPN" value="RN73H1JTTD1003B25"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>48dbf9e5-1983-42b0-a4aa-7e1a05afe9f3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R4">
+      <value>RC0603FR-07100KL</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RC0603FR-07100KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R4" description=""/>
+      <property name="MPN" value="RC0603FR-07100KL"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c70712de-1443-4000-bf50-35c641b03092</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R5">
+      <value>RC0603FR-07100KL</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RC0603FR-07100KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R5" description=""/>
+      <property name="MPN" value="RC0603FR-07100KL"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>992959a7-fc2f-452e-bb9f-9fee1ad31fc1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R6">
+      <value>RC0603FR-074K7L</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RC0603FR-074K7L</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R6" description=""/>
+      <property name="MPN" value="RC0603FR-074K7L"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7538795b-7b78-4318-8075-b43ea9526677</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R7">
+      <value>RC0603FR-074K7L</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RC0603FR-074K7L</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R7" description=""/>
+      <property name="MPN" value="RC0603FR-074K7L"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4178ed36-bfb8-4b83-b63b-96b0af9c2ef4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R8">
+      <value>RC0603FR-0768KL</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RC0603FR-0768KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R8" description=""/>
+      <property name="MPN" value="RC0603FR-0768KL"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9e318320-04dd-431f-9170-d00649eedda8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R9">
+      <value>RC0603FR-0768KL</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RC0603FR-0768KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R9" description=""/>
+      <property name="MPN" value="RC0603FR-0768KL"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5942a4d9-eec4-460c-b6b6-738cd4f387b5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R10">
+      <value>RC0603FR-0768KL</value>
+      <footprint>Integrated:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">RC0603FR-0768KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R10" description=""/>
+      <property name="MPN" value="RC0603FR-0768KL"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86a6594b-a8f2-469a-9909-9c166d7b098c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R_R11">
+      <value>CRCW20103R30FKEFHP</value>
+      <footprint>Integrated:R_2010_5025Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW20103R30FKEFHP</field>
+        <field name="Footprint">Integrated:R_2010_5025Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="R11" description=""/>
+      <property name="MPN" value="CRCW20103R30FKEFHP"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f4ea8887-d1a9-41c3-a1df-54c47f3e56de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R00">
+      <value>K00</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e49cade8-59c5-4278-903b-d50b1c406755</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R01">
+      <value>K01</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74486be8-6a59-42da-8fbb-583fbd89ac9f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R02">
+      <value>K02</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d335dd9-ad47-4c91-8211-49bc61f5437f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R03">
+      <value>K03</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4b1ea9d-23bf-4ab0-930d-0d8f9166e2d5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R04">
+      <value>K04</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d2c82b7-8527-4128-9565-88a90b7b7493</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R05">
+      <value>K05</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca901349-a408-4857-966b-79d5d402041d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R06">
+      <value>K06</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9bcc3f69-9695-4562-91ab-de15ca9569c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R07">
+      <value>K07</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1fe220c4-b211-4400-8680-2f1e048b9bdd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R08">
+      <value>K08</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef427053-d008-4241-830a-b2c7b3320d3e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R09">
+      <value>K09</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>92661603-fbeb-402b-a07f-983767e93844</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R10">
+      <value>K10</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cacaa7ca-a60a-42a6-a439-407946a278d3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R11">
+      <value>K11</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cb371528-5e94-4bbf-ba2b-45e6cf0dc3d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R12">
+      <value>K12</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cbfd77f4-b359-422e-8fd0-48c65f6a2aa1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R13">
+      <value>K13</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>990d27a6-1350-43fa-816e-203e89eb7383</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R14">
+      <value>K14</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07c3743d-22fa-4403-8847-0b2b195056ab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R15">
+      <value>K15</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04482dc1-7767-4af6-9069-4fdb9dcb6c17</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R16">
+      <value>K16</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>afbb50a3-3baf-4494-93dc-dde94e149279</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R17">
+      <value>K17</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4202ed8d-fd10-4ed4-9334-a13bfd9d4218</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R18">
+      <value>K18</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u_Thumb18_R</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u_Thumb18_R</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>af2e65ae-97ce-4a22-a49f-c1567e07de48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R19">
+      <value>K19</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u_Thumb19_R</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u_Thumb19_R</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4b3d8227-14d1-422c-bca3-f8f841f683b3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_R20">
+      <value>K20</value>
+      <footprint>Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u_Thumb20_R</footprint>
+      <fields>
+        <field name="MPN">CPG135001S30</field>
+        <field name="Footprint">Integrated:SW_Hotswap_Kailh_Choc_V1_1.00u_Thumb20_R</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="CPG135001S30"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4ba8e565-61cb-4b4f-80b9-3fc4448f9871</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW_RPWR1">
+      <value>PWR_SW</value>
+      <footprint>Integrated:SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm</footprint>
+      <fields>
+        <field name="MPN">450301014042</field>
+        <field name="Footprint">Integrated:SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_SPDT" description="Switch, single pole double throw"/>
+      <property name="MPN" value="450301014042"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="ki_keywords" value="switch single-pole double-throw spdt ON-ON"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>164f080e-1d17-4e91-9539-b703727020f8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP_R1">
+      <value>SWDIO</value>
+      <footprint>Integrated:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN">SWDIO</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="TP1" description=""/>
+      <property name="MPN" value="SWDIO"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>00f416d9-5e92-4b0f-823b-6b35ab65ee00</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP_R2">
+      <value>SWDCLK</value>
+      <footprint>Integrated:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN">SWDCLK</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="TP2" description=""/>
+      <property name="MPN" value="SWDCLK"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a1303e6d-90d7-4d9f-b8d0-151f8d76b0ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP_R3">
+      <value>GND</value>
+      <footprint>Integrated:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN">GND</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="TP3" description=""/>
+      <property name="MPN" value="GND"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>952ccabe-ba90-4a92-83ea-241d3d0c48a7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP_R4">
+      <value>VDD</value>
+      <footprint>Integrated:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN">VDD</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="TP4" description=""/>
+      <property name="MPN" value="VDD"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>71d50bb9-ad74-4812-a452-09a657cb4bee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP_R5">
+      <value>RESET</value>
+      <footprint>Integrated:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN">RESET</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="TP5" description=""/>
+      <property name="MPN" value="RESET"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe40266b-d5c9-4827-b99d-4730212beb4b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP_R6">
+      <value>VBAT</value>
+      <footprint>Integrated:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN">VBAT</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="TP6" description=""/>
+      <property name="MPN" value="VBAT"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36f90dbc-f666-45d7-a0a8-e1847324f50e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP_R7">
+      <value>SHPHLD</value>
+      <footprint>Integrated:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN">SHPHLD</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="TP7" description=""/>
+      <property name="MPN" value="SHPHLD"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6c8f9309-a1d6-44c6-aec6-1eec13ca36f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP_R8">
+      <value>VSYS</value>
+      <footprint>Integrated:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="MPN">VSYS</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="TP8" description=""/>
+      <property name="MPN" value="VSYS"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b801e2d7-4db3-4eed-8042-077247f190fa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U_R1">
+      <value>MDBT50Q-1MV2</value>
+      <footprint>Integrated:Raytac_MDBT50Q</footprint>
+      <fields>
+        <field name="MPN">MDBT50Q-1MV2</field>
+        <field name="Footprint">Integrated:Raytac_MDBT50Q</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="Radio" description=""/>
+      <property name="MPN" value="MDBT50Q-1MV2"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d80a97e-0ebc-4171-acae-853af9a716b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="49"/>
+            <pin num="50"/>
+            <pin num="51"/>
+            <pin num="52"/>
+            <pin num="53"/>
+            <pin num="54"/>
+            <pin num="55"/>
+            <pin num="56"/>
+            <pin num="57"/>
+            <pin num="58"/>
+            <pin num="59"/>
+            <pin num="60"/>
+            <pin num="61"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U_R2">
+      <value>nPM1304-QEAA-R</value>
+      <footprint>Integrated:VQFN-32-1EP_5x5mm_P0.5mm_EP3.5x3.5mm</footprint>
+      <fields>
+        <field name="MPN">nPM1304-QEAA-R</field>
+        <field name="Footprint">Integrated:VQFN-32-1EP_5x5mm_P0.5mm_EP3.5x3.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="Power" description=""/>
+      <property name="MPN" value="nPM1304-QEAA-R"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12a6b669-46ad-47c6-8795-5629c679c440</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U_R3">
+      <value>LTC4365ITS8#TRMPBF</value>
+      <footprint>Integrated:TSOT-23-8</footprint>
+      <fields>
+        <field name="MPN">LTC4365ITS8#TRMPBF</field>
+        <field name="Footprint">Integrated:TSOT-23-8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="Guard" description=""/>
+      <property name="MPN" value="LTC4365ITS8#TRMPBF"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f079b3f-5383-4c69-8308-84d839d96315</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U_R4">
+      <value>USBLC6-2P6</value>
+      <footprint>Integrated:SOT-666</footprint>
+      <fields>
+        <field name="MPN">USBLC6-2P6</field>
+        <field name="Footprint">Integrated:SOT-666</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="U4" description=""/>
+      <property name="MPN" value="USBLC6-2P6"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0f5efe98-3781-4145-8491-08f7589d080b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="RotaryEncoder_Switch">
+      <description>Rotary encoder, dual channel, incremental quadrate outputs, with switch</description>
+      <footprints>
+        <fp>RotaryEncoder*Switch*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">RotaryEncoder_Switch</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Rotary encoder, dual channel, incremental quadrate outputs, with switch</field>
+      </fields>
+      <pins>
+        <pin num="A" name="A" type="passive"/>
+        <pin num="B" name="B" type="passive"/>
+        <pin num="C" name="C" type="passive"/>
+        <pin num="S1" name="S1" type="passive"/>
+        <pin num="S2" name="S2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Diode" part="1N4001">
+      <description>50V 1A General Purpose Rectifier Diode, DO-41</description>
+      <docs>http://www.vishay.com/docs/88503/1n4001.pdf</docs>
+      <footprints>
+        <fp>D*DO?41*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">1N4001</field>
+        <field name="Footprint">Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</field>
+        <field name="Datasheet">http://www.vishay.com/docs/88503/1n4001.pdf</field>
+        <field name="Description">50V 1A General Purpose Rectifier Diode, DO-41</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R61E105KA12D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBUS" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C10">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R71C104KA01D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C11">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM1885C1H103JA01J</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT_ON" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R61A225KE34D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBAT" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R61C106MA73D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VSYS" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C4">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R61C106MA73D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VSYS" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C5">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R61C106MA73D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C6">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R61A105KA61D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBUS_SENSE" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C7">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R71C104KA01D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C8">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R61A225KE34D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="DS1">
+      <fields>
+        <field name="Reference">DS</field>
+        <field name="Value">PMEG2010ER,115</field>
+        <field name="Footprint">Integrated:Nexperia_CFP3_SOD-123W</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GUARDED" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="DS2">
+      <fields>
+        <field name="Reference">DS</field>
+        <field name="Value">PESD5V0S1BA,115</field>
+        <field name="Footprint">Integrated:D_SOD-323</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT_ON" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="DS3">
+      <fields>
+        <field name="Reference">DS</field>
+        <field name="Value">TPD2E2U06DCKR</field>
+        <field name="Footprint">Integrated:SOT-323_SC-70</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CC1" type="passive"/>
+        <pin num="2" name="CC2" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="F1">
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">0466.200NRHF</field>
+        <field name="Footprint">Integrated:Fuse_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PACK_POS" type="passive"/>
+        <pin num="2" name="PACK_FUSED" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="Guard">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LTC4365ITS8#TRMPBF</field>
+        <field name="Footprint">Integrated:TSOT-23-8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="UV" type="passive"/>
+        <pin num="3" name="OV" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="SHDN" type="passive"/>
+        <pin num="6" name="FAULT" type="passive"/>
+        <pin num="7" name="VOUT" type="passive"/>
+        <pin num="8" name="GATE" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USB4105-GF-A</field>
+        <field name="Footprint">Integrated:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="USB_DP" type="passive"/>
+        <pin num="A7" name="USB_DM" type="passive"/>
+        <pin num="A8" name="A8" type="passive"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="USB_DP" type="passive"/>
+        <pin num="B7" name="USB_DM" type="passive"/>
+        <pin num="B8" name="B8" type="passive"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="J2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">SM04B-SRSS-TB(LF)(SN)</field>
+        <field name="Footprint">Integrated:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PACK_POS" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="NTC" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="MP" name="MP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="L1">
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">DFE201612E-2R2M=P2</field>
+        <field name="Footprint">Integrated:L_Murata_DFE201610P</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BUCK_SW" type="passive"/>
+        <pin num="2" name="VDD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="Power">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">nPM1304-QEAA-R</field>
+        <field name="Footprint">Integrated:VQFN-32-1EP_5x5mm_P0.5mm_EP3.5x3.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VOUT1" type="power_out"/>
+        <pin num="2" name="PVSS1" type="passive"/>
+        <pin num="3" name="SW1" type="passive"/>
+        <pin num="4" name="PVDD" type="passive"/>
+        <pin num="5" name="SW2" type="passive"/>
+        <pin num="6" name="PVSS2" type="passive"/>
+        <pin num="7" name="GPIO0" type="passive"/>
+        <pin num="8" name="GPIO1" type="passive"/>
+        <pin num="9" name="GPIO2" type="passive"/>
+        <pin num="10" name="GPIO3" type="passive"/>
+        <pin num="11" name="GPIO4" type="passive"/>
+        <pin num="12" name="VDDIO" type="passive"/>
+        <pin num="13" name="SDA" type="passive"/>
+        <pin num="14" name="SCL" type="passive"/>
+        <pin num="15" name="SHPHLD" type="passive"/>
+        <pin num="16" name="VSET2" type="passive"/>
+        <pin num="17" name="VSET1" type="passive"/>
+        <pin num="18" name="NTC" type="passive"/>
+        <pin num="19" name="VBAT" type="passive"/>
+        <pin num="20" name="VSYS" type="power_out"/>
+        <pin num="21" name="VBUS" type="passive"/>
+        <pin num="22" name="VBUSOUT" type="power_out"/>
+        <pin num="23" name="CC1" type="passive"/>
+        <pin num="24" name="CC2" type="passive"/>
+        <pin num="25" name="LED0" type="passive"/>
+        <pin num="26" name="LED1" type="passive"/>
+        <pin num="27" name="LED2" type="passive"/>
+        <pin num="28" name="LSIN1" type="passive"/>
+        <pin num="29" name="LSOUT1" type="passive"/>
+        <pin num="30" name="LSIN2" type="passive"/>
+        <pin num="31" name="LSOUT2" type="passive"/>
+        <pin num="32" name="VOUT2" type="passive"/>
+        <pin num="33" name="AVSS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="Q1">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">DMN2056U-7</field>
+        <field name="Footprint">Integrated:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GATE" type="passive"/>
+        <pin num="2" name="SOURCES" type="passive"/>
+        <pin num="3" name="BAT_ON" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="Q2">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">DMN2056U-7</field>
+        <field name="Footprint">Integrated:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GATE" type="passive"/>
+        <pin num="2" name="SOURCES" type="passive"/>
+        <pin num="3" name="GUARDED" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RN73H1JTTD7153B25</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT_ON" type="passive"/>
+        <pin num="2" name="UV" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R10">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0603FR-0768KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+        <pin num="2" name="ENC_SW" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R11">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">CRCW20103R30FKEFHP</field>
+        <field name="Footprint">Integrated:R_2010_5025Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GUARDED" type="passive"/>
+        <pin num="2" name="VBAT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RN73H1JTTD6492B25</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="UV" type="passive"/>
+        <pin num="2" name="OV" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RN73H1JTTD1003B25</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OV" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0603FR-07100KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT_ON" type="passive"/>
+        <pin num="2" name="GUARD_EN" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0603FR-07100KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VSET1" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0603FR-074K7L</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SDA" type="passive"/>
+        <pin num="2" name="VDD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0603FR-074K7L</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SCL" type="passive"/>
+        <pin num="2" name="VDD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0603FR-0768KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+        <pin num="2" name="ENC_A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="R9">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RC0603FR-0768KL</field>
+        <field name="Footprint">Integrated:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+        <pin num="2" name="ENC_B" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="Radio">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MDBT50Q-1MV2</field>
+        <field name="Footprint">Integrated:Raytac_MDBT50Q</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="COL4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="COL5" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="ENC_A" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+        <pin num="11" name="ENC_B" type="passive"/>
+        <pin num="12" name="12" type="passive"/>
+        <pin num="13" name="13" type="passive"/>
+        <pin num="14" name="14" type="passive"/>
+        <pin num="15" name="GND" type="passive"/>
+        <pin num="16" name="SDA" type="passive"/>
+        <pin num="17" name="17" type="passive"/>
+        <pin num="18" name="18" type="passive"/>
+        <pin num="19" name="SCL" type="passive"/>
+        <pin num="20" name="20" type="passive"/>
+        <pin num="21" name="21" type="passive"/>
+        <pin num="22" name="22" type="passive"/>
+        <pin num="23" name="23" type="passive"/>
+        <pin num="24" name="24" type="passive"/>
+        <pin num="25" name="25" type="passive"/>
+        <pin num="26" name="26" type="passive"/>
+        <pin num="27" name="ROW3" type="passive"/>
+        <pin num="28" name="VDD" type="power_in"/>
+        <pin num="29" name="29" type="passive"/>
+        <pin num="30" name="VDD" type="power_in"/>
+        <pin num="31" name="31" type="passive"/>
+        <pin num="32" name="VBUS_SENSE" type="power_in"/>
+        <pin num="33" name="GND" type="passive"/>
+        <pin num="34" name="USB_DM" type="passive"/>
+        <pin num="35" name="USB_DP" type="passive"/>
+        <pin num="36" name="36" type="passive"/>
+        <pin num="37" name="37" type="passive"/>
+        <pin num="38" name="38" type="passive"/>
+        <pin num="39" name="39" type="passive"/>
+        <pin num="40" name="RESET" type="passive"/>
+        <pin num="41" name="COL2" type="passive"/>
+        <pin num="42" name="42" type="passive"/>
+        <pin num="43" name="43" type="passive"/>
+        <pin num="44" name="COL3" type="passive"/>
+        <pin num="45" name="45" type="passive"/>
+        <pin num="46" name="ROW0" type="passive"/>
+        <pin num="47" name="ROW2" type="passive"/>
+        <pin num="48" name="ROW1" type="passive"/>
+        <pin num="49" name="49" type="passive"/>
+        <pin num="50" name="50" type="passive"/>
+        <pin num="51" name="SWDIO" type="passive"/>
+        <pin num="52" name="52" type="passive"/>
+        <pin num="53" name="SWDCLK" type="passive"/>
+        <pin num="54" name="ENC_SW" type="passive"/>
+        <pin num="55" name="GND" type="passive"/>
+        <pin num="56" name="COL0" type="passive"/>
+        <pin num="57" name="COL1" type="passive"/>
+        <pin num="58" name="58" type="passive"/>
+        <pin num="59" name="59" type="passive"/>
+        <pin num="60" name="60" type="passive"/>
+        <pin num="61" name="61" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="TP1">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">SWDIO</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SWDIO" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="TP2">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">SWDCLK</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SWDCLK" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="TP3">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">GND</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="TP4">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">VDD</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="TP5">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">RESET</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="RESET" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="TP6">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">VBAT</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBAT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="TP7">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">SHPHLD</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SHPHLD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="TP8">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">VSYS</field>
+        <field name="Footprint">Integrated:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VSYS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="U4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USBLC6-2P6</field>
+        <field name="Footprint">Integrated:SOT-666</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="USB_DP" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="USB_DM" type="passive"/>
+        <pin num="4" name="USB_DM" type="passive"/>
+        <pin num="5" name="VBUS" type="passive"/>
+        <pin num="6" name="USB_DP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Mechanical" part="Fiducial">
+      <description>Fiducial Marker</description>
+      <footprints>
+        <fp>Fiducial*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">FID</field>
+        <field name="Value">Fiducial</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Fiducial Marker</field>
+      </fields>
+    </libpart>
+    <libpart lib="Mechanical" part="MountingHole">
+      <description>Mounting Hole without connection</description>
+      <footprints>
+        <fp>MountingHole*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MountingHole</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Mounting Hole without connection</field>
+      </fields>
+    </libpart>
+    <libpart lib="Switch" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_SPDT">
+      <description>Switch, single pole double throw</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_SPDT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Switch, single pole double throw</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="Diode">
+      <uri>${KICAD10_SYMBOL_DIR}/Diode.kicad_sym</uri>
+    </library>
+    <library logical="Integrated">
+      <uri>${KIPRJMOD}/Integrated.kicad_sym</uri>
+    </library>
+    <library logical="Mechanical">
+      <uri>${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym</uri>
+    </library>
+    <library logical="Switch">
+      <uri>${KICAD10_SYMBOL_DIR}/Switch.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/BAT_ON" class="Default">
+      <node ref="C_R11" pin="1" pinfunction="BAT_ON_1" pintype="passive"/>
+      <node ref="DS_R2" pin="1" pinfunction="BAT_ON_1" pintype="passive"/>
+      <node ref="Q_R1" pin="3" pinfunction="BAT_ON_3" pintype="passive"/>
+      <node ref="R_R1" pin="1" pinfunction="BAT_ON_1" pintype="passive"/>
+      <node ref="R_R4" pin="1" pinfunction="BAT_ON_1" pintype="passive"/>
+      <node ref="SW_RPWR1" pin="2" pinfunction="B_2" pintype="passive"/>
+      <node ref="U_R3" pin="1" pinfunction="VIN_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/BUCK_SW" class="Default">
+      <node ref="L_R1" pin="1" pinfunction="BUCK_SW_1" pintype="passive"/>
+      <node ref="U_R2" pin="3" pinfunction="SW1_3" pintype="passive"/>
+    </net>
+    <net code="3" name="/CC1" class="Default">
+      <node ref="DS_R3" pin="1" pinfunction="CC1_1" pintype="passive"/>
+      <node ref="J_R1" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
+      <node ref="U_R2" pin="23" pinfunction="CC1_23" pintype="passive"/>
+    </net>
+    <net code="4" name="/CC2" class="Default">
+      <node ref="DS_R3" pin="2" pinfunction="CC2_2" pintype="passive"/>
+      <node ref="J_R1" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
+      <node ref="U_R2" pin="24" pinfunction="CC2_24" pintype="passive"/>
+    </net>
+    <net code="5" name="/COL0" class="Default">
+      <node ref="SW_R00" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R06" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R12" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R18" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U_R1" pin="56" pinfunction="COL0_56" pintype="passive"/>
+    </net>
+    <net code="6" name="/COL1" class="Default">
+      <node ref="SW_R01" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R07" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R13" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R19" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U_R1" pin="57" pinfunction="COL1_57" pintype="passive"/>
+    </net>
+    <net code="7" name="/COL2" class="Default">
+      <node ref="SW_R02" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R08" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R14" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R20" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U_R1" pin="41" pinfunction="COL2_41" pintype="passive"/>
+    </net>
+    <net code="8" name="/COL3" class="Default">
+      <node ref="SW_R03" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R09" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R15" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U_R1" pin="44" pinfunction="COL3_44" pintype="passive"/>
+    </net>
+    <net code="9" name="/COL4" class="Default">
+      <node ref="SW_R04" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R10" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R16" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U_R1" pin="4" pinfunction="COL4_4" pintype="passive"/>
+    </net>
+    <net code="10" name="/COL5" class="Default">
+      <node ref="SW_R05" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_R17" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U_R1" pin="6" pinfunction="COL5_6" pintype="passive"/>
+    </net>
+    <net code="11" name="/ENC_A" class="Default">
+      <node ref="ENC_R1" pin="A" pinfunction="A_A" pintype="passive"/>
+      <node ref="R_R8" pin="2" pinfunction="ENC_A_2" pintype="passive"/>
+      <node ref="U_R1" pin="8" pinfunction="ENC_A_8" pintype="passive"/>
+    </net>
+    <net code="12" name="/ENC_B" class="Default">
+      <node ref="ENC_R1" pin="B" pinfunction="B_B" pintype="passive"/>
+      <node ref="R_R9" pin="2" pinfunction="ENC_B_2" pintype="passive"/>
+      <node ref="U_R1" pin="11" pinfunction="ENC_B_11" pintype="passive"/>
+    </net>
+    <net code="13" name="/ENC_SW" class="Default">
+      <node ref="ENC_R1" pin="S1" pinfunction="S1_S1" pintype="passive"/>
+      <node ref="R_R10" pin="2" pinfunction="ENC_SW_2" pintype="passive"/>
+      <node ref="U_R1" pin="54" pinfunction="ENC_SW_54" pintype="passive"/>
+    </net>
+    <net code="14" name="/GATE" class="Default">
+      <node ref="Q_R1" pin="1" pinfunction="GATE_1" pintype="passive"/>
+      <node ref="Q_R2" pin="1" pinfunction="GATE_1" pintype="passive"/>
+      <node ref="U_R3" pin="8" pinfunction="GATE_8" pintype="passive"/>
+    </net>
+    <net code="15" name="/GND" class="Default">
+      <node ref="C_R1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R10" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R11" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R2" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R3" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R4" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R5" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R6" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R7" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R8" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="DS_R1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="DS_R2" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="DS_R3" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="ENC_R1" pin="C" pinfunction="C_C" pintype="passive"/>
+      <node ref="ENC_R1" pin="S2" pinfunction="S2_S2" pintype="passive"/>
+      <node ref="J_R1" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J_R1" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J_R1" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J_R1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J_R1" pin="SH" pinfunction="GND_SH" pintype="passive"/>
+      <node ref="J_R2" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="J_R2" pin="4" pinfunction="GND_4" pintype="passive"/>
+      <node ref="R_R3" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="R_R5" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="TP_R3" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="U_R1" pin="1" pinfunction="GND_1" pintype="passive"/>
+      <node ref="U_R1" pin="15" pinfunction="GND_15" pintype="passive"/>
+      <node ref="U_R1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U_R1" pin="33" pinfunction="GND_33" pintype="passive"/>
+      <node ref="U_R1" pin="55" pinfunction="GND_55" pintype="passive"/>
+      <node ref="U_R2" pin="16" pinfunction="VSET2_16" pintype="passive"/>
+      <node ref="U_R2" pin="2" pinfunction="PVSS1_2" pintype="passive"/>
+      <node ref="U_R2" pin="28" pinfunction="LSIN1_28" pintype="passive"/>
+      <node ref="U_R2" pin="30" pinfunction="LSIN2_30" pintype="passive"/>
+      <node ref="U_R2" pin="33" pinfunction="AVSS_33" pintype="passive"/>
+      <node ref="U_R2" pin="6" pinfunction="PVSS2_6" pintype="passive"/>
+      <node ref="U_R3" pin="4" pinfunction="GND_4" pintype="passive"/>
+      <node ref="U_R4" pin="2" pinfunction="GND_2" pintype="passive"/>
+    </net>
+    <net code="16" name="/GUARDED" class="Default">
+      <node ref="DS_R1" pin="1" pinfunction="GUARDED_1" pintype="passive"/>
+      <node ref="Q_R2" pin="3" pinfunction="GUARDED_3" pintype="passive"/>
+      <node ref="R_R11" pin="1" pinfunction="GUARDED_1" pintype="passive"/>
+    </net>
+    <net code="17" name="/GUARD_EN" class="Default">
+      <node ref="R_R4" pin="2" pinfunction="GUARD_EN_2" pintype="passive"/>
+      <node ref="U_R3" pin="5" pinfunction="SHDN_5" pintype="passive"/>
+    </net>
+    <net code="18" name="/KEY00" class="Default">
+      <node ref="D_R00" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R00" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="19" name="/KEY01" class="Default">
+      <node ref="D_R01" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R01" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="20" name="/KEY02" class="Default">
+      <node ref="D_R02" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R02" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="21" name="/KEY03" class="Default">
+      <node ref="D_R03" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R03" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="22" name="/KEY04" class="Default">
+      <node ref="D_R04" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R04" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="23" name="/KEY05" class="Default">
+      <node ref="D_R05" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R05" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="24" name="/KEY06" class="Default">
+      <node ref="D_R06" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R06" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="25" name="/KEY07" class="Default">
+      <node ref="D_R07" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R07" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="26" name="/KEY08" class="Default">
+      <node ref="D_R08" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R08" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="27" name="/KEY09" class="Default">
+      <node ref="D_R09" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R09" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="28" name="/KEY10" class="Default">
+      <node ref="D_R10" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R10" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="29" name="/KEY11" class="Default">
+      <node ref="D_R11" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R11" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="30" name="/KEY12" class="Default">
+      <node ref="D_R12" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R12" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="31" name="/KEY13" class="Default">
+      <node ref="D_R13" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R13" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="32" name="/KEY14" class="Default">
+      <node ref="D_R14" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R14" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="33" name="/KEY15" class="Default">
+      <node ref="D_R15" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R15" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="34" name="/KEY16" class="Default">
+      <node ref="D_R16" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R16" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="35" name="/KEY17" class="Default">
+      <node ref="D_R17" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R17" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="36" name="/KEY18" class="Default">
+      <node ref="D_R18" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R18" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="37" name="/KEY19" class="Default">
+      <node ref="D_R19" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R19" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="38" name="/KEY20" class="Default">
+      <node ref="D_R20" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW_R20" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="39" name="/NTC" class="Default">
+      <node ref="J_R2" pin="3" pinfunction="NTC_3" pintype="passive"/>
+      <node ref="U_R2" pin="18" pinfunction="NTC_18" pintype="passive"/>
+    </net>
+    <net code="40" name="/OV" class="Default">
+      <node ref="R_R2" pin="2" pinfunction="OV_2" pintype="passive"/>
+      <node ref="R_R3" pin="1" pinfunction="OV_1" pintype="passive"/>
+      <node ref="U_R3" pin="3" pinfunction="OV_3" pintype="passive"/>
+    </net>
+    <net code="41" name="/PACK_FUSED" class="Default">
+      <node ref="F_R1" pin="2" pinfunction="PACK_FUSED_2" pintype="passive"/>
+      <node ref="SW_RPWR1" pin="1" pinfunction="A_1" pintype="passive"/>
+    </net>
+    <net code="42" name="/PACK_POS" class="Default">
+      <node ref="F_R1" pin="1" pinfunction="PACK_POS_1" pintype="passive"/>
+      <node ref="J_R2" pin="1" pinfunction="PACK_POS_1" pintype="passive"/>
+    </net>
+    <net code="43" name="/RESET" class="Default">
+      <node ref="TP_R5" pin="1" pinfunction="RESET_1" pintype="passive"/>
+      <node ref="U_R1" pin="40" pinfunction="RESET_40" pintype="passive"/>
+    </net>
+    <net code="44" name="/ROW0" class="Default">
+      <node ref="D_R00" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R01" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R02" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R03" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R04" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R05" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U_R1" pin="46" pinfunction="ROW0_46" pintype="passive"/>
+    </net>
+    <net code="45" name="/ROW1" class="Default">
+      <node ref="D_R06" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R07" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R08" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R09" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R10" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R11" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U_R1" pin="48" pinfunction="ROW1_48" pintype="passive"/>
+    </net>
+    <net code="46" name="/ROW2" class="Default">
+      <node ref="D_R12" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R13" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R14" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R15" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R16" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R17" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U_R1" pin="47" pinfunction="ROW2_47" pintype="passive"/>
+    </net>
+    <net code="47" name="/ROW3" class="Default">
+      <node ref="D_R18" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R19" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D_R20" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U_R1" pin="27" pinfunction="ROW3_27" pintype="passive"/>
+    </net>
+    <net code="48" name="/SCL" class="Default">
+      <node ref="R_R7" pin="1" pinfunction="SCL_1" pintype="passive"/>
+      <node ref="U_R1" pin="19" pinfunction="SCL_19" pintype="passive"/>
+      <node ref="U_R2" pin="14" pinfunction="SCL_14" pintype="passive"/>
+    </net>
+    <net code="49" name="/SDA" class="Default">
+      <node ref="R_R6" pin="1" pinfunction="SDA_1" pintype="passive"/>
+      <node ref="U_R1" pin="16" pinfunction="SDA_16" pintype="passive"/>
+      <node ref="U_R2" pin="13" pinfunction="SDA_13" pintype="passive"/>
+    </net>
+    <net code="50" name="/SHPHLD" class="Default">
+      <node ref="TP_R7" pin="1" pinfunction="SHPHLD_1" pintype="passive"/>
+      <node ref="U_R2" pin="15" pinfunction="SHPHLD_15" pintype="passive"/>
+    </net>
+    <net code="51" name="/SOURCES" class="Default">
+      <node ref="Q_R1" pin="2" pinfunction="SOURCES_2" pintype="passive"/>
+      <node ref="Q_R2" pin="2" pinfunction="SOURCES_2" pintype="passive"/>
+    </net>
+    <net code="52" name="/SWDCLK" class="Default">
+      <node ref="TP_R2" pin="1" pinfunction="SWDCLK_1" pintype="passive"/>
+      <node ref="U_R1" pin="53" pinfunction="SWDCLK_53" pintype="passive"/>
+    </net>
+    <net code="53" name="/SWDIO" class="Default">
+      <node ref="TP_R1" pin="1" pinfunction="SWDIO_1" pintype="passive"/>
+      <node ref="U_R1" pin="51" pinfunction="SWDIO_51" pintype="passive"/>
+    </net>
+    <net code="54" name="/USB_DM" class="Default">
+      <node ref="J_R1" pin="A7" pinfunction="USB_DM_A7" pintype="passive"/>
+      <node ref="J_R1" pin="B7" pinfunction="USB_DM_B7" pintype="passive"/>
+      <node ref="U_R1" pin="34" pinfunction="USB_DM_34" pintype="passive"/>
+      <node ref="U_R4" pin="3" pinfunction="USB_DM_3" pintype="passive"/>
+      <node ref="U_R4" pin="4" pinfunction="USB_DM_4" pintype="passive"/>
+    </net>
+    <net code="55" name="/USB_DP" class="Default">
+      <node ref="J_R1" pin="A6" pinfunction="USB_DP_A6" pintype="passive"/>
+      <node ref="J_R1" pin="B6" pinfunction="USB_DP_B6" pintype="passive"/>
+      <node ref="U_R1" pin="35" pinfunction="USB_DP_35" pintype="passive"/>
+      <node ref="U_R4" pin="1" pinfunction="USB_DP_1" pintype="passive"/>
+      <node ref="U_R4" pin="6" pinfunction="USB_DP_6" pintype="passive"/>
+    </net>
+    <net code="56" name="/UV" class="Default">
+      <node ref="R_R1" pin="2" pinfunction="UV_2" pintype="passive"/>
+      <node ref="R_R2" pin="1" pinfunction="UV_1" pintype="passive"/>
+      <node ref="U_R3" pin="2" pinfunction="UV_2" pintype="passive"/>
+    </net>
+    <net code="57" name="/VBAT" class="Default">
+      <node ref="C_R2" pin="1" pinfunction="VBAT_1" pintype="passive"/>
+      <node ref="R_R11" pin="2" pinfunction="VBAT_2" pintype="passive"/>
+      <node ref="TP_R6" pin="1" pinfunction="VBAT_1" pintype="passive"/>
+      <node ref="U_R2" pin="19" pinfunction="VBAT_19" pintype="passive"/>
+      <node ref="U_R3" pin="7" pinfunction="VOUT_7" pintype="passive"/>
+    </net>
+    <net code="58" name="/VBUS" class="Default">
+      <node ref="C_R1" pin="1" pinfunction="VBUS_1" pintype="passive"/>
+      <node ref="J_R1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
+      <node ref="J_R1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J_R1" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J_R1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="U_R2" pin="21" pinfunction="VBUS_21" pintype="passive"/>
+      <node ref="U_R4" pin="5" pinfunction="VBUS_5" pintype="passive"/>
+    </net>
+    <net code="59" name="/VBUS_SENSE" class="Default">
+      <node ref="C_R6" pin="1" pinfunction="VBUS_SENSE_1" pintype="passive"/>
+      <node ref="U_R1" pin="32" pinfunction="VBUS_SENSE_32" pintype="power_in"/>
+      <node ref="U_R2" pin="22" pinfunction="VBUSOUT_22" pintype="power_out"/>
+    </net>
+    <net code="60" name="/VDD" class="Default">
+      <node ref="C_R10" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="C_R5" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="C_R7" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="C_R8" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="L_R1" pin="2" pinfunction="VDD_2" pintype="passive"/>
+      <node ref="R_R10" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="R_R6" pin="2" pinfunction="VDD_2" pintype="passive"/>
+      <node ref="R_R7" pin="2" pinfunction="VDD_2" pintype="passive"/>
+      <node ref="R_R8" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="R_R9" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="TP_R4" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="U_R1" pin="28" pinfunction="VDD_28" pintype="power_in"/>
+      <node ref="U_R1" pin="30" pinfunction="VDD_30" pintype="power_in"/>
+      <node ref="U_R2" pin="1" pinfunction="VOUT1_1" pintype="power_out"/>
+      <node ref="U_R2" pin="12" pinfunction="VDDIO_12" pintype="passive"/>
+    </net>
+    <net code="61" name="/VSET1" class="Default">
+      <node ref="R_R5" pin="1" pinfunction="VSET1_1" pintype="passive"/>
+      <node ref="U_R2" pin="17" pinfunction="VSET1_17" pintype="passive"/>
+    </net>
+    <net code="62" name="/VSYS" class="Default">
+      <node ref="C_R3" pin="1" pinfunction="VSYS_1" pintype="passive"/>
+      <node ref="C_R4" pin="1" pinfunction="VSYS_1" pintype="passive"/>
+      <node ref="TP_R8" pin="1" pinfunction="VSYS_1" pintype="passive"/>
+      <node ref="U_R2" pin="20" pinfunction="VSYS_20" pintype="power_out"/>
+      <node ref="U_R2" pin="4" pinfunction="PVDD_4" pintype="passive"/>
+    </net>
+    <net code="63" name="unconnected-(J_R1-PadA8)" class="Default">
+      <node ref="J_R1" pin="A8" pinfunction="A8_A8" pintype="passive+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(J_R1-PadB8)" class="Default">
+      <node ref="J_R1" pin="B8" pinfunction="B8_B8" pintype="passive+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(J_R2-PadMP)" class="Default">
+      <node ref="J_R2" pin="MP" pinfunction="MP_MP" pintype="passive+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(SW_RPWR1-C-Pad3)" class="Default">
+      <node ref="SW_RPWR1" pin="3" pinfunction="C_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U_R1-Pad3)" class="Default">
+      <node ref="U_R1" pin="3" pinfunction="3_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U_R1-Pad5)" class="Default">
+      <node ref="U_R1" pin="5" pinfunction="5_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U_R1-Pad7)" class="Default">
+      <node ref="U_R1" pin="7" pinfunction="7_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U_R1-Pad9)" class="Default">
+      <node ref="U_R1" pin="9" pinfunction="9_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U_R1-Pad10)" class="Default">
+      <node ref="U_R1" pin="10" pinfunction="10_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U_R1-Pad12)" class="Default">
+      <node ref="U_R1" pin="12" pinfunction="12_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U_R1-Pad13)" class="Default">
+      <node ref="U_R1" pin="13" pinfunction="13_13" pintype="passive+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U_R1-Pad14)" class="Default">
+      <node ref="U_R1" pin="14" pinfunction="14_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U_R1-Pad17)" class="Default">
+      <node ref="U_R1" pin="17" pinfunction="17_17" pintype="passive+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U_R1-Pad18)" class="Default">
+      <node ref="U_R1" pin="18" pinfunction="18_18" pintype="passive+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U_R1-Pad20)" class="Default">
+      <node ref="U_R1" pin="20" pinfunction="20_20" pintype="passive+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U_R1-Pad21)" class="Default">
+      <node ref="U_R1" pin="21" pinfunction="21_21" pintype="passive+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U_R1-Pad22)" class="Default">
+      <node ref="U_R1" pin="22" pinfunction="22_22" pintype="passive+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U_R1-Pad23)" class="Default">
+      <node ref="U_R1" pin="23" pinfunction="23_23" pintype="passive+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U_R1-Pad24)" class="Default">
+      <node ref="U_R1" pin="24" pinfunction="24_24" pintype="passive+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U_R1-Pad25)" class="Default">
+      <node ref="U_R1" pin="25" pinfunction="25_25" pintype="passive+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U_R1-Pad26)" class="Default">
+      <node ref="U_R1" pin="26" pinfunction="26_26" pintype="passive+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U_R1-Pad29)" class="Default">
+      <node ref="U_R1" pin="29" pinfunction="29_29" pintype="passive+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U_R1-Pad31)" class="Default">
+      <node ref="U_R1" pin="31" pinfunction="31_31" pintype="passive+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U_R1-Pad36)" class="Default">
+      <node ref="U_R1" pin="36" pinfunction="36_36" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U_R1-Pad37)" class="Default">
+      <node ref="U_R1" pin="37" pinfunction="37_37" pintype="passive+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U_R1-Pad38)" class="Default">
+      <node ref="U_R1" pin="38" pinfunction="38_38" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U_R1-Pad39)" class="Default">
+      <node ref="U_R1" pin="39" pinfunction="39_39" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U_R1-Pad42)" class="Default">
+      <node ref="U_R1" pin="42" pinfunction="42_42" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(U_R1-Pad43)" class="Default">
+      <node ref="U_R1" pin="43" pinfunction="43_43" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(U_R1-Pad45)" class="Default">
+      <node ref="U_R1" pin="45" pinfunction="45_45" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(U_R1-Pad49)" class="Default">
+      <node ref="U_R1" pin="49" pinfunction="49_49" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(U_R1-Pad50)" class="Default">
+      <node ref="U_R1" pin="50" pinfunction="50_50" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(U_R1-Pad52)" class="Default">
+      <node ref="U_R1" pin="52" pinfunction="52_52" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(U_R1-Pad58)" class="Default">
+      <node ref="U_R1" pin="58" pinfunction="58_58" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(U_R1-Pad59)" class="Default">
+      <node ref="U_R1" pin="59" pinfunction="59_59" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(U_R1-Pad60)" class="Default">
+      <node ref="U_R1" pin="60" pinfunction="60_60" pintype="passive+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(U_R1-Pad61)" class="Default">
+      <node ref="U_R1" pin="61" pinfunction="61_61" pintype="passive+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(U_R2-GPIO0-Pad7)" class="Default">
+      <node ref="U_R2" pin="7" pinfunction="GPIO0_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(U_R2-GPIO1-Pad8)" class="Default">
+      <node ref="U_R2" pin="8" pinfunction="GPIO1_8" pintype="passive+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(U_R2-GPIO2-Pad9)" class="Default">
+      <node ref="U_R2" pin="9" pinfunction="GPIO2_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(U_R2-GPIO3-Pad10)" class="Default">
+      <node ref="U_R2" pin="10" pinfunction="GPIO3_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(U_R2-GPIO4-Pad11)" class="Default">
+      <node ref="U_R2" pin="11" pinfunction="GPIO4_11" pintype="passive+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(U_R2-LED0-Pad25)" class="Default">
+      <node ref="U_R2" pin="25" pinfunction="LED0_25" pintype="passive+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(U_R2-LED1-Pad26)" class="Default">
+      <node ref="U_R2" pin="26" pinfunction="LED1_26" pintype="passive+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U_R2-LED2-Pad27)" class="Default">
+      <node ref="U_R2" pin="27" pinfunction="LED2_27" pintype="passive+no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(U_R2-LSOUT1-Pad29)" class="Default">
+      <node ref="U_R2" pin="29" pinfunction="LSOUT1_29" pintype="passive+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(U_R2-LSOUT2-Pad31)" class="Default">
+      <node ref="U_R2" pin="31" pinfunction="LSOUT2_31" pintype="passive+no_connect"/>
+    </net>
+    <net code="110" name="unconnected-(U_R2-SW2-Pad5)" class="Default">
+      <node ref="U_R2" pin="5" pinfunction="SW2_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="111" name="unconnected-(U_R2-VOUT2-Pad32)" class="Default">
+      <node ref="U_R2" pin="32" pinfunction="VOUT2_32" pintype="passive+no_connect"/>
+    </net>
+    <net code="112" name="unconnected-(U_R3-FAULT-Pad6)" class="Default">
+      <node ref="U_R3" pin="6" pinfunction="FAULT_6" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

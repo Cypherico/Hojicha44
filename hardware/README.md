@@ -10,8 +10,8 @@
 
 See the [engineering decision records](decisions/README.md) for rationale and the [changelog](../CHANGELOG.md) for previous revisions.
 
-Use the [v0.6.6 hardware specification](spec/hardware.md),
-[assembly guide](spec/assembly.md) and [qualification register](spec/qualification.json)
-for the working design. The [local CAM and rebuild procedure](spec/remediation-v0.6.6.md)
-covers the current candidate's artifacts and verification. Older packages
-and engineering records document prior revisions.
+The [integrated PCB project](pcb/integrated/README.md) is the development target.
+The [qualification register](spec/qualification.json) covers that design and the
+v0.6.8 carrier. The [v0.6.8 rebuild procedure](spec/remediation-v0.6.8.md),
+[hardware specification](spec/hardware.md) and [assembly guide](spec/assembly.md)
+preserve the historical build reference.

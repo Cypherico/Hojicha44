@@ -1,0 +1,20 @@
+choice HOJICHA44_CHARGING_MODE
+    prompt "Integrated board charger mode"
+    depends on BOARD_HOJICHA44_INTEGRATED
+    default HOJICHA44_CHARGING_DISABLED
+
+config HOJICHA44_CHARGING_DISABLED
+    bool "Charging disabled"
+
+config HOJICHA44_BENCH_CHARGING
+    bool "Battery simulator only"
+    help
+      Program this image only on a fixture fitted with a battery simulator.
+
+config HOJICHA44_QUALIFIED_CHARGING
+    bool "Approved live-cell profile"
+    help
+      Requires the reviewed qualified_pack.h profile for this board revision.
+      Hojicha44 ships without an approved profile.
+
+endchoice

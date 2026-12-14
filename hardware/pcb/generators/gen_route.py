@@ -31,7 +31,7 @@ GRID = 0.25
 MARGIN = 0.15  # quantization slop: segments between free cell centres still
 # graze pad corners (r5 at 0.10 left 0.025mm grazes: ROW2/COL4 on F vs diode
 # pad2). Carve uses the same margin so THT pin escape stays open.
-ROUTER_VERSION = 20  # bump when routing behavior changes: stale generator
+ROUTER_VERSION = 21  # bump when routing behavior changes: stale generator
 # copper from older revisions is dropped (it would dangle/short); GUI-added
 # copper is preserved only within the same revision.
 W = {"s": 0.25, "p": 0.5}
@@ -174,7 +174,7 @@ class Grid:
                 x = self.gx0 + i * GRID
                 if not board.inside(x, y):
                     self.blocked[j * self.nx + i] = 1
-        # edge band (rule 0.075 + margin; TRRS mouth pads live ~0.5 off-edge)
+        # edge band (rule 0.075 + margin)
         band = 0.075 + w / 2 + MARGIN
         for loop in board.loops:
             for a, b in zip(loop, loop[1:] + loop[:1]):
@@ -799,20 +799,13 @@ def plan(tag, pts, placements, nets, pin_net, avoid_segs=None, avoid_vias=None):
     # Reserve the connector and encoder corridors before row taps.
     if tag == "L":
         route_ground()
-    # Route the debug link after the matrix taps have cleared the MCU bay.
-    for pin in ("T", "R1"):
-        ref = f"J_{tag}1"
-        net = next(p[6] for p in board.pads if p[7] == ref and p[9] == pin)
-        mcu = next(p for p in board.pads if p[7] == f"U_{tag}1" and p[6] == net)
-        connect(net, P(ref, pin), (mcu[0], mcu[1], set(LAYERS)))
-
     if tag == "L":
         route_battery_nets(("VBAT_SW", "PACK_ID", "VBAT_SAFE"))
     route_battery_nets(("VBAT_IN",))
     if tag == "R":
         route_rows((3,))
 
-    # ---- short stubs: encoder, TRRS, power (nearest far endpoint each)
+    # ---- short stubs: encoder and power (nearest far endpoint each)
     jobs = []
     for eref, epin in [(f"ENC_{tag}1", "A"), (f"ENC_{tag}1", "B"),
                        (f"ENC_{tag}1", "S1")]:

@@ -1,0 +1,5 @@
+if(CONFIG_BOARD_HOJICHA44_INTEGRATED)
+  zephyr_library()
+  zephyr_library_sources(pmic_integrated.c)
+  zephyr_library_include_directories(${APPLICATION_SOURCE_DIR}/include)
+endif()

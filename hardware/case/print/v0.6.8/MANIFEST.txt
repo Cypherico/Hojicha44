@@ -1,0 +1,17 @@
+# Hojicha44 v0.6.8 reference CAD, fabrication blocked
+508b0da68c9a235f083342fd550233efc2cf257b1168eee3ccc49dfe3a360fcf  hardware/plate/Hojicha44-Left-plate.dxf
+5535e26b86a999643d970525ec167f58af991cc0f2bc1b2cd95bd713b5c6aa14  hardware/plate/Hojicha44-Left-plate.svg
+3d59a48ed769f5d54627b56f901e3a34ff72b69b9b68a79453d7b4c36a8c7088  hardware/plate/Hojicha44-Left-lands.json
+53ac8d55f69ab0208522145532b3b6f9a5f4155310f5213a7aa01df763cc9524  hardware/plate/Hojicha44-Right-plate.dxf
+cd197af32e7bb0ead5125cb017e1e3b32182d589629e31f053f1d8cb207cf1d3  hardware/plate/Hojicha44-Right-plate.svg
+bdcd930d6d759fb4fb14bbcebe2405af8d58807c3d84dc542b29396fd2690859  hardware/plate/Hojicha44-Right-lands.json
+8b06b347a23e9cf3dc93b4ed7ebccd202b5ebc4f5182ff1b3f871d1dac06e459  hardware/case/out/Hojicha44-Left-cover.step
+cac2ca7482e54ef1748008835e51015dc016fa3556d7270dc3414d47c20798dd  hardware/case/out/Hojicha44-Left-cover.stl
+4fdac200eaea335c8d85c3cfec8b7da2767b42f9d40c22d3ea2c7118b7ceca1d  hardware/case/out/Hojicha44-Left-tub.step
+a89023dd6a730d78567873c64ff4a4684fefee83cbca99a2aac00c102905de3f  hardware/case/out/Hojicha44-Left-tub.stl
+9d2e45eac54e9de028eb67d0724b273692716e42a39a5ed9229e0aeaceea83fe  hardware/case/out/Hojicha44-Right-cover.step
+a921ebcbefb74addc814557e9fb197ebcc9a91747815ce52d3e9bec1bbeffced  hardware/case/out/Hojicha44-Right-cover.stl
+c4128253c8ec04ce5c8ebcf3c74fbb99890dd2a709e4c68166ddae087895372a  hardware/case/out/Hojicha44-Right-tub.step
+a0c3807fc5537b325266692d0319836db684856740d7d1305233246f665f66a0  hardware/case/out/Hojicha44-Right-tub.stl
+0d04821d9706892d0de181e9167b9309c4a27b5e543e7030eeb179e82ddf2463  hardware/case/print/v0.6.8/Hojicha44-E33-knob.step
+0f9e0b58621ace71b14f671ad228e4d1df2cc2f5874fa7f5d46b892701ed8ccf  hardware/case/print/v0.6.8/Hojicha44-E33-knob.stl

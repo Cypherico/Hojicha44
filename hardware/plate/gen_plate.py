@@ -5,7 +5,6 @@ Derives the laser-cut switch plate from the placed PCB (generator-owned
 geometry, never hand-drawn):
 
   outline  = nominal Ergogen perimeter with its USB notch. The PCB's
-             local TRRS scallop is inside the plate's existing W2 window.
   cutouts  = 21x 14.0mm-square Choc PG1350 squares (CUTOUT constant) at
               instances/rotations
   encoder  = 16.2x14.0mm window (instance rot 0, body axis-aligned):
@@ -17,8 +16,6 @@ geometry, never hand-drawn):
   W1       = switch strip + MCU/cell/USB + JST windows (slide switch 6.4,
              module/cell stack, JST ~5.75 — all taller than the plate top
              at GAP+PLATE_THICK = 3.5mm)
-  W2       = TRRS window + channel opening to the split-gap edge (jack
-             mouth must exit; the plug overlaps plate-top height)
   tabs     = TAB_N gasket tongues spliced into the outline (tab-and-jacket
              suspension): TAB_W wide, TAB_L proud, TAB_FILLET root fillets,
              chamfered tips; silicone jackets in the case swallow them so
@@ -173,7 +170,6 @@ WEB_MIN = {            # min solid web (mm) per plate material, 1.5mm stock.
                        # conductive: plate touches switch plastic + gaskets
                        # only by construction — verify at assembly
 }[MATERIAL]
-WIN_TRRS_WEST_MARGIN = 1.0  # mirror-exact with the right half's outboard
                             # tpad: 0.5 made the left window 17.55 wide vs
                             # 18.05 for a cosmetic-but-real asymmetry
 WIN_FILLET = 0.5            # inside-corner relief on the big windows and
@@ -489,7 +485,7 @@ def build_half(tag):
     global _LAST_LEFT_TABS
     pcb = os.path.join(PCB_DIR, f'Hojicha44-{tag}.kicad_pcb')
     inst = parse_instances(pcb)
-    seq = chain_loop(outline_segments(tag[0], relieve_trrs=False))
+    seq = chain_loop(outline_segments(tag[0]))
     loop = subdivide(seq)
 
     sw = sorted((r, v[1], v[2], v[3]) for r, v in inst.items()
@@ -511,7 +507,6 @@ def build_half(tag):
     swp = one(r'SW_[LR]PWR1$')
     mcu = one(r'U_[LR]1$')
     jst = one(r'J_[LR]2$')
-    trrs = one(r'J_[LR]1$')
 
     cuts = [cut_poly(x, y, CUTOUT, CUTOUT, rot) for _, x, y, rot in sw]
 
@@ -562,21 +557,6 @@ def build_half(tag):
     while edge_web(cx0, cy1, cx1, cy1) < 2.5 and cy1 > py1 + 1.0:
         cy1 -= 0.25
     w_core = rect_poly(cx0, cy0, cx1, cy1)
-    # TRRS housing in the design footprint frame, reflected from native KiCad.
-    tx, ty, trot = trrs[2], trrs[3], trrs[4]
-    tb = xform_rect(-3.05, -12.2, 3.05, 2.0, 0, 0, trot)
-    # channel opens to the split-gap edge: east (+x) on Left, west on Right
-    xs = [p[0] for p in loop]
-    edge_x = max(xs) + 1.0 if tag == 'Left' else min(xs) - 1.0
-    tpad = 1.0
-    # Match the open 10.5 mm tool/boot bay at the seam.
-    bay_half_width = case_params.TRRS_BAY_W / 2
-    if tag == 'Left':
-        w_trrs = rect_poly(tx + tb[0] - WIN_TRRS_WEST_MARGIN, ty - bay_half_width,
-                           edge_x, ty + bay_half_width)
-    else:
-        w_trrs = rect_poly(edge_x, ty - bay_half_width,
-                           tx + tb[2] + tpad, ty + bay_half_width)
     # The plate bay clears the fixed case liner and the USB-C overmold
     # throughout plate motion. Take the depth from the PCB notch floor,
     # and size the shoulders from the shared case dimensions.
@@ -636,10 +616,10 @@ def build_half(tag):
             mloop = mloop[:-1]
         # crack audit: the big openings carry no square inside corners
         mloop = chamfer(mloop, WIN_FILLET)
-        wins = [mloop, chamfer(w_trrs, WIN_FILLET)]
+        wins = [mloop]
     else:
-        wins = [w_sw, w_core, w_trrs, bay]
-    win_rects = [w_sw, w_core, w_trrs, bay]  # conservative keepouts
+        wins = [w_sw, w_core, bay]
+    win_rects = [w_sw, w_core, bay]  # conservative keepouts
     assert enc[3] == 0, f'{tag}: encoder rotated {enc[3]}, hole assumes 0'
     # The Elma footprint origin is the shaft. Shift only the plate cut to
     # give the bent pins clearance while preserving the web to the JST.
@@ -677,17 +657,12 @@ def build_half(tag):
             cx0 <= px0 - 0.75 and cx1 >= px1 + 0.75 and
             cy0 <= py0 - 0.75 and cy1 >= py1 + 0.75):
         fail('zstack: W1 core margin to MCU/JST extents < 0.75')
-    # 4. TRRS body, z 0..5.0 (top face 5.0): the W2 window is the body
-    #    rect +- tpad(1.0) opening to the split-gap edge — containment
-    #    by construction; assert the pad.
-    if _crosses(0.0, 5.0) and tpad < 1.0:
-        fail('zstack: TRRS window pad < 1.0')
     # 5. slide switch body (WS-SLTV family bound, actuator z <= ~3.5):
     #    W1 switch strip = F.CrtYd + 1.0 by construction. Caliper the
     #    real part before the MJF order (family bounds feed FLOOR_CLEAR).
     print(f'{tag}: zstack band {band_lo:.2f}..{band_hi:.2f} — encoder '
           f'0..5.75 win {ENC_W}x{ENC_H} vs env {ENC_ENV_X}x{ENC_ENV_Y}; '
-          f'mcu+sockets 0..7.7 W1 margin >=0.75; trrs 0..5.0 pad {tpad}; '
+          f'mcu+sockets 0..7.7 W1 margin >=0.75; '
           f'pwrsw switch strip')
 
     def web(p, q):
@@ -730,7 +705,7 @@ def build_half(tag):
     # the SWITCH BODY. Plate and PCB provably share one frame instead:
     # both derive cutouts/placements from the same parsed instance
     # (x, y, rot) through the same clockwise-positive convention, whose
-    # correctness on real geometry was already measured end-to-end (TRRS
+    # correctness on real geometry was already measured end-to-end (port
     # mouth 22.40mm in spec matches placed boards to 0.01). Encoder to
     # nearest switch: 24.04mm shaft-to-(SW_L17 pad) — the 18.2 figure
     # was the raw EC11 footprint origin, not the shaft center
@@ -807,17 +782,8 @@ def build_half(tag):
     # + the pwrsw actuator slot (v3.5; M8 review: was missing, a future
     # tab retune could park a pocket on the flick channel — today's
     # placement clears it by the case-side SAT margin only).
-    # Mirror-exact (6-review audit 2026-10-20): the right half derives
-    # from the LEFT literals over the shared axis x -> 319.5 - x (pwrsw
-    # was already hand-mirrored; usb/trrs carried a +0.5 drafting drift
-    # that skewed only the right keep-zones). The case PORTS anchors
-    # (case/params.py PORTS — the single source of truth for both
-    # files: usb L (118, 49.95), trrs (134.55, -22.0), pwrsw mouth
-    # centre (106.3, 58.0), mirrored per half) must stay inside these
-    # keep-zones; the assert below enforces it, so re-derive the
-    # literals if an anchor moves.
+    # Keep the USB opening and power actuator clear of the gasket tabs.
     L_rects = ((111.0, 45.0, 125.0, 60.0),      # usb
-               (129.0, -27.0, 138.0, -17.0),    # trrs
                (103.8, 52.0, 108.8, 64.0))      # pwrsw
     if tag == 'Left':
         port_rects = [rect_poly(*r) for r in L_rects]
