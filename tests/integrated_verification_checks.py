@@ -59,6 +59,12 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prerequisite battery_simulator_operation"):
             integrated(self.data, self.tag)
 
+    def test_missing_bare_board_hold_reason(self):
+        self.current["audit_holds"]["bare_pcb_fabrication"] = []
+        self.current["blockers"]["first_article_fabrication"] = []
+        with self.assertRaisesRegex(ValueError, "contradictory hold or missing reason"):
+            integrated(self.data, self.tag)
+
     def test_duplicate_json_key(self):
         with tempfile.TemporaryDirectory() as scratch:
             path = Path(scratch) / "register.json"

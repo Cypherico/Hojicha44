@@ -76,8 +76,8 @@ def integrated(register, candidate, root=ROOT):
     evidence = data.get("approval_evidence", {})
     if set(gates) != set(DEPENDENCIES) or set(holds) != set(gates) - {"technical_cam_review"}:
         raise ValueError("Integrated qualification must account for each gate and blocker list")
-    if set(evidence) - set(gates):
-        raise ValueError("Unknown approved gate")
+    if set(evidence) - (set(gates) - {"technical_cam_review"}):
+        raise ValueError("Unknown approved gate or inappropriate CAM approval")
     if gates["technical_cam_review"] not in {"no_go", "permitted_with_exceptions"}:
         raise ValueError("Technical CAM review must carry the candidate exceptions")
     historical_keys = {**ALIASES, "simulator_fault_and_charge_tests": "battery_simulator_operation"}
@@ -98,9 +98,11 @@ def integrated(register, candidate, root=ROOT):
         listed = [key for key, mapped in historical_keys.items() if mapped == gate]
         has_blockers = bool(blockers_for(holds, gate)) or any(
             blockers_for(data["blockers"], key) for key in listed)
+        prerequisites_met = all(
+            gates[requirement] == ("permitted_with_exceptions" if requirement == "technical_cam_review"
+                                   else "qualified") for requirement in requirements)
         if state == "no_go":
-            if gate in evidence or (not has_blockers
-                and all(gates[requirement] == "qualified" for requirement in requirements)):
+            if gate in evidence or (not has_blockers and prerequisites_met):
                 raise ValueError(f"{gate}: contradictory hold or missing reason")
             continue
         if has_blockers or gate not in evidence:

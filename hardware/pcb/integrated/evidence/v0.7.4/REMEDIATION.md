@@ -78,7 +78,7 @@ python -B hardware/pcb/integrated/fault_check.py --extended --accept --fuse-ohms
 python -B hardware/pcb/integrated/refine_reversal.py out/recheck/refined.json --accept
 ```
 
-The legacy `npm test` and all 17 integrated regression tests passed locally, including in all four Python execution modes. The latter include 17 checks per mode. Local firmware linking retains upstream RWX LOAD segment warnings. Review the program headers and architecture memory protection as part of any updater design. The current delivery does not represent a remote CI run, fabricator approval, quote, physical or compliance result. Opt-in sleep, production charging and a signed consumer updater remain outside the verified builds.
+The legacy `npm test` and all 18 integrated regression tests passed locally in each of four Python execution modes. Local firmware linking retains upstream RWX LOAD segment warnings. Review the program headers and architecture memory protection as part of any updater design. The current delivery does not represent a remote CI run, fabricator approval, quote, physical or compliance result. Opt-in sleep, production charging and a signed consumer updater remain outside the verified builds.
 
 ## Next external inputs, in order
 

@@ -65,7 +65,7 @@
 			(justify mirror)
 		)
 	)
-	
+
 	(attr smd)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
