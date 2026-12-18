@@ -2,6 +2,7 @@
 """Exercise known assembly and firmware release failures with disposable inputs."""
 import csv
 import hashlib
+import json
 from pathlib import Path
 import shutil
 import sys
@@ -53,6 +54,13 @@ def firmware_negative(normal, bench, scratch):
                     (files / name).symlink_to((target / "zephyr" / name).resolve())
                 shutil.copy(target / "zephyr/zmk.hex", files)
     shutil.copy(normal / "BUILD-RECEIPT.json", mixed)
+    build_receipt = mixed / "BUILD-RECEIPT.json"
+    baseline = build_receipt.read_text()
+    earlier = json.loads(baseline)
+    earlier["source"]["commit"] = "a06750d50222e3d2167a36068941a028fbc37f01"
+    build_receipt.write_text(json.dumps(earlier))
+    rejects(lambda: verify(mixed), "Claimed build commit contains different firmware", ValueError)
+    build_receipt.write_text(baseline)
     path = Path("hex/mac_left/hojicha44_left.hex")
     shutil.copy(bench / path, mixed / path)
     # Reproduce the audit control, including regenerating the untrusted local

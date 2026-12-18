@@ -196,6 +196,9 @@ def verify(directory):
     history = subprocess.run(["git", "merge-base", "--is-ancestor", commit, current["commit"]],
                              cwd=FIRMWARE, capture_output=True)
     require(history.returncode == 0, "Firmware build commit is outside this checkout's history")
+    revision = subprocess.run(["git", "diff", "--quiet", commit, current["commit"], "--", "."],
+                              cwd=FIRMWARE, capture_output=True)
+    require(revision.returncode == 0, "Claimed build commit contains different firmware inputs")
     require(declared["purpose"] == "charging_disabled", "Manufacturing package requires charging disabled")
     require(images(directory) == sorted(TARGETS), "Engineering package requires all nine images")
     tools = trusted_toolchain()
