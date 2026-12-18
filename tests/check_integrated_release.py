@@ -92,6 +92,9 @@ def gpio_negative(normal, package, scratch):
     (firmware / "zephyr.dts").write_text(dts.replace(needle, "a-gpios = < &gpio1 0xe 0x0 >;", 1))
     pins = check_hardware(package / "KiCad", "Left")
     rejects(lambda: check_firmware(firmware, "Left", pins), "PCB-to-firmware mismatch", ValueError)
+    (firmware / "zephyr.dts").write_text(dts.replace('diode-direction = "col2row";',
+                                                       'diode-direction = "row2col";', 1))
+    rejects(lambda: check_firmware(firmware, "Left", pins), "matrix diode direction", ValueError)
 
 
 def cam_negative(package, scratch):

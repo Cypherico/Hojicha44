@@ -30,6 +30,7 @@
     "deep_sleep": {"left": 18, "right": 18, "efficiency": 0.50}
   },
   "profiles": {
+    "physical_off_storage": {"state_hours": {"physical_off": 24}, "mean_contact_fraction": 0, "held_keys_mean_rail_ua": 0, "wake_count": 0},
     "manual_off_light": {"state_hours": {"typing": 2, "connected_idle": 6, "physical_off": 16}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 1},
     "on_overnight": {"state_hours": {"typing": 2, "connected_idle": 6, "advertising": 16}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 2},
     "always_connected_light": {"state_hours": {"typing": 2, "connected_idle": 22}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 2},

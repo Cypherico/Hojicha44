@@ -1,6 +1,26 @@
 {
   "evidence_class": "planning_sensitivity_only",
   "profiles": {
+    "physical_off_storage": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "physical_off": 10
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 0.4176,
+        "estimated_days": 394.48
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "physical_off": 10
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 0.4176,
+        "estimated_days": 394.48
+      }
+    },
     "manual_off_light": {
       "left": {
         "usable_capacity_mah": 164.736,

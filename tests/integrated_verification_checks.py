@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ sys.path.extend(str(ROOT / folder) for folder in
 from check_archive import verify as verify_archive
 from power_budget import calculate
 from qualification import integrated, read_register
-from verify import check_hardware
+from verify import check_hardware, check_matrix
 from verify_cam import check_assembly, check_cam
 
 
@@ -78,13 +79,9 @@ class PowerBudgetTests(unittest.TestCase):
         self.inputs = json.loads((ROOT / "hardware/pcb/integrated/power-budget.json").read_text())
 
     def test_storage_and_on_duty(self):
-        self.inputs["profiles"]["storage"] = {
-            "state_hours": {"physical_off": 24}, "mean_contact_fraction": 0,
-            "held_keys_mean_rail_ua": 0, "wake_count": 0,
-        }
         profiles = calculate(self.inputs)["profiles"]
         # 10 µA board + 2 µA PCM + 5.4 µA equivalent cell self-discharge.
-        self.assertAlmostEqual(profiles["storage"]["left"]["daily_use_mah"], 0.4176)
+        self.assertAlmostEqual(profiles["physical_off_storage"]["left"]["daily_use_mah"], 0.4176)
         self.assertGreater(profiles["manual_off_light"]["left"]["estimated_days"],
                            profiles["always_connected_light"]["left"]["estimated_days"])
 
@@ -159,6 +156,18 @@ class IntegratedFiles(unittest.TestCase):
         files["SHA256SUMS"] = "".join(f"{sha}  {name}\n" for name, sha in sums).encode()
         with self.assertRaisesRegex(ValueError, "Engineering receipt is stale"):
             verify_archive(files)
+
+    def test_matching_pcb_and_schematic_can_still_reverse_a_diode(self):
+        xml = ET.parse(self.stem.with_suffix(".xml"))
+        pads = {(n.get("ref"), n.get("pin")): net.get("name")
+                for net in xml.findall("./nets/net") for n in net.findall("node")}
+        mpns = {node.get("ref"): node.findtext("./fields/field[@name='MPN']")
+                for node in xml.findall("./components/comp")}
+        check_matrix("Left", pads, mpns)
+        cathode, anode = ("D_L00", "1"), ("D_L00", "2")
+        pads[cathode], pads[anode] = pads[anode], pads[cathode]
+        with self.assertRaisesRegex(ValueError, "matrix polarity or connection"):
+            check_matrix("Left", pads, mpns)
 
     def test_current_bypass_pads(self):
         current = ROOT / "hardware/pcb/integrated/kicad"

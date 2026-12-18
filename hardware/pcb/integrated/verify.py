@@ -83,8 +83,31 @@ def check_hardware(folder, half, revision=REVISION):
     for pin, net in (("1", "/PACK_FUSED"), ("2", "/BAT_ON")):
         if not (pads[f"SW_{half[0]}PWR1", pin] == net):
             raise ValueError((half, pin, net))
+    check_matrix(half, schematic, mpns)
     return {net[1:]: GPIO[net[1:]][1:] for (ref, pin), net in pads.items()
             if ref == f"U_{half[0]}1" and net[1:] in GPIO and GPIO[net[1:]][0] == int(pin)}
+
+
+
+def check_matrix(half, pads, mpns):
+    # Fixed 6-column matrix. The fourth row has the three thumb switches.
+    # SOD-123 pad 1 is the cathode. Current flows from driven columns
+    # through the switch and diode into active-high rows with pull-downs.
+    hand = half[0]
+    diodes = {ref for ref in mpns if re.fullmatch(r"D_[LR]\d+", ref)}
+    switches = {ref for ref in mpns if re.fullmatch(r"SW_[LR]\d+", ref)}
+    if (diodes != {f"D_{hand}{i:02d}" for i in range(21)}
+            or switches != {f"SW_{hand}{i:02d}" for i in range(21)}):
+        raise ValueError(f"{half}: incorrect matrix inventory")
+    for i in range(21):
+        row, col = divmod(i, 6)
+        diode, switch = f"D_{hand}{i:02d}", f"SW_{hand}{i:02d}"
+        if mpns[diode] != "1N4148W-7-F" or mpns[switch] != "CPG135001S30":
+            raise ValueError(f"{half}: incorrect matrix component at position {i}")
+        expected = {(diode, "1"): f"/ROW{row}", (diode, "2"): f"/KEY{i:02d}",
+                    (switch, "1"): f"/COL{col}", (switch, "2"): f"/KEY{i:02d}"}
+        if any(pads.get(pin) != net for pin, net in expected.items()):
+            raise ValueError(f"{half}: matrix polarity or connection mismatch at position {i}")
 
 
 def read_pins(dts, prop):
@@ -116,11 +139,16 @@ def check_firmware(directory, half, connected):
         raise ValueError(directory)
     if not ("CONFIG_USB_SELF_POWERED=y" not in config):
         raise ValueError(directory)
+    matrix = re.search(r"(?ms)^\s*kscan0: kscan0 \{(.*?)^\s*\};", dts)
+    if (not matrix or 'compatible = "zmk,kscan-gpio-matrix";' not in matrix[1]
+            or 'diode-direction = "col2row";' not in matrix[1]):
+        raise ValueError(f"{directory}: compiled matrix diode direction must be col2row")
     found = {}
     for prefix, prop, flags in (("ROW", "row-gpios", 0x20), ("COL", "col-gpios", 0),
                                 ("ENC_A", "a-gpios", 0), ("ENC_B", "b-gpios", 0),
                                 ("ENC_SW", "input-gpios", 1)):
-        for index, (port, pin, mode) in enumerate(read_pins(local if prefix in ("ENC_A", "ENC_B") else dts, prop)):
+        node = local if prefix in ("ENC_A", "ENC_B") else matrix[1] if prefix in ("ROW", "COL") else dts
+        for index, (port, pin, mode) in enumerate(read_pins(node, prop)):
             if not (mode == flags):
                 raise ValueError((directory, prop, mode))
             found[prefix if prefix.startswith("ENC") else f"{prefix}{index}"] = port, pin
