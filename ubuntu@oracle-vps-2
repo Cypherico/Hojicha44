@@ -1,0 +1,221 @@
+#!/usr/bin/env bash
+# Install a private Croc TCP relay on an OCI Linux VM (systemd, IPv4).
+# Run: sudo bash setup-croc-relay.sh
+# Optional: sudo env CROC_SKIP_FIREWALL=1 bash setup-croc-relay.sh
+set -Eeuo pipefail
+umask 077
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+VERSION=v11.7.2
+PORTS=9009,9010,9011,9012,9013
+RANGE=9009-9013
+SERVICE=croc-relay.service
+CONF=/etc/croc-relay/relay.env
+BIN=/usr/local/bin/croc
+FW_UNIT=croc-relay-firewall.service
+FW_HELPER=/usr/local/sbin/croc-relay-firewall
+
+fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+info() { printf '\n==> %s\n' "$*"; }
+trap 'printf "ERROR at line %s (exit %s).\n" "$LINENO" "$?" >&2' ERR
+[[ $EUID -eq 0 ]] || fail 'Run with sudo.'
+[[ -d /run/systemd/system ]] || fail 'A running systemd Linux host is required.'
+case "$(uname -m)" in
+  x86_64|amd64)
+    ARCH=64bit
+    SHA=dbd52fdb8095a6a3219fa68775209bf7c98a8531c6b463aadff553f7319e19a7 ;;
+  aarch64|arm64)
+    ARCH=ARM64
+    SHA=b362b86bbaaa9f77b49597457dbb4ede47b74ceabdf6439b5eccaa684c3af0d4 ;;
+  *) fail "Unsupported architecture: $(uname -m)" ;;
+esac
+
+# Install only required utilities, rather than upgrading the entire VPS.
+info 'Checking dependencies'
+if command -v apt-get >/dev/null; then
+  packages=()
+  command -v curl >/dev/null || packages+=(curl ca-certificates)
+  command -v openssl >/dev/null || packages+=(openssl)
+  command -v ss >/dev/null || packages+=(iproute2)
+  command -v tar >/dev/null || packages+=(tar)
+  command -v gzip >/dev/null || packages+=(gzip)
+  command -v useradd >/dev/null || packages+=(passwd)
+  if ((${#packages[@]})); then
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y "${packages[@]}"
+  fi
+elif command -v dnf >/dev/null || command -v yum >/dev/null; then
+  pm=dnf; command -v dnf >/dev/null || pm=yum
+  packages=()
+  command -v curl >/dev/null || packages+=(curl ca-certificates)
+  command -v openssl >/dev/null || packages+=(openssl)
+  command -v ss >/dev/null || packages+=(iproute)
+  command -v tar >/dev/null || packages+=(tar)
+  command -v gzip >/dev/null || packages+=(gzip)
+  command -v useradd >/dev/null || packages+=(shadow-utils)
+  if ((${#packages[@]})); then "$pm" install -y "${packages[@]}"; fi
+else
+  fail 'Supported package managers: apt-get, dnf, yum.'
+fi
+for cmd in curl openssl ss tar gzip sha256sum useradd getent systemctl; do
+  command -v "$cmd" >/dev/null || fail "Missing command: $cmd"
+done
+
+# Avoid accidentally replacing an unrelated application listening on these ports.
+if ! systemctl is-active --quiet "$SERVICE"; then
+  for p in {9009..9013}; do
+    [[ -z $(ss -H -ltn "sport = :$p") ]] || fail "TCP port $p is already occupied. Inspect with sudo ss -ltnp."
+  done
+fi
+
+info "Downloading official Croc $VERSION for $ARCH"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+asset="croc_${VERSION}_Linux-${ARCH}.tar.gz"
+url="https://github.com/schollz/croc/releases/download/${VERSION}/${asset}"
+curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 \
+  --proto '=https' --proto-redir '=https' "$url" -o "$work/$asset"
+# SHA-256 values independently copied from the official GitHub release assets.
+(cd "$work" && printf '%s  %s\n' "$SHA" "$asset" | sha256sum --check --strict)
+mkdir "$work/extracted"
+tar -xzf "$work/$asset" -C "$work/extracted" --no-same-owner --no-same-permissions
+candidate=$(find "$work/extracted" -type f -name croc -print -quit)
+[[ -n $candidate ]] || fail 'The verified archive did not contain the croc executable.'
+chmod 0755 "$candidate"
+"$candidate" --version
+
+# Dedicated account and root-only environment file. Do not rotate on reruns.
+info 'Preparing the service account and configuration'
+if ! id croc-relay >/dev/null 2>&1; then
+  nologin=$(command -v nologin || true)
+  [[ -n $nologin ]] || nologin=/bin/false
+  useradd --system --user-group --home-dir /var/lib/croc-relay --no-create-home --shell "$nologin" croc-relay
+fi
+install -d -m 0700 -o root -g root /etc/croc-relay
+if [[ ! -e $CONF ]]; then
+  printf 'CROC_PASS=%s\n' "$(openssl rand -hex 32)" > "$CONF"
+fi
+chown root:root "$CONF"
+chmod 0600 "$CONF"
+grep -Eq '^CROC_PASS=[0-9a-f]{64}$' "$CONF" || fail "Invalid $CONF; expected the generated 64-character hex password."
+
+# Choose the active firewall manager, preserving SSH and existing rules.
+# OCI Ubuntu often ships with an explicit INPUT REJECT in iptables.
+# Insert only our TCP rule before that reject, and restore it at each boot.
+fw_dependency=''
+if [[ ${CROC_SKIP_FIREWALL:-0} == 1 ]]; then
+  info 'Skipping host firewall (explicitly requested)'
+elif command -v firewall-cmd >/dev/null && firewall-cmd --state >/dev/null 2>&1; then
+  info 'Configuring firewalld'
+  iface=$(ip -4 route show default | awk 'NR==1 {for(i=1;i<=NF;i++) if($i=="dev") {print $(i+1); exit}}')
+  zone=''
+  if [[ -n $iface ]]; then zone=$(firewall-cmd --get-zone-of-interface="$iface" 2>/dev/null || true); fi
+  if [[ -z $zone || $zone == 'no zone' ]]; then zone=$(firewall-cmd --get-default-zone); fi
+  firewall-cmd --zone="$zone" --permanent --add-port="$RANGE/tcp"
+  firewall-cmd --zone="$zone" --add-port="$RANGE/tcp"
+elif command -v ufw >/dev/null && LC_ALL=C ufw status | grep '^Status: active' >/dev/null; then
+  info 'Configuring active UFW'
+  ufw allow "$RANGE/tcp" comment 'Croc relay'
+elif command -v iptables >/dev/null; then
+  info 'Configuring persistent IPv4 iptables rule'
+  cat > "$FW_HELPER" <<'FIREWALL'
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+# Check specifically for our tagged rule; never flush a chain.
+rule=(-p tcp --dport 9009:9013 -m comment --comment croc-relay -j ACCEPT)
+if ! iptables -w -C INPUT "${rule[@]}" 2>/dev/null; then
+  iptables -w -I INPUT 1 "${rule[@]}"
+fi
+FIREWALL
+  chmod 0755 "$FW_HELPER"
+  cat > "/etc/systemd/system/$FW_UNIT" <<'UNIT'
+[Unit]
+Description=Allow Croc relay TCP ports in IPv4 iptables
+Wants=network-online.target
+After=network-online.target netfilter-persistent.service iptables.service nftables.service ufw.service firewalld.service
+Before=croc-relay.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/croc-relay-firewall
+RemainAfterExit=yes
+UNIT
+  chmod 0644 "/etc/systemd/system/$FW_UNIT"
+  "$FW_HELPER"
+  fw_dependency="Requires=$FW_UNIT"$'\n'"After=$FW_UNIT"
+else
+  fail 'No supported active firewall or iptables found. Configure TCP 9009-9013 manually, then rerun with CROC_SKIP_FIREWALL=1.'
+fi
+
+# The binary is replaced atomically only after verification.
+info 'Installing binary and systemd unit'
+install -d -m 0755 /usr/local/bin
+install -m 0755 -o root -g root "$candidate" "${BIN}.croc-relay-new"
+mv -fT "${BIN}.croc-relay-new" "$BIN"
+cat > "/etc/systemd/system/$SERVICE" <<UNIT
+[Unit]
+Description=Private Croc TCP relay
+Wants=network-online.target
+After=network-online.target
+$fw_dependency
+
+[Service]
+Type=simple
+User=croc-relay
+Group=croc-relay
+EnvironmentFile=$CONF
+ExecStart=$BIN relay --host 0.0.0.0 --ports $PORTS
+Restart=on-failure
+RestartSec=3
+StateDirectory=croc-relay
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/croc-relay
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+chmod 0644 "/etc/systemd/system/$SERVICE"
+systemctl daemon-reload
+systemctl enable "$SERVICE"
+systemctl restart "$SERVICE"
+
+# Check each listener and service state; this is not an external network test.
+info 'Checking the relay listeners'
+ready=0
+for attempt in {1..20}; do
+  ready=1
+  if ! systemctl is-active --quiet "$SERVICE"; then ready=0; fi
+  for p in {9009..9013}; do
+    if [[ -z $(ss -H -ltnp "sport = :$p" | grep -F '"croc"' || true) ]]; then ready=0; fi
+  done
+  [[ $ready == 1 ]] && break
+  sleep 1
+done
+if [[ $ready != 1 ]]; then
+  journalctl -u "$SERVICE" -n 30 --no-pager >&2 || true
+  fail 'Croc failed to listen on all expected ports.'
+fi
+for p in {9009..9013}; do ss -H -ltn "sport = :$p"; done
+printf '\nCroc relay is running locally.\n'
+printf 'Relay endpoint: YOUR_OCI_PUBLIC_IPV4:9009\n'
+printf 'Relay password: stored in %s (root only)\n' "$CONF"
+printf 'Retrieve password: sudo cut -d= -f2- %s\n' "$CONF"
+printf '\nREQUIRED IN OCI CONSOLE: Add stateful IPv4 TCP ingress %s\n' "$RANGE"
+printf 'to an NSG attached to this VM or its subnet security list.\n'
+printf 'Use trusted client CIDRs if possible; otherwise 0.0.0.0/0.\n'
+printf 'Keep existing SSH ingress and egress rules.\n'
+printf 'Check status: sudo systemctl status %s --no-pager\n' "$SERVICE"
+printf 'Check logs:   sudo journalctl -u %s -f\n' "$SERVICE"
