@@ -9,7 +9,12 @@ if [[ -e "$dest/config" ]]; then
   echo "Use a fresh build destination" >&2
   exit 1
 fi
-python3 firmware/source_receipt.py --working-tree > "$dest/SOURCE.json"
+if [[ "${H44_WORKING_TREE_BUILD:-0}" == 1 ]]; then
+  python3 firmware/source_receipt.py --working-tree > "$dest/SOURCE.json"
+else
+  python3 firmware/source_receipt.py > "$dest/SOURCE.json"
+fi
+python3 firmware/integrated_receipt.py "$workspace" --check-workspace
 cp -R firmware/config "$dest/config"
 board="$root/firmware/boards/arm/hojicha44_integrated"
 overlay="$board/hojicha44_integrated.overlay"
@@ -39,6 +44,9 @@ for variant in ${3:-mac_left mac_right win_left win_right reset}; do
     fi
     build="$dest/build/$variant/$target"
     west build -b hojicha44_integrated -d "$build" "$workspace/zmk/app" -- "${extra[@]}"
+    if [[ "$target" != settings_reset ]]; then
+      cp "$dest/config/hojicha44.keymap" "$build/input.keymap"
+    fi
     mkdir -p "$dest/hex/$variant"
     cp "$build/zephyr/zmk.hex" "$dest/hex/$variant/$target.hex"
   done

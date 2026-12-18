@@ -46,6 +46,8 @@ def firmware_negative(normal, bench, scratch):
                 files = local / "zephyr"
                 files.mkdir(parents=True)
                 (local / "CMakeCache.txt").symlink_to((target / "CMakeCache.txt").resolve())
+                (files / "include").symlink_to((target / "zephyr/include").resolve())
+                (local / "input.keymap").symlink_to((target / "input.keymap").resolve())
                 for name in (".config", "zephyr.dts", "zmk.elf"):
                     (files / name).symlink_to((target / "zephyr" / name).resolve())
                 shutil.copy(target / "zephyr/zmk.hex", files)
@@ -61,6 +63,12 @@ def firmware_negative(normal, bench, scratch):
     rejects(lambda: verify(mixed), "differs from built image", ValueError)
     shutil.copy(bench / path, dest_build / "mac_left/hojicha44_left/zephyr/zmk.hex")
     rejects(lambda: verify(mixed), "differs from ELF-derived HEX", ValueError)
+    (mixed / "hex/reset/settings_reset.hex").unlink()
+    rejects(lambda: verify(mixed), "requires all nine images", ValueError)
+    shutil.copy(normal / "hex/reset/settings_reset.hex", mixed / "hex/reset/settings_reset.hex")
+    shutil.copy(normal / path, mixed / path)
+    shutil.copy(normal / path, dest_build / "mac_left/hojicha44_left/zephyr/zmk.hex")
+    rejects(lambda: verify(mixed), "checksum manifest differs", ValueError)
 
 
 def cam_negative(package, scratch):
