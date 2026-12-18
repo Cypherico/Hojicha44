@@ -11,7 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "hardware/pcb/integrated"), str(ROOT / "firmware")]
 from integrated_receipt import verify
-from verify_cam import check_assembly
+from verify_cam import check_assembly, check_cam
 from verify import check_firmware, check_hardware
 
 
@@ -102,6 +102,18 @@ def cam_negative(package, scratch):
         assembly = scratch / half
         shutil.copytree(package / "PCBA" / half, assembly)
         check_assembly(stem, assembly, half, cam)
+        c12 = scratch / f"{half}-c12"
+        c12.mkdir()
+        ipc = cam / (stem.name + ".d356")
+        for source in cam.iterdir():
+            if source != ipc:
+                (c12 / source.name).symlink_to(source.resolve())
+        modified = ipc.read_text()
+        needle = f"C_{half[0]}12 -1"
+        if needle not in modified:
+            raise AssertionError("C12 IPC negative fixture is stale")
+        (c12 / ipc.name).write_text(modified.replace(needle, f"C_{half[0]}12 -3", 1))
+        rejects(lambda: check_cam(c12, stem.name, half), "C12 IPC pad absent or incorrect", ValueError)
 
         positions = assembly / f"{half}-positions.csv"
         original = positions.read_text()

@@ -29,11 +29,15 @@ CRITICAL_CAM = {
         "qfn": {(125.6, 43.5), (125.6, 44.5), (126.5, 44.5)},
         "bypass_drill": (119.725, 15.325),
         "bypass_paste": {(119.725, 14.5), (121.275, 14.5)},
+        "vddio_paste": {(125.725, 36.40), (127.275, 36.40)},
+        "vddio_vias": {(125.725, 37.50), (127.14, 36.80)},
     },
     "Right": {
         "qfn": {(210.6, 43.5), (211.5, 43.5), (212.4, 43.5)},
         "bypass_drill": (213.45, 12.725),
         "bypass_paste": {(214.5, 12.725), (214.5, 14.275)},
+        "vddio_paste": {(209.115, 38.20), (210.665, 38.20)},
+        "vddio_vias": {(209.114, 39.166), (212.20, 38.80)},
     },
 }
 PLANE_SAMPLE_MM = 0.05
@@ -50,13 +54,14 @@ def check_cam(directory, prefix, half, revision=REVISION):
         if not ("%TF.SameCoordinates,Original*%" in text and f",{revision}*%" in text):
             raise ValueError(path)
         result[path.name] = function
-        if extension == "gtp":
+        if extension == "gtp" or (extension == "gbp" and revision != "0.7.3"):
             if not ("%FSLAX46Y46*%" in text and "%MOMM*%" in text):
                 raise ValueError(path)
             flashes = {(int(x) / 1e6, int(y) / 1e6)
                        for x, y in re.findall(r"(?m)^X(-?\d+)Y(-?\d+)D03\*$", text)}
-            if not (critical["bypass_paste"] <= flashes):
-                raise ValueError((path, "missing C11 stencil apertures"))
+            key, part = ("bypass_paste", "C11") if extension == "gtp" else ("vddio_paste", "C12")
+            if not critical[key] <= flashes:
+                raise ValueError((path, f"missing {part} stencil apertures"))
     for kind, plating in (("PTH", "Plated"), ("NPTH", "NonPlated")):
         path = directory / f"{prefix}-{kind}.drl"
         text = path.read_text()
@@ -78,6 +83,8 @@ def check_cam(directory, prefix, half, revision=REVISION):
                                   re.findall(r"(?m)^X(-?[.\d]+)Y(-?[.\d]+)$", lines))
             if not (critical["qfn"] | {critical["bypass_drill"]} <= points):
                 raise ValueError((path, "missing 0.25 mm vias"))
+            if revision != "0.7.3" and not critical["vddio_vias"] <= points:
+                raise ValueError((path, "missing C12 supply vias"))
     path = directory / f"{prefix}.d356"
     ipc = path.read_text()
     if not (ipc.rstrip().endswith("999")):
@@ -85,7 +92,11 @@ def check_cam(directory, prefix, half, revision=REVISION):
     for net, pin in (("BAT_ON", 1), ("GND", 2)):
         if not (re.search(rf"(?m)^327/{net}\s+C_{half[0]}11\s*-{pin}\s", ipc)):
             raise ValueError((path, net, pin))
-    if not (not re.search(r"(?i)nice.?nano|trrs", ipc)):
+    if revision != "0.7.3":
+        for net, pin in (("VDD", 1), ("GND", 2)):
+            if not re.search(rf"(?m)^327/{net}\s+C_{half[0]}12\s*-{pin}\s+A04", ipc):
+                raise ValueError((path, "C12 IPC pad absent or incorrect", net, pin))
+    if re.search(r"(?i)nice.?nano|trrs", ipc):
         raise ValueError(path)
     result["critical_export_checks"] = {
         "qfn_PTH_mm": sorted(critical["qfn"]),
@@ -93,6 +104,12 @@ def check_cam(directory, prefix, half, revision=REVISION):
         "bypass_TOP_paste_mm": sorted(critical["bypass_paste"]),
         "IPC_D_356_C11": {"1": "BAT_ON", "2": "GND"},
     }
+    if revision != "0.7.3":
+        result["critical_export_checks"].update({
+            "vddio_BOT_paste_mm": sorted(critical["vddio_paste"]),
+            "vddio_PTH_mm": sorted(critical["vddio_vias"]),
+            "IPC_D_356_C12": {"1": "VDD", "2": "GND"},
+        })
     return result
 
 
