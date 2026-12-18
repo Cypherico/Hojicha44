@@ -1,6 +1,8 @@
 """Component and pin authority for the integrated Hojicha44 carriers."""
 from dataclasses import dataclass
 
+REVISION = "0.7.4"
+
 
 @dataclass(frozen=True)
 class Part:
@@ -97,6 +99,9 @@ PARTS = (
     Part("C7", "GRM188R71C104KA01D", C, pins("VDD", "GND"), (-7.2, -4)),
     Part("C8", "GRM188R61A225KE34D", C, pins("VDD", "GND"), (-7.2, -6)),
     Part("C10", "GRM188R71C104KA01D", C, pins("VDD", "GND"), (-9, -5.25)),
+    # Local VDDIO bypass. Its underside routes are in generate.py.
+    Part("C12", "GRM188R71C104KA01D", "Integrated:C_0603_1608Metric_Back",
+         pins("VDD", "GND"), (0, 0)),
     # Clamp lead inductance at guard turn-off in either polarity.
     Part("DS2", "PESD5V0S1BA,115", "Diode_SMD:D_SOD-323", pins("BAT_ON", "GND"), (13, 15), 90),
     # Local charge storage slows BAT_ON ringing before the TVS conducts.

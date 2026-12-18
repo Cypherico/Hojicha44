@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generators"))
 from audit_silk import footprints, split_top
 from gerber_assembly import by_component, plots, via_map
+from design import REVISION
 
 
 GERBERS = {
@@ -38,7 +39,7 @@ CRITICAL_CAM = {
 PLANE_SAMPLE_MM = 0.05
 
 
-def check_cam(directory, prefix, half):
+def check_cam(directory, prefix, half, revision=REVISION):
     result = {}
     critical = CRITICAL_CAM[half]
     for extension, function in GERBERS.items():
@@ -46,7 +47,7 @@ def check_cam(directory, prefix, half):
         text = path.read_text()
         if not (f"%TF.FileFunction,{function}*%" in text and text.rstrip().endswith("M02*")):
             raise ValueError(path)
-        if not ("%TF.SameCoordinates,Original*%" in text and ",0.7.3*%" in text):
+        if not ("%TF.SameCoordinates,Original*%" in text and f",{revision}*%" in text):
             raise ValueError(path)
         result[path.name] = function
         if extension == "gtp":

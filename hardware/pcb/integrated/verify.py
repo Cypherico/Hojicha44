@@ -9,15 +9,21 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generators"))
 from audit_silk import footprints, split_top
-from design import GPIO, PARTS
+from design import GPIO, PARTS, REVISION
 
 VARIANTS = ("mac_left", "mac_right", "win_left", "win_right")
 
 
-def check_hardware(folder, half):
+def check_hardware(folder, half, revision=REVISION):
     stem = folder / f"Hojicha44-Integrated-{half}"
     xml = ET.parse(stem.with_suffix(".xml"))
+    if xml.findtext("./design/sheet/title_block/rev") != revision or not re.search(
+            rf'\(rev "{re.escape(revision)}"\)', stem.with_suffix(".kicad_pcb").read_text()):
+        raise ValueError(f"{half}: PCB or schematic revision differs from {revision}")
     expected_parts = {part.ref: part.mpn for part in PARTS if not part.ref.startswith("TP")}
+    if revision == "0.7.3":
+        # Historical negative fixtures are checked against their own revision.
+        expected_parts.pop("C12")
     mpns = {node.get("ref"): node.findtext("./fields/field[@name='MPN']")
             for node in xml.findall("./components/comp")}
     for ref, mpn in expected_parts.items():
@@ -66,6 +72,8 @@ def check_hardware(folder, half):
         "R11": {1: "GUARDED", 2: "VBAT"},
         "C11": {1: "BAT_ON", 2: "GND"},
     }
+    if revision != "0.7.3":
+        critical["C12"] = {1: "VDD", 2: "GND"}
     for part, expected in critical.items():
         prefix, number = re.fullmatch(r"(\D+)(\d+)", part).groups()
         ref = f"{prefix}_{half[0]}{number}"
@@ -168,7 +176,7 @@ def main():
                 raise ValueError(f"{half}: {findings} PCB DRC or connectivity findings")
         if args.erc:
             report = json.loads((args.erc / f"{half}-ERC.json").read_text())
-            if (set(report["included_severities"]) != {"error", "warning"}
+            if (not {"error", "warning"} <= set(report["included_severities"])
                     or not report["sheets"] or any(sheet["violations"] for sheet in report["sheets"])):
                 raise ValueError(f"{half}: ERC violations or incomplete ERC scope")
         print(f"{half}: schematic and PCB agree, all {len(connected)} radio GPIO assignments checked")

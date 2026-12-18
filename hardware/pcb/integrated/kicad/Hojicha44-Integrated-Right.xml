@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/martinchen/Desktop/Project/kbd-v0.7.3/out/v0.7.3/kicad/Hojicha44-Integrated-Right.kicad_sch</source>
-    <date>2026-12-14T18:33:56</date>
+    <source>/Users/martinchen/Desktop/Project/kbd-remediation/out/decoupling-trial/round6/Hojicha44-Integrated-Right.kicad_sch</source>
+    <date>2026-12-18T21:51:23</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>Hojicha44 Hojicha44-Integrated-Right</title>
         <company>BitPeppr</company>
-        <rev>0.7.3</rev>
-        <date>2026-12-14</date>
+        <rev>0.7.4</rev>
+        <date>2026-12-18</date>
         <source>Hojicha44-Integrated-Right.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
@@ -38,7 +38,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>367ef60d-8143-4d1a-8679-8ddf83d8b5be</tstamps>
+      <tstamps>b2faff81-290e-474f-bc86-47836ad2560f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -62,7 +62,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fe7bba74-b7f2-40b4-ac9f-a6e2a56574cb</tstamps>
+      <tstamps>c5ee0f18-fb51-429e-a20b-0a9e44c94390</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -86,7 +86,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>de84d31f-4738-4491-8f25-e77f56c34371</tstamps>
+      <tstamps>c194e611-cbd6-403e-bfe6-f62bb1353400</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -110,7 +110,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1efe56a7-70a6-4f51-b708-889e84413038</tstamps>
+      <tstamps>4527ebfc-5290-4340-b946-972f3b06be05</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -134,7 +134,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b5623710-6074-4b35-bd52-23dee7c9647a</tstamps>
+      <tstamps>b1355dbc-f612-4257-9a3f-4fcc0d2eacea</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -158,7 +158,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>af488ab6-d15e-4871-b8db-3f3f7349a769</tstamps>
+      <tstamps>e062452c-af73-46c2-ba97-fd41d061538f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -182,7 +182,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ee129364-7e1b-4ee8-8c5b-62df62533f37</tstamps>
+      <tstamps>c2567922-fde5-4e63-be6b-a0c96e0a4681</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -206,7 +206,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fff40363-7945-4c7d-acde-41606579b30c</tstamps>
+      <tstamps>0a0b3f32-8801-4c4a-8f60-daeca4eb1b7c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -230,7 +230,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b42a03b4-554d-43a5-b41d-36de667913e9</tstamps>
+      <tstamps>4a9d7efd-ebb8-4364-bda6-87a5810cb699</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -254,7 +254,31 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c0d0cd6d-f6ea-41ea-8f9d-e5938db89cfe</tstamps>
+      <tstamps>f116c027-ef35-478f-a73e-0c33e7a22870</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C_R12">
+      <value>GRM188R71C104KA01D</value>
+      <footprint>Integrated:C_0603_1608Metric_Back</footprint>
+      <fields>
+        <field name="MPN">GRM188R71C104KA01D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric_Back</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Integrated" part="C12" description=""/>
+      <property name="MPN" value="GRM188R71C104KA01D"/>
+      <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
+      <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c48ca7d6-8566-4584-939b-8604c36ac751</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -278,7 +302,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e28c7105-a38f-4357-99e3-ff12b7e94249</tstamps>
+      <tstamps>5a1a8bab-d99c-4356-9aaf-6a50a8375049</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -302,7 +326,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>31e5816f-3d02-4acf-a1cb-8e4d43f49a9c</tstamps>
+      <tstamps>fdfcb12e-96cc-41bb-a4a7-9de3b87c1ff8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -326,7 +350,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9c151bee-f059-4286-8a77-168eef2aaebd</tstamps>
+      <tstamps>14adbf90-af7e-4dbb-af0e-47d83f899e66</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -353,7 +377,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d0ee4187-8b70-4592-b783-f8181ffb1c75</tstamps>
+      <tstamps>af4f0138-dde2-4aca-a5db-73a8e058082e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -379,7 +403,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c4079133-1f38-458f-839b-cb1338e0bd86</tstamps>
+      <tstamps>7259a7bd-7376-4390-88a4-7635e120a82b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -405,7 +429,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>07dc2444-4fb9-4fab-8013-2e8723f48578</tstamps>
+      <tstamps>de46cf68-6565-425c-8a02-e0ca59ff12d8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -431,7 +455,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e68c6ce6-5bcd-4669-be70-35ccb8fad5f3</tstamps>
+      <tstamps>b35ec5c0-1e4b-4519-9787-04ceb69a5754</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -457,7 +481,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>03ea46ea-6a3c-472e-87af-2ac119d55212</tstamps>
+      <tstamps>df39c789-8e8a-40f4-8c87-52a4126f2809</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -483,7 +507,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>07eeedf3-08b1-49d7-b3d3-cc663d5f5f28</tstamps>
+      <tstamps>28b23566-3ff3-4e31-b5d4-453bd54dae71</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -509,7 +533,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>56bb5dfc-ef6e-47a2-955c-a2a48388806b</tstamps>
+      <tstamps>988c7ba2-00ed-4030-8c2a-cb780a7816c3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -535,7 +559,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3f929016-f5e0-4d18-8f78-e05dd3c96f54</tstamps>
+      <tstamps>4d08d589-d19a-42ac-b4ab-7b5e3b51be72</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -561,7 +585,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d3bc0591-20d3-448c-b09f-b072b9d79be7</tstamps>
+      <tstamps>a3e163a7-c1d1-475d-8118-3bee15756b5c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -587,7 +611,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6c3caf3d-0eeb-4666-a422-25eb12d7568f</tstamps>
+      <tstamps>42fa9433-e284-4f33-9e42-9174c4283de3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -613,7 +637,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ef6e9a35-6a29-43c0-9d94-800df8e46fbf</tstamps>
+      <tstamps>1ad67dc1-6ab1-40d1-a030-5feb911afb74</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -639,7 +663,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f8365a41-be9e-4c14-909a-429ac98f203a</tstamps>
+      <tstamps>0e43d5c7-5398-496f-9a47-a1af010befa1</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -665,7 +689,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f8d04bfd-687e-4e13-9206-bb4ea10c4f3f</tstamps>
+      <tstamps>18526a06-ad5d-43d2-9e17-771ac9569c02</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -691,7 +715,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8d827153-3c1e-4ed6-8380-5cc57cba24a5</tstamps>
+      <tstamps>9f308e3d-cacc-4474-987d-0665edafbb2d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -717,7 +741,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>51b1ff23-efb3-4ba0-a5e2-4e4862e3805e</tstamps>
+      <tstamps>ac206a7a-6d5e-44c9-9017-c641d55ecb0b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -743,7 +767,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c5e3cfb1-9fec-4013-82cf-4ad0aefadeb9</tstamps>
+      <tstamps>edc81425-2f53-4e9b-bdfd-28b49fda4dff</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -769,7 +793,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>52fd4f43-ac7f-4544-9b60-d4ae71db4724</tstamps>
+      <tstamps>eb6b566d-b075-438e-a7ff-3e2de3e5d69f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -795,7 +819,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>18864aa8-b904-4fbe-9a97-ea15b916ba4b</tstamps>
+      <tstamps>41259580-7b03-4450-8fc8-533ae337857d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -821,7 +845,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e8ec2e02-0e1f-4461-818b-b1e13272c067</tstamps>
+      <tstamps>2b1909b7-f18c-4c67-84d1-f080a38a2852</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -847,7 +871,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cbba64c2-a714-4c6c-9603-105555391a5d</tstamps>
+      <tstamps>b954f03b-fb76-4110-bb53-ff67f5ab4902</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -873,7 +897,7 @@
       <property name="ki_keywords" value="diode"/>
       <property name="ki_fp_filters" value="D*DO?41*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>548fdbf0-6469-4922-98d5-a3e94dc23a2f</tstamps>
+      <tstamps>c5438969-49b3-4de2-98fd-76b0ebaa7a00</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -899,7 +923,7 @@
       <property name="ki_keywords" value="rotary switch encoder switch push button"/>
       <property name="ki_fp_filters" value="RotaryEncoder*Switch*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5108bb83-e300-4f24-8e03-128bf1bfdee8</tstamps>
+      <tstamps>269d8d43-d69b-4787-8464-e738e58c5a2c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -929,7 +953,7 @@
       <property name="ki_keywords" value="fiducial marker"/>
       <property name="ki_fp_filters" value="Fiducial*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d876033e-4351-49d7-89fe-240040568f1d</tstamps>
+      <tstamps>4083b580-1545-41eb-a1aa-b31a2b22db7c</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -953,7 +977,7 @@
       <property name="ki_keywords" value="fiducial marker"/>
       <property name="ki_fp_filters" value="Fiducial*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>539cf21e-44ed-4544-a19e-e4ba9e53232c</tstamps>
+      <tstamps>4aa48eaf-f833-441c-99c0-deedeb91ccad</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -977,7 +1001,7 @@
       <property name="ki_keywords" value="fiducial marker"/>
       <property name="ki_fp_filters" value="Fiducial*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1a014642-fda8-4fab-8500-6271377d9bc9</tstamps>
+      <tstamps>b7df325c-086a-4c56-a34c-38f73599b577</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -998,7 +1022,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2b5132c0-efd9-4d63-8bbc-686a6c38fba8</tstamps>
+      <tstamps>ac9f8d4e-47be-47e8-bca0-dcbea09d9f0e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1022,7 +1046,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>55778ceb-1e60-4eac-9e78-15a2b74802f0</tstamps>
+      <tstamps>2239c075-2962-40a3-9159-cee1a6bf80da</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1061,7 +1085,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c4476d24-f3b3-416b-ac49-401baeb9ac0a</tstamps>
+      <tstamps>1837553d-b047-4233-83b8-49935c7365cd</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1088,7 +1112,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>98b2ebb3-7a7d-4783-aabb-db3ffbed9ae1</tstamps>
+      <tstamps>dadb4910-03e5-480c-9e04-5fe4cadf5492</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1115,7 +1139,7 @@
       <property name="ki_keywords" value="mounting hole"/>
       <property name="ki_fp_filters" value="MountingHole*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6b60fae7-8706-4c8e-bb13-80638d0564b8</tstamps>
+      <tstamps>3ebc24de-8c53-4229-aba2-720a4140c7c3</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -1139,7 +1163,7 @@
       <property name="ki_keywords" value="mounting hole"/>
       <property name="ki_fp_filters" value="MountingHole*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dc769a5e-f2ea-4441-b887-4fbfdb9b5690</tstamps>
+      <tstamps>8a85d3bc-a7e1-4ce2-92e1-e0d5500440a8</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -1160,7 +1184,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f64331d5-5907-407c-a802-f90bf4ed08c0</tstamps>
+      <tstamps>d988f481-a5fe-4d12-9087-91c75a0f9126</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1185,7 +1209,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>069b9bc1-87a4-4304-858c-abcad1f03618</tstamps>
+      <tstamps>0a01bb31-0168-4ad2-8347-e64e990a207f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1210,7 +1234,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5e1d496d-68f4-4c4f-b7bb-6555462232a5</tstamps>
+      <tstamps>fb057f5b-ae75-4702-b8fd-84c6f9233bb7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1234,7 +1258,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>60e4c909-ca63-460a-8f84-defc68d40115</tstamps>
+      <tstamps>0a9861e2-688e-4794-9e4e-2a3eaf151406</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1258,7 +1282,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>df49a059-f4e3-402b-b98d-c8c5c449de4c</tstamps>
+      <tstamps>748b98a8-628d-44a2-9e97-ed541145e2d7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1282,7 +1306,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4717879d-c9bc-48c9-b9e3-271151f8943a</tstamps>
+      <tstamps>adb19eb1-b124-44f1-a5d1-02b30edfea19</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1306,7 +1330,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>241d0cdc-3cc8-4e4d-8f13-29f400b15671</tstamps>
+      <tstamps>62ad9850-5433-4dfd-8ee7-dd3c125eefec</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1330,7 +1354,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7af6071d-d970-44a6-9c61-cafda7d1a16c</tstamps>
+      <tstamps>d14f3f20-3c06-411b-9f1e-e17f0ee3a707</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1354,7 +1378,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>06d4a9b2-1085-4aab-b557-716f2418f923</tstamps>
+      <tstamps>dbb7d52f-cd66-4cc7-846d-59983a24ac2d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1378,7 +1402,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7d129f15-04be-4641-94af-16f89bd777c2</tstamps>
+      <tstamps>19ce7b35-3992-4d36-835b-f9743d7ed9e8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1402,7 +1426,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9d8f2ae8-c55b-4177-9ec9-71ae7ce2906f</tstamps>
+      <tstamps>58806f83-3cd9-404a-b04d-6435abd760ab</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1426,7 +1450,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>408bacc4-3286-47a5-b73a-16618544e10d</tstamps>
+      <tstamps>ad8cb0b0-47a4-43dd-ac30-15d1491c9f4a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1450,7 +1474,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4f108e88-4ca6-43b0-ab7f-9bc4ed25eaa6</tstamps>
+      <tstamps>e5e0f940-4263-428e-84be-34cb04456975</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1475,7 +1499,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>91e42e43-fc42-4d26-8f1c-23194e9e6b25</tstamps>
+      <tstamps>0b239667-85f4-4c42-84cc-09df64944eeb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1500,7 +1524,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>75865bef-4b47-4068-acf1-08f12dc5f9dd</tstamps>
+      <tstamps>120a5f68-8910-442c-8006-4d36689cd116</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1525,7 +1549,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4f4cdce8-fb15-48e2-93ed-368a0e9235f5</tstamps>
+      <tstamps>1abe9946-f4e0-4002-8eb1-a9fa2979d068</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1550,7 +1574,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>260b6812-3d1c-4332-92d5-1f7c2a8ebbbc</tstamps>
+      <tstamps>a509fa56-7172-4978-b028-192e24505c0e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1575,7 +1599,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>526cdd38-6b8a-4479-97b4-6335f0471021</tstamps>
+      <tstamps>e553590c-02e2-4409-bef9-0dcb1310f5ac</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1600,7 +1624,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>625ee665-1493-4131-9278-77211037c38f</tstamps>
+      <tstamps>d55474b1-995d-4e01-a899-7ad22faf3339</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1625,7 +1649,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7b24db7e-4b18-4045-a618-c16d4e6d908d</tstamps>
+      <tstamps>55b29d48-8baf-4d0c-8f89-6cc546570816</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1650,7 +1674,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0a193665-c10d-4d0b-a7b6-aa26f5ec556e</tstamps>
+      <tstamps>bad3a022-446d-4014-9200-e4ca567fab24</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1675,7 +1699,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>09a91bbd-d9e7-4fa5-aa7c-f5a47546b7bb</tstamps>
+      <tstamps>c4db0f6b-3052-4b6d-a17f-4210f16b2368</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1700,7 +1724,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>90937691-1100-47b7-8edd-3edd76a34263</tstamps>
+      <tstamps>f358b227-6a9b-4b81-8c81-fb9740d91ccc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1725,7 +1749,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6c56f48c-4c8f-4f27-8ca6-2c708bc0dc34</tstamps>
+      <tstamps>7239b852-ede0-4cda-95d7-1fe13d5cd40a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1750,7 +1774,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>428a734e-2a3f-46d0-ac09-39c22d6e4792</tstamps>
+      <tstamps>f7de9cb4-dcd0-4247-9135-42b5aa473cb3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1775,7 +1799,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>86c84aa4-9759-4e6b-87c1-cdd646a47ecf</tstamps>
+      <tstamps>dd07e62a-c003-437d-9671-fc62ce0db3fe</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1800,7 +1824,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>01daa45e-79f1-42dd-a483-75d789744b77</tstamps>
+      <tstamps>e9c90ebf-cb58-434a-9915-aaa4d8e4d333</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1825,7 +1849,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0ea94e4b-f910-4fa7-b3c7-616dea38ed54</tstamps>
+      <tstamps>47c5585c-ba1d-4e7a-bce4-0f8489499032</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1850,7 +1874,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>9b2034e4-55ec-4de5-ab0d-8ff4abda1c9a</tstamps>
+      <tstamps>cb8475e1-023a-4111-8414-662316921a69</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1875,7 +1899,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8b52ad30-0d0c-4780-973b-50b8f7229929</tstamps>
+      <tstamps>a0d5e4a5-0707-40ae-a356-90bb820ffeb7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1900,7 +1924,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2fb1c373-a1f8-4ecd-bf8f-5d0a343a5440</tstamps>
+      <tstamps>5abe96d1-e413-40ba-b79b-f6988af2264f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1925,7 +1949,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>43afad5f-a0f4-4ae1-94df-614a26f74f15</tstamps>
+      <tstamps>96d48a58-088a-46dd-a74a-340531721a09</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1950,7 +1974,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>57612e91-0f5b-44fe-81ed-5552e9b0c52b</tstamps>
+      <tstamps>1e377d30-3050-4617-a437-9563eb2d1f9a</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1975,7 +1999,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5bd542d7-af97-45ba-b62f-22b5ec983989</tstamps>
+      <tstamps>bcbfd63d-4117-4602-ae7f-5d522cccefa7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2000,7 +2024,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="ki_keywords" value="switch single-pole double-throw spdt ON-ON"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6a49d4bf-68ba-476d-a576-a837a7225763</tstamps>
+      <tstamps>a76b1af9-1378-4b23-a2d6-8073faf6a497</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2026,7 +2050,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>30e9ef78-4e93-4ed0-8322-f198290a9d99</tstamps>
+      <tstamps>459e04bd-924a-4d60-8577-b4051b3cd978</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2050,7 +2074,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a521d3f0-6663-4d21-a7be-379ea4a6220c</tstamps>
+      <tstamps>356cc2e6-f576-43f4-9450-8b12130a385c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2074,7 +2098,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c7c01c1a-d172-472a-bc80-dce8313fb309</tstamps>
+      <tstamps>9f9fa623-460d-4f52-bb9f-74aa3f76cab9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2098,7 +2122,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>bd51b100-93ad-4a45-b341-4a8e85ff8c18</tstamps>
+      <tstamps>d54da2c1-8045-49c2-9691-a8773c9c42b3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2122,7 +2146,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2c5d3443-59a0-4869-a2c2-c8a4c1df29df</tstamps>
+      <tstamps>758d5e7c-1f86-47c1-97bd-55a847bf508c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2146,7 +2170,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5ea4cb9c-f981-47b9-80ec-710234233703</tstamps>
+      <tstamps>ca0dea57-4286-457c-ae8c-5b8c26291186</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2170,7 +2194,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ec7911ce-0232-4b70-ab45-4488261f7a7e</tstamps>
+      <tstamps>8a4ced78-2f07-4acc-a6c7-e00380c4993d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2194,7 +2218,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>790725fa-e1dd-4ed9-9e47-d7724e425f7b</tstamps>
+      <tstamps>260364de-c779-4658-b76e-11a3543ab141</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2217,7 +2241,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e5fc4e77-94e2-44d6-967f-07064221164a</tstamps>
+      <tstamps>6cf25903-5868-4fed-86d3-2d8e8ea554e4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2300,7 +2324,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>be180556-f3de-4404-8e5e-f9820087098d</tstamps>
+      <tstamps>a5f14ea4-4b29-42e2-8116-7ec61da7afa4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2355,7 +2379,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8e5166b0-7ec7-44dc-99db-5aa38a495a73</tstamps>
+      <tstamps>853ecc03-e755-412e-8eab-e3ea0035823c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2385,7 +2409,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Right"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Right.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>53366e1d-6854-4f15-a6b4-57767def6066</tstamps>
+      <tstamps>342bd104-adf9-4631-8bcf-6bc8bce20e2c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2477,6 +2501,19 @@
       </fields>
       <pins>
         <pin num="1" name="BAT_ON" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Integrated" part="C12">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">GRM188R71C104KA01D</field>
+        <field name="Footprint">Integrated:C_0603_1608Metric_Back</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="passive"/>
         <pin num="2" name="GND" type="passive"/>
       </pins>
     </libpart>
@@ -3260,6 +3297,7 @@
       <node ref="C_R1" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="C_R10" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="C_R11" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="C_R12" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="C_R2" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="C_R3" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="C_R4" pin="2" pinfunction="GND_2" pintype="passive"/>
@@ -3511,6 +3549,7 @@
     </net>
     <net code="60" name="/VDD" class="Default">
       <node ref="C_R10" pin="1" pinfunction="VDD_1" pintype="passive"/>
+      <node ref="C_R12" pin="1" pinfunction="VDD_1" pintype="passive"/>
       <node ref="C_R5" pin="1" pinfunction="VDD_1" pintype="passive"/>
       <node ref="C_R7" pin="1" pinfunction="VDD_1" pintype="passive"/>
       <node ref="C_R8" pin="1" pinfunction="VDD_1" pintype="passive"/>

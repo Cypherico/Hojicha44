@@ -18,11 +18,14 @@ import audit_silk as audit
 import gen_pcb as carrier
 import gen_schematic as schgen
 
-from design import PARTS, RADIO_EXCLUSIONS
+from design import PARTS, RADIO_EXCLUSIONS, REVISION
 from specctra import export_dsn, import_ses, outline, translate
 from placement import courtyard, place_near
 
-REVISION = "0.7.3"
+# C12 is placed against the two per-hand PMIC routes. Coordinates are
+# native KiCad millimetres, with capacitor pad 1 on the left.
+VDDIO_BYPASS = {"Left": (126.50, -36.40), "Right": (209.89, -38.20)}
+
 LAYERS = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")
 SEED = PCB / "kicad"
 FOOTPRINT_LIBRARY = HERE / "footprints" / "Integrated.pretty"
@@ -333,7 +336,9 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
         if tag == "R" and part.ref == f"J_{tag}2":
             dx -= 10
         target = mx + dx, -my + dy
-        if part.ref in fixed:
+        if part.ref == f"C_{tag}12":
+            x, y = VDDIO_BYPASS[half]
+        elif part.ref in fixed:
             x, y = target
             occupied.append(courtyard(src, x, y, part.angle))
         else:
@@ -378,6 +383,7 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
     export_dsn(dsn, route_start, fixed_count=len(fixed_copper))
     if session:
         board_text = import_ses(session, board_text)
+        board_text = add_vddio_bypass(board_text, half, by_ref)
     perimeter = " ".join(f"(xy {x} {y})" for x, y in outline(audit.split_top(board_text)))
     ground = next(net.get("code") for net in xml.findall("./nets/net") if net.get("name") == "/GND")
     zone = f'''(zone (net {ground}) (net_name "/GND") (layer "In1.Cu")
@@ -387,6 +393,31 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
     board_text = board_text.rstrip()[:-1] + zone + "\n)\n"
     outfile.write_text(board_text)
     print(f"{half}: {len(components)} footprints, {len(by_ref)} electrical references at {outfile}")
+
+
+def add_vddio_bypass(board, half, by_ref):
+    half_tag = half[0]
+    x, y = VDDIO_BYPASS[half]
+    vdd, gnd = (by_ref[f"C_{half_tag}12"][pin][0] for pin in ("1", "2"))
+    pad_vdd, pad_gnd = (x - .775, y), (x + .775, y)
+    # Left acquires VDD on its trace from the buck output to the pulls.
+    # Right branches from the existing VDD through via near the PMIC.
+    tap = (125.725, -37.50) if half == "Left" else (209.114, -39.166)
+    ground = (127.14, -36.80) if half == "Left" else (212.20, -38.80)
+    vias = [(ground, gnd)]
+    if half == "Left":
+        vias.append((tap, vdd))
+    objects = [f'(via (at {point[0]} {point[1]}) (size 0.56) (drill 0.25) '
+               f'(layers "F.Cu" "B.Cu") (net {net}))' for point, net in vias]
+
+    def trace(a, b, net):
+        if a != b:
+            objects.append(f'(segment (start {a[0]:.3f} {a[1]:.3f}) (end {b[0]:.3f} {b[1]:.3f}) '
+                           f'(width 0.20) (layer "B.Cu") (net {net}))')
+
+    trace(tap, pad_vdd, vdd)
+    trace(pad_gnd, ground, gnd)
+    return board.rstrip()[:-1] + "\n".join(objects) + "\n)\n"
 
 
 def main():

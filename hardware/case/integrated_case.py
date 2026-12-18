@@ -55,6 +55,11 @@ def check_half(args, half):
         bypass = cq.Solid.makeBox(2.45, 0.95, 0.90, (-1.225, -0.475, 0))
         models["C11"] = bypass.rotate((0, 0, 0), (0, 0, 1), turn).translate((x, y, 0))
 
+    if "C12" in refs:
+        x, y, turn = refs["C12"]
+        c12 = cq.Solid.makeBox(2.30, 1.10, 1.0, (-1.15, -0.55, -P.PCB_THICK_MAX - 1.0))
+        models["C12"] = c12.rotate((0, 0, 0), (0, 0, 1), turn).translate((x, y, 0))
+
     x, y, turn = refs["J1"]
     if not (turn == 180):
         raise ValueError("USB mouth must face the case wall")

@@ -6,7 +6,7 @@
   "pilot": "blocked",
   "public_distribution": "blocked",
   "integrated_development": {
-    "candidate": "v0.7.3",
+    "candidate": "v0.7.4",
     "first_article_fabrication": "blocked",
     "controlled_powered_bringup": "blocked",
     "complete_sample_assembly": "blocked",

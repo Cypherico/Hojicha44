@@ -143,7 +143,7 @@ def socket_registration(raw_positions, top, bottom):
 
 def csv_file(path, fields, rows):
     with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

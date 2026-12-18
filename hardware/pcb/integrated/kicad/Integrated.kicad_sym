@@ -1161,6 +1161,28 @@
 		)
 )
 )
+(symbol "C12"
+	(property "Reference" "C" (at 0 5.08 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Value" "GRM188R71C104KA01D" (at 0 -5.08 0)
+		(effects (font (size 1.27 1.27))))
+	(property "Footprint" "Integrated:C_0603_1608Metric_Back" (at 0 0 0) (hide yes)
+		(effects (font (size 1.27 1.27))))
+(symbol "C12_0_1"
+		(rectangle (start -7.62 2.54) (end 7.62 -2.54)
+			(stroke (width 0.254) (type default)) (fill (type background)))
+)
+(symbol "C12_1_1"
+		(pin passive line (at -10.16 0.0 0) (length 2.54)
+			(name "VDD" (effects (font (size 1.27 1.27))))
+			(number "1" (effects (font (size 1.27 1.27))))
+		)
+		(pin passive line (at 10.16 0.0 180) (length 2.54)
+			(name "GND" (effects (font (size 1.27 1.27))))
+			(number "2" (effects (font (size 1.27 1.27))))
+		)
+)
+)
 (symbol "DS2"
 	(property "Reference" "DS" (at 0 5.08 0)
 		(effects (font (size 1.27 1.27))))

@@ -7,7 +7,7 @@ against the tub and swept component envelope bounds.
 """
 import argparse
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import heapq
 import json
 import math
@@ -110,6 +110,12 @@ def moving_geometry(half, path=None):
             center = unary_union(pins[ref]).centroid
             shapes.append(Obstacle(ref, center.buffer(math.hypot(3.95, 1.80) / 2 + XY_MARGIN),
                                    -P.PCB_THICK_MAX - 1.40))
+            continue
+        elif re.fullmatch(r"C_[LR]12", ref) and '(layer "B.Cu")' in block:
+            # GRM188R71C104KA01D maximum body (1.7 x 0.9 x 0.9)
+            # plus 0.10 mm solder/standoff and a conservative terminal outline.
+            plan = translate(rotate(box(-1.15, -.55, 1.15, .55), angle, origin=(0, 0)), x, -y)
+            shapes.append(Obstacle(ref, plan.buffer(XY_MARGIN), -P.PCB_THICK_MAX - 1.0))
             continue
         elif ref.startswith("ENC_"):
             depth = 3.70
@@ -308,7 +314,9 @@ def largest_rectangles(xx, yy, ceiling):
     return result
 
 
-def make_mockup(out, half, tub, info, obstacles, field, fit, board):
+def make_mockup(out, half, tub, info, obstacles, field, fit, board, *, integrated=False):
+    # Resolve from PCB presence so a parameterized integrated trial still
+    # receives the same CAD gauge and tolerance checks.
     name = PACK_NAME
     length, width, thickness = fit.envelope
     x, y = LEFT_CENTER
@@ -405,7 +413,7 @@ def make_mockup(out, half, tub, info, obstacles, field, fit, board):
     write_section(base, start, stop, y, section, body, pcb_section, installed_bottom,
                   floor, ceiling, thickness, name)
     sensitivity = {}
-    if fit is INTEGRATED_FIT:
+    if integrated:
         minimum_air = AIR_MM + EXTRA_AIR_MM
         installed_allowance = STACK_ALLOWANCE - AIR_MM + EXPANSION_MM
         max_finished = round(ceiling - floor - installed_allowance - minimum_air, 6)
@@ -539,8 +547,14 @@ def save_map(path, xx, yy, ceiling, candidates):
     path.write_text("\n".join(svg + ["</svg>"]))
 
 
-def scan_half(out, half, board=None):
+def scan_half(out, half, board=None, *, trial_depth=0.0):
     fit = INTEGRATED_FIT if board else LEGACY_FIT
+    if trial_depth:
+        if board is None or not 0 < trial_depth <= 0.30:
+            raise ValueError("Deeper integrated trial must be within 0.30 mm")
+        fit = replace(fit, floor=fit.floor-trial_depth,
+                      protrusion_limit=fit.protrusion_limit+trial_depth,
+                      keycap_height_limit=fit.keycap_height_limit+trial_depth)
     tub, info = gen_case.build_half(half, include_battery_well=False)
     obstacles = moving_geometry(half, board)
     outline_board = board or ROOT / "pcb/kicad" / f"Hojicha44-{half}.kicad_pcb"
@@ -560,8 +574,12 @@ def scan_half(out, half, board=None):
     summary = {name: result for name, (result, _) in candidates.items()}
     summary["largest_rectangles"] = largest_rectangles(xx, yy, ceiling)
     summary["mockups"] = {
-        PACK_NAME: make_mockup(out, half, tub, info, obstacles, (xx, yy, ceiling), fit, outline_board)
+        PACK_NAME: make_mockup(out, half, tub, info, obstacles, (xx, yy, ceiling), fit, outline_board,
+                               integrated=board is not None)
     }
+    if trial_depth:
+        summary["experimental_deeper_pocket_mm"] = trial_depth
+        summary["qualification"] = "inert geometry comparison only"
     print(half, json.dumps(summary), flush=True)
     return summary
 
@@ -570,12 +588,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
     parser.add_argument("--boards", type=Path, help="directory containing the integrated PCBs")
+    parser.add_argument("--trial-depth", type=float, default=0,
+                        help="compare a deeper floor with extra foot height, max 0.30 mm")
     args = parser.parse_args()
+    if not math.isfinite(args.trial_depth) or not 0 <= args.trial_depth <= 0.30:
+        parser.error("trial depth must be between 0 and 0.30 mm")
+    if args.trial_depth and (not args.boards or args.out.exists()):
+        parser.error("deeper trial requires integrated boards and a new output directory")
     args.out.mkdir(parents=True, exist_ok=True)
     results = {}
     for half in ("Left", "Right"):
         board = args.boards / f"Hojicha44-Integrated-{half}.kicad_pcb" if args.boards else None
-        results[half] = scan_half(args.out, half, board)
+        results[half] = scan_half(args.out, half, board, trial_depth=args.trial_depth)
     (args.out / "clearance.json").write_text(json.dumps(results, indent=2) + "\n")
 
 
