@@ -158,7 +158,7 @@ static atomic_t usb_pause_requested;
 #error "Live-cell charging requires a reviewed firmware/qualified_pack.h"
 #endif
 #include "qualified_pack.h"
-BUILD_ASSERT(HOJICHA44_PACK_PROFILE_REV == 703, "Reviewed pack profile must match PCB v0.7.3");
+BUILD_ASSERT(HOJICHA44_PACK_PROFILE_REV == 704, "Reviewed pack profile must match PCB v0.7.4");
 #else
 /* Simulator-only profile. Values correspond to a 10 kΩ, B25/50=3380 NTC. */
 #define PACK_CHARGE_MA 46

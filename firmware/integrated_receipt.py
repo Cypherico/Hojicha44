@@ -184,7 +184,18 @@ def create(directory, workspace):
 def verify(directory):
     declared = json.loads((directory / "BUILD-RECEIPT.json").read_text())
     require(declared["dependencies"] == approved_dependencies(), "Wrong dependency revisions")
-    require(declared["source"] == receipt(), "Current committed source receipt differs")
+    source = declared["source"]
+    current = receipt()
+    commit = source.get("commit", "")
+    require(set(source) == {"commit", "sources"} and re.fullmatch(r"[0-9a-f]{40}", commit)
+            and source.get("sources") == current["sources"],
+            "Current committed firmware sources differ from build")
+    # Mechanical or manufacturing commits can follow the firmware build.
+    # In that case the firmware input digests must be identical and the
+    # build commit must belong to this checkout's history.
+    history = subprocess.run(["git", "merge-base", "--is-ancestor", commit, current["commit"]],
+                             cwd=FIRMWARE, capture_output=True)
+    require(history.returncode == 0, "Firmware build commit is outside this checkout's history")
     require(declared["purpose"] == "charging_disabled", "Manufacturing package requires charging disabled")
     require(images(directory) == sorted(TARGETS), "Engineering package requires all nine images")
     tools = trusted_toolchain()

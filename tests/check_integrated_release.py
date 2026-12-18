@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "hardware/pcb/integrated"), str(ROOT / "firmware")]
 from integrated_receipt import verify
 from verify_cam import check_assembly
+from verify import check_firmware, check_hardware
 
 
 def rejects(action, reason, error):
@@ -71,6 +72,20 @@ def firmware_negative(normal, bench, scratch):
     rejects(lambda: verify(mixed), "checksum manifest differs", ValueError)
 
 
+def gpio_negative(normal, package, scratch):
+    firmware = scratch / "modified-gpio"
+    firmware.mkdir()
+    source = normal / "build/mac_left/hojicha44_left/zephyr"
+    shutil.copy(source / ".config", firmware)
+    dts = (source / "zephyr.dts").read_text()
+    needle = "a-gpios = < &gpio1 0xf 0x0 >;"
+    if needle not in dts:
+        raise AssertionError("Fixture encoder GPIO does not match compiled baseline")
+    (firmware / "zephyr.dts").write_text(dts.replace(needle, "a-gpios = < &gpio1 0xe 0x0 >;", 1))
+    pins = check_hardware(package / "KiCad", "Left")
+    rejects(lambda: check_firmware(firmware, "Left", pins), "PCB-to-firmware mismatch", ValueError)
+
+
 def cam_negative(package, scratch):
     builds = package / "KiCad"
     for half in ("Left", "Right"):
@@ -112,3 +127,4 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as scratch:
         firmware_negative(normal, bench, Path(scratch))
         cam_negative(package, Path(scratch))
+        gpio_negative(normal, package, Path(scratch))
