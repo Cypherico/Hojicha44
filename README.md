@@ -52,15 +52,16 @@ Coding agents helped develop generators, explore design variants, and write chec
 | [Media](media/)                      | Brand assets, Instagram posts and reels, Blender pipeline, and render galleries    |
 | [Project archive](archive/README.md) | Development roadmap, research notes, and layout studies                            |
 
-**v0.7.2 integrated engineering candidate.** The new controller and battery
-circuits live on the keyboard PCBs. The development case uses the original
-1.65 mm battery hump. The [qualification register](hardware/spec/qualification.json)
-tracks the fabrication, bring-up, assembly, pilot and distribution holds.
+**v0.7.4 integrated engineering candidate.** The Raytac controller and Nordic
+PMIC are soldered directly to each keyboard PCB. The development case uses
+the original 1.65 mm battery hump. Technical CAM review is permitted with
+exceptions. Fabrication, assembly, power, battery testing and distribution
+are on hold in the [qualification register](hardware/spec/qualification.json).
 
-[Integrated schematics, PCB sources and engineering results](hardware/pcb/integrated/README.md)
-
-[Engineering fabrication package](hardware/pcb/releases/v0.7.2/Hojicha44-v0.7.2-engineering.zip) ·
-[Package checksum](hardware/pcb/releases/v0.7.2/Hojicha44-v0.7.2-engineering.zip.sha256)
+[Integrated design sources](hardware/pcb/integrated/README.md) ·
+[Remediation and verification](hardware/pcb/integrated/evidence/v0.7.4/REMEDIATION.md) ·
+[Technical CAM package](hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip) ·
+[Package checksum](hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip.sha256)
 
 v0.6.8 historical carrier and build reference
 

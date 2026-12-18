@@ -1,6 +1,6 @@
-# JLCPCB order settings for v0.7.3
+# JLCPCB order settings for v0.7.4
 
-Use `Bare-PCB/Left-Gerbers.zip` and `Bare-PCB/Right-Gerbers.zip` for CAM upload. The corresponding folders have the review drawings, IPC test data and uncompressed exports. Use a single PCB per design. Use the included X2 Gerbers, both Excellon files and the stackup. Supply the placement, BOM and assembly drawings separately for PCBA.
+Use `Bare-PCB/Left-Gerbers.zip` and `Bare-PCB/Right-Gerbers.zip` for CAM upload. The corresponding folders have the review drawings, IPC test data and uncompressed exports. Use a single PCB per design. Use the included X2 Gerbers, both Excellon files and the stackup. Supply the placement, BOM and assembly drawings separately for PCBA. Request separate prices for fill/cap, X-ray, 42 manual socket placements per pair, through-hole assembly, stencil, programming and setup. Include sampling, attrition and rework costs at the intended quantities.
 
 | Order field | Setting |
 | --- | --- |
@@ -14,7 +14,7 @@ Use `Bare-PCB/Left-Gerbers.zip` and `Bare-PCB/Right-Gerbers.zip` for CAM upload.
 
 The standard outer dielectric request is 0.0994 mm 3313 above and below the inner copper, with 0.865 mm FR-4 core and nominal 0.035 mm outer and 0.0152 mm inner copper. Use the layer-by-layer `stackup.json`. The proposed dimensions and tolerance require shop confirmation. [JLCPCB impedance stacks](https://cart.jlcpcb.com/client/template/placeOrder/impedance.html) · [JLCPCB four-layer process](https://jlcpcb.com/features/4-layer-pcb)
 
-Use Via-Treatment.csv in each Bare-PCB subfolder for absolute CAM coordinates. The CAM origin is the Gerber origin. CAM Y is the negative of KiCad editor Y. The map identifies nets, mask faces and paste references. Confirm all site and solder-land overlays including drill, mask and etch tolerances.
+Use Via-Treatment.csv in each Bare-PCB subfolder for absolute CAM coordinates. The CAM origin is the Gerber origin. CAM Y is the negative of KiCad editor Y. The current maps have 134 left and 120 right sites. Confirm all sites before ordering rather than using a global via cover setting. The map identifies nets, mask faces and paste references. Confirm all site and solder-land overlays including drill, mask and etch tolerances.
 
 ## CAM release questions
 

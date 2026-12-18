@@ -1,5 +1,7 @@
 """Negative controls for candidate gates and the integrated verification entry points."""
 import copy
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import sys
@@ -11,6 +13,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.extend(str(ROOT / folder) for folder in
                 ("hardware", "hardware/pcb/integrated", "hardware/case"))
+from check_archive import verify as verify_archive
+from power_budget import calculate
 from qualification import integrated, read_register
 from verify import check_hardware
 from verify_cam import check_assembly, check_cam
@@ -63,6 +67,27 @@ class CandidateTests(unittest.TestCase):
                 read_register(path)
 
 
+class PowerBudgetTests(unittest.TestCase):
+    def setUp(self):
+        self.inputs = json.loads((ROOT / "hardware/pcb/integrated/power-budget.json").read_text())
+
+    def test_storage_and_on_duty(self):
+        self.inputs["profiles"]["storage"] = {
+            "state_hours": {"physical_off": 24}, "mean_contact_fraction": 0,
+            "held_keys_mean_rail_ua": 0, "wake_count": 0,
+        }
+        profiles = calculate(self.inputs)["profiles"]
+        # 10 µA board + 2 µA PCM + 5.4 µA equivalent cell self-discharge.
+        self.assertAlmostEqual(profiles["storage"]["left"]["daily_use_mah"], 0.4176)
+        self.assertGreater(profiles["manual_off_light"]["left"]["estimated_days"],
+                           profiles["always_connected_light"]["left"]["estimated_days"])
+
+    def test_incomplete_day_rejected(self):
+        self.inputs["profiles"]["manual_off_light"]["state_hours"]["physical_off"] -= 1
+        with self.assertRaisesRegex(ValueError, "allocate 24 hours"):
+            calculate(self.inputs)
+
+
 class IntegratedFiles(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -90,14 +115,14 @@ class IntegratedFiles(unittest.TestCase):
         path.write_text(text.replace(old, new, 1))
 
     def test_positive_fixtures(self):
-        self.assertEqual(len(check_hardware(self.directory / "KiCad", "Left")), 15)
-        check_cam(self.cam, self.stem.name, "Left")
+        self.assertEqual(len(check_hardware(self.directory / "KiCad", "Left", "0.7.3")), 15)
+        check_cam(self.cam, self.stem.name, "Left", "0.7.3")
         check_assembly(self.stem, self.assembly, "Left", self.cam)
 
     def test_modified_pcb_connection(self):
         self.change(self.stem.with_suffix(".kicad_pcb"), '(net "/VBAT")', '(net "/VBUS")')
         with self.assertRaisesRegex(ValueError, "PCB / schematic parity"):
-            check_hardware(self.directory / "KiCad", "Left")
+            check_hardware(self.directory / "KiCad", "Left", "0.7.3")
 
     def test_wrong_critical_component(self):
         self.change(self.stem.with_suffix(".xml"), "DMN2056U-7", "DMN2056U-70")
@@ -105,7 +130,7 @@ class IntegratedFiles(unittest.TestCase):
         p = self.stem.with_suffix(".xml")
         p.write_text(p.read_text().replace("DMN2056U-7", "INVALID-FET"))
         with self.assertRaisesRegex(ValueError, "expected DMN2056U-7"):
-            check_hardware(self.directory / "KiCad", "Left")
+            check_hardware(self.directory / "KiCad", "Left", "0.7.3")
 
     def test_wrong_hand(self):
         parent = self.directory / "KiCad"
@@ -113,13 +138,33 @@ class IntegratedFiles(unittest.TestCase):
             shutil.copy((parent / "Hojicha44-Integrated-Right").with_suffix(extension),
                         self.stem.with_suffix(extension))
         with self.assertRaisesRegex(ValueError, "U_L1"):
-            check_hardware(parent, "Left")
+            check_hardware(parent, "Left", "0.7.3")
+
+    def test_archive_rejects_changed_cam_with_rehashed_inventory(self):
+        files = {file.relative_to(self.verified).as_posix(): file.read_bytes()
+                 for file in self.verified.rglob("*") if file.is_file()}
+        self.assertGreater(verify_archive(files), 150)
+        drill = next(name for name in files if name.startswith("Bare-PCB/Left/") and name.endswith(".drl"))
+        files[drill] += b"\n; corruption"
+        with self.assertRaisesRegex(ValueError, "differs from SHA256SUMS"):
+            verify_archive(files)
+        sums = sorted((name, hashlib.sha256(data).hexdigest()) for name, data in files.items()
+                      if name != "SHA256SUMS")
+        files["SHA256SUMS"] = "".join(f"{sha}  {name}\n" for name, sha in sums).encode()
+        with self.assertRaisesRegex(ValueError, "Engineering receipt is stale"):
+            verify_archive(files)
+
+    def test_current_bypass_pads(self):
+        current = ROOT / "hardware/pcb/integrated/kicad"
+        for hand in ("Left", "Right"):
+            with self.subTest(hand=hand):
+                self.assertEqual(len(check_hardware(current, hand)), 15)
 
     def test_corrupted_cam_header(self):
         path = self.cam / f"{self.stem.name}-F_Cu.gtl"
         self.change(path, "%TF.FileFunction,Copper,L1,Top*%", "%TF.FileFunction,Copper,L4,Bot*%")
         with self.assertRaisesRegex(ValueError, "F_Cu.gtl"):
-            check_cam(self.cam, self.stem.name, "Left")
+            check_cam(self.cam, self.stem.name, "Left", "0.7.3")
 
     def test_invalid_placement(self):
         path = self.assembly / "Left-positions.csv"

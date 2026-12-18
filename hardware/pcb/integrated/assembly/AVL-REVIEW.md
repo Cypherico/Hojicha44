@@ -1,6 +1,6 @@
-# Fitted parts, manufacturability and cost | v0.7.3 controlled review
+# Fitted parts, manufacturability and cost | v0.7.4 controlled review
 
-**F/R.** PCBA/Left/Left-BOM.csv and PCBA/Right/Right-BOM.csv group 78 refs per half into 32 lines covering 29 distinct MPNs. Four socket lines include hand-specific thumb variants. Strip L/R hand tags when reading the table. Assembly is SMT unless marked THT or mixed. Three fiducials and eight test points are not purchases. No substitute or DNP electrical variant is assumed. No battery is a fitted PCBA line.
+**F/R.** PCBA/Left/Left-BOM.csv and PCBA/Right/Right-BOM.csv group 79 refs per half into 33 lines covering 29 distinct MPNs. Four socket lines include hand-specific thumb variants. Strip L/R hand tags when reading the table. Assembly is SMT unless marked THT or mixed. Three fiducials and eight test points are not purchases. No substitute or DNP electrical variant is assumed. No battery is a fitted PCBA line.
 
 **Reading the last column.** Distributor status / indicated stock / USD each. A = catalogue indicated active. ? or – = no sufficiently clear lifecycle, stock or single-unit price established for that exact entry. The links are technical sources or listing leads. These are indexed web observations, potentially stale or from different dates, not an inventory reservation, complete reel quote or lifecycle commitment. A price with zero displayed stock is a reference only. Exact suffix, lot and region matter. Do not infer global unavailability. Elma comparison site prices are starting offers at varying quantities. Some distributor links may redirect by region.
 

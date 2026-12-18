@@ -1,0 +1,42 @@
+{
+  "Left": {
+    "antenna_keepout_mm2": 47.12,
+    "nearest_PCB_edge_mm": 7.45,
+    "nearest_pack_plan_mm": 44.434,
+    "nearest_magnet_plan_mm": 10.25,
+    "QFN_exposed_pad_GND_vias_mm_KiCad": [
+      [
+        125.6,
+        -43.5
+      ],
+      [
+        125.6,
+        -44.5
+      ],
+      [
+        126.5,
+        -44.5
+      ]
+    ]
+  },
+  "Right": {
+    "antenna_keepout_mm2": 47.12,
+    "nearest_PCB_edge_mm": 7.45,
+    "nearest_pack_plan_mm": 44.434,
+    "nearest_magnet_plan_mm": 10.25,
+    "QFN_exposed_pad_GND_vias_mm_KiCad": [
+      [
+        212.4,
+        -43.5
+      ],
+      [
+        211.5,
+        -43.5
+      ],
+      [
+        210.6,
+        -43.5
+      ]
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+name: Integrated hardware and firmware
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integrated-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        mode: [normal, O, OO, environment]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.4 shapely==2.2.0
+      - env:
+          CHECK_MODE: ${{ matrix.mode }}
+        run: |
+          case "$CHECK_MODE" in
+            normal) python -B tests/integrated_verification_checks.py ;;
+            O) python -OB tests/integrated_verification_checks.py ;;
+            OO) python -OOB tests/integrated_verification_checks.py ;;
+            environment) PYTHONOPTIMIZE=2 python -B tests/integrated_verification_checks.py ;;
+            *) exit 2 ;;
+          esac
+      - run: python -B hardware/release_candidate.py --static --candidate v0.7.4
+      - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.3/Hojicha44-v0.7.3-engineering-CAM.zip
+
+  integrated_kicad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --volume "$PWD:/workspace:ro" --workdir /workspace --entrypoint /bin/bash \
+            ghcr.io/kicad/kicad:10.0.6-amd64-full@sha256:269c61b625c12f817f0ca1d7d1a23c30843118993090f5af0039f487f03b666d \
+            -ec 'export XDG_CONFIG_HOME="$(mktemp -d)" XDG_CACHE_HOME="$(mktemp -d)"
+                 python3 -B tests/integrated_fresh_kicad.py'
+
+  firmware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    container:
+      image: zmkfirmware/zmk-build-arm:stable@sha256:edb1c953438c6f720ddb79c3762f3972013b7fbbaf4fff3592fc869983e7afc5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Fetch pinned ZMK and West revisions
+        run: |
+          workspace="$RUNNER_TEMP/hojicha-west"
+          mkdir -p "$workspace"
+          cp -R firmware/config "$workspace/config"
+          (cd "$workspace"; west init -l config; west update --fetch-opt=--filter=tree:0)
+          echo "H44_WEST=$workspace" >> "$GITHUB_ENV"
+      - name: Build and verify eight application variants and settings reset
+        run: |
+          command -v python3
+          if [ -z "${ZEPHYR_SDK_INSTALL_DIR:-}" ]; then
+            set -- /opt/zephyr-sdk-*/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc
+            test "$#" -eq 1 && test -x "$1"
+            export ZEPHYR_SDK_INSTALL_DIR="${1%/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc}"
+            echo "ZEPHYR_SDK_INSTALL_DIR=$ZEPHYR_SDK_INSTALL_DIR" >> "$GITHUB_ENV"
+          fi
+          export PYTHONDONTWRITEBYTECODE=1
+          bash firmware/build_integrated.sh "$H44_WEST" "$RUNNER_TEMP/ordinary"
+          python3 -B firmware/integrated_receipt.py "$RUNNER_TEMP/ordinary"
+          python3 -B hardware/pcb/integrated/verify.py hardware/pcb/integrated/kicad --firmware "$RUNNER_TEMP/ordinary"
+      - name: Verify simulator and live-pack policy separation
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          printf 'CONFIG_HOJICHA44_BENCH_CHARGING=y\n' > "$RUNNER_TEMP/bench.conf"
+          HOJICHA44_INTEGRATED_CONF="$RUNNER_TEMP/bench.conf" \
+            bash firmware/build_integrated.sh "$H44_WEST" "$RUNNER_TEMP/simulator" mac_left
+          if python3 -B firmware/integrated_receipt.py "$RUNNER_TEMP/simulator"; then
+            echo 'Simulator verification accepted a manufacturing package'
+            exit 1
+          fi
+          printf 'CONFIG_HOJICHA44_QUALIFIED_CHARGING=y\n' > "$RUNNER_TEMP/qualified.conf"
+          if HOJICHA44_INTEGRATED_CONF="$RUNNER_TEMP/qualified.conf" \
+            bash firmware/build_integrated.sh "$H44_WEST" "$RUNNER_TEMP/qualified" mac_left > "$RUNNER_TEMP/qualified.log" 2>&1; then
+            echo 'Live-pack build unexpectedly succeeded'
+            exit 1
+          fi
+          grep -q 'requires a reviewed firmware/qualified_pack.h' "$RUNNER_TEMP/qualified.log"
+      - name: Upload verified charging-disabled SWD images
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: integrated-swd-charging-disabled
+          path: |
+            ${{ runner.temp }}/ordinary/hex
+            ${{ runner.temp }}/ordinary/BUILD-RECEIPT.json
+            ${{ runner.temp }}/ordinary/SOURCE.json
+            ${{ runner.temp }}/ordinary/SHA256SUMS
+          if-no-files-found: error

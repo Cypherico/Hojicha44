@@ -1,4 +1,4 @@
-# Hojicha44 v0.7.3 assembly traveller
+# Hojicha44 v0.7.4 assembly traveller
 
 Record board hand, revision, serial, assembler, component lots, mask and cap process, paste and stencil, temperatures and inspection results. Technical CAM review is the only currently permitted release activity.
 

@@ -1,4 +1,4 @@
-# Hojicha44 v0.7.3 engineering prototype
+# Hojicha44 v0.7.4 engineering prototype
 
 Read the qualification register packaged under Verification before ordering, assembling or energizing hardware. This candidate is cleared for technical CAM review. Ordering, power and all battery tests are on hold.
 

@@ -6,11 +6,13 @@ import json
 from pathlib import Path
 import subprocess
 
+from design import REVISION
+
 ROOT = Path(__file__).resolve().parents[3]
 INPUTS = (
     "firmware", "hardware/pcb/integrated", "hardware/pcb/generators", "hardware/pcb/kicad",
     "hardware/case", "hardware/spec", "hardware/plate", "hardware/layout",
-    "tests/check_integrated_release.py",
+    "hardware/release_candidate.py", "hardware/qualification.py", "tests", ".github/workflows",
 )
 
 
@@ -23,13 +25,17 @@ def git(*args):
     return subprocess.check_output(("git", "-C", str(ROOT), *args), text=True)
 
 
-def write(package, kicad):
+def inputs():
     files = git("ls-files", "-z", "-c", "-o", "--exclude-standard", "--", *INPUTS).split("\0")
-    sources = hashes({ROOT / file for file in files if file}, ROOT)
+    return hashes({ROOT / file for file in files if file}, ROOT)
+
+
+def write(package, kicad):
+    sources = inputs()
     outputs = hashes((file for file in package.rglob("*") if file.is_file()), package)
     record = {
         "base_commit": git("rev-parse", "HEAD").strip(),
-        "source_revision": "v0.7.3",
+        "source_revision": "v" + REVISION,
         "source_worktree_dirty": bool(git("status", "--porcelain", "--", *INPUTS)),
         "source_sha256": sources,
         "generated_sha256": outputs,

@@ -7,13 +7,14 @@ a blocker under --accept. Use a simulator for the physical replay.
 """
 import argparse
 from collections import Counter
+import hashlib
 import json
 import math
 from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
-from design import GUARD_BYPASS_NF, GUARD_DIVIDER_OHM
+from design import GUARD_BYPASS_NF, GUARD_DIVIDER_OHM, REVISION
 
 # PMIC design bounds, deliberately inside the upper absolute maximum.
 BAT_MIN = -0.3
@@ -249,14 +250,17 @@ def main():
     ap.add_argument("--extended", action="store_true",
                     help="include fast-path parasitic and slow-turn-off reverse corners")
     args = ap.parse_args()
-    if not args.fuse_ohms > 0:
+    if not math.isfinite(args.fuse_ohms) or args.fuse_ohms <= 0:
         ap.error("fuse resistance must be positive")
     if args.vendor_dsub_diagnostic and (not args.vendor_fet_model or args.accept):
         ap.error("DSUB normalization requires the vendor model and is diagnostic only")
     print(f"Cold fuse resistance {args.fuse_ohms:g} ohm")
     fet_model = None
+    vendor_model_sha256 = None
     if args.vendor_fet_model:
-        source = args.vendor_fet_model.read_text(encoding="utf-8-sig")
+        vendor_bytes = args.vendor_fet_model.read_bytes()
+        vendor_model_sha256 = hashlib.sha256(vendor_bytes).hexdigest()
+        source = vendor_bytes.decode("utf-8-sig").replace("\r\n", "\n")
         match = re.search(r"^\.subckt\s+DMN2056U\s+10\s+20\s+30[^\n]*\n.*?^\.ends[^\n]*",
                           source, flags=re.IGNORECASE | re.MULTILINE | re.DOTALL)
         if not match:
@@ -284,6 +288,11 @@ def main():
                 for delay, source, cap, nh, bypass_nf, bypass_nh in cases:
                     name = (f"{scenario} {temp:+} C {delay} us / {source} ohm / {cap} uF / {nh} nH"
                             f" / C11 {bypass_nf:g} nF, loop {bypass_nh:g} nH")
+                    conditions = {
+                        "scenario": scenario, "temperature_c": temp, "delay_us": delay,
+                        "source_ohms": source, "effective_vbat_uf": cap, "harness_nh": nh,
+                        "bypass_nf": bypass_nf, "bypass_loop_nh": bypass_nh,
+                    }
                     try:
                         data, failures = test(path, scenario, temp, delay, source, cap, nh,
                                               args.fuse_ohms, fet_model, args.vendor_dsub_diagnostic,
@@ -291,17 +300,26 @@ def main():
                     except RuntimeError as error:
                         status = "model_failure"
                         counts[status] += 1
-                        results.append({"case": name, "status": status, "error": str(error)})
+                        results.append({"case": name, "conditions": conditions, "status": status, "error": str(error)})
                         print(f"{name}: simulation failed: {error}")
                         continue
                     status = ("limit_violation" if set(failures).intersection(LIMIT_LABELS) else
                               "qualification_hold" if failures else "converged_no_screen_violation")
                     counts[status] += 1
-                    results.append({"case": name, "status": status, "metrics": data, "findings": failures})
+                    results.append({"case": name, "conditions": conditions, "status": status, "metrics": data, "findings": failures})
                     print(f"{name}: {data}" + (f" HOLD: {', '.join(failures)}" if failures else ""))
     print(dict(counts))
     if args.json:
         args.json.write_text(json.dumps({
+            "hardware_revision": f"v{REVISION}",
+            "configuration": vars(args) | {"json": None, "vendor_fet_model": None},
+            "vendor_model_sha256": vendor_model_sha256,
+            "solver": next(line.strip() for line in subprocess.check_output(
+                ["ngspice", "--version"], text=True).splitlines() if "ngspice-" in line),
+            "max_timestep_us": 2.0,
+            "gate_model": "prescribed differential VGS; gate-drive limits require physical verification",
+            "limits": {"vbat_low_v": BAT_MIN, "vbat_high_v": BAT_MAX, "vds_review_v": FET_VDS_DESIGN_MAX,
+                       "fet_absolute": FET_LIMITS},
             "model": "diagnostic_DSUB" if args.vendor_dsub_diagnostic else
                      "unchanged_vendor" if fet_model else "bounded_switch",
             "fuse_ohms": args.fuse_ohms, "counts": counts, "cases": results,

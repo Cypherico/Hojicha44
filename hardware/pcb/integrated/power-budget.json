@@ -1,0 +1,41 @@
+{
+  "basis": "Screening assumptions. Rail state currents exclude the external encoder pull and pack-side standing losses. Sleep rows are hypothetical pending firmware and measured wake validation.",
+  "rail_v": 2.2,
+  "pack": {
+    "nominal_mah": 260,
+    "mean_discharge_v": 3.7,
+    "temperature_capacity_fraction": 0.88,
+    "end_of_life_capacity_fraction": 0.80,
+    "usable_discharge_fraction": 0.90,
+    "pcm_ua": 2,
+    "self_discharge_equivalent_ua": 5.4
+  },
+  "board": {
+    "enabled_guard_ua": 130,
+    "pmic_standing_ua": 1,
+    "on_leakage_ua": 15,
+    "physical_off_ua": 10,
+    "encoder_contacts": 3,
+    "encoder_contact_pull_ohm": 68000,
+    "wake_incremental_rail_uc": 6000,
+    "wake_efficiency": 0.8
+  },
+  "rail_states": {
+    "physical_off": {},
+    "typing": {"left": 1290, "right": 910, "efficiency": 0.80},
+    "connected_idle": {"left": 690, "right": 480, "efficiency": 0.78},
+    "advertising": {"left": 800, "right": 570, "efficiency": 0.76},
+    "split_reconnect": {"left": 1700, "right": 1250, "efficiency": 0.80},
+    "automatic_sleep": {"left": 85, "right": 85, "efficiency": 0.55},
+    "deep_sleep": {"left": 18, "right": 18, "efficiency": 0.50}
+  },
+  "profiles": {
+    "manual_off_light": {"state_hours": {"typing": 2, "connected_idle": 6, "physical_off": 16}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 1},
+    "on_overnight": {"state_hours": {"typing": 2, "connected_idle": 6, "advertising": 16}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 2},
+    "always_connected_light": {"state_hours": {"typing": 2, "connected_idle": 22}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 2},
+    "always_on_heavy": {"state_hours": {"typing": 8, "connected_idle": 14, "advertising": 2}, "mean_contact_fraction": 0.8, "held_keys_mean_rail_ua": 12, "wake_count": 4},
+    "frequent_reconnection": {"state_hours": {"typing": 3, "connected_idle": 9, "advertising": 10, "split_reconnect": 2}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 24},
+    "candidate_automatic_sleep": {"state_hours": {"typing": 2, "connected_idle": 5, "automatic_sleep": 17}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 8},
+    "candidate_deep_sleep": {"state_hours": {"typing": 2, "connected_idle": 5, "deep_sleep": 17}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 12}
+  }
+}

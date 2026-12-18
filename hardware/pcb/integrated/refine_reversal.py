@@ -8,13 +8,13 @@ import re
 import subprocess
 import tempfile
 
-from fault_check import BAT_MIN, FET_VDS_DESIGN_MAX, deck
+from fault_check import BAT_MIN, BAT_MAX, FET_LIMITS, FET_VDS_DESIGN_MAX, deck
 
 
 def sweep(case, temp, delay, cap, loop, output):
     # The model is already in DC equilibrium at t=0. Keep the original
     # one millisecond preroll as a separate cross-check at the 1 ns point.
-    metrics = ("vbat_low", "q1", "q2", "vgs")
+    metrics = ("vbat_low", "vbat_high", "q1", "q2", "vgs")
     results = []
     for preroll, step in [(1_000, 2_000), (1_000, 1), (1, 2), (1, 1), (1, .5), (1, .1)]:
         source = deck(case, temp, delay, .05, cap, 500, .8, bypass_nf=9.4,
@@ -22,6 +22,7 @@ def sweep(case, temp, delay, cap, loop, output):
         short = source[:source.index(".tran")]
         text = short + f""".tran 0.25u {preroll + 35}u 0 {step}n
 .meas tran vbat_low MIN v(vbat)
+.meas tran vbat_high MAX v(vbat)
 .meas tran q1 MAX v(q1_vds)
 .meas tran q2 MAX v(q2_vds)
 .meas tran vgs MAX v(fet_vgs)
@@ -38,8 +39,9 @@ def sweep(case, temp, delay, cap, loop, output):
             findings = {"model_failure": run.stderr.strip()}
         else:
             findings["voltage_screen_pass"] = (
-                findings["vbat_low"] >= BAT_MIN and max(findings["q1"], findings["q2"]) <= FET_VDS_DESIGN_MAX
-                and findings["vgs"] <= 8)
+                BAT_MIN <= findings["vbat_low"] <= findings["vbat_high"] <= BAT_MAX
+                and max(findings["q1"], findings["q2"]) <= FET_VDS_DESIGN_MAX
+                and findings["vgs"] < FET_LIMITS["vgs"])
         results.append({"max_step_ns": step, "preroll_us": preroll, **findings})
     return results
 

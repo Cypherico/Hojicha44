@@ -1,0 +1,656 @@
+{
+  "Left": {
+    "battery": {
+      "center_mm": [
+        56.0,
+        -18.5
+      ],
+      "angle_deg": -15.0,
+      "pack_mm": [
+        48.0,
+        22.5,
+        3.0
+      ],
+      "pocket_z_mm": -6.3,
+      "full_travel_ceiling_z_mm": -1.7200000000000002,
+      "limiting_obstruction": "PCB",
+      "min_air_after_stack_tolerance_mm": 0.58,
+      "residual_air_beyond_stack_mm": 0.23,
+      "vertical_expansion_reserve_mm": 0.3,
+      "floor_and_wall_mm": 1.7,
+      "protrusion_mm": 1.65,
+      "finished_thickness_cases_mm": {
+        "3.00": {
+          "residual_air_mm": 0.58,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": true
+        },
+        "3.10": {
+          "residual_air_mm": 0.48,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": false
+        },
+        "3.20": {
+          "residual_air_mm": 0.38,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": false
+        },
+        "3.30": {
+          "residual_air_mm": 0.28,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": false
+        },
+        "3.40": {
+          "residual_air_mm": 0.18,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": false
+        },
+        "3.03": {
+          "residual_air_mm": 0.55,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": true
+        }
+      },
+      "max_finished_pack_mm": [
+        48.0,
+        22.5,
+        3.03
+      ],
+      "inert_gauge_body_mm": [
+        48.0,
+        22.5,
+        4.03
+      ],
+      "inert_gauge_lead_probe_mm": [
+        4.5,
+        5,
+        1.35
+      ],
+      "minimum_air_mm": 0.55,
+      "compressed_foot_mm": 2.05,
+      "keycap_height_mm": 19.54,
+      "foot_diameter_mm": 8.0,
+      "foot_positions_mm": [
+        [
+          5.0,
+          28.0
+        ],
+        [
+          92.0,
+          33.0
+        ],
+        [
+          8.0,
+          -18.0
+        ],
+        [
+          124.0,
+          -40.0
+        ]
+      ],
+      "knob_height_mm": 26.7,
+      "closest_component": [
+        2.067,
+        "D_L14"
+      ],
+      "wire_corridor": {
+        "floor_route_mm": 67.96,
+        "waypoints_mm": [
+          [
+            81.5,
+            -25.5
+          ],
+          [
+            90.5,
+            -16.5
+          ],
+          [
+            94.0,
+            -16.5
+          ],
+          [
+            102.5,
+            -8.0
+          ],
+          [
+            103.5,
+            -8.0
+          ],
+          [
+            104.0,
+            -7.5
+          ],
+          [
+            104.5,
+            -7.5
+          ],
+          [
+            105.0,
+            -7.0
+          ],
+          [
+            105.5,
+            -7.0
+          ],
+          [
+            106.0,
+            -6.5
+          ],
+          [
+            106.5,
+            -6.5
+          ],
+          [
+            109.5,
+            -3.5
+          ],
+          [
+            113.0,
+            -3.5
+          ],
+          [
+            113.5,
+            -3.0
+          ],
+          [
+            114.5,
+            -3.0
+          ],
+          [
+            115.0,
+            -2.5
+          ],
+          [
+            115.5,
+            -2.5
+          ],
+          [
+            116.0,
+            -2.0
+          ],
+          [
+            116.5,
+            -2.0
+          ],
+          [
+            117.0,
+            -1.5
+          ],
+          [
+            117.5,
+            -1.5
+          ],
+          [
+            118.0,
+            -1.0
+          ],
+          [
+            118.5,
+            -1.0
+          ],
+          [
+            119.0,
+            -0.5
+          ],
+          [
+            120.0,
+            -0.5
+          ],
+          [
+            120.5,
+            0.0
+          ],
+          [
+            121.0,
+            0.0
+          ],
+          [
+            121.5,
+            0.5
+          ],
+          [
+            122.0,
+            0.5
+          ],
+          [
+            122.5,
+            1.0
+          ],
+          [
+            123.0,
+            1.0
+          ],
+          [
+            123.5,
+            1.5
+          ],
+          [
+            124.0,
+            1.5
+          ],
+          [
+            124.5,
+            2.0
+          ],
+          [
+            125.5,
+            2.0
+          ],
+          [
+            126.0,
+            2.5
+          ],
+          [
+            126.5,
+            2.5
+          ],
+          [
+            127.0,
+            3.0
+          ],
+          [
+            127.5,
+            3.0
+          ],
+          [
+            128.0,
+            3.5
+          ],
+          [
+            128.5,
+            3.5
+          ],
+          [
+            129.0,
+            4.0
+          ],
+          [
+            129.5,
+            4.0
+          ],
+          [
+            130.0,
+            4.5
+          ],
+          [
+            130.5,
+            4.5
+          ],
+          [
+            132.0,
+            6.0
+          ],
+          [
+            134.0,
+            6.0
+          ],
+          [
+            134.5,
+            6.5
+          ],
+          [
+            135.5,
+            6.5
+          ],
+          [
+            136.0,
+            7.0
+          ]
+        ]
+      }
+    },
+    "USB mouth removal from tub mm3": 649.9557596711675,
+    "USB sill z mm": -2.195,
+    "JST underside relief mm3": 0.0,
+    "slide switch finished projection maximum mm": 3.25,
+    "slide switch clearance at maximum travel mm": 1.0,
+    "interferences mm3": {
+      "USB overmold to plate at maximum travel": 0.0,
+      "guard component 1 to plate": 0.0,
+      "guard component 2 to plate": 0.0,
+      "guard component 3 to plate": 0.0,
+      "guard component 4 to plate": 0.0,
+      "guard component 5 to plate": 0.0,
+      "J1 to plate": 0.0,
+      "J1 to tub": 0.0,
+      "J1 to cover": 0.0,
+      "J2 to plate": 0.0,
+      "J2 to tub": 0.0,
+      "J2 to cover": 0.0,
+      "U1 to plate": 0.0,
+      "U1 to tub": 0.0,
+      "U1 to cover": 0.0,
+      "U4 to plate": 0.0,
+      "U4 to tub": 0.0,
+      "U4 to cover": 0.0,
+      "DS3 to plate": 0.0,
+      "DS3 to tub": 0.0,
+      "DS3 to cover": 0.0,
+      "C11 to plate": 0.0,
+      "C11 to tub": 0.0,
+      "C11 to cover": 0.0,
+      "C12 to plate": 0.0,
+      "C12 to tub": 0.0,
+      "C12 to cover": 0.0
+    }
+  },
+  "Right": {
+    "battery": {
+      "center_mm": [
+        263.5,
+        -18.5
+      ],
+      "angle_deg": 195.0,
+      "pack_mm": [
+        48.0,
+        22.5,
+        3.0
+      ],
+      "pocket_z_mm": -6.3,
+      "full_travel_ceiling_z_mm": -1.7200000000000002,
+      "limiting_obstruction": "PCB",
+      "min_air_after_stack_tolerance_mm": 0.58,
+      "residual_air_beyond_stack_mm": 0.23,
+      "vertical_expansion_reserve_mm": 0.3,
+      "floor_and_wall_mm": 1.7,
+      "protrusion_mm": 1.65,
+      "finished_thickness_cases_mm": {
+        "3.00": {
+          "residual_air_mm": 0.58,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": true
+        },
+        "3.10": {
+          "residual_air_mm": 0.48,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": false
+        },
+        "3.20": {
+          "residual_air_mm": 0.38,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": false
+        },
+        "3.30": {
+          "residual_air_mm": 0.28,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": false
+        },
+        "3.40": {
+          "residual_air_mm": 0.18,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": false
+        },
+        "3.03": {
+          "residual_air_mm": 0.55,
+          "required_air_mm": 0.55,
+          "tub_overlap_mm3": 0.0,
+          "passes": true
+        }
+      },
+      "max_finished_pack_mm": [
+        48.0,
+        22.5,
+        3.03
+      ],
+      "inert_gauge_body_mm": [
+        48.0,
+        22.5,
+        4.03
+      ],
+      "inert_gauge_lead_probe_mm": [
+        4.5,
+        5,
+        1.35
+      ],
+      "minimum_air_mm": 0.55,
+      "compressed_foot_mm": 2.05,
+      "keycap_height_mm": 19.54,
+      "foot_diameter_mm": 8.0,
+      "foot_positions_mm": [
+        [
+          314.5,
+          28.0
+        ],
+        [
+          227.5,
+          33.0
+        ],
+        [
+          311.5,
+          -18.0
+        ],
+        [
+          195.5,
+          -40.0
+        ]
+      ],
+      "knob_height_mm": 26.7,
+      "closest_component": [
+        2.614,
+        "SW_R14 socket/switch"
+      ],
+      "wire_corridor": {
+        "floor_route_mm": 70.6,
+        "waypoints_mm": [
+          [
+            238.0,
+            -25.5
+          ],
+          [
+            237.5,
+            -25.0
+          ],
+          [
+            237.5,
+            -24.5
+          ],
+          [
+            236.0,
+            -23.0
+          ],
+          [
+            236.0,
+            -19.0
+          ],
+          [
+            234.5,
+            -17.5
+          ],
+          [
+            228.5,
+            -17.5
+          ],
+          [
+            221.0,
+            -10.0
+          ],
+          [
+            220.5,
+            -10.0
+          ],
+          [
+            220.0,
+            -9.5
+          ],
+          [
+            219.5,
+            -9.5
+          ],
+          [
+            219.0,
+            -9.0
+          ],
+          [
+            218.5,
+            -9.0
+          ],
+          [
+            218.0,
+            -8.5
+          ],
+          [
+            217.5,
+            -8.5
+          ],
+          [
+            216.5,
+            -7.5
+          ],
+          [
+            215.0,
+            -7.5
+          ],
+          [
+            214.5,
+            -7.0
+          ],
+          [
+            214.0,
+            -7.0
+          ],
+          [
+            213.5,
+            -6.5
+          ],
+          [
+            213.0,
+            -6.5
+          ],
+          [
+            210.0,
+            -3.5
+          ],
+          [
+            206.5,
+            -3.5
+          ],
+          [
+            206.0,
+            -3.0
+          ],
+          [
+            205.0,
+            -3.0
+          ],
+          [
+            204.5,
+            -2.5
+          ],
+          [
+            204.0,
+            -2.5
+          ],
+          [
+            203.5,
+            -2.0
+          ],
+          [
+            203.0,
+            -2.0
+          ],
+          [
+            202.5,
+            -1.5
+          ],
+          [
+            202.0,
+            -1.5
+          ],
+          [
+            201.5,
+            -1.0
+          ],
+          [
+            201.0,
+            -1.0
+          ],
+          [
+            200.5,
+            -0.5
+          ],
+          [
+            199.5,
+            -0.5
+          ],
+          [
+            199.0,
+            0.0
+          ],
+          [
+            198.5,
+            0.0
+          ],
+          [
+            198.0,
+            0.5
+          ],
+          [
+            197.5,
+            0.5
+          ],
+          [
+            197.0,
+            1.0
+          ],
+          [
+            196.5,
+            1.0
+          ],
+          [
+            190.5,
+            7.0
+          ],
+          [
+            183.5,
+            7.0
+          ]
+        ]
+      }
+    },
+    "USB mouth removal from tub mm3": 649.9557598179017,
+    "USB sill z mm": -2.195,
+    "JST underside relief mm3": 3.181719864704064,
+    "slide switch finished projection maximum mm": 3.25,
+    "slide switch clearance at maximum travel mm": 1.0,
+    "interferences mm3": {
+      "USB overmold to plate at maximum travel": 0.0,
+      "guard component 1 to plate": 0.0,
+      "guard component 2 to plate": 0.0,
+      "guard component 3 to plate": 0.0,
+      "guard component 4 to plate": 0.0,
+      "guard component 5 to plate": 0.0,
+      "J1 to plate": 0.0,
+      "J1 to tub": 0.0,
+      "J1 to cover": 0.0,
+      "J2 to plate": 0.0,
+      "J2 to tub": 0.0,
+      "J2 to cover": 0.0,
+      "U1 to plate": 0.0,
+      "U1 to tub": 0.0,
+      "U1 to cover": 0.0,
+      "U4 to plate": 0.0,
+      "U4 to tub": 0.0,
+      "U4 to cover": 0.0,
+      "DS3 to plate": 0.0,
+      "DS3 to tub": 0.0,
+      "DS3 to cover": 0.0,
+      "C11 to plate": 0.0,
+      "C11 to tub": 0.0,
+      "C11 to cover": 0.0,
+      "C12 to plate": 0.0,
+      "C12 to tub": 0.0,
+      "C12 to cover": 0.0
+    }
+  }
+}

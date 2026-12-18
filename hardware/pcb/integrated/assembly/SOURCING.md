@@ -1,4 +1,4 @@
-# v0.7.3 engineering sourcing
+# v0.7.4 engineering sourcing
 
 The generated BOM specifies exact part numbers. Verify stock, date code, pricing and lead time at order placement. No alternate footprint or source substitution has been approved.
 
