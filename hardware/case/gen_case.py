@@ -174,7 +174,8 @@ def read_case_rim(tag):
 
 
 def chain_rim(segs):
-    assert len(segs) > 8, "no perimeter loop"
+    if not (len(segs) > 8):
+        raise ValueError("no perimeter loop")
     key = lambda p: (round(p[0], 2), round(p[1], 2))
     degree = {}
     for a, b in segs:
@@ -196,10 +197,12 @@ def chain_rim(segs):
                 nxt = (i, b); break
             if key(b) == key(loop[-1]):
                 nxt = (i, a); break
-        assert nxt is not None, "Edge.Cuts does not chain into one loop"
+        if not (nxt is not None):
+            raise ValueError("Edge.Cuts does not chain into one loop")
         used.add(nxt[0])
         loop.append(nxt[1])
-    assert key(loop[-1]) == key(loop[0]), "Edge.Cuts loop not closed"
+    if not (key(loop[-1]) == key(loop[0])):
+        raise ValueError("Edge.Cuts loop not closed")
     return loop[:-1]
 
 
@@ -352,10 +355,10 @@ def pocket_layout(tabs, sksegs, P):
                 break
             nose -= 0.05
         rect = rect_in_frame(o, u, v, -P.POCKET_IN, nose, -hw, hw)
-        assert nose <= P.POCKET_OUT + 1e-9 and \
+        if not (nose <= P.POCKET_OUT + 1e-9 and \
             all(min(segd(c, a, b) for a, b in sksegs) >= P.SKIN_MIN
-                for c in rect), \
-            f"tab at {t['x']},{t['y']}: no nose >= TAB_L+0.2 clears SKIN_MIN"
+                for c in rect)):
+            raise ValueError(f"tab at {t['x']},{t['y']}: no nose >= TAB_L+0.2 clears SKIN_MIN")
         rects.append(rect)
     return rects
 
@@ -649,10 +652,13 @@ def build_half(tag, *, include_battery_well=True):
     outline = read_outline(dxf)        # PLATE outline (tabs included)
     rim = read_case_rim(tag)           # layout perimeter before PCB relief
     tabs = lands["tabs"]
-    assert len(tabs) == 8, f"{tag}: want 8 tabs, got {len(tabs)}"
+    if not (len(tabs) == 8):
+        raise ValueError(f"{tag}: want 8 tabs, got {len(tabs)}")
     for t in tabs:  # params must match the plate generator's truth
-        assert t["width"] == params.TAB_W, f"{tag}: TAB_W drift"
-        assert t["protrusion"] == params.TAB_L, f"{tag}: TAB_L drift"
+        if not (t["width"] == params.TAB_W):
+            raise ValueError(f"{tag}: TAB_W drift")
+        if not (t["protrusion"] == params.TAB_L):
+            raise ValueError(f"{tag}: TAB_L drift")
 
     cav_poly = offset_pts(outline, P.RIM_CLEAR)     # plate + clearance
     z_bot = P.FLOOR_Z - P.FLOOR_T                      # floor slab
@@ -839,7 +845,8 @@ def check_half(tag, solid, info):
                     if point_in_poly((x, y), oc)
                     and min(math.hypot(x - t["x"], y - t["y"])
                             for t in info["tabs"]) > 8.0), None)
-        assert hit is not None, "no interior well probe found"
+        if not (hit is not None):
+            raise ValueError("no interior well probe found")
         wx, wy = hit
     expect("well void", wx, wy, 0.0, False)
     expect("floor slab", wx, wy, P.FLOOR_Z - 0.5, True)
@@ -1107,8 +1114,10 @@ def main():
         cq.exporters.export(cq.Workplane(obj=solid), step)
         from export_case_stls import export_and_check
         export_and_check(step, stl)
-        assert os.path.getsize(step) > 100000, f"{tag}: STEP suspiciously small"
-        assert os.path.getsize(stl) > 100000, f"{tag}: STL suspiciously small"
+        if not (os.path.getsize(step) > 100000):
+            raise ValueError(f"{tag}: STEP suspiciously small")
+        if not (os.path.getsize(stl) > 100000):
+            raise ValueError(f"{tag}: STL suspiciously small")
         print(f"{tag}: tub -> {os.path.basename(step)} "
               f"({os.path.getsize(step) // 1024} KB)")
     sys.exit(rc)

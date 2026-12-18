@@ -77,7 +77,7 @@ def cam_negative(package, scratch):
         reference = f"SW_{half[0]}00"
         with positions.open("a") as stream:
             stream.write(f"{reference},K00,Choc,0,25.5,0,top\n")
-        rejects(lambda: check_assembly(stem, assembly, half, cam), reference, AssertionError)
+        rejects(lambda: check_assembly(stem, assembly, half, cam), reference, ValueError)
         positions.write_text(original)
 
         map_dir = scratch / f"{half}-drills"
@@ -95,7 +95,7 @@ def cam_negative(package, scratch):
             writer.writeheader()
             writer.writerows(rows[:3])
         rejects(lambda: check_assembly(stem, assembly, half, map_dir),
-                "via treatment map differs", AssertionError)
+                "via treatment map differs", ValueError)
 
 
 if __name__ == "__main__":

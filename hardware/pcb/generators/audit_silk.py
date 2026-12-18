@@ -23,6 +23,7 @@ Usage: python3 pcb/generators/audit_silk.py  (exit 1 on findings)
 """
 import math
 import os
+from pathlib import Path
 import re
 import sys
 
@@ -60,7 +61,7 @@ def split_top(s):
 
 
 def footprints(board_file):
-    s = open(board_file).read()
+    s = Path(board_file).read_text()
     out = []
     for kw, blk in split_top(s):
         if kw != "footprint":
@@ -106,7 +107,7 @@ def silk_sig(blk, lref, nref):
 
 
 def board_texts(board_file):
-    s = open(board_file).read()
+    s = Path(board_file).read_text()
     out = []
     for m in re.finditer(r'\(gr_text "([^"]*)" \(at ([-\d.]+) ([-\d.]+)'
                          r'(?: ([-\d.]+))?\)\s*\(layer "([^"]+)"\)', s):

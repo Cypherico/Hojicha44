@@ -7,6 +7,7 @@ out="${1:?Provide a fresh output directory}"
 fw="$(cd "${2:?Provide the charging-disabled firmware build output}" && pwd)"
 ki="${KICAD_CLI:-kicad-cli}"
 py="${H44_PYTHON:-python3}"
+"$py" -B "$hardware/qualification.py" v0.7.3 --require technical_cam_review
 "$py" "$hardware/../firmware/integrated_receipt.py" "$fw"
 test ! -e "$out"
 mkdir -p "$out"/{Bare-PCB,PCBA,Mechanical,Firmware,KiCad,Verification}
@@ -57,7 +58,7 @@ for half in Left Right; do
     "$ki" pcb export step --board-only -o "$out/Mechanical/$name-substrate.step" "$stem.kicad_pcb"
     "$py" -B "$hardware/case/pcb_datum.py" "$out/Mechanical/$name-substrate.step"         "$out/Mechanical/$name-PCB-finished-max.step"
 done
-PYTHONUNBUFFERED=1 "$py" "$root/verify.py" "$out/KiCad" --firmware "$fw" --drc "$out/Verification"
+PYTHONUNBUFFERED=1 "$py" "$root/verify.py" "$out/KiCad" --firmware "$fw" --drc "$out/Verification" --erc "$out/Verification"
 "$py" "$root/verify_cam.py" "$out/KiCad" "$out/Bare-PCB" --assembly "$out/PCBA" \
     > "$out/Verification/cam.json"
 for half in Left Right; do

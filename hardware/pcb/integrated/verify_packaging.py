@@ -24,8 +24,9 @@ def inspect(board, pack, half):
     exclusions = [zone for node, zone in items if node == "zone" and '(keepout' in zone]
     for layer in ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"):
         for rule in exclusions:
-            assert f'"{layer}"' in rule and all(f"({feature} not_allowed)" in rule for feature in
-                                                ("tracks", "vias", "pads", "copperpour"))
+            if not (f'"{layer}"' in rule and all(f"({feature} not_allowed)" in rule for feature in
+                                                ("tracks", "vias", "pads", "copperpour"))):
+                raise ValueError('An antenna exclusion allows copper or omits a copper layer')
     antenna = max(map(polygon, exclusions), key=lambda poly: poly.area)
     edge = Polygon((x, -y) for x, y in outline(items))
     length, width, _ = pack["max_finished_pack_mm"]
@@ -42,8 +43,10 @@ def inspect(board, pack, half):
             x, y = map(float, re.search(r"\(at ([-.\d]+) ([-.\d]+)\)", via).groups())
             if abs(x_pm - x) < 1.75 and abs(y_pm - y) < 1.75:
                 gnd_vias.append([x, y])
-    assert gnd_vias, f"{half}: QFN exposed pad lacks a direct plane via"
-    assert edge.covers(antenna) and body.distance(antenna) > 0, half
+    if not (gnd_vias):
+        raise ValueError(f"{half}: QFN exposed pad lacks a direct plane via")
+    if not (edge.covers(antenna) and body.distance(antenna) > 0):
+        raise ValueError(half)
     return {
         "antenna_keepout_mm2": round(antenna.area, 3),
         "nearest_PCB_edge_mm": round(antenna.distance(edge.boundary), 3),

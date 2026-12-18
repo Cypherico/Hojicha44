@@ -2,6 +2,7 @@
 """Adversarial timestep replay of the audit's two reverse-while-on cases."""
 import argparse
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -28,10 +29,12 @@ def sweep(case, temp, delay, cap, loop, output):
 """
         path = output / f"{case}-{temp}-{preroll}-{step}.cir"
         path.write_text(text)
-        run = subprocess.run(["ngspice", "-b", str(path)], text=True, capture_output=True)
+        run = subprocess.run(["ngspice", "-b", str(path)], text=True, capture_output=True, timeout=60)
         findings = {k: float(v) for k, v in re.findall(
             rf"(?m)^({'|'.join(metrics)})\s+=\s+([-+0-9.eE]+)", run.stdout)}
-        if run.returncode or len(findings) != len(metrics) or "aborted" in run.stderr:
+        if (run.returncode or len(findings) != len(metrics)
+                or not all(map(math.isfinite, findings.values()))
+                or re.search(r"(?i)abort|timestep too small", run.stdout + run.stderr)):
             findings = {"model_failure": run.stderr.strip()}
         else:
             findings["voltage_screen_pass"] = (
@@ -44,10 +47,13 @@ def sweep(case, temp, delay, cap, loop, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--accept", action="store_true", help="return failure if a model or voltage screen fails")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as scratch:
         cases = [("reverse_while_on", 60, 12, 2.2, 15),
                  ("reverse_while_on_no_usb", -20, 8, 1.0, 10)]
-        args.output.write_text(json.dumps({
-            case[0]: sweep(*case, Path(scratch)) for case in cases
-        }, indent=2) + "\n")
+        data = {case[0]: sweep(*case, Path(scratch)) for case in cases}
+        args.output.write_text(json.dumps(data, indent=2) + "\n")
+    if args.accept and not all(result.get("voltage_screen_pass") is True
+                               for sweeps in data.values() for result in sweeps):
+        raise SystemExit("Refined reversal has electrical limit violations or model failures")

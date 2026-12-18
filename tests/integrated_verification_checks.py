@@ -1,0 +1,149 @@
+"""Negative controls for candidate gates and the integrated verification entry points."""
+import copy
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.extend(str(ROOT / folder) for folder in
+                ("hardware", "hardware/pcb/integrated", "hardware/case"))
+from qualification import integrated, read_register
+from verify import check_hardware
+from verify_cam import check_assembly, check_cam
+
+
+class CandidateTests(unittest.TestCase):
+    def setUp(self):
+        self.data = read_register()
+        self.current = self.data["integrated_development"]
+        self.tag = self.current["candidate"]
+
+    def test_current_candidate_holds(self):
+        gates = integrated(self.data, self.tag)
+        self.assertEqual(gates["technical_cam_review"], "permitted_with_exceptions")
+        self.assertEqual(set(gates.values()), {"no_go", "permitted_with_exceptions"})
+
+    def test_unknown_revision(self):
+        with self.assertRaisesRegex(ValueError, "explicit current"):
+            integrated(self.data, "v0.6.8")
+
+    def test_missing_gate_and_unknown_state(self):
+        for state in [None, "pass"]:
+            with self.subTest(state=state):
+                data = copy.deepcopy(self.data)
+                gates = data["integrated_development"]["release_gates"]
+                if state is None:
+                    del gates["live_cell_operation"]
+                else:
+                    gates["live_cell_operation"] = state
+                    data["integrated_development"]["live_cell_operation"] = "blocked"
+                with self.assertRaises(ValueError):
+                    integrated(data, self.tag)
+
+    def test_false_approval(self):
+        self.current["release_gates"]["live_cell_operation"] = "qualified"
+        self.current["live_cell_operation"] = "qualified"
+        with self.assertRaisesRegex(ValueError, "open blockers"):
+            integrated(self.data, self.tag)
+        self.current["audit_holds"]["live_cell_operation"] = []
+        self.current["blockers"]["live_cell_operation"] = []
+        self.current["approval_evidence"] = {"live_cell_operation": {}}
+        with self.assertRaisesRegex(ValueError, "prerequisite battery_simulator_operation"):
+            integrated(self.data, self.tag)
+
+    def test_duplicate_json_key(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "register.json"
+            path.write_text('{"candidate":"v0.7.3","candidate":"v0.6.8"}')
+            with self.assertRaisesRegex(ValueError, "duplicate qualification key"):
+                read_register(path)
+
+
+class IntegratedFiles(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.scratch = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.scratch.cleanup)
+        base = Path(cls.scratch.name)
+        archive, = (ROOT / "hardware/pcb/releases/v0.7.3").glob("*.zip")
+        with ZipFile(archive) as package:
+            package.extractall(base)
+        cls.verified, = base.iterdir()
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.directory = Path(scratch.name)
+        for folder in ("KiCad", "Bare-PCB", "PCBA"):
+            shutil.copytree(self.verified / folder, self.directory / folder)
+        self.stem = self.directory / "KiCad/Hojicha44-Integrated-Left"
+        self.cam = self.directory / "Bare-PCB/Left"
+        self.assembly = self.directory / "PCBA/Left"
+
+    def change(self, path, old, new):
+        text = path.read_text()
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, 1))
+
+    def test_positive_fixtures(self):
+        self.assertEqual(len(check_hardware(self.directory / "KiCad", "Left")), 15)
+        check_cam(self.cam, self.stem.name, "Left")
+        check_assembly(self.stem, self.assembly, "Left", self.cam)
+
+    def test_modified_pcb_connection(self):
+        self.change(self.stem.with_suffix(".kicad_pcb"), '(net "/VBAT")', '(net "/VBUS")')
+        with self.assertRaisesRegex(ValueError, "PCB / schematic parity"):
+            check_hardware(self.directory / "KiCad", "Left")
+
+    def test_wrong_critical_component(self):
+        self.change(self.stem.with_suffix(".xml"), "DMN2056U-7", "DMN2056U-70")
+        # A component name is duplicated in value and MPN; replace all.
+        p = self.stem.with_suffix(".xml")
+        p.write_text(p.read_text().replace("DMN2056U-7", "INVALID-FET"))
+        with self.assertRaisesRegex(ValueError, "expected DMN2056U-7"):
+            check_hardware(self.directory / "KiCad", "Left")
+
+    def test_wrong_hand(self):
+        parent = self.directory / "KiCad"
+        for extension in (".xml", ".kicad_pcb"):
+            shutil.copy((parent / "Hojicha44-Integrated-Right").with_suffix(extension),
+                        self.stem.with_suffix(extension))
+        with self.assertRaisesRegex(ValueError, "U_L1"):
+            check_hardware(parent, "Left")
+
+    def test_corrupted_cam_header(self):
+        path = self.cam / f"{self.stem.name}-F_Cu.gtl"
+        self.change(path, "%TF.FileFunction,Copper,L1,Top*%", "%TF.FileFunction,Copper,L4,Bot*%")
+        with self.assertRaisesRegex(ValueError, "F_Cu.gtl"):
+            check_cam(self.cam, self.stem.name, "Left")
+
+    def test_invalid_placement(self):
+        path = self.assembly / "Left-positions.csv"
+        with path.open("a") as stream:
+            stream.write("SW_L00,K00,Choc,0,25.5,0,top\n")
+        with self.assertRaisesRegex(ValueError, "SW_L00"):
+            check_assembly(self.stem, self.assembly, "Left", self.cam)
+
+    def test_incomplete_via_map(self):
+        path = self.cam / "Via-Treatment.csv"
+        path.write_text("\n".join(path.read_text().splitlines()[:4]))
+        with self.assertRaisesRegex(ValueError, "via treatment map differs"):
+            check_assembly(self.stem, self.assembly, "Left", self.cam)
+
+    def test_legacy_plate_thickness_guard(self):
+        source = (ROOT / "hardware/plate/gen_plate.py").read_text()
+        self.assertIn("PLATE_THICK = 1.2", source)
+        bad = source.replace("PLATE_THICK = 1.2", "PLATE_THICK = 1.5", 1)
+        # Execute the actual gate with the current interpreter optimization.
+        env = {"__file__": str(ROOT / "hardware/plate/gen_plate.py"), "__name__": "plate_fixture"}
+        with patch.object(sys, "path", [str(ROOT / "hardware/plate"), *sys.path]):
+            with self.assertRaisesRegex(ValueError, "PLATE_THICK"):
+                exec(compile(bad, "plate_fixture", "exec"), env)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

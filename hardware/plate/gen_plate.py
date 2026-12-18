@@ -79,8 +79,8 @@ _spec.loader.exec_module(case_params)
 #     14.2 / 15.0 squares in 1.2mm PC and measure retention before
 #     the plate order.
 CUTOUT = 14.0          # Choc PG1350 plate cutout (13.8 body + 0.1/side)
-assert 13.98 <= CUTOUT <= 14.02, (
-    "CUTOUT must stay 14.0 +/-0.02 (13.8 body + 0.1/side). This is the "
+if not (13.98 <= CUTOUT <= 14.02):
+    raise ValueError("CUTOUT must stay 14.0 +/-0.02 (13.8 body + 0.1/side). This is the "
     "single highest-volume mechanical decision — the first-article coupon "
     "ladder tests 13.8/14.0/14.2/15.0. If it must change, change "
     "spec/first-article.md, spec/case.md and pcb/BOM_ORDER.md in the same "
@@ -95,11 +95,13 @@ ENC_DY = -0.75
 ENC_ENV_X = 13.7
 ENC_ENV_Y = 13.55
 
-assert ENC_W >= ENC_ENV_X + 0.2, f"encoder window {ENC_W} < envelope {ENC_ENV_X} + 0.2"
-assert ENC_H >= ENC_ENV_Y + 0.2, f"encoder window {ENC_H} < envelope {ENC_ENV_Y} + 0.2"
+if not (ENC_W >= ENC_ENV_X + 0.2):
+    raise ValueError(f"encoder window {ENC_W} < envelope {ENC_ENV_X} + 0.2")
+if not (ENC_H >= ENC_ENV_Y + 0.2):
+    raise ValueError(f"encoder window {ENC_H} < envelope {ENC_ENV_Y} + 0.2")
 PLATE_THICK = 1.2      # mm PC -- Choc v1 clip engagement (Keebio: 1.2mm)
-assert 1.0 <= PLATE_THICK <= 1.25, (
-    "PLATE_THICK must stay 1.0..1.25mm: the Choc v1 capture window for "
+if not (1.0 <= PLATE_THICK <= 1.25):
+    raise ValueError("PLATE_THICK must stay 1.0..1.25mm: the Choc v1 capture window for "
     "the plate's underside is the clip-lip band z 0.9..1.3, and the "
     "settled gap is 2.2 - PLATE_THICK (the ears seat the plate from "
     "above, the strap pockets are compliant). At 1.3mm the underside "
@@ -210,7 +212,8 @@ def layer_bbox(src, layer):
                                 r'(-?[\d.]+) (-?[\d.]+)\)', b):
                 xs.append(float(n[0]))
                 ys.append(float(n[1]))
-    assert xs, f'no {layer} graphics found'
+    if not (xs):
+        raise ValueError(f'no {layer} graphics found')
     return (min(xs), min(ys), max(xs), max(ys))
 
 
@@ -303,13 +306,14 @@ def chain_loop(segs):
             if key(s[-1]) == cur_end:
                 nxt, flip = i, True
                 break
-        assert nxt is not None, 'outline does not chain into one loop'
+        if not (nxt is not None):
+            raise ValueError('outline does not chain into one loop')
         unused.remove(nxt)
         s = segs[nxt]
         seq.append((s, flip))
         cur_end = key(s[0] if flip else s[-1])
-    assert cur_end == key(seq[0][0][0]), \
-        f'outline not closed (end {cur_end} vs start {key(seq[0][0][0])})'
+    if not (cur_end == key(seq[0][0][0])):
+        raise ValueError(f'outline not closed (end {cur_end} vs start {key(seq[0][0][0])})')
     return seq
 
 
@@ -477,7 +481,8 @@ def usb_anchor(tag):
         REPO, "layout", "generated", "v2", "points", "points.yaml")).read()
     name = "usb" if tag == "Left" else "mirror_usb"
     m = re.search(rf"^{name}:\n  x: ([-\d.]+)\n  'y': ([-\d.]+)", t, re.M)
-    assert m, f"points.yaml: no {name} entry"
+    if not (m):
+        raise ValueError(f"points.yaml: no {name} entry")
     return float(m.group(1)), float(m.group(2))
 
 
@@ -490,18 +495,22 @@ def build_half(tag):
 
     sw = sorted((r, v[1], v[2], v[3]) for r, v in inst.items()
                 if CHOC_RE.match(r))
-    assert len(sw) == 21, f'{tag}: want 21 switches, got {len(sw)}'
+    if not (len(sw) == 21):
+        raise ValueError(f'{tag}: want 21 switches, got {len(sw)}')
     enc = [(r, v[1], v[2], v[3]) for r, v in inst.items()
            if re.match(r'ENC_[LR]1$', r)]
-    assert len(enc) == 1, f'{tag}: want 1 encoder, got {enc}'
+    if not (len(enc) == 1):
+        raise ValueError(f'{tag}: want 1 encoder, got {enc}')
     enc = enc[0]
     tool = [(v[1], v[2]) for r, v in inst.items()
             if v[0].startswith('MountingHole:')]
-    assert len(tool) == 2, f'{tag}: want 2 tooling holes, got {tool}'
+    if not (len(tool) == 2):
+        raise ValueError(f'{tag}: want 2 tooling holes, got {tool}')
 
     def one(pat):
         hits = [(r,) + v for r, v in inst.items() if re.match(pat, r)]
-        assert len(hits) == 1, f'{tag}: want 1 {pat}, got {hits}'
+        if not (len(hits) == 1):
+            raise ValueError(f'{tag}: want 1 {pat}, got {hits}')
         return hits[0]
 
     swp = one(r'SW_[LR]PWR1$')
@@ -580,8 +589,8 @@ def build_half(tag):
     runs.append(cur)
     cluster = max(runs, key=lambda rr: rr[-1][0] - rr[0][0])
     fx0, fx1 = cluster[0][0], cluster[-1][0]
-    assert 9.0 <= fx1 - fx0 <= 13.0, \
-        f'{tag}: notch floor span {fx0}..{fx1} unrecognised'
+    if not (9.0 <= fx1 - fx0 <= 13.0):
+        raise ValueError(f'{tag}: notch floor span {fx0}..{fx1} unrecognised')
     shell_half = case_params.USB_LINER_HALF_W + case_params.USB_PLATE_GAP
     bay = rect_poly(ux - shell_half, yfloor, ux + shell_half, ymax + 2.0)
     # switch strip + core overlap by design (shared tall-part zone): emit
@@ -595,9 +604,9 @@ def build_half(tag):
                       mloop[-1][1] - mloop[0][1]) < 1e-6:
             mloop = mloop[:-1]
         mb = union_rects(mloop, bay)
-        assert len(mb) == 1 and len(mb[0]) >= 6, \
-            f'{tag}: usb bay did not merge into the W1 opening ' \
-            f'({len(mb)} loops)'
+        if not (len(mb) == 1 and len(mb[0]) >= 6):
+            raise ValueError(f'{tag}: usb bay did not merge into the W1 opening ' \
+            f'({len(mb)} loops)')
         mloop = mb[0]
         if math.hypot(mloop[-1][0] - mloop[0][0],
                       mloop[-1][1] - mloop[0][1]) < 1e-6:
@@ -610,7 +619,8 @@ def build_half(tag):
             x0, x1 = axis - x1, axis - x0
         service = rect_poly(x0, y0, x1, y1)
         windows = union_rects(mloop, service)
-        assert len(windows) == 1, f'{tag}: JST access must join the component window'
+        if not (len(windows) == 1):
+            raise ValueError(f'{tag}: JST access must join the component window')
         mloop = windows[0]
         if mloop[0] == mloop[-1]:
             mloop = mloop[:-1]
@@ -620,7 +630,8 @@ def build_half(tag):
     else:
         wins = [w_sw, w_core, bay]
     win_rects = [w_sw, w_core, bay]  # conservative keepouts
-    assert enc[3] == 0, f'{tag}: encoder rotated {enc[3]}, hole assumes 0'
+    if not (enc[3] == 0):
+        raise ValueError(f'{tag}: encoder rotated {enc[3]}, hole assumes 0')
     # The Elma footprint origin is the shaft. Shift only the plate cut to
     # give the bent pins clearance while preserving the web to the JST.
     enc_poly = cut_poly(enc[1], enc[2] + ENC_DY, ENC_W, ENC_H, 0)

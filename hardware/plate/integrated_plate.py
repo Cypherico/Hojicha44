@@ -44,22 +44,27 @@ def main():
     for half in ("Left", "Right"):
         path = args.boards / f"Hojicha44-Integrated-{half}.kicad_pcb"
         res, errors = gen_plate.build_half(half)
-        assert not errors, errors
+        if not (not errors):
+            raise ValueError(errors)
         old = unary_union([Polygon(p) for p in res["wins"]])
         new = unary_union([old, *guard_reliefs(path, half)])
         if half == "Right" and new.geom_type == "MultiPolygon":
-            assert len(new.geoms) == 2
+            if not (len(new.geoms) == 2):
+                raise ValueError('Right-hand guard relief has unexpected disconnected regions')
             # Join the input-clamp relief to the opening. The intervening
             # 0.35 mm sliver is below the polycarbonate web minimum.
             a, b = nearest_points(*new.geoms)
-            assert a.distance(b) < gen_plate.WEB_MIN
+            if not (a.distance(b) < gen_plate.WEB_MIN):
+                raise ValueError('Right-hand guard relief bridge exceeds the permitted span')
             new = new.union(LineString([a, b]).buffer(0.45, quad_segs=4))
         removed = new.difference(old)
         boundary = Polygon(res["outline"])
         structural = [Polygon(p) for p in res["cuts"] + res["poron"] + [res["enc"]]]
         min_web = min(removed.distance(p) for p in [boundary.boundary, *structural])
-        assert new.geom_type == "Polygon" and not new.interiors and new.is_valid, f"{half} relief topology"
-        assert boundary.covers(removed) and min_web >= gen_plate.WEB_MIN + 0.03, (half, min_web)
+        if not (new.geom_type == "Polygon" and not new.interiors and new.is_valid):
+            raise ValueError(f"{half} relief topology")
+        if not (boundary.covers(removed) and min_web >= gen_plate.WEB_MIN + 0.03):
+            raise ValueError((half, min_web))
         res["wins"] = [list(new.exterior.coords)[:-1]]
         gen_plate.emit(half, args.output, res, gasket={
             "material_candidate": "Rogers PORON 4701-30, nominal 320 kg/m³",

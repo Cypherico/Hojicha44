@@ -96,7 +96,8 @@ def moving_geometry(half, path=None):
         if kind == "thru_hole" or '"B.Cu"' in layers:
             pins[ref].append(Point(x, -y).buffer(math.hypot(hw, hh) + 0.15))
     switch = list(switch_shapes())
-    assert switch and min(z for _, z in switch) < -3.0, "Missing socket VRML geometry"
+    if not (switch and min(z for _, z in switch) < -3.0):
+        raise ValueError("Missing socket VRML geometry")
     for ref, x, y, angle, block in footprints(path):
         if re.fullmatch(r"SW_[LR]\d{2}", ref):
             for plan, z in switch:

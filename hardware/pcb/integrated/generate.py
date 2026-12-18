@@ -76,7 +76,8 @@ def labels(part, name):
     known = {str(pin) for pin in part.pins}
     if known - set(pad_numbers):
         raise ValueError(f"{part.ref}: absent pads {known - set(pad_numbers)}")
-    assert not (set(pad_numbers) - known) or name == "Radio", part
+    if not (not (set(pad_numbers) - known) or name == "Radio"):
+        raise ValueError(part)
     # Lay out pins in two columns with one grid cell between labels.
     half = (len(pad_numbers) + 1) // 2
     edge = 15.24 if len(pad_numbers) > 4 else 7.62
@@ -249,7 +250,8 @@ def matrix_copper(seed, nodes, tag, trunk_anchor):
     old_to_new = {}
     for code, number in re.findall(rf'^\s*\(net (\d+) "Net-\(D_{tag}(\d{{2}})-A\)"\)$', seed, re.M):
         old_to_new[code] = nodes[f"D_{tag}{number}"]["2"][0]
-    assert len(old_to_new) == 21
+    if not (len(old_to_new) == 21):
+        raise ValueError('Legacy matrix mapping must contain all 21 switches')
     local = set(old_to_new)
     new_nets = {name: code for pins in nodes.values() for code, name in pins.values()}
     if trunk_anchor:

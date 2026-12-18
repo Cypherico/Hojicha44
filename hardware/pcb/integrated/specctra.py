@@ -35,9 +35,11 @@ def outline(items):
         end = next(p for p in edges[chain[-1]] if p != previous)
         if end == start:
             break
-        assert len(chain) <= len(edges), "open or branching Edge.Cuts"
+        if not (len(chain) <= len(edges)):
+            raise ValueError("open or branching Edge.Cuts")
         chain.append(end)
-    assert len(chain) == len(edges)
+    if not (len(chain) == len(edges)):
+        raise ValueError('Edge.Cuts has multiple disconnected loops')
     return chain
 
 

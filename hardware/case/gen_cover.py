@@ -397,8 +397,10 @@ def main():
         cq.exporters.export(cq.Workplane(obj=solid), step)
         from export_case_stls import export_and_check
         export_and_check(step, stl)
-        assert os.path.getsize(step) > 100000, f"{tag}: STEP suspiciously small"
-        assert os.path.getsize(stl) > 100000, f"{tag}: STL suspiciously small"
+        if not (os.path.getsize(step) > 100000):
+            raise ValueError(f"{tag}: STEP suspiciously small")
+        if not (os.path.getsize(stl) > 100000):
+            raise ValueError(f"{tag}: STL suspiciously small")
         print(f"{tag}: cover -> {os.path.basename(step)} "
               f"({os.path.getsize(step) // 1024} KB)")
     sys.exit(rc)

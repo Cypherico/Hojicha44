@@ -44,22 +44,30 @@ def check_cam(directory, prefix, half):
     for extension, function in GERBERS.items():
         (path,) = directory.glob(f"{prefix}-*.{extension}")
         text = path.read_text()
-        assert f"%TF.FileFunction,{function}*%" in text and text.rstrip().endswith("M02*"), path
-        assert "%TF.SameCoordinates,Original*%" in text and ",0.7.3*%" in text, path
+        if not (f"%TF.FileFunction,{function}*%" in text and text.rstrip().endswith("M02*")):
+            raise ValueError(path)
+        if not ("%TF.SameCoordinates,Original*%" in text and ",0.7.3*%" in text):
+            raise ValueError(path)
         result[path.name] = function
         if extension == "gtp":
-            assert "%FSLAX46Y46*%" in text and "%MOMM*%" in text, path
+            if not ("%FSLAX46Y46*%" in text and "%MOMM*%" in text):
+                raise ValueError(path)
             flashes = {(int(x) / 1e6, int(y) / 1e6)
                        for x, y in re.findall(r"(?m)^X(-?\d+)Y(-?\d+)D03\*$", text)}
-            assert critical["bypass_paste"] <= flashes, (path, "missing C11 stencil apertures")
+            if not (critical["bypass_paste"] <= flashes):
+                raise ValueError((path, "missing C11 stencil apertures"))
     for kind, plating in (("PTH", "Plated"), ("NPTH", "NonPlated")):
         path = directory / f"{prefix}-{kind}.drl"
         text = path.read_text()
-        assert text.startswith("M48") and text.rstrip().endswith("M30"), path
-        assert "METRIC" in text and "absolute / metric / decimal" in text, path
-        assert f"TF.FileFunction,{plating},1,4,{kind}" in text, path
+        if not (text.startswith("M48") and text.rstrip().endswith("M30")):
+            raise ValueError(path)
+        if not ("METRIC" in text and "absolute / metric / decimal" in text):
+            raise ValueError(path)
+        if not (f"TF.FileFunction,{plating},1,4,{kind}" in text):
+            raise ValueError(path)
         tools = {tool: float(size) for tool, size in re.findall(r"(?m)^(T\d+)C([.\d]+)$", text)}
-        assert tools, path
+        if not (tools):
+            raise ValueError(path)
         result[path.name] = tools
         if kind == "PTH":
             points = set()
@@ -67,13 +75,17 @@ def check_cam(directory, prefix, half):
                 if tools[tool] == 0.25:
                     points.update((float(x), float(y)) for x, y in
                                   re.findall(r"(?m)^X(-?[.\d]+)Y(-?[.\d]+)$", lines))
-            assert critical["qfn"] | {critical["bypass_drill"]} <= points, (path, "missing 0.25 mm vias")
+            if not (critical["qfn"] | {critical["bypass_drill"]} <= points):
+                raise ValueError((path, "missing 0.25 mm vias"))
     path = directory / f"{prefix}.d356"
     ipc = path.read_text()
-    assert ipc.rstrip().endswith("999"), path
+    if not (ipc.rstrip().endswith("999")):
+        raise ValueError(path)
     for net, pin in (("BAT_ON", 1), ("GND", 2)):
-        assert re.search(rf"(?m)^327/{net}\s+C_{half[0]}11\s*-{pin}\s", ipc), (path, net, pin)
-    assert not re.search(r"(?i)nice.?nano|trrs", ipc), path
+        if not (re.search(rf"(?m)^327/{net}\s+C_{half[0]}11\s*-{pin}\s", ipc)):
+            raise ValueError((path, net, pin))
+    if not (not re.search(r"(?i)nice.?nano|trrs", ipc)):
+        raise ValueError(path)
     result["critical_export_checks"] = {
         "qfn_PTH_mm": sorted(critical["qfn"]),
         "bypass_ground_PTH_mm": critical["bypass_drill"],
@@ -99,7 +111,8 @@ def usb_geometry(pcb):
             if node == "filled_polygon" and '(layer "In1.Cu")' in shape:
                 coords = re.findall(r"\(xy ([-.\d]+) ([-.\d]+)\)", shape)
                 ground.append([(float(x), float(y)) for x, y in coords])
-    assert ground, f"Refill the ground plane and save {pcb} before checking CAM"
+    if not (ground):
+        raise ValueError(f"Refill the ground plane and save {pcb} before checking CAM")
     nets = {net: {"segment length totals mm by layer": {}, "via count": 0,
                   "centerline outside In1 ground projection mm": 0.0}
             for net in ("USB_DP", "USB_DM")}
@@ -132,12 +145,14 @@ def usb_geometry(pcb):
                     data["centerline outside In1 ground projection mm"] += length / n
     for data in nets.values():
         lengths = data["segment length totals mm by layer"]
-        assert lengths, f"Missing routed USB traces in {pcb}"
+        if not (lengths):
+            raise ValueError(f"Missing routed USB traces in {pcb}")
         for layer, length in lengths.items():
             lengths[layer] = round(length, 3)
         key = "centerline outside In1 ground projection mm"
         data[key] = round(data[key], 3)
-        assert data["via count"] == 0 and data[key] == 0 and set(lengths) == {"F.Cu"}, data
+        if not (data["via count"] == 0 and data[key] == 0 and set(lengths) == {"F.Cu"}):
+            raise ValueError(data)
     nets["straight_parallel_sections"] = impedance_sections(strips)
     return nets
 
@@ -167,7 +182,8 @@ def impedance_sections(strips):
             impedance = sum(single) * (1 - 0.48 * math.exp(-0.96 * gap / h))
             result.append({"overlap_mm": round(overlap, 3), "gap_mm": round(gap, 3),
                            "widths_mm": [width, other_width], "unmasked_approx_ohms": round(impedance, 1)})
-    assert result, "Missing coupled USB segments"
+    if not (result):
+        raise ValueError("Missing coupled USB segments")
     return sorted(result, key=lambda section: -section["overlap_mm"])
 
 
@@ -182,22 +198,26 @@ def check_assembly(stem, directory, half, cam):
     paste = {face: by_component(plots(cam, extension))
              for face, extension in (("top", "gtp"), ("bottom", "gbp"))}
     registration = read_csv(directory / f"{half}-manual-sockets.csv")
-    assert {row["ref"] for row in registration} == sockets and len(registration) == 21, half
+    if not ({row["ref"] for row in registration} == sockets and len(registration) == 21):
+        raise ValueError(half)
     for row in registration:
         ref = row["ref"]
         actual = {(round(ap.centroid.x, 6), round(ap.centroid.y, 6))
                   for ap in paste["bottom"][ref]}
         named = {(float(row[f"aperture{i}_x_mm"]), float(row[f"aperture{i}_y_mm"]))
                  for i in (1, 2)}
-        assert row["side"] == "bottom" and ref not in paste["top"] and len(actual) == 2 and actual == named, ref
+        if not (row["side"] == "bottom" and ref not in paste["top"] and len(actual) == 2 and actual == named):
+            raise ValueError(ref)
     treatments = read_csv(cam / "Via-Treatment.csv")
     expected = [{key: str(value) for key, value in item.items()} for item in via_map(cam)]
-    assert treatments == expected, (half, "via treatment map differs from released plots")
+    if not (treatments == expected):
+        raise ValueError((half, "via treatment map differs from released plots"))
     netlist = ET.parse(stem.with_suffix(".xml"))
     items = {comp.get("ref"): comp.findtext("./fields/field[@name='MPN']")
              for comp in netlist.findall("./components/comp")
              if comp.find("./property[@name='exclude_from_bom']") is None}
-    assert all(items.values()), (half, "empty MPN")
+    if not (all(items.values())):
+        raise ValueError((half, "empty MPN"))
     bom = read_csv(directory / f"{half}-BOM.csv")
     positions = read_csv(directory / f"{half}-positions.csv")
     bom_items = {}
@@ -210,30 +230,42 @@ def check_assembly(stem, directory, half, cam):
                 continue
             start = re.fullmatch(r"(\D+)(\d+)", first)
             end = re.fullmatch(r"(\D+)(\d+)", last)
-            assert start and end and start[1] == end[1], (half, group)
+            if not (start and end and start[1] == end[1]):
+                raise ValueError((half, group))
             refs.extend(f"{start[1]}{n:0{len(start[2])}d}" for n in range(int(start[2]), int(end[2]) + 1))
-        assert len(refs) == int(row["Qty"]) and not set(refs).intersection(bom_items), (half, row)
+        if not (len(refs) == int(row["Qty"]) and not set(refs).intersection(bom_items)):
+            raise ValueError((half, row))
         bom_items.update(dict.fromkeys(refs, row["MPN"]))
-    assert bom_items == items, (half, "BOM part mismatches", bom_items.items() ^ items.items())
-    assert not any(re.search(r"(?i)nice.?nano|trrs", row["Value"] + row["MPN"]) for row in bom), half
+    if not (bom_items == items):
+        raise ValueError((half, "BOM part mismatches", bom_items.items() ^ items.items()))
+    if not (not any(re.search(r"(?i)nice.?nano|trrs", row["Value"] + row["MPN"]) for row in bom)):
+        raise ValueError(half)
     pcb = {ref: (x, y, angle, block)
            for ref, x, y, angle, block in footprints(stem.with_suffix(".kicad_pcb"))}
     machine = {row["Ref"] for row in positions if not row["Ref"].startswith("FID_")}
     expected_machine = items.keys() - hand_fit - sockets
-    assert machine == expected_machine, (half, machine ^ expected_machine)
-    assert {row["Ref"] for row in positions if row["Ref"].startswith("FID_")} == {
-        ref for ref in pcb if ref.startswith("FID_")}, (half, "fiducials")
-    assert len(positions) == len({row["Ref"] for row in positions}), (half, "duplicate placement")
+    if not (machine == expected_machine):
+        raise ValueError((half, machine ^ expected_machine))
+    if not ({row["Ref"] for row in positions if row["Ref"].startswith("FID_")} == {
+        ref for ref in pcb if ref.startswith("FID_")}):
+        raise ValueError((half, "fiducials"))
+    if not (len(positions) == len({row["Ref"] for row in positions})):
+        raise ValueError((half, "duplicate placement"))
     for row in positions:
         ref = row["Ref"]
         x, y, angle, block = pcb[ref]
         side_in_pcb = "top" if re.search(r'\(layer "F.Cu"\)', block.split('(property "Reference"')[0]) else "bottom"
-        assert row["Side"] == side_in_pcb, (half, ref, "assembly side")
+        if not (row["Side"] == side_in_pcb):
+            raise ValueError((half, ref, "assembly side"))
         if ref in machine:
-            assert [face for face in paste if ref in paste[face]] == [row["Side"]], (half, ref, "paste side")
-        assert math.isclose(x, float(row["PosX"]), abs_tol=0.001), (half, ref, "placement X origin")
-        assert math.isclose(-y, float(row["PosY"]), abs_tol=0.001), (half, ref, "placement Y origin")
-        assert abs((float(row["Rot"]) - angle + 180) % 360 - 180) <= 0.001, (half, ref, "rotation")
+            if not ([face for face in paste if ref in paste[face]] == [row["Side"]]):
+                raise ValueError((half, ref, "paste side"))
+        if not (math.isclose(x, float(row["PosX"]), abs_tol=0.001)):
+            raise ValueError((half, ref, "placement X origin"))
+        if not (math.isclose(-y, float(row["PosY"]), abs_tol=0.001)):
+            raise ValueError((half, ref, "placement Y origin"))
+        if not (abs((float(row["Rot"]) - angle + 180) % 360 - 180) <= 0.001):
+            raise ValueError((half, ref, "rotation"))
     return {"bom_parts": len(items), "smt_parts": len(machine), "manual_through_hole": sorted(hand_fit),
             "fiducials_in_machine_data": len(positions) - len(machine),
             "manual_bottom_sockets": len(sockets), "mapped_fill_cap_vias": len(treatments),

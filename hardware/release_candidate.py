@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "media/renders"))
 from asset_gate import hashes, verify
 sys.path.insert(0, str(ROOT / "firmware"))
 from source_receipt import receipt
+from qualification import integrated, read_register
 
 HALVES = ("Left", "Right")
 STUDIO = {
@@ -74,6 +75,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review-bundle", action="store_true",
                         help="package verified fabrication and firmware for review, without presentation renders")
+    parser.add_argument("--candidate", help="Explicit design revision (defaults to historical carrier)")
     parser.add_argument("--static", action="store_true", help="verify committed fabrication manifests only")
     parser.add_argument("--firmware", type=Path)
     parser.add_argument("--firmware-build-log", type=Path)
@@ -83,7 +85,23 @@ def main():
     from pcb import make_release  # imported via this script's hardware directory
 
     tag = "v" + make_release.spec_version()
-    qualification = json.loads((ROOT / "hardware/spec/qualification.json").read_text())
+    qualification = read_register()
+    if args.candidate and args.candidate != tag:
+        gates = integrated(qualification, args.candidate)
+        command = [sys.executable, "hardware/pcb/integrated/verify.py",
+                   "hardware/pcb/integrated/kicad"]
+        if args.static:
+            subprocess.run(command, cwd=ROOT, check=True)
+            print(f"{args.candidate}: integrated connectivity and gate consistency checked")
+            print(json.dumps(gates, indent=2))
+            return
+        if not args.firmware or not args.output:
+            parser.error("integrated CAM review requires --firmware and --output")
+        if args.firmware_build_log or args.case_build:
+            parser.error("legacy firmware and case arguments cannot be used for the integrated candidate")
+        subprocess.run(["bash", "hardware/pcb/integrated/package_prototype.sh",
+                        str(args.output.resolve()), str(args.firmware.resolve())], cwd=ROOT, check=True)
+        return
     if qualification.get("candidate") != tag:
         raise ValueError("qualification status is for a different release")
     gates = ("first_article_fabrication", "controlled_powered_bringup",
@@ -92,6 +110,8 @@ def main():
         raise ValueError("qualification record must account for every release gate")
     prerequisite_blocked = False
     for gate in gates:
+        if qualification.get(gate) != "blocked":
+            raise ValueError(f"{gate}: historical qualification has no current approval protocol")
         blockers = qualification["blockers"][gate]
         if blockers and qualification.get(gate) != "blocked":
             raise ValueError(f"{gate}: open blockers require blocked qualification status")

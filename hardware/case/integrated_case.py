@@ -56,7 +56,8 @@ def check_half(args, half):
         models["C11"] = bypass.rotate((0, 0, 0), (0, 0, 1), turn).translate((x, y, 0))
 
     x, y, turn = refs["J1"]
-    assert turn == 180, "USB mouth must face the case wall"
+    if not (turn == 180):
+        raise ValueError("USB mouth must face the case wall")
     gct_mouth_y = y + 3.675  # GCT drawing PCB edge and checked STEP shell face
     axis_z = 1.655             # 3.31 mm STEP shell height, symmetric mating opening
     fit_allowance = 0.20
@@ -80,11 +81,13 @@ def check_half(args, half):
     jst_relief = cover_before_jst.Volume() - cover.Volume()
     shell_reduction = original_tub.Volume() - tub.Volume()
     for kind, shell, before in (("tub", tub, original_tub), ("cover", cover, original_cover)):
-        assert shell.isValid() and len(shell.Solids()) == len(before.Solids()), f"{half} disconnected {kind}"
+        if not (shell.isValid() and len(shell.Solids()) == len(before.Solids())):
+            raise ValueError(f"{half} disconnected {kind}")
         bound = shell.BoundingBox()
         previous = before.BoundingBox()
         for name in ("xmin", "xmax", "ymin", "ymax", "zmin", "zmax"):
-            assert abs(getattr(bound, name) - getattr(previous, name)) < 0.001, f"{half} altered exterior {name}"
+            if not (abs(getattr(bound, name) - getattr(previous, name)) < 0.001):
+                raise ValueError(f"{half} altered exterior {name}")
         step = args.output / f"Hojicha44-Integrated-{half}-{kind}.step"
         cq.exporters.export(shell, str(step))
         export_and_check(step, step.with_suffix(".stl"))
@@ -92,7 +95,8 @@ def check_half(args, half):
     # PCB-to-plate geometry shares suspension motion. Case fits use the
     # full travel cube for the three parts with the largest new envelopes.
     min_trimmed_lead_clearance = -P.FLOOR_Z - P.POWER_LEAD_MAX - P.POWER_Z_TRAVEL
-    assert min_trimmed_lead_clearance >= P.FLOOR_CLEAR - 1e-9
+    if not (min_trimmed_lead_clearance >= P.FLOOR_CLEAR - 1e-9):
+        raise ValueError('Finished switch leads violate the minimum floor clearance')
     interferences = {"USB overmold to plate at maximum travel":
                      max(plate_overlap(overmold.translate((0, 0, dz)), half, args.plates)
                          for dz in (-travel, 0.0, travel))}

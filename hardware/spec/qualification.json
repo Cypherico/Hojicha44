@@ -147,6 +147,20 @@
       ],
       "commercial_distribution": [
         "S1"
+      ],
+      "engineering_prototype_qualification": [
+        "G1",
+        "G2",
+        "F1",
+        "M4",
+        "M7"
+      ],
+      "pilot_production": [
+        "F7",
+        "F8",
+        "D4",
+        "M7",
+        "M8"
       ]
     }
   },

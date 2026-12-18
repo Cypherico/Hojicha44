@@ -61,8 +61,10 @@ def main():
     tolerance = 0.001 + 45 * 25e-6 + 0.0005 + 0.001
     after = divider_bounds(GUARD_DIVIDER_OHM, tolerance)
     larger_drift = divider_bounds(GUARD_DIVIDER_OHM, tolerance - 0.001 + 0.005)
-    assert after["UV trip"][0] >= 2.60, after
-    assert after["OV trip"][1] <= 4.65, after
+    if not (after["UV trip"][0] >= 2.60):
+        raise ValueError(after)
+    if not (after["OV trip"][1] <= 4.65):
+        raise ValueError(after)
     print(json.dumps({"v0.7.1_guard_V": before, "v0.7.2_guard_V": after,
                       "worst_case_UV_reserve_above_2p5V_V": round(after["UV trip"][0] - 2.5, 5),
                       "resistor_corner_including_aging_fraction": tolerance,
