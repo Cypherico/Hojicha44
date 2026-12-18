@@ -91,6 +91,8 @@ def check_half(args, half):
 
     # PCB-to-plate geometry shares suspension motion. Case fits use the
     # full travel cube for the three parts with the largest new envelopes.
+    min_trimmed_lead_clearance = -P.FLOOR_Z - P.POWER_LEAD_MAX - P.POWER_Z_TRAVEL
+    assert min_trimmed_lead_clearance >= P.FLOOR_CLEAR - 1e-9
     interferences = {"USB overmold to plate at maximum travel":
                      max(plate_overlap(overmold.translate((0, 0, dz)), half, args.plates)
                          for dz in (-travel, 0.0, travel))}
@@ -109,6 +111,8 @@ def check_half(args, half):
     return {"battery": clearance, "USB mouth removal from tub mm3": shell_reduction,
             "USB sill z mm": round(axis_z - mouth_height/2, 3),
             "JST underside relief mm3": jst_relief,
+            "slide switch finished projection maximum mm": P.POWER_LEAD_MAX,
+            "slide switch clearance at maximum travel mm": round(min_trimmed_lead_clearance, 3),
             "interferences mm3": interferences}
 
 

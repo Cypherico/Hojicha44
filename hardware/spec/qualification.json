@@ -6,9 +6,9 @@
   "pilot": "blocked",
   "public_distribution": "blocked",
   "integrated_development": {
-    "candidate": "v0.7.2",
-    "first_article_fabrication": "conditional_go_bare_pcb",
-    "controlled_powered_bringup": "conditional_go_usb_only_after_first_article_inspection",
+    "candidate": "v0.7.3",
+    "first_article_fabrication": "blocked",
+    "controlled_powered_bringup": "blocked",
     "complete_sample_assembly": "blocked",
     "pilot": "blocked",
     "public_distribution": "blocked",
@@ -69,12 +69,86 @@
       "INT-POWER": "Measure both halves in all use states and demonstrate approximately 10 microamps or less board-only in physical OFF.",
       "INT-FW": "Verify all eight applications, recovery and USB behavior in fixture and BLE roles. A user USB update path remains a commercial requirement.",
       "INT-COMPLIANCE": "Complete product EMC, radio, battery safety and transport compliance with documented manufacturing and repair controls.",
-      "INT-STACK": "Have the fabricator confirm JLC3313 final dielectric, copper, mask, 1.32 mm maximum thickness, filled/capped QFN vias and a 90 ohm USB coupon convention before releasing CAM.",
-      "INT-PCBA": "Confirm exact MPN availability, final placement rotations and stencil openings. Inspect unpowered first-article polarity, solder bridges, QFN exposed-pad attachment by X-ray and USB anchors."
+      "INT-STACK": "Have the fabricator confirm JLC3313 final dielectric, copper, mask, 1.32 mm maximum thickness, all mapped filled and capped 0.25 mm vias and a 90 ohm USB coupon convention before releasing CAM.",
+      "INT-PCBA": "Confirm exact MPN availability, final placement rotations, bottom manual socket registration and 3.25 mm finished switch projections and stencil openings. Inspect unpowered first-article polarity, solder bridges, QFN exposed-pad attachment by X-ray and USB anchors."
     },
-    "engineering_pcba": "conditional_go_unpowered_first_article",
-    "battery_simulator_operation": "conditional_go_after_USB_only_bringup_and_fixture_review",
-    "live_cell_operation": "blocked"
+    "engineering_pcba": "blocked",
+    "battery_simulator_operation": "blocked",
+    "live_cell_operation": "blocked",
+    "release_gates": {
+      "technical_cam_review": "permitted_with_exceptions",
+      "bare_pcb_fabrication": "no_go",
+      "unpowered_pcba": "no_go",
+      "usb_only_startup": "no_go",
+      "battery_simulator_operation": "no_go",
+      "live_cell_operation": "no_go",
+      "complete_mechanical_assembly": "no_go",
+      "engineering_prototype_qualification": "no_go",
+      "pilot_production": "no_go",
+      "commercial_distribution": "no_go"
+    },
+    "audit_holds": {
+      "bare_pcb_fabrication": [
+        "G1",
+        "G2",
+        "G4",
+        "D2",
+        "D3",
+        "D4",
+        "E1",
+        "E2",
+        "E3",
+        "M2",
+        "M5"
+      ],
+      "unpowered_pcba": [
+        "D1",
+        "D2",
+        "D4",
+        "M1"
+      ],
+      "usb_only_startup": [
+        "F1",
+        "F2",
+        "F4",
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "battery_simulator_operation": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "live_cell_operation": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "F3",
+        "F4",
+        "M2",
+        "M4"
+      ],
+      "complete_mechanical_assembly": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "commercial_distribution": [
+        "S1"
+      ]
+    }
   },
   "blockers": {
     "first_article_fabrication": [

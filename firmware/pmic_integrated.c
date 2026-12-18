@@ -7,6 +7,10 @@
 #include <zephyr/drivers/sensor.h>
 #include <zephyr/kernel.h>
 #include <zephyr/sys/util.h>
+#include <zephyr/sys/atomic.h>
+#include <zephyr/logging/log.h>
+
+LOG_MODULE_REGISTER(hojicha44_pmic, CONFIG_LOG_DEFAULT_LEVEL);
 
 #if IS_ENABLED(CONFIG_ZMK_USB)
 #include <zmk/event_manager.h>
@@ -15,6 +19,10 @@
 #endif
 
 enum {
+    MAIN = 0,
+    MAIN_ADC_EVENTS = 0x02,
+    MAIN_ADC_CLEAR = 0x03,
+    MAIN_CHARGE_EVENTS_CLEAR = 0x07,
     VBUS = 0x02,
     CHARGER = 0x03,
     ADC = 0x05,
@@ -23,6 +31,9 @@ enum {
     CHG_DISABLE = 0x05,
     CHG_FEATURE_DISABLE = 0x06,
     CHG_FEATURE_ENABLE = 0x07,
+    CHG_STATUS = 0x34,
+    CHG_COMPLETE = BIT(1),
+    CHG_ACTIVE = BIT(2) | BIT(3) | BIT(4),
     CHG_ERROR = 0x36,
     CHG_ENABLE_BITS = BIT(0) | BIT(1),
     ADC_TRIGGER_VBAT = 0x00,
@@ -36,6 +47,7 @@ enum {
 static const struct i2c_dt_spec bus = I2C_DT_SPEC_INST_GET(0);
 static struct k_mutex pmic_lock;
 static uint16_t millivolts;
+static bool voltage_available;
 
 static int wr(uint8_t bank, uint8_t reg, uint8_t value) {
     const uint8_t message[] = {bank, reg, value};
@@ -57,15 +69,30 @@ static int disable_charging(void) {
     return ret ? ret : ((state & CHG_ENABLE_BITS) ? -EIO : 0);
 }
 
+static int trigger_adc(uint8_t task, uint8_t ready) {
+    uint8_t events;
+    int ret = wr(MAIN, MAIN_ADC_CLEAR, ready);
+    if (!ret) {
+        ret = wr(ADC, task, 1);
+    }
+    for (int poll = 0; !ret && poll < 10; ++poll) {
+        ret = rd(MAIN, MAIN_ADC_EVENTS, &events, 1);
+        if (!ret && (events & ready)) {
+            return 0;
+        }
+        k_sleep(K_MSEC(1));
+    }
+    return ret ? ret : -ETIMEDOUT;
+}
+
 static int measure(uint16_t *mv, uint16_t *ntc) {
-    int ret = wr(ADC, ADC_TRIGGER_VBAT, 1);
+    int ret = trigger_adc(ADC_TRIGGER_VBAT, BIT(0));
     if (!ret && ntc) {
-        ret = wr(ADC, ADC_TRIGGER_NTC, 1);
+        ret = trigger_adc(ADC_TRIGGER_NTC, BIT(1));
     }
     if (ret) {
         return ret;
     }
-    k_sleep(K_MSEC(2));
     uint8_t results[5];
     ret = rd(ADC, ADC_RESULTS, results, sizeof(results));
     if (!ret) {
@@ -84,72 +111,54 @@ static int fetch(const struct device *dev, enum sensor_channel channel) {
         return -ENOTSUP;
     }
     k_mutex_lock(&pmic_lock, K_FOREVER);
-    int ret = measure(&millivolts, NULL);
+    uint8_t source;
+    int ret = rd(VBUS, VBUS_STATUS, &source, 1);
+    if (!ret) {
+        /* With USB attached VBAT alone cannot prove a closed battery path.
+         * With USB absent, the host is powered by the battery after settling. */
+        ret = (source & BIT(0)) ? -ENODATA : measure(&millivolts, NULL);
+    }
+    bool valid = !ret && IN_RANGE(millivolts, 2800, 4220);
+    voltage_available = valid;
     k_mutex_unlock(&pmic_lock);
-    return ret;
+    return valid ? 0 : (ret ? ret : -ENODATA);
 }
 
 static int get(const struct device *dev, enum sensor_channel channel, struct sensor_value *value) {
     ARG_UNUSED(dev);
+    if (channel != SENSOR_CHAN_VOLTAGE) {
+        /* The board has no qualified cell-side voltage or coulomb gauge. */
+        return -ENOTSUP;
+    }
     k_mutex_lock(&pmic_lock, K_FOREVER);
     uint16_t mv = millivolts;
+    bool valid = voltage_available;
     k_mutex_unlock(&pmic_lock);
-    if (channel == SENSOR_CHAN_VOLTAGE) {
-        value->val1 = mv / 1000;
-        value->val2 = (mv % 1000) * 1000;
-        return 0;
+    if (!valid) {
+        return -ENODATA;
     }
-    if (channel == SENSOR_CHAN_GAUGE_STATE_OF_CHARGE) {
-        /* Report a voltage-based estimate until the final pack is profiled. */
-        value->val1 = CLAMP(((int)mv - 3200) / 9, 0, 100);
-        value->val2 = 0;
-        return 0;
-    }
-    return -ENOTSUP;
-}
-
-#if IS_ENABLED(CONFIG_ZMK_USB)
-static void pause_charging_on_suspend(struct k_work *work) {
-    ARG_UNUSED(work);
-    if (zmk_usb_get_status() != USB_DC_SUSPEND) {
-        return;
-    }
-    k_mutex_lock(&pmic_lock, K_FOREVER);
-    /* Keep VBUS attached to VSYS. The switch can disconnect the battery
-     * without disconnecting the NTC, and a battery ADC sample is not proof
-     * that the pack can keep the host alive to clear VBUSSUSPEND. */
-    disable_charging();
-    k_mutex_unlock(&pmic_lock);
-}
-
-K_WORK_DEFINE(usb_suspend_work, pause_charging_on_suspend);
-
-static int usb_state(const zmk_event_t *event) {
-    ARG_UNUSED(event);
-    if (zmk_usb_get_status() == USB_DC_SUSPEND) {
-        k_work_submit(&usb_suspend_work);
-    }
+    /* Diagnostic PMIC-side sample. R11 makes this load dependent. */
+    value->val1 = mv / 1000;
+    value->val2 = (mv % 1000) * 1000;
     return 0;
 }
-
-ZMK_LISTENER(hojicha_pmic, usb_state);
-ZMK_SUBSCRIPTION(hojicha_pmic, zmk_usb_conn_state_changed);
-#endif
 
 #define CHARGING_CONFIGURED \
     (IS_ENABLED(CONFIG_HOJICHA44_BENCH_CHARGING) || \
      IS_ENABLED(CONFIG_HOJICHA44_QUALIFIED_CHARGING))
 
 #if CHARGING_CONFIGURED
-static bool attempt_finished;
+enum charge_state { INHIBITED, STARTING, ACTIVE, COMPLETE, FAULT };
+static enum charge_state charge_state;
 static bool watchdog_running;
+static atomic_t usb_pause_requested;
 
 #if IS_ENABLED(CONFIG_HOJICHA44_QUALIFIED_CHARGING)
 #if !__has_include("qualified_pack.h")
 #error "Live-cell charging requires a reviewed firmware/qualified_pack.h"
 #endif
 #include "qualified_pack.h"
-BUILD_ASSERT(HOJICHA44_PACK_PROFILE_REV == 702, "Reviewed pack profile must match PCB v0.7.2");
+BUILD_ASSERT(HOJICHA44_PACK_PROFILE_REV == 703, "Reviewed pack profile must match PCB v0.7.3");
 #else
 /* Simulator-only profile. Values correspond to a 10 kΩ, B25/50=3380 NTC. */
 #define PACK_CHARGE_MA 46
@@ -159,7 +168,7 @@ BUILD_ASSERT(HOJICHA44_PACK_PROFILE_REV == 702, "Reviewed pack profile must matc
 #define PACK_NTC_COOL 658
 #define PACK_NTC_WARM 373
 #define PACK_NTC_HOT 373
-#define PACK_ADC_LOW_MV 2750
+#define PACK_ADC_LOW_MV 3030
 #define PACK_ADC_HIGH_MV 4190
 #endif
 
@@ -171,7 +180,7 @@ BUILD_ASSERT(IN_RANGE(PACK_NOMINAL_VTERM_CODE, 2, 4) &&
 BUILD_ASSERT(PACK_NTC_HOT > 0 && PACK_NTC_COLD < 1023 &&
              PACK_NTC_HOT <= PACK_NTC_WARM && PACK_NTC_WARM < PACK_NTC_COOL &&
              PACK_NTC_COOL <= PACK_NTC_COLD, "Invalid NTC limits");
-BUILD_ASSERT(PACK_ADC_LOW_MV >= 2750 && PACK_ADC_HIGH_MV <= 4200 &&
+BUILD_ASSERT(PACK_ADC_LOW_MV >= 3030 && PACK_ADC_HIGH_MV <= 4200 &&
              PACK_ADC_LOW_MV < PACK_ADC_HIGH_MV, "Invalid battery detection window");
 
 struct setting {
@@ -251,38 +260,88 @@ static bool start_watchdog(void) {
 static void charge_step(struct k_work *work);
 K_WORK_DELAYABLE_DEFINE(charge_timer, charge_step);
 
+static void stop_session(enum charge_state next) {
+    int ret = disable_charging();
+    if (!ret && watchdog_running) {
+        ret = wr(TIMER, 0x01, 1);
+    }
+    if (ret) {
+        /* Do not kick a watchdog after a failed disable. A full power cycle
+         * under fixture control is required to clear this latched state. */
+        LOG_ERR("Charge shutdown failed (%d)", ret);
+        charge_state = FAULT;
+        return;
+    }
+    watchdog_running = false;
+    charge_state = next;
+}
+
+#if IS_ENABLED(CONFIG_ZMK_USB)
+static int usb_state(const zmk_event_t *event) {
+    ARG_UNUSED(event);
+    int status = zmk_usb_get_status();
+    if (status == USB_DC_SUSPEND || status == USB_DC_DISCONNECTED) {
+        atomic_set(&usb_pause_requested, 1);
+        k_work_reschedule(&charge_timer, K_NO_WAIT);
+    }
+    return 0;
+}
+ZMK_LISTENER(hojicha_pmic, usb_state);
+ZMK_SUBSCRIPTION(hojicha_pmic, zmk_usb_conn_state_changed);
+#endif
+
 static void charge_step(struct k_work *work) {
     ARG_UNUSED(work);
     k_mutex_lock(&pmic_lock, K_FOREVER);
     uint16_t cell, thermistor;
-    uint8_t error;
+    uint8_t error, status, enabled;
+    bool interrupted = atomic_set(&usb_pause_requested, 0);
     bool source = source_available();
 
-    if (source && !attempt_finished && (!watchdog_running ? write_limits() : true) &&
-        !rd(CHARGER, CHG_ERROR, &error, 1) && !error &&
-        !measure(&cell, &thermistor) && IN_RANGE(cell, PACK_ADC_LOW_MV, PACK_ADC_HIGH_MV) &&
-        IN_RANGE(thermistor, PACK_NTC_HOT, PACK_NTC_COLD)) {
-        if (watchdog_running) {
-            if (wr(TIMER, 0x04, 1)) {
-                attempt_finished = true;
+    if (charge_state == FAULT) {
+        stop_session(FAULT);
+    } else if (interrupted || !source) {
+        /* A fast resume cannot hide a previously queued suspend. */
+        stop_session(interrupted && source && charge_state == COMPLETE ? COMPLETE : INHIBITED);
+    } else if (charge_state != COMPLETE) {
+        bool was_enabled = charge_state == STARTING || charge_state == ACTIVE;
+        if (!was_enabled && !write_limits()) {
+            stop_session(FAULT);
+        } else if (rd(CHARGER, CHG_ERROR, &error, 1) || error ||
+                   measure(&cell, &thermistor)) {
+            stop_session(FAULT);
+        } else if (!IN_RANGE(cell, PACK_ADC_LOW_MV, PACK_ADC_HIGH_MV) ||
+                   !IN_RANGE(thermistor, PACK_NTC_HOT, PACK_NTC_COLD)) {
+            stop_session(was_enabled ? FAULT : INHIBITED);
+        } else if (!was_enabled) {
+            if (start_watchdog()) {
+                watchdog_running = true;
+                if (!atomic_get(&usb_pause_requested) && source_available() &&
+                    !wr(CHARGER, CHG_ENABLE, 1) &&
+                    !rd(CHARGER, CHG_ENABLE, &enabled, 1) && (enabled & BIT(0)) &&
+                    !wr(MAIN, MAIN_CHARGE_EVENTS_CLEAR, 0x3f)) {
+                    charge_state = STARTING;
+                } else {
+                    stop_session(FAULT);
+                }
+            } else {
+                stop_session(FAULT);
             }
-        } else if (start_watchdog()) {
-            watchdog_running = true;
-            attempt_finished = wr(CHARGER, CHG_ENABLE, 1) != 0;
-        }
-    } else if (watchdog_running) {
-        attempt_finished = true;
-    }
-    if (attempt_finished && watchdog_running) {
-        /* If bus writes fail, stop kicking and let the PMIC reset itself. */
-        if (!disable_charging() && !wr(TIMER, 0x01, 1)) {
-            watchdog_running = false;
+        } else if (rd(CHARGER, CHG_STATUS, &status, 1)) {
+            stop_session(FAULT);
+        } else if (status & CHG_COMPLETE) {
+            stop_session(COMPLETE);
+        } else if (!(status & CHG_ACTIVE) ||
+                   rd(CHARGER, CHG_ENABLE, &enabled, 1) || !(enabled & BIT(0)) ||
+                   atomic_get(&usb_pause_requested) || wr(TIMER, 0x04, 1)) {
+            stop_session(FAULT);
+        } else {
+            charge_state = ACTIVE;
         }
     }
     k_mutex_unlock(&pmic_lock);
-    if (!attempt_finished || watchdog_running) {
-        k_work_reschedule(&charge_timer, source || watchdog_running ? K_MSEC(500) : K_SECONDS(5));
-    }
+    /* Schedule preserves an immediate suspend request queued during PMIC I/O. */
+    k_work_schedule(&charge_timer, source || watchdog_running ? K_MSEC(500) : K_SECONDS(1));
 }
 #endif
 

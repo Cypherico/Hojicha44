@@ -4,7 +4,16 @@
  "plate": "1.2mm PC",
  "gap": 1.0,
  "poron": {
-  "spec": "PORON 4701-30 Very Soft 240kg/m3, 3mm adhesive (-40 strips / -50 fallback, drop-in)",
+  "spec": {
+   "material_candidate": "Rogers PORON 4701-30, nominal 320 kg/m\u00b3",
+   "top_total_free_mm": 1.5,
+   "bottom_total_free_mm": 3.0,
+   "top_seated_target_mm": 1.001,
+   "bottom_seated_target_mm": 2.55,
+   "includes_adhesive_and_backing": true,
+   "all_dimensions_are_targets": true,
+   "order_hold": "Measure stack force versus displacement and qualify PSA, part numbers and travel before ordering"
+  },
   "pad": [
    7.0,
    4.0

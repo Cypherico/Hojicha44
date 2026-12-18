@@ -6,22 +6,25 @@ hardware="$(cd "$root/../.." && pwd)"
 out="${1:?Provide a fresh output directory}"
 fw="$(cd "${2:?Provide the charging-disabled firmware build output}" && pwd)"
 ki="${KICAD_CLI:-kicad-cli}"
+py="${H44_PYTHON:-python3}"
+"$py" "$hardware/../firmware/integrated_receipt.py" "$fw"
 test ! -e "$out"
 mkdir -p "$out"/{Bare-PCB,PCBA,Mechanical,Firmware,KiCad,Verification}
 out="$(cd "$out" && pwd)"
 cp "$root"/kicad/*.kicad_{pcb,sch,pro,sym} "$root"/kicad/*-lib-table "$out/KiCad/"
 cp -R "$root"/kicad/{Integrated.pretty,Hojicha44.3dshapes} "$out/KiCad/"
 cp "$root/stackup.json" "$out/Bare-PCB/"
-cp "$root"/assembly/{PROTOTYPE,SOURCING,JLCPCB-ORDER,FIRST-ARTICLE}.md "$out/"
+cp "$root"/assembly/{PROTOTYPE,SOURCING,JLCPCB-ORDER,FIRST-ARTICLE,TRAVELLER,AVL-REVIEW,PROGRAMMING}.md "$out/"
 cp "$hardware/spec/qualification.json" "$out/Verification/"
 cp "$hardware/spec/integrated-battery-enquiry.md" "$out/Verification/"
-cp "$root"/evidence/{guard-limits,mechanical-fit,packaging,battery-clearance}.json "$out/Verification/"
-cp "$root"/evidence/fault-sweep*.txt "$out/Verification/"
-cp "$root/evidence/PRE-FAB-VERIFICATION.md" "$out/Verification/"
+mkdir "$out/Verification/v0.7.2"
+cp "$root/evidence/PRE-FAB-VERIFICATION.md" "$root"/evidence/fault-sweep*.txt \
+   "$root"/evidence/{guard-limits,mechanical-fit,packaging,battery-clearance}.json "$out/Verification/v0.7.2/"
+cp -R "$root/evidence/v0.7.3" "$out/Verification/"
 cp -R "$root/evidence/v0.7.1" "$out/Verification/"
 cp -R "$hardware/case/print/integrated" "$out/Mechanical/Enclosure"
 cp -R "$hardware/plate/integrated" "$out/Mechanical/Plate"
-cp -R "$fw"/{hex,SHA256SUMS,SOURCE.json} "$out/Firmware/"
+cp -R "$fw"/{hex,SHA256SUMS,SOURCE.json,BUILD-RECEIPT.json} "$out/Firmware/"
 (cd "$out/Firmware" && shasum -a 256 --check SHA256SUMS)
 for half in Left Right; do
     name="Hojicha44-Integrated-$half"
@@ -44,20 +47,28 @@ for half in Left Right; do
         --labels 'Refs,Value,MPN,Footprint,Qty' --group-by 'MPN,Footprint' \
         --exclude-dnp -o "$assy/$half-BOM.csv" "$stem.kicad_sch"
     "$ki" pcb export pos --format csv --units mm --smd-only --exclude-dnp \
-        -o "$assy/$half-positions.csv" "$stem.kicad_pcb"
+        -o "$assy/$half-positions.raw.csv" "$stem.kicad_pcb"
+    PYTHONPATH="$root" "$py" -B -c         'import sys; from pathlib import Path; from gerber_assembly import export; export(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])'         "$bare" "$assy" "$half"
     "$ki" sch export svg -o "$assy/" "$stem.kicad_sch"
     "$ki" pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet \
         --sketch-pads-on-fab-layers -l 'F.Fab,Edge.Cuts' -o "$assy/$half-front.svg" "$stem.kicad_pcb"
     "$ki" pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --mirror \
         --sketch-pads-on-fab-layers -l 'B.Fab,Edge.Cuts' -o "$assy/$half-back.svg" "$stem.kicad_pcb"
-    "$ki" pcb export step --board-only -o "$out/Mechanical/$name-PCB.step" "$stem.kicad_pcb"
+    "$ki" pcb export step --board-only -o "$out/Mechanical/$name-substrate.step" "$stem.kicad_pcb"
+    "$py" -B "$hardware/case/pcb_datum.py" "$out/Mechanical/$name-substrate.step"         "$out/Mechanical/$name-PCB-finished-max.step"
 done
-PYTHONUNBUFFERED=1 python3 "$root/verify.py" "$out/KiCad" --firmware "$fw" --drc "$out/Verification"
-python3 "$root/verify_cam.py" "$out/KiCad" "$out/Bare-PCB" --assembly "$out/PCBA" \
+PYTHONUNBUFFERED=1 "$py" "$root/verify.py" "$out/KiCad" --firmware "$fw" --drc "$out/Verification"
+"$py" "$root/verify_cam.py" "$out/KiCad" "$out/Bare-PCB" --assembly "$out/PCBA" \
     > "$out/Verification/cam.json"
 for half in Left Right; do
     (cd "$out/Bare-PCB/$half" && zip -q -X "../$half-Gerbers.zip" *.g?? *.g1 *.g2 *.drl)
     unzip -tq "$out/Bare-PCB/$half-Gerbers.zip"
 done
+if [[ -n "${H44_BENCH_BUILDS:-}" ]]; then
+    "$py" -B "$hardware/../tests/check_integrated_release.py" "$fw" "$H44_BENCH_BUILDS" "$out" \
+        > "$out/Verification/release-negative.log"
+fi
+find "$out/Mechanical" -type f -name '.DS_Store' -delete
 find "$out/KiCad" -name '*.kicad_prl' -delete
+"$py" -B "$root/engineering_receipt.py" "$out" "$ki"
 (cd "$out"; find . -type f ! -path './SHA256SUMS' -print | LC_ALL=C sort | while IFS= read -r f; do shasum -a 256 "$f"; done) > "$out/SHA256SUMS"

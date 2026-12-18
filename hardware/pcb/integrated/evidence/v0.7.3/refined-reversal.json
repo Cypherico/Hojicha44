@@ -1,0 +1,114 @@
+{
+  "reverse_while_on": [
+    {
+      "max_step_ns": 2000,
+      "preroll_us": 1000,
+      "vbat_low": 0.272022,
+      "q1": 5.01263,
+      "q2": 14.1449,
+      "vgs": 6.0,
+      "voltage_screen_pass": true
+    },
+    {
+      "max_step_ns": 1,
+      "preroll_us": 1000,
+      "vbat_low": 0.286303,
+      "q1": 6.70622,
+      "q2": 20.2909,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 2,
+      "preroll_us": 1,
+      "vbat_low": 0.286351,
+      "q1": 7.04541,
+      "q2": 16.9294,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 1,
+      "preroll_us": 1,
+      "vbat_low": 0.286303,
+      "q1": 6.70622,
+      "q2": 20.2909,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 0.5,
+      "preroll_us": 1,
+      "vbat_low": 0.286337,
+      "q1": 6.60497,
+      "q2": 20.3859,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 0.1,
+      "preroll_us": 1,
+      "vbat_low": 0.286308,
+      "q1": 6.76376,
+      "q2": 20.4034,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    }
+  ],
+  "reverse_while_on_no_usb": [
+    {
+      "max_step_ns": 2000,
+      "preroll_us": 1000,
+      "vbat_low": -0.55169,
+      "q1": 3.87223,
+      "q2": 11.5987,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 1,
+      "preroll_us": 1000,
+      "vbat_low": -0.527487,
+      "q1": 7.6571,
+      "q2": 19.5255,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 2,
+      "preroll_us": 1,
+      "vbat_low": -0.527424,
+      "q1": 4.68791,
+      "q2": 14.241,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 1,
+      "preroll_us": 1,
+      "vbat_low": -0.527487,
+      "q1": 7.6571,
+      "q2": 19.5255,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 0.5,
+      "preroll_us": 1,
+      "vbat_low": -0.527453,
+      "q1": 7.62156,
+      "q2": 20.2384,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    },
+    {
+      "max_step_ns": 0.1,
+      "preroll_us": 1,
+      "vbat_low": -0.527488,
+      "q1": 7.93901,
+      "q2": 20.3,
+      "vgs": 6.0,
+      "voltage_screen_pass": false
+    }
+  ]
+}

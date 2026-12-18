@@ -11,6 +11,8 @@ import gen_plate
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pcb/generators"))
 from audit_silk import footprints
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "case"))
+import params
 
 
 # Maximum body/lead envelopes in local PCB coordinates, including package
@@ -59,7 +61,16 @@ def main():
         assert new.geom_type == "Polygon" and not new.interiors and new.is_valid, f"{half} relief topology"
         assert boundary.covers(removed) and min_web >= gen_plate.WEB_MIN + 0.03, (half, min_web)
         res["wins"] = [list(new.exterior.coords)[:-1]]
-        gen_plate.emit(half, args.output, res)
+        gen_plate.emit(half, args.output, res, gasket={
+            "material_candidate": "Rogers PORON 4701-30, nominal 320 kg/m³",
+            "top_total_free_mm": params.TOP_FOAM_T,
+            "bottom_total_free_mm": params.FOAM_T,
+            "top_seated_target_mm": round(params.TOP_GAP, 3),
+            "bottom_seated_target_mm": round(params.FOAM_T * (1 - params.PRELOAD), 3),
+            "includes_adhesive_and_backing": True,
+            "all_dimensions_are_targets": True,
+            "order_hold": "Measure stack force versus displacement and qualify PSA, part numbers and travel before ordering",
+        })
         print(f"{half}: {removed.area:.2f} mm² extra plate relief, {min_web:.2f} mm minimum adjacent web")
 
 

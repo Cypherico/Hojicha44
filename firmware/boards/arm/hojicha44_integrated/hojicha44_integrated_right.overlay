@@ -1,0 +1,3 @@
+/* Preserve the position of the remote sensor while registering only local GPIO. */
+&left_encoder { status = "disabled"; };
+&right_encoder { status = "okay"; };

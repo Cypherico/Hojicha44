@@ -80,11 +80,21 @@ def read_pins(dts, prop):
 def check_firmware(directory, half, connected):
     dts = (directory / "zephyr.dts").read_text()
     config = (directory / ".config").read_text()
+    left_node, right_node = (re.search(rf"(?s){node}: encoder_\w+ \{{(.*?)\n\s*\}};", dts)[1]
+                             for node in ("left_encoder", "right_encoder"))
+    local, remote = (left_node, right_node) if half == "Left" else (right_node, left_node)
+    assert 'status = "okay"' in local and 'status = "disabled"' in remote, directory
+    assert re.search(r"sensors = < &left_encoder &right_encoder >;", dts), directory
+    assert "CONFIG_CLOCK_CONTROL_NRF_K32SRC_RC=y" in config, directory
+    assert "CONFIG_CLOCK_CONTROL_NRF_K32SRC_RC_CALIBRATION=y" in config, directory
+    assert "CONFIG_CLOCK_CONTROL_NRF_K32SRC_500PPM=y" in config, directory
+    assert "CONFIG_ZMK_BATTERY_REPORTING=y" not in config, directory
+    assert "CONFIG_USB_SELF_POWERED=y" not in config, directory
     found = {}
     for prefix, prop, flags in (("ROW", "row-gpios", 0x20), ("COL", "col-gpios", 0),
                                 ("ENC_A", "a-gpios", 0), ("ENC_B", "b-gpios", 0),
                                 ("ENC_SW", "input-gpios", 1)):
-        for index, (port, pin, mode) in enumerate(read_pins(dts, prop)):
+        for index, (port, pin, mode) in enumerate(read_pins(local if prefix in ("ENC_A", "ENC_B") else dts, prop)):
             assert mode == flags, (directory, prop, mode)
             found[prefix if prefix.startswith("ENC") else f"{prefix}{index}"] = port, pin
     pair = re.search(r"(?s)pmic_default: pmic_default \{.*?psels = < (0x[\da-f]+) >, < (0x[\da-f]+) >;", dts)

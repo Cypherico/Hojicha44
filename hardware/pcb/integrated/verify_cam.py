@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generators"))
 from audit_silk import footprints, split_top
+from gerber_assembly import by_component, plots, via_map
 
 
 GERBERS = {
@@ -44,7 +45,7 @@ def check_cam(directory, prefix, half):
         (path,) = directory.glob(f"{prefix}-*.{extension}")
         text = path.read_text()
         assert f"%TF.FileFunction,{function}*%" in text and text.rstrip().endswith("M02*"), path
-        assert "%TF.SameCoordinates,Original*%" in text and ",0.7.2*%" in text, path
+        assert "%TF.SameCoordinates,Original*%" in text and ",0.7.3*%" in text, path
         result[path.name] = function
         if extension == "gtp":
             assert "%FSLAX46Y46*%" in text and "%MOMM*%" in text, path
@@ -74,7 +75,7 @@ def check_cam(directory, prefix, half):
         assert re.search(rf"(?m)^327/{net}\s+C_{half[0]}11\s*-{pin}\s", ipc), (path, net, pin)
     assert not re.search(r"(?i)nice.?nano|trrs", ipc), path
     result["critical_export_checks"] = {
-        "qfn_fill_and_cap_PTH_mm": sorted(critical["qfn"]),
+        "qfn_PTH_mm": sorted(critical["qfn"]),
         "bypass_ground_PTH_mm": critical["bypass_drill"],
         "bypass_TOP_paste_mm": sorted(critical["bypass_paste"]),
         "IPC_D_356_C11": {"1": "BAT_ON", "2": "GND"},
@@ -170,13 +171,28 @@ def impedance_sections(strips):
     return sorted(result, key=lambda section: -section["overlap_mm"])
 
 
-def check_assembly(stem, directory, half):
+def check_assembly(stem, directory, half, cam):
     def read_csv(path):
         with path.open(newline="") as stream:
             return list(csv.DictReader(stream))
 
     side = half[0]
+    sockets = {f"SW_{side}{i:02d}" for i in range(21)}
     hand_fit = {f"ENC_{side}1", f"SW_{side}PWR1"}
+    paste = {face: by_component(plots(cam, extension))
+             for face, extension in (("top", "gtp"), ("bottom", "gbp"))}
+    registration = read_csv(directory / f"{half}-manual-sockets.csv")
+    assert {row["ref"] for row in registration} == sockets and len(registration) == 21, half
+    for row in registration:
+        ref = row["ref"]
+        actual = {(round(ap.centroid.x, 6), round(ap.centroid.y, 6))
+                  for ap in paste["bottom"][ref]}
+        named = {(float(row[f"aperture{i}_x_mm"]), float(row[f"aperture{i}_y_mm"]))
+                 for i in (1, 2)}
+        assert row["side"] == "bottom" and ref not in paste["top"] and len(actual) == 2 and actual == named, ref
+    treatments = read_csv(cam / "Via-Treatment.csv")
+    expected = [{key: str(value) for key, value in item.items()} for item in via_map(cam)]
+    assert treatments == expected, (half, "via treatment map differs from released plots")
     netlist = ET.parse(stem.with_suffix(".xml"))
     items = {comp.get("ref"): comp.findtext("./fields/field[@name='MPN']")
              for comp in netlist.findall("./components/comp")
@@ -203,18 +219,25 @@ def check_assembly(stem, directory, half):
     pcb = {ref: (x, y, angle, block)
            for ref, x, y, angle, block in footprints(stem.with_suffix(".kicad_pcb"))}
     machine = {row["Ref"] for row in positions if not row["Ref"].startswith("FID_")}
-    assert machine == items.keys() - hand_fit, (half, machine ^ (items.keys() - hand_fit))
+    expected_machine = items.keys() - hand_fit - sockets
+    assert machine == expected_machine, (half, machine ^ expected_machine)
+    assert {row["Ref"] for row in positions if row["Ref"].startswith("FID_")} == {
+        ref for ref in pcb if ref.startswith("FID_")}, (half, "fiducials")
     assert len(positions) == len({row["Ref"] for row in positions}), (half, "duplicate placement")
     for row in positions:
         ref = row["Ref"]
         x, y, angle, block = pcb[ref]
         side_in_pcb = "top" if re.search(r'\(layer "F.Cu"\)', block.split('(property "Reference"')[0]) else "bottom"
         assert row["Side"] == side_in_pcb, (half, ref, "assembly side")
+        if ref in machine:
+            assert [face for face in paste if ref in paste[face]] == [row["Side"]], (half, ref, "paste side")
         assert math.isclose(x, float(row["PosX"]), abs_tol=0.001), (half, ref, "placement X origin")
         assert math.isclose(-y, float(row["PosY"]), abs_tol=0.001), (half, ref, "placement Y origin")
         assert abs((float(row["Rot"]) - angle + 180) % 360 - 180) <= 0.001, (half, ref, "rotation")
     return {"bom_parts": len(items), "smt_parts": len(machine), "manual_through_hole": sorted(hand_fit),
-            "fiducials_in_machine_data": len(positions) - len(machine)}
+            "fiducials_in_machine_data": len(positions) - len(machine),
+            "manual_bottom_sockets": len(sockets), "mapped_fill_cap_vias": len(treatments),
+            "via_sites_intersecting_paste": sum(bool(row["paste_components"]) for row in treatments)}
 
 
 def main():
@@ -231,7 +254,7 @@ def main():
             "exported_CAM": check_cam(args.cam / half, prefix, half),
         }
         if args.assembly:
-            result[half]["checked_assembly"] = check_assembly(args.boards / prefix, args.assembly / half, half)
+            result[half]["checked_assembly"] = check_assembly(args.boards / prefix, args.assembly / half, half, args.cam / half)
     print(json.dumps(result, indent=2))
 
 

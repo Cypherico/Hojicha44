@@ -6,6 +6,9 @@ assumptions, not a prediction of internal IC behavior. A limit failure stays
 a blocker under --accept. Use a simulator for the physical replay.
 """
 import argparse
+from collections import Counter
+import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -22,10 +25,12 @@ R_FILTER = 3.30
 FUSE_NOMINAL_MELT_I2T = 0.00055
 FET_LIMITS = {"vds": 20, "vgs": 8, "pulse_a": 22}
 FET_VDS_DESIGN_MAX = 16.0
+LIMIT_LABELS = ("VBAT excursion", "FET absolute maximum screen", "FET voltage design margin below 4 V",
+                "board OFF >10 μA", "charge current", "battery-powered recovery")
 V071_DIVIDER_OHM = (715_000, 68_100, 100_000)
 METRICS = ("low", "high", "reverse", "discharge", "final_i", "final_v", "exposure",
            "width", "clamp_energy", "pack_energy", "fet_vds", "fet_vgs", "fet_i", "fet_energy",
-           "input_tvs_energy", "fet_power_peak", "bypass_stress_v", "bypass_peak_a")
+           "q1_vds", "q2_vds", "q1_energy", "q2_energy", "input_tvs_energy", "fet_power_peak", "bypass_stress_v", "bypass_peak_a")
 
 SCENARIOS = {
     # Reverse connects with the guard already off after a separate
@@ -35,6 +40,9 @@ SCENARIOS = {
     "reverse_while_on": ("PWL(0 3.8 1m 3.8 1.001m -4.2)", "late", 1, "220"),
     "reverse_while_on_no_usb": ("PWL(0 3.8 1m 3.8 1.001m -4.2)", "late", 0, "220"),
     "intermittent": ("PWL(0 3.8 1m 3.8 1.010m 0 1.5m 0 1.510m 3.8)", "gap", 1, "220"),
+    "contact_open": ("3.8", "gap", 1, "220"),
+    "energized_vbat_short": ("4.20", "6", 0, "220"),
+    "energized_partial_short": ("4.20", "6", 0, "220"),
     "charge": ("3.60", "6", 1, "1e12"),
     "discharge_low": ("2.75", "6", 0, "68"),
     "absent_usb": ("0", "0", 1, "1e12"),
@@ -47,10 +55,11 @@ SCENARIOS = {
 
 
 def deck(scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_ohms, fet_model=None,
-         normalize_body=False, bypass_nf=GUARD_BYPASS_NF, bypass_nh=3):
+         normalize_body=False, bypass_nf=GUARD_BYPASS_NF, bypass_nh=3, preroll_us=1000):
     source, gate, usb, load = SCENARIOS[scenario]
     if gate == "late":
-        drop = 1000.2 + delay_us
+        source = f"PWL(0 3.8 {preroll_us}u 3.8 {preroll_us+1}u -4.2)"
+        drop = preroll_us + 0.2 + delay_us
         gate = f"PWL(0 6 {drop}u 6 {drop + 0.25}u 0)"
     elif gate == "gap":
         gate = "PWL(0 6 1003u 6 1005u 0 38m 0 38.010m 6)"
@@ -60,8 +69,25 @@ def deck(scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_ohms, 
         gate = "1.5"
     off_switch = 1e9 if scenario.startswith("off_") or scenario == "absent_usb" else R_SWITCH
     initial = ".nodeset v(vbat)=4.1 v(guarded)=4.1" if scenario in {"reverse_insert", "absent_usb", "off_usb"} else ""
+    extra = ""
+    if scenario == "contact_open":
+        # Both the USB and load models remain intact. The source lead truly
+        # opens rather than being driven to 0 V as in the historical case.
+        extra = """Scontact pack_sw switch_terminal contact 0 relay
+Vcontact contact 0 PWL(0 1 1m 1 1.001m 0 1.5m 0 1.501m 1)
+.model relay SW(Ron=0.01 Roff=1e9 Vt=.5 Vh=.05)
+Ccontact pack_sw switch_terminal 2p"""
+    elif scenario.startswith("energized_"):
+        # Start powered and allow initial charge on C2 before imposing fault.
+        resistance = .05 if scenario == "energized_vbat_short" else 10
+        extra = f"""Sfault vbat 0 fault_command 0 fault
+Vfault fault_command 0 PWL(0 0 1m 0 1.001m 1)
+.model fault SW(Ron={resistance} Roff=1e12 Vt=.5 Vh=.05)"""
+    switch_input = "switch_terminal" if scenario == "contact_open" else "pack_sw"
     if scenario.endswith("_short"):
         window = ("0", "42m")
+    elif scenario == "contact_open":
+        window = ("999u", "42m")
     elif scenario == "inrush":
         window = ("27m", "28m")
     else:
@@ -97,7 +123,8 @@ Vcell cell 0 {source}
 Rpack cell rlead {source_ohms}
 Llead rlead connector {lead_nh}n
 Rfuse connector pack_sw {fuse_ohms}
-Rswitch pack_sw vin {off_switch}
+Rswitch {switch_input} vin {off_switch}
+{extra}
 Rbias vin 0 {sum(divider)}
 {bypass}
 * PESD5V0S1BA high-side screen: 10 V at 1 A, 14 V at 12 A.
@@ -129,7 +156,11 @@ Bexp exposure 0 V=i(Vcell)^2
 Bwidth width 0 V=u(abs(i(Vcell))-0.260)
 Bclamp cl_power 0 V=max(0,-v(guarded))*max(0,i(Vclamp))
 Bcell cell_power 0 V=abs(v(cell)*i(Vcell))
-Bvds fet_vds 0 V=max(abs(v(d1,common)),abs(v(d2,common)))
+Bvds1 q1_vds 0 V=abs(v(d1,common))
+Bvds2 q2_vds 0 V=abs(v(d2,common))
+Bq1 q1_power 0 V=abs(v(d1,common)*i(Vsense1))
+Bq2 q2_power 0 V=abs(v(d2,common)*i(Vsense2))
+Bvds fet_vds 0 V=max(v(q1_vds),v(q2_vds))
 Bvgs fet_vgs 0 V=abs(v(gate,common))
 Bfet fet_i 0 V=max(abs(i(Vsense1)),abs(i(Vsense2)))
 Bfetp fet_power 0 V=abs(v(d1,common)*i(Vsense1))+abs(v(d2,common)*i(Vsense2))
@@ -150,6 +181,10 @@ Btvp tv_power 0 V=abs(v(tv)*i(Vtv))
 .meas tran width INTEG v(width) from={window_from} to={window_to}
 .meas tran clamp_energy INTEG v(cl_power) from={window_from} to={window_to}
 .meas tran pack_energy INTEG v(cell_power) from={window_from} to={window_to}
+.meas tran q1_vds MAX v(q1_vds)
+.meas tran q2_vds MAX v(q2_vds)
+.meas tran q1_energy INTEG v(q1_power) from={window_from} to={window_to}
+.meas tran q2_energy INTEG v(q2_power) from={window_from} to={window_to}
 .meas tran fet_vds MAX v(fet_vds)
 .meas tran fet_vgs MAX v(fet_vgs)
 .meas tran fet_i MAX v(fet_i)
@@ -170,7 +205,9 @@ def test(path, scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_
     measured = {(m[1]): float(m[2]) for m in re.finditer(
         rf"(?m)^({'|'.join(METRICS)})\s+=\s+([e.\d+-]+)",
         run.stdout)}
-    if run.returncode or len(measured) != len(METRICS) or "aborted" in run.stderr:
+    if (run.returncode or len(measured) != len(METRICS) or
+            not all(map(math.isfinite, measured.values())) or
+            re.search(r"(?i)abort|timestep too small", run.stderr + run.stdout)):
         raise RuntimeError(run.stderr or run.stdout[-1000:])
     failures = []
     if not BAT_MIN <= measured["low"] <= measured["high"] <= BAT_MAX:
@@ -184,11 +221,11 @@ def test(path, scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_
         failures.append("board OFF >10 μA")
     if scenario == "charge" and not 0.040 <= measured["final_i"] <= 0.050:
         failures.append("charge current")
-    if scenario in {"intermittent", "discharge_low", "inrush"} and measured["final_v"] < 2.3:
+    if scenario in {"intermittent", "contact_open", "discharge_low", "inrush"} and measured["final_v"] < 2.3:
         failures.append("battery-powered recovery")
     if scenario == "inrush" and measured["discharge"] < -0.260:
         failures.append("inrush pulse requires pack characterization")
-    if scenario == "intermittent" and max(measured["reverse"], -measured["discharge"]) > 0.260:
+    if scenario in {"intermittent", "contact_open"} and max(measured["reverse"], -measured["discharge"]) > 0.260:
         failures.append("reconnect pulse requires pack characterization")
     if "reverse" in scenario and measured["reverse"] > 0.260:
         failures.append("pack pulse requires time/energy limit")
@@ -203,6 +240,7 @@ def test(path, scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--accept", action="store_true")
+    ap.add_argument("--json", type=Path, help="write exact case conditions, limits and model failures")
     ap.add_argument("--fuse-ohms", type=float, default=R_FUSE, help="cold fuse resistance for sensitivity analysis")
     ap.add_argument("--vendor-fet-model", type=Path, help="cross-check with Diodes' DMN2056U SPICE model")
     ap.add_argument("--vendor-dsub-diagnostic", action="store_true",
@@ -227,7 +265,8 @@ def main():
     if args.vendor_dsub_diagnostic:
         print("Diagnostic: DSUB nominal temperature tracks ambient. Use unchanged model for acceptance.")
     default_bypass = 0 if args.legacy_v071 else GUARD_BYPASS_NF
-    holds = []
+    results = []
+    counts = Counter()
     with TemporaryDirectory() as folder:
         path = Path(folder) / "guard.cir"
         for temp in (-20, 25, 60):
@@ -250,14 +289,24 @@ def main():
                                               args.fuse_ohms, fet_model, args.vendor_dsub_diagnostic,
                                               bypass_nf, bypass_nh)
                     except RuntimeError as error:
-                        holds.append(name)
+                        status = "model_failure"
+                        counts[status] += 1
+                        results.append({"case": name, "status": status, "error": str(error)})
                         print(f"{name}: simulation failed: {error}")
                         continue
+                    status = ("limit_violation" if set(failures).intersection(LIMIT_LABELS) else
+                              "qualification_hold" if failures else "converged_no_screen_violation")
+                    counts[status] += 1
+                    results.append({"case": name, "status": status, "metrics": data, "findings": failures})
                     print(f"{name}: {data}" + (f" HOLD: {', '.join(failures)}" if failures else ""))
-                    if failures:
-                        holds.append(name)
-    print(f"{len(holds)} fault cases require closure")
-    if holds and args.accept:
+    print(dict(counts))
+    if args.json:
+        args.json.write_text(json.dumps({
+            "model": "diagnostic_DSUB" if args.vendor_dsub_diagnostic else
+                     "unchanged_vendor" if fet_model else "bounded_switch",
+            "fuse_ohms": args.fuse_ohms, "counts": counts, "cases": results,
+        }, indent=2) + "\n")
+    if args.accept and any(row["status"] != "converged_no_screen_violation" for row in results):
         raise SystemExit(1)
 
 

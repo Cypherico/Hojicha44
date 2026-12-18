@@ -1227,14 +1227,14 @@ def svg_write(path, res):
     open(path, 'w').write('\n'.join(o))
 
 
-def emit(tag, out_dir, res):
+def emit(tag, out_dir, res, *, gasket=None):
     """Write the three vendor/order artifacts for one half."""
     dxf_write(os.path.join(out_dir, f'Hojicha44-{tag}-plate.dxf'), res)
     svg_write(os.path.join(out_dir, f'Hojicha44-{tag}-plate.svg'), res)
     json.dump({
         'half': tag, 'units': 'mm (KiCad board frame)',
         'plate': f'{PLATE_THICK}mm {MATERIAL}', 'gap': GAP,
-        'poron': {'spec': PORON_SPEC, 'pad': [PORON_PAD_L,
+        'poron': {'spec': PORON_SPEC if gasket is None else gasket, 'pad': [PORON_PAD_L,
                   PORON_PAD_W], 'faces': ['top', 'bottom'],
                   'center': 'tab root center + 2.0 outward '
                             '(fully on tongue)'},

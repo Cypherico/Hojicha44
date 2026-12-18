@@ -17,7 +17,7 @@ R = "Resistor_SMD:R_0603_1608Metric"
 C = "Capacitor_SMD:C_0603_1608Metric"
 TP = "TestPoint:TestPoint_Pad_D1.0mm"
 # Raytac MDBT50Q module-frame copper exclusions, applied on all four layers.
-RADIO_EXCLUSIONS = ((-2.3, -3.95, -0.7, -2.75), (-6.2, -7.75, 6.2, -4.0))
+RADIO_EXCLUSIONS = ((-2.3, -3.95, -0.7, -2.75), (-6.2, -7.80, 6.2, -4.0))
 GPIO = {
     "ROW0": (46, 0, 22), "ROW1": (48, 0, 24), "ROW2": (47, 1, 0),
     "ROW3": (27, 0, 11), "COL0": (56, 1, 4), "COL1": (57, 1, 6),

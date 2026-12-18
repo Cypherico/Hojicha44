@@ -22,7 +22,7 @@ from design import PARTS, RADIO_EXCLUSIONS
 from specctra import export_dsn, import_ses, outline, translate
 from placement import courtyard, place_near
 
-REVISION = "0.7.2"
+REVISION = "0.7.3"
 LAYERS = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")
 SEED = PCB / "kicad"
 FOOTPRINT_LIBRARY = HERE / "footprints" / "Integrated.pretty"

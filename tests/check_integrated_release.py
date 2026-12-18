@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Exercise known assembly and firmware release failures with disposable inputs."""
+import csv
+import hashlib
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "hardware/pcb/integrated"), str(ROOT / "firmware")]
+from integrated_receipt import verify
+from verify_cam import check_assembly
+
+
+def rejects(action, reason, error):
+    try:
+        action()
+    except error as exc:
+        if reason not in str(exc):
+            raise AssertionError(f"Expected {reason!r}, got {exc!r}") from exc
+    else:
+        raise AssertionError(f"Expected rejection for {reason}")
+    print(f"Rejected {reason}")
+
+
+def firmware_negative(normal, bench, scratch):
+    mixed = scratch / "mixed"
+    mixed.mkdir()
+    shutil.copytree(normal / "hex", mixed / "hex")
+    source_build = normal / "build"
+    dest_build = mixed / "build"
+    dest_build.mkdir()
+    controlled = source_build / "mac_left" / "hojicha44_left"
+    for variant in source_build.iterdir():
+        shadow = dest_build / variant.name
+        if variant.name != "mac_left":
+            shadow.symlink_to(variant.resolve(), target_is_directory=True)
+            continue
+        shadow.mkdir()
+        for target in variant.iterdir():
+            if target != controlled:
+                (shadow / target.name).symlink_to(target.resolve(), target_is_directory=True)
+            else:
+                local = shadow / target.name
+                files = local / "zephyr"
+                files.mkdir(parents=True)
+                (local / "CMakeCache.txt").symlink_to((target / "CMakeCache.txt").resolve())
+                for name in (".config", "zephyr.dts", "zmk.elf"):
+                    (files / name).symlink_to((target / "zephyr" / name).resolve())
+                shutil.copy(target / "zephyr/zmk.hex", files)
+    shutil.copy(normal / "BUILD-RECEIPT.json", mixed)
+    path = Path("hex/mac_left/hojicha44_left.hex")
+    shutil.copy(bench / path, mixed / path)
+    # Reproduce the audit control, including regenerating the untrusted local
+    # checksum file after changing the delivered binary.
+    (mixed / "SHA256SUMS").write_text("".join(
+        f"{hashlib.sha256(image.read_bytes()).hexdigest()}  {image.relative_to(mixed)}\n"
+        for image in sorted((mixed / "hex").rglob("*.hex"))
+    ))
+    rejects(lambda: verify(mixed), "differs from built image", ValueError)
+    shutil.copy(bench / path, dest_build / "mac_left/hojicha44_left/zephyr/zmk.hex")
+    rejects(lambda: verify(mixed), "differs from ELF-derived HEX", ValueError)
+
+
+def cam_negative(package, scratch):
+    builds = package / "KiCad"
+    for half in ("Left", "Right"):
+        cam = package / "Bare-PCB" / half
+        stem = builds / f"Hojicha44-Integrated-{half}"
+        assembly = scratch / half
+        shutil.copytree(package / "PCBA" / half, assembly)
+        check_assembly(stem, assembly, half, cam)
+
+        positions = assembly / f"{half}-positions.csv"
+        original = positions.read_text()
+        reference = f"SW_{half[0]}00"
+        with positions.open("a") as stream:
+            stream.write(f"{reference},K00,Choc,0,25.5,0,top\n")
+        rejects(lambda: check_assembly(stem, assembly, half, cam), reference, AssertionError)
+        positions.write_text(original)
+
+        map_dir = scratch / f"{half}-drills"
+        map_dir.mkdir()
+        for source in cam.iterdir():
+            if source.name != "Via-Treatment.csv":
+                (map_dir / source.name).symlink_to(source.resolve())
+        treatment = cam / "Via-Treatment.csv"
+        with treatment.open(newline="") as stream:
+            reader = csv.DictReader(stream)
+            rows = list(reader)
+        # Keep only the three QFN sites previously named in order notes.
+        with (map_dir / treatment.name).open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=reader.fieldnames)
+            writer.writeheader()
+            writer.writerows(rows[:3])
+        rejects(lambda: check_assembly(stem, assembly, half, map_dir),
+                "via treatment map differs", AssertionError)
+
+
+if __name__ == "__main__":
+    normal, bench, package = map(Path, sys.argv[1:])
+    verify(normal)
+    with tempfile.TemporaryDirectory() as scratch:
+        firmware_negative(normal, bench, Path(scratch))
+        cam_negative(package, Path(scratch))
