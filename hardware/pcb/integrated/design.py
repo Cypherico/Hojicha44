@@ -1,7 +1,7 @@
 """Component and pin authority for the integrated Hojicha44 carriers."""
 from dataclasses import dataclass
 
-REVISION = "0.7.5"
+REVISION = "0.7.6"
 
 
 @dataclass(frozen=True)
@@ -42,6 +42,7 @@ PMIC_PINS = (
 GUARD_DIVIDER_OHM = (715_000, 64_900, 100_000)
 GUARD_BYPASS_NF = 10
 GUARD_SNUBBER_NF = 10
+GUARD_DAMPING_OHM = 1.5
 
 # Offsets in native KiCad coordinates from the former MCU anchor. A
 # negative Y offset places a part farther north. Both ports face north.
@@ -71,7 +72,7 @@ PARTS = (
          {**pins("PACK_POS", "GND", "NTC", "GND"), "MP": None}, (10, 25.0)),
     Part("Q1", "DMN2056U-7", "Package_TO_SOT_SMD:SOT-23", pins("GATE", "SOURCES", "BAT_ON"), (10.0, 15.0)),
     Part("Q2", "DMN2056U-7", "Package_TO_SOT_SMD:SOT-23", pins("GATE", "SOURCES", "GUARDED"), (10, 19), 180),
-    Part("F1", "0466.200NRHF", "Fuse:Fuse_1206_3216Metric", pins("PACK_POS", "PACK_FUSED"), (10, 4.8)),
+    Part("F1", "0466.200NRHF", "Fuse:Fuse_1206_3216Metric", pins("PACK_POS", "FUSE_OUT"), (10, 4.8)),
     Part("DS1", "PMEG2010ER,115", "Diode_SMD:Nexperia_CFP3_SOD-123W", pins("GUARDED", "GND"), (10, 1.5), 90),
     Part("L1", "DFE201612E-2R2M=P2", "Inductor_SMD:L_Murata_DFE201610P", pins("BUCK_SW", "VDD"), (6.5, -6.5)),
     # The BAT clamp is a transient aid; its forward drop must be verified
@@ -91,6 +92,9 @@ PARTS = (
     # Isolate the charger and the guard's VOUT sense from a short negative
     # pulse at the FET drain. C2 adds hold-up during guard turn-off.
     Part("R11", "CRCW20103R30FKEFHP", "Resistor_SMD:R_2010_5025Metric", pins("GUARDED", "VBAT"), (10.0, 22.0)),
+    # Dampen the conducting reversal ahead of the disconnect and the guard.
+    Part("R12", "CRCW20101R50FKEFHP", "Integrated:R_2010_5025Metric_Back",
+         pins("FUSE_OUT", "PACK_FUSED"), (0, 0)),
     Part("C1", "GRM188R61E105KA12D", C, pins("VBUS", "GND"), (9.5, -5.0)),
     Part("C2", "GRM188C81C475KE11D", "Integrated:C_0603_1608Metric_Back",
          pins("VBAT", "GND"), (11, -16)),

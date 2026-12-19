@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 import subprocess
 from tempfile import TemporaryDirectory
-from design import GUARD_BYPASS_NF, GUARD_DIVIDER_OHM, GUARD_SNUBBER_NF, REVISION
+from design import GUARD_BYPASS_NF, GUARD_DAMPING_OHM, GUARD_DIVIDER_OHM, GUARD_SNUBBER_NF, REVISION
 
 # PMIC design bounds, deliberately inside the upper absolute maximum.
 BAT_MIN = -0.3
@@ -57,7 +57,7 @@ SCENARIOS = {
 
 def deck(scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_ohms, fet_model=None,
          normalize_body=False, bypass_nf=GUARD_BYPASS_NF, bypass_nh=3, preroll_us=1000, *,
-         snubber_nf=0, snubber_nh=2):
+         snubber_nf=0, snubber_nh=2, damper_ohm=0, damper_nh=10):
     source, gate, usb, load = SCENARIOS[scenario]
     if gate == "late":
         source = f"PWL(0 3.8 {preroll_us}u 3.8 {preroll_us+1}u -4.2)"
@@ -125,11 +125,17 @@ C11 c11 0 {bypass_nf}n""" if bypass_nf else """Vlocal c11 0 0"""
                f"Rsnubber cs_esr cs_body 0.10\n"
                f"C13 cs_body common {snubber_nf}n") if snubber_nf else ""
     divider = GUARD_DIVIDER_OHM if bypass_nf else V071_DIVIDER_OHM
+    if damper_ohm:
+        damper = f"Ldamped fuse_out damp_pin {damper_nh}n\nRdamped damp_pin pack_sw {damper_ohm}"
+        fuse_out = "fuse_out"
+    else:
+        damper, fuse_out = "", "pack_sw"
     return f"""Hojicha44 integrated guard {scenario}, {temp} C, {delay_us} us
 Vcell cell 0 {source}
 Rpack cell rlead {source_ohms}
 Llead rlead connector {lead_nh}n
-Rfuse connector pack_sw {fuse_ohms}
+Rfuse connector {fuse_out} {fuse_ohms}
+{damper}
 Rswitch {switch_input} vin {off_switch}
 {extra}
 Rbias vin 0 {sum(divider)}
@@ -206,10 +212,11 @@ Btvp tv_power 0 V=abs(v(tv)*i(Vtv))
 
 
 def test(path, scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_ohms, fet_model,
-         normalize_body=False, bypass_nf=GUARD_BYPASS_NF, bypass_nh=3, *, snubber_nf=0, snubber_nh=2):
+         normalize_body=False, bypass_nf=GUARD_BYPASS_NF, bypass_nh=3, *, snubber_nf=0, snubber_nh=2, damper_ohm=0, damper_nh=10):
     path.write_text(deck(scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_ohms,
                          fet_model, normalize_body, bypass_nf, bypass_nh,
-                         snubber_nf=snubber_nf, snubber_nh=snubber_nh))
+                         snubber_nf=snubber_nf, snubber_nh=snubber_nh,
+                         damper_ohm=damper_ohm, damper_nh=damper_nh))
     run = subprocess.run(["ngspice", "-b", str(path)], capture_output=True, text=True)
     measured = {(m[1]): float(m[2]) for m in re.finditer(
         rf"(?m)^({'|'.join(METRICS)})\s+=\s+([e.\d+-]+)",
@@ -218,6 +225,8 @@ def test(path, scenario, temp, delay_us, source_ohms, bat_cap_uf, lead_nh, fuse_
             not all(map(math.isfinite, measured.values())) or
             re.search(r"(?i)abort|timestep too small", run.stderr + run.stdout)):
         raise RuntimeError(run.stderr or run.stdout[-1000:])
+    if damper_ohm:
+        measured["damper_energy_j"] = damper_ohm * measured["exposure"]
     failures = []
     if not BAT_MIN <= measured["low"] <= measured["high"] <= BAT_MAX:
         failures.append("VBAT excursion")
@@ -258,6 +267,7 @@ def main():
     legacy.add_argument("--legacy-v071", action="store_true", help="omit C11 and use the v0.7.1 divider")
     legacy.add_argument("--legacy-v074", action="store_true",
                         help="replay v0.7.4 hardware and its original effective capacitance cases")
+    legacy.add_argument("--legacy-v075", action="store_true", help="replay v0.7.5 without the series damper")
     ap.add_argument("--extended", action="store_true",
                     help="include fast-path parasitic and slow-turn-off reverse corners")
     args = ap.parse_args()
@@ -281,6 +291,7 @@ def main():
         print("Diagnostic: DSUB nominal temperature tracks ambient. Use unchanged model for acceptance.")
     default_bypass = 0 if args.legacy_v071 else GUARD_BYPASS_NF
     fitted_snubber = 0 if args.legacy_v071 or args.legacy_v074 else GUARD_SNUBBER_NF
+    fitted_damper = 0 if args.legacy_v071 or args.legacy_v074 or args.legacy_v075 else GUARD_DAMPING_OHM
     results = []
     counts = Counter()
     with TemporaryDirectory() as folder:
@@ -306,6 +317,9 @@ def main():
                         cap = {1.0: 2.0, 2.2: 3.3, 2.64: 5.2}[cap]
                         snubber_nf = fitted_snubber * (1.06 if bypass_nh == 2 else .94)
                         snubber_nh = 8 if bypass_nh >= 10 else 2
+                    # Favor minimum resistance for fault peaks, maximum
+                    # resistance for end-to-end charge and UV recovery.
+                    damper = fitted_damper * (1.02 if scenario in {"charge", "discharge_low"} else .98)
                     name = (f"{scenario} {temp:+} C {delay} us / {source} ohm / {cap} uF / {nh} nH"
                             f" / C11 {bypass_nf:g} nF, loop {bypass_nh:g} nH"
                             f" / C13 {snubber_nf:g} nF, loop {snubber_nh:g} nH")
@@ -314,11 +328,13 @@ def main():
                         "source_ohms": source, "effective_vbat_uf": cap, "harness_nh": nh,
                         "bypass_nf": bypass_nf, "bypass_loop_nh": bypass_nh,
                         "snubber_nf": snubber_nf, "snubber_loop_nh": snubber_nh,
+                        "damper_ohm": damper, "damper_loop_nh": 10 if damper else 0,
                     }
                     try:
                         data, failures = test(path, scenario, temp, delay, source, cap, nh,
                                               args.fuse_ohms, fet_model, args.vendor_dsub_diagnostic,
-                                              bypass_nf, bypass_nh, snubber_nf=snubber_nf, snubber_nh=snubber_nh)
+                                              bypass_nf, bypass_nh, snubber_nf=snubber_nf, snubber_nh=snubber_nh,
+                                              damper_ohm=damper, damper_nh=10)
                     except RuntimeError as error:
                         status = "model_failure"
                         counts[status] += 1
@@ -334,7 +350,8 @@ def main():
     if args.json:
         args.json.write_text(json.dumps({
             "hardware_revision": ("v0.7.1" if args.legacy_v071 else
-                                  "v0.7.4" if args.legacy_v074 else f"v{REVISION}"),
+                                  "v0.7.4" if args.legacy_v074 else
+                                  "v0.7.5" if args.legacy_v075 else f"v{REVISION}"),
             "configuration": vars(args) | {"json": None, "vendor_fet_model": None},
             "vendor_model_sha256": vendor_model_sha256,
             "solver": next(line.strip() for line in subprocess.check_output(

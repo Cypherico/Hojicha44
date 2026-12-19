@@ -28,6 +28,7 @@ VDDIO_BYPASS = {"Left": (126.50, -36.40), "Right": (209.89, -38.20)}
 # C13 is under Q2 to reuse its drain via and limit snubber loop length.
 GUARD_SNUBBER = {"Left": (128.00, -13.475), "Right": (211.50, -13.475)}
 VBAT_RESERVOIR = {"Left": (129.00, -48.0), "Right": (212.50, -48.0)}
+GUARD_DAMPER = {"Left": (129.65, -28.70, 90), "Right": (215.65, -29.20, 0)}
 
 LAYERS = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")
 SEED = PCB / "kicad"
@@ -343,6 +344,9 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
             x, y = VDDIO_BYPASS[half]
         elif part.ref == f"C_{tag}13":
             x, y = GUARD_SNUBBER[half]
+        elif part.ref == f"R_{tag}12":
+            x, y, angle = GUARD_DAMPER[half]
+            part = replace(part, angle=angle)
         elif part.ref == f"C_{tag}2":
             x, y = VBAT_RESERVOIR[half]
             # Preserve the other placements that use the original top-side
@@ -396,6 +400,7 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
         board_text = add_vddio_bypass(board_text, half, by_ref)
         board_text = add_guard_snubber(board_text, half, by_ref)
         board_text = add_vbat_reservoir(board_text, half, by_ref)
+        board_text = add_guard_damper(board_text, half, by_ref)
     perimeter = " ".join(f"(xy {x} {y})" for x, y in outline(audit.split_top(board_text)))
     ground = next(net.get("code") for net in xml.findall("./nets/net") if net.get("name") == "/GND")
     zone = f'''(zone (net {ground}) (net_name "/GND") (layer "In1.Cu")
@@ -475,6 +480,34 @@ def add_vbat_reservoir(board, half, by_ref):
     ):
         records.append(f'(segment (start {start[0]:.3f} {start[1]:.3f}) (end {end[0]:.3f} {end[1]:.3f}) '
                        f'(width 0.25) (layer "B.Cu") (net {net}))')
+    return board.rstrip()[:-1] + "\n".join(records) + "\n)\n"
+
+
+def add_guard_damper(board, half, by_ref):
+    # Release the old top connection between F1 and the PACK_FUSED via.
+    # The relocated circuit uses the same outgoing route to the switch.
+    fuse_out, pack_fused = (by_ref[f"R_{half[0]}12"][pin][0] for pin in ("1", "2"))
+    stubs = [block for kind, block in audit.split_top(board)
+             if kind == "segment" and '(layer "F.Cu")' in block and f'(net {pack_fused})' in block]
+    if len(stubs) != (5 if half == "Left" else 3):
+        raise ValueError(f"{half}: old fuse connection does not match the routed session")
+    for stub in stubs:
+        board = board.replace(stub, "", 1)
+    if half == "Left":
+        fuse, switch = (129.8, -26.6), (129.1, -29.8)
+        obsolete_via, = (block for kind, block in audit.split_top(board)
+                         if kind == "via" and "(at 129.100000 -29.800000)" in block
+                         and f"(net {pack_fused})" in block)
+        board = board.replace(obsolete_via, "", 1)
+    else:
+        fuse, switch = (213.3, -27.8), (215.839, -27.589)
+    x, y, angle = GUARD_DAMPER[half]
+    records = [f'(via (at {fuse[0]} {fuse[1]}) (size 0.56) (drill 0.25) '
+               f'(layers "F.Cu" "B.Cu") (net {fuse_out}))']
+    for via, offset, net in ((fuse, -2.3125, fuse_out), (switch, 2.3125, pack_fused)):
+        pad = translate(x, y, angle, offset, 0)
+        records.append(f'(segment (start {via[0]:.6f} {via[1]:.6f}) (end {pad[0]:.6f} {pad[1]:.6f}) '
+                       f'(width 0.45) (layer "B.Cu") (net {net}))')
     return board.rstrip()[:-1] + "\n".join(records) + "\n)\n"
 
 

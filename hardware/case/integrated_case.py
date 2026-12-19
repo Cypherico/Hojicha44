@@ -57,11 +57,14 @@ def check_half(args, half):
 
     backside = {ref.replace(f"_{half[0]}", "") for ref, _, _, _, block in footprints(board)
                 if '(layer "B.Cu")' in block.split('(property "Reference"')[0]}
-    for ref in ("C2", "C12", "C13"):
+    for ref, (length, width, height) in {
+        "C2": (2.30, 1.10, 1.05), "C12": (2.30, 1.10, 1.0),
+        "C13": (2.30, 1.10, 1.0), "R12": (6.10, 2.90, .8),
+    }.items():
         if ref in backside:
             x, y, turn = refs[ref]
-            height = 1.05 if ref == "C2" else 1.0
-            underside = cq.Solid.makeBox(2.30, 1.10, height, (-1.15, -0.55, -P.PCB_THICK_MAX - height))
+            underside = cq.Solid.makeBox(length, width, height,
+                                         (-length/2, -width/2, -P.PCB_THICK_MAX - height))
             models[ref] = underside.rotate((0, 0, 0), (0, 0, 1), turn).translate((x, y, 0))
 
     x, y, turn = refs["J1"]
