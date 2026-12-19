@@ -4,7 +4,7 @@ The v0.7.2 engineering carrier replaces both nice!nano sockets and their module 
 
 The stock nice!nano limits access to charger and thermistor configuration. A standalone charger alongside the Raytac would still need a separate regulator, source selection and battery reporting. The nPM1304 combines those functions with hardware thermistor monitoring and maintains the nRF52840 and ZMK software architecture. This trades module-level replacement and USB recovery for an SMT assembly and factory SWD fixture. Early parts and code should be checked against Nordic’s PMIC errata before power-on. [Nordic reference circuits](https://docs.nordicsemi.com/r/bundle/ps_npm1304/page/chapters/hw_layout/pegasus_ref_circuitry/frontpage.html) · [Nordic errata](https://docs.nordicsemi.com/r/bundle/errata_npm1304_rev1/)
 
-**v0.7.4 technical CAM review only.** Both boards add local VDDIO bypass C12. The [current corrective engineering record](evidence/v0.7.4/REMEDIATION.md) gives exact charge-disabled firmware provenance, fresh CAD/CAM verification and the updated guard results. FET voltage and PMIC negative input limits are exceeded in the refined bounded simulation. Ordering, populated assembly and operation are held in the [qualification register](../../spec/qualification.json). The historical v0.7.3 corrective record and v0.7.2 engineering results below are retained for comparison. Use the current record for release decisions.
+**v0.7.5 technical CAM review only.** Both boards add an underside C13 directly across Q2 and an underside 4.7 µF VBAT reservoir C2. The [current engineering record](evidence/v0.7.5/CHANGES.md) gives actual fault margins, test evidence and review conditions. The 16 V project limit still fails at the 8 nH loop sensitivity, and unchanged vendor-model failures remain. Use the [qualification register](../../spec/qualification.json) for ordering, assembly and power holds. The [v0.7.4 record](evidence/v0.7.4/REMEDIATION.md) and earlier results below are historical.
 
 ## Design and assembly
 
@@ -104,7 +104,7 @@ hardware/case/.venv/bin/python hardware/case/integrated_case.py \
   hardware/pcb/integrated/kicad out/p0-case /path/to/kicad/3dmodels \
   out/integrated/case-final --battery out/integrated/shallow-pcb --plates hardware/plate/integrated
 npm test
-python3 hardware/release_candidate.py --static --candidate v0.7.4
+python3 hardware/release_candidate.py --static --candidate v0.7.5
 ```
 
 KiCad 10.0.6 reports zero ERC, DRC warnings or errors, unconnected items and schematic parity differences on both sides. The former 64 warnings per side were resolved with the version-controlled project library. This preserves each deliberate handed thumb adjustment, while the DS3 lands now follow TI’s DCK drawing and PMIC signal lands match the Nordic reference CAM. The QFN exposed pad measures 3.50 × 3.50 mm, with four 1.41 mm rounded paste apertures covering approximately 63%. Each 0.25 mm plated exposed-pad drill must be filled and capped. [Canonical land patterns](footprints/) · [Left DRC](evidence/Left-DRC.json) · [Right DRC](evidence/Right-DRC.json)

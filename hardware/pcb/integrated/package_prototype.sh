@@ -7,7 +7,7 @@ requested="${1:?Provide a fresh output directory}"
 fw="$(cd "${2:?Provide the charging-disabled firmware build output}" && pwd)"
 ki="${KICAD_CLI:-kicad-cli}"
 py="${H44_PYTHON:-python3}"
-"$py" -B "$hardware/qualification.py" v0.7.4 --require technical_cam_review
+"$py" -B "$hardware/qualification.py" v0.7.5 --require technical_cam_review
 "$py" "$hardware/../firmware/integrated_receipt.py" "$fw"
 mkdir -p "$(dirname "$requested")"
 destination="$(cd "$(dirname "$requested")" && pwd)/$(basename "$requested")"
@@ -24,7 +24,7 @@ cp "$hardware/spec/integrated-battery-enquiry.md" "$out/Verification/"
 mkdir "$out/Verification/v0.7.2"
 cp "$root/evidence/PRE-FAB-VERIFICATION.md" "$root"/evidence/fault-sweep*.txt \
    "$root"/evidence/{guard-limits,mechanical-fit,packaging,battery-clearance}.json "$out/Verification/v0.7.2/"
-cp -R "$root"/evidence/{v0.7.3,v0.7.4} "$out/Verification/"
+cp -R "$root"/evidence/{v0.7.3,v0.7.4,v0.7.5} "$out/Verification/"
 cp -R "$root/evidence/v0.7.1" "$out/Verification/"
 cp -R "$hardware/case/print/integrated" "$out/Mechanical/Enclosure"
 cp -R "$hardware/plate/integrated" "$out/Mechanical/Plate"
@@ -72,7 +72,9 @@ for half in Left Right; do
     unzip -tq "$out/Bare-PCB/$half-Gerbers.zip"
 done
 if [[ -n "${H44_BENCH_BUILDS:-}" ]]; then
-    "$py" -B "$hardware/../tests/check_integrated_release.py" "$fw" "$H44_BENCH_BUILDS" "$out" \
+    args=("$fw" "$H44_BENCH_BUILDS" "$out")
+    if [[ -n "${H44_SLEEP_BUILDS:-}" ]]; then args+=("$H44_SLEEP_BUILDS"); fi
+    "$py" -B "$hardware/../tests/check_integrated_release.py" "${args[@]}" \
         > "$out/Verification/release-negative.log"
 fi
 find "$out/Mechanical" -type f -name '.DS_Store' -delete

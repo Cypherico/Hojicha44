@@ -1,17 +1,18 @@
-# Fitted parts, manufacturability and cost | v0.7.4 controlled review
+# Fitted parts, manufacturability and cost | v0.7.5 controlled review
 
-**F/R.** PCBA/Left/Left-BOM.csv and PCBA/Right/Right-BOM.csv group 79 refs per half into 33 lines covering 29 distinct MPNs. Four socket lines include hand-specific thumb variants. Strip L/R hand tags when reading the table. Assembly is SMT unless marked THT or mixed. Three fiducials and eight test points are not purchases. No substitute or DNP electrical variant is assumed. No battery is a fitted PCBA line.
+**F/R.** PCBA/Left/Left-BOM.csv and PCBA/Right/Right-BOM.csv group 80 refs per half into 35 lines covering 30 distinct MPNs. Four socket lines include hand-specific thumb variants. Strip L/R hand tags when reading the table. Assembly is SMT unless marked THT or mixed. Three fiducials and eight test points are not purchases. No substitute or DNP electrical variant is assumed. No battery is a fitted PCBA line.
 
 **Reading the last column.** Distributor status / indicated stock / USD each. A = catalogue indicated active. ? or – = no sufficiently clear lifecycle, stock or single-unit price established for that exact entry. The links are technical sources or listing leads. These are indexed web observations, potentially stale or from different dates, not an inventory reservation, complete reel quote or lifecycle commitment. A price with zero displayed stock is a reference only. Exact suffix, lot and region matter. Do not infer global unavailability. Elma comparison site prices are starting offers at varying quantities. Some distributor links may redirect by region.
 
 |Ref|Manufacturer and source|Package, key screen and action|Life / pieces / USD|
 |---|---|---|---|
 |C1|Murata [GRM188R61E105KA12D](https://www.digikey.com/en/products/detail/wec/GRM188R61E105KA12D/26462312)|0603 1 µF 25 V X5R. Effective USB input C and surge|? / – / –|
-|C2,8|Murata [GRM188R61A225KE34D](https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61A225KE34D/587056)|0603 2.2 µF 10 V X5R. VBAT minimum bias and VDD|? / – / –|
+|C2|Murata [GRM188C81C475KE11D](https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM188C81C475KE11D%22%5D&partnumbers=%5B%22GRM188C81C475KE11%22%5D)|Bottom 0603 4.7 µF 16 V ±10% X6S. Confirm effective capacitance and PMIC application allowance|? / – / –|
+|C8|Murata [GRM188R61A225KE34D](https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61A225KE34D/587056)|0603 2.2 µF 10 V X5R. VDD|? / – / –|
 |C3–5|Murata [GRM188R61C106MA73D](https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61C106MA73D/3900482)|0603 10 µF 16 V ±20% X5R. VSYS/VDD. Secure bias data and stock|A / 0 / 0.26000|
 |C6|Murata [GRM188R61A105KA61D](https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61A105KA61D/587071)|0603 1 µF 10 V X5R. VBUSOUT effective value E2|A / 1,020,568 / 0.12000|
 |C7,10|Murata [GRM188R71C104KA01D](https://www.digikey.com/en/products/detail/murata-electronics/GRM188R71C104KA01D/587060)|0603 100 nF 16 V X7R. Relocate for E1 review|? / – / –|
-|C11|Murata [GRM1885C1H103JA01J](https://www.digikey.com/en/products/detail/murata-electronics/GRM1885C1H103JA01J/4905215)|0603 10 nF 50 V ±5% C0G only. Loop and pulse sensitivity G1|A / 12,611 / 0.13000|
+|C11,13|Murata [GRM1885C1H103JA01J](https://www.digikey.com/en/products/detail/murata-electronics/GRM1885C1H103JA01J/4905215)|0603 10 nF 50 V ±5% C0G only. Loop and pulse sensitivity G1|A / 12,611 / 0.13000|
 |DS1|Nexperia [PMEG2010ER,115](https://www.digikey.com/en/products/detail/nexperia-usa-inc/PMEG2010ER-115/2119861)|CFP3 SOD123W 20 V 1 A. Cathode GUARDED. Reverse leakage and hot clamp|A / 156,101 / 0.42000|
 |DS2|Nexperia [PESD5V0S1BA,115](https://www.digikey.com/en/products/detail/nexperia-usa-inc/PESD5V0S1BA-115/1157463)|SOD323 5 V bidirectional. 130 W 8/20 µs. Secure supply and characterize ns overshoot|A / 0 / 0.41000|
 |DS3|TI [TPD2E2U06DCKR](https://www.digikey.com/en/products/detail/texas-instruments/TPD2E2U06DCKR/11502208)|SC70-3 5.5 V VRWM. DCK pin 3 GND. No DRL swap|A / 17 / 0.60000|

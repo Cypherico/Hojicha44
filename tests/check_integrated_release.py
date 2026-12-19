@@ -112,11 +112,13 @@ def cam_negative(package, scratch):
             if source != ipc:
                 (c12 / source.name).symlink_to(source.resolve())
         modified = ipc.read_text()
-        needle = f"C_{half[0]}12 -1"
-        if needle not in modified:
-            raise AssertionError("C12 IPC negative fixture is stale")
-        (c12 / ipc.name).write_text(modified.replace(needle, f"C_{half[0]}12 -3", 1))
-        rejects(lambda: check_cam(c12, stem.name, half), "C12 IPC pad absent or incorrect", ValueError)
+        for number in (2, 12, 13):
+            needle = f"C_{half[0]}{number} -1"
+            if needle not in modified:
+                raise AssertionError(f"C{number} IPC negative fixture is stale")
+            (c12 / ipc.name).write_text(modified.replace(needle, f"C_{half[0]}{number} -3", 1))
+            rejects(lambda: check_cam(c12, stem.name, half),
+                    f"C{number} IPC pad absent or incorrect", ValueError)
 
         positions = assembly / f"{half}-positions.csv"
         original = positions.read_text()
@@ -145,8 +147,11 @@ def cam_negative(package, scratch):
 
 
 if __name__ == "__main__":
-    normal, bench, package = map(Path, sys.argv[1:])
+    normal, bench, package, *sleep = map(Path, sys.argv[1:])
     verify(normal)
+    if sleep:
+        candidate, = sleep
+        rejects(lambda: verify(candidate), "Manufacturing package requires charging disabled", ValueError)
     with tempfile.TemporaryDirectory() as scratch:
         firmware_negative(normal, bench, Path(scratch))
         cam_negative(package, Path(scratch))

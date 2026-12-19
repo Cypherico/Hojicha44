@@ -61,6 +61,10 @@ def verify(files, current=False):
         raise ValueError("Engineering receipt differs from the current source tree")
     build = json.loads(files["Firmware/BUILD-RECEIPT.json"])
     firmware = checksums(files["Firmware/SHA256SUMS"].decode())
+    if engineering["source_revision"] not in {"v0.7.3", "v0.7.4"}:
+        if build.get("purpose") != "charging_disabled" or any(
+                target.get("sleep_enabled") is not False for target in build["targets"]):
+            raise ValueError("CAM archive includes a non-release firmware policy")
     if build["source"] != json.loads(files["Firmware/SOURCE.json"]):
         raise ValueError("Firmware source and build receipts disagree")
     expected = {(variant, f"hojicha44_{half}") for variant in VARIANTS for half in ("left", "right")}

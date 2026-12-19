@@ -481,14 +481,19 @@ def add_vbat_reservoir(board, half, by_ref):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", type=Path, help="output directory, defaults to the repository KiCad project")
-    ap.add_argument("--sessions", type=Path, help="directory of routed Specctra sessions")
+    routing = ap.add_mutually_exclusive_group()
+    routing.add_argument("--sessions", type=Path, help="directory of routed Specctra sessions, defaults to checked-in routing")
+    routing.add_argument("--unrouted", action="store_true",
+                         help="export an unrouted intermediate instead of importing the routed sessions")
     ap.add_argument("--router-seed", type=Path, help="directory of Specctra sessions to continue routing")
     ap.add_argument("--reuse-trunks", action="store_true", help="reuse legacy matrix trunks outside the power bay")
     ap.add_argument("--half", choices=("Left", "Right"))
     args = ap.parse_args()
-    if args.output is None:
-        args.output = HERE / "kicad"
-        args.sessions = args.sessions or HERE / "routing"
+    args.output = args.output or HERE / "kicad"
+    if args.unrouted and args.output.resolve() == HERE / "kicad":
+        ap.error("unrouted intermediates need a separate --output directory")
+    if not args.unrouted and args.sessions is None:
+        args.sessions = HERE / "routing"
     args.output.mkdir(parents=True, exist_ok=True)
     shutil.copytree(FOOTPRINT_LIBRARY, args.output / FOOTPRINT_LIBRARY.name, dirs_exist_ok=True)
     for folder, filenames in {
