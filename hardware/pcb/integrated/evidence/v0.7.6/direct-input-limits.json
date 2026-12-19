@@ -1,0 +1,22 @@
+{
+  "rail_V": [
+    2.09,
+    2.31
+  ],
+  "pull_ohm": [
+    11000,
+    16000
+  ],
+  "closed_path_allowance_ohm": 5,
+  "open_leakage_allowance_uA": 2.0,
+  "noise_reserve_V": 0.1,
+  "low_margin_V": 0.62604,
+  "high_margin_V": 0.595,
+  "low_budget_after_noise_V": 0.52604,
+  "high_budget_after_noise_V": 0.495,
+  "held_key_uA": [
+    130.584,
+    209.905
+  ],
+  "all_keys_held_upper_mA": 4.41
+}

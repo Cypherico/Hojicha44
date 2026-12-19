@@ -31,12 +31,14 @@ def inputs():
 
 
 def write(package, kicad):
+    if git("status", "--porcelain", "--", *INPUTS):
+        raise ValueError("Commit the engineering inputs before issuing a CAM receipt")
     sources = inputs()
     outputs = hashes((file for file in package.rglob("*") if file.is_file()), package)
     record = {
         "base_commit": git("rev-parse", "HEAD").strip(),
         "source_revision": "v" + REVISION,
-        "source_worktree_dirty": bool(git("status", "--porcelain", "--", *INPUTS)),
+        "source_worktree_dirty": False,
         "source_sha256": sources,
         "generated_sha256": outputs,
         "toolchain": {"kicad": subprocess.check_output([kicad, "version"], text=True).strip()},

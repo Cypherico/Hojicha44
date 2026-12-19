@@ -36,7 +36,8 @@ def transient_bounds():
     clearing_table_s = 0.2
     # Sensitivity low circuit resistance excludes channel resistance and
     # uses a fixed 50 mΩ downstream fault. Not a pack or fuse specification.
-    unfiltered_r = 0.05 + 0.8 + 0.10 + 0.05
+    damper_ohm = 1.47  # 1.5 ohm, including temperature and tolerance budget
+    unfiltered_r = 0.05 + 0.8 + 0.10 + 0.05 + damper_ohm
     filtered_r = unfiltered_r + 3.30 * 0.99
     peak_unfiltered = vbat / unfiltered_r
     peak_filtered = vbat / filtered_r
@@ -46,11 +47,13 @@ def transient_bounds():
         "C13_stored_energy_at_16V_J": 0.5 * 10.6e-9 * 16**2,
         "harness_inductance_energy_at_unfiltered_short_J": 0.5 * l_lead * peak_unfiltered**2,
         "short_initial_upper_A_guards_on": {"before_R11": peak_unfiltered, "after_R11": peak_filtered},
+        "R12_short_initial_W": {"before_R11": peak_unfiltered**2 * damper_ohm,
+                                  "after_R11": peak_filtered**2 * damper_ohm},
         "R11_short_initial_W": peak_filtered**2 * 3.30 * 0.99,
-        "R11_constant_current_energy_J_at_0.2s": peak_filtered**2 * 3.30 * 0.99 * clearing_table_s,
+        "R11_energy_J_for_illustrative_0.2s": peak_filtered**2 * 3.30 * 0.99 * clearing_table_s,
         "datasheet_25C_fuse_max_s_at_300pct": clearing_table_s,
         "note": "Stored and initial energy bounds do not predict clearing or repetitive SOA. "
-                "The 0.2 s is a table condition at 25 C, not a switch or pack limit.",
+                "The 0.2 s table row at 25 C cannot be applied as a clearing time at the calculated current.",
     }
 
 

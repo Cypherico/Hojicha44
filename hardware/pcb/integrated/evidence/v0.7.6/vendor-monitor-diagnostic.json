@@ -1,0 +1,814 @@
+{
+  "configuration": "diagnostic postprocessed voltage only; original model and electrical deck remain unchanged apart from removal of reporting nodes",
+  "counts": {
+    "model_failure": 31
+  },
+  "cases": [
+    {
+      "case": "reverse_while_on -20 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "conditions": {
+        "scenario": "reverse_while_on",
+        "temperature_c": -20,
+        "delay_us": 12,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 500,
+        "bypass_nf": 9.399999999999999,
+        "bypass_loop_nh": 15,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 8,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 1.01037,
+        "vbat_max": 3.95985,
+        "q1_vds": 16.8961,
+        "q2_vds": 13.0534,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00101263, timestep = 2.5e-18: trouble with node \"v.x2.vfb#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on_no_usb -20 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "conditions": {
+        "scenario": "reverse_while_on_no_usb",
+        "temperature_c": -20,
+        "delay_us": 12,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 500,
+        "bypass_nf": 9.399999999999999,
+        "bypass_loop_nh": 15,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 8,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 0.816014,
+        "vbat_max": 3.70289,
+        "q1_vds": 21.4062,
+        "q2_vds": 17.2728,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00101263, timestep = 2.5e-18: trouble with x1:nmos-instance m.x1.m1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_insert +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_insert",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.07476,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_insert +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_insert",
+        "temperature_c": 60,
+        "delay_us": 4,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.07476,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_insert +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_insert",
+        "temperature_c": 60,
+        "delay_us": 4,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.07476,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_insert +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_insert",
+        "temperature_c": 60,
+        "delay_us": 5,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 300,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.07476,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_insert +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "conditions": {
+        "scenario": "reverse_insert",
+        "temperature_c": 60,
+        "delay_us": 8,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 500,
+        "bypass_nf": 9.399999999999999,
+        "bypass_loop_nh": 10,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 8,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.07476,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_insert +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "conditions": {
+        "scenario": "reverse_insert",
+        "temperature_c": 60,
+        "delay_us": 12,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 500,
+        "bypass_nf": 9.399999999999999,
+        "bypass_loop_nh": 15,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 8,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.07476,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_insert +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_insert",
+        "temperature_c": 60,
+        "delay_us": 5,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 5.2,
+        "harness_nh": 300,
+        "bypass_nf": 10.600000000000001,
+        "bypass_loop_nh": 2,
+        "snubber_nf": 10.600000000000001,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.07476,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.93034,
+        "vbat_max": 3.96185,
+        "q1_vds": 0.0131031,
+        "q2_vds": 0.0130977,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on",
+        "temperature_c": 60,
+        "delay_us": 4,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.90606,
+        "vbat_max": 3.95923,
+        "q1_vds": 0.0133024,
+        "q2_vds": 0.013297,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on",
+        "temperature_c": 60,
+        "delay_us": 4,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.92685,
+        "vbat_max": 3.95923,
+        "q1_vds": 0.0133855,
+        "q2_vds": 0.01338,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on",
+        "temperature_c": 60,
+        "delay_us": 5,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 300,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.89077,
+        "vbat_max": 3.95923,
+        "q1_vds": 0.0150241,
+        "q2_vds": 0.0150189,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100051, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "conditions": {
+        "scenario": "reverse_while_on",
+        "temperature_c": 60,
+        "delay_us": 8,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 500,
+        "bypass_nf": 9.399999999999999,
+        "bypass_loop_nh": 10,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 8,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.89286,
+        "vbat_max": 3.95792,
+        "q1_vds": 0.0145336,
+        "q2_vds": 0.0145282,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "conditions": {
+        "scenario": "reverse_while_on",
+        "temperature_c": 60,
+        "delay_us": 12,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 500,
+        "bypass_nf": 9.399999999999999,
+        "bypass_loop_nh": 15,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 8,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.91854,
+        "vbat_max": 3.95792,
+        "q1_vds": 0.0145737,
+        "q2_vds": 0.0145681,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on",
+        "temperature_c": 60,
+        "delay_us": 5,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 5.2,
+        "harness_nh": 300,
+        "bypass_nf": 10.600000000000001,
+        "bypass_loop_nh": 2,
+        "snubber_nf": 10.600000000000001,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.93145,
+        "vbat_max": 3.95792,
+        "q1_vds": 0.0152232,
+        "q2_vds": 0.0152167,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100051, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on_no_usb",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.65578,
+        "vbat_max": 3.6982,
+        "q1_vds": 0.0140709,
+        "q2_vds": 0.0140657,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on_no_usb",
+        "temperature_c": 60,
+        "delay_us": 4,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.63138,
+        "vbat_max": 3.69995,
+        "q1_vds": 0.0139731,
+        "q2_vds": 0.0139678,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on_no_usb",
+        "temperature_c": 60,
+        "delay_us": 4,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.65798,
+        "vbat_max": 3.69995,
+        "q1_vds": 0.0141119,
+        "q2_vds": 0.0141066,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on_no_usb",
+        "temperature_c": 60,
+        "delay_us": 5,
+        "source_ohms": 0.1,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 300,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.6409,
+        "vbat_max": 3.69995,
+        "q1_vds": 0.0129101,
+        "q2_vds": 0.0129045,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "conditions": {
+        "scenario": "reverse_while_on_no_usb",
+        "temperature_c": 60,
+        "delay_us": 8,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 2.0,
+        "harness_nh": 500,
+        "bypass_nf": 9.399999999999999,
+        "bypass_loop_nh": 10,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 8,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.63575,
+        "vbat_max": 3.70082,
+        "q1_vds": 0.0134626,
+        "q2_vds": 0.013457,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "conditions": {
+        "scenario": "reverse_while_on_no_usb",
+        "temperature_c": 60,
+        "delay_us": 12,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 500,
+        "bypass_nf": 9.399999999999999,
+        "bypass_loop_nh": 15,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 8,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.66113,
+        "vbat_max": 3.70082,
+        "q1_vds": 0.0135581,
+        "q2_vds": 0.0135524,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100053, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "reverse_while_on_no_usb",
+        "temperature_c": 60,
+        "delay_us": 5,
+        "source_ohms": 0.05,
+        "effective_vbat_uf": 5.2,
+        "harness_nh": 300,
+        "bypass_nf": 10.600000000000001,
+        "bypass_loop_nh": 2,
+        "snubber_nf": 10.600000000000001,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.67775,
+        "vbat_max": 3.70082,
+        "q1_vds": 0.0131585,
+        "q2_vds": 0.0131517,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "intermittent +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "intermittent",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.80386,
+        "vbat_max": 3.96365,
+        "q1_vds": 0.00968258,
+        "q2_vds": 0.00963341,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100425, timestep = 2.5e-18: trouble with node \"x1.15\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "contact_open +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "contact_open",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 3.96391,
+        "vbat_max": 3.99781,
+        "q1_vds": 0.00703024,
+        "q2_vds": 0.00543627,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; time = 0.00100476, timestep = 2.5e-18: trouble with node \"switch_terminal\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "energized_vbat_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "energized_vbat_short",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 0.442311,
+        "vbat_max": 4.08658,
+        "q1_vds": 0.0150089,
+        "q2_vds": 0.0150036,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.00100092, timestep = 2.5e-18: trouble with node \"vgate#branch\"\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "absent_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "absent_usb",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.0745,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "off_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "off_usb",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 4.09992,
+        "vbat_max": 4.09992,
+        "q1_vds": 0.0224104,
+        "q2_vds": 4.07448,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "downstream_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "downstream_short",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 0.0349712,
+        "vbat_max": 0.0349712,
+        "q1_vds": 0.0167697,
+        "q2_vds": 0.016765,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "guard_output_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "guard_output_short",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": 0.0786734,
+        "vbat_max": 0.0786734,
+        "q1_vds": 0.0377075,
+        "q2_vds": 0.0376838,
+        "fet_vgs": 6.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    },
+    {
+      "case": "inrush +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "conditions": {
+        "scenario": "inrush",
+        "temperature_c": 60,
+        "delay_us": 2,
+        "source_ohms": 0.2,
+        "effective_vbat_uf": 3.3,
+        "harness_nh": 100,
+        "bypass_nf": 10,
+        "bypass_loop_nh": 3,
+        "snubber_nf": 9.399999999999999,
+        "snubber_loop_nh": 2,
+        "damper_ohm": 1.47,
+        "damper_loop_nh": 10
+      },
+      "status": "model_failure",
+      "metrics": {
+        "vbat_min": -7.98391e-19,
+        "vbat_max": -2.01508e-19,
+        "q1_vds": 5.72398e-19,
+        "q2_vds": 1.23283e-18,
+        "fet_vgs": 0.0
+      },
+      "diagnostics": "doAnalyses: TRAN:  Timestep too small; time = 0.000999, timestep = 2.5e-18: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\nError: incomplete or empty netlist\n       or no \".plot\", \".print\", or \".fourier\" lines in batch mode;\nno simulations run!\n"
+    }
+  ]
+}

@@ -7,7 +7,7 @@ requested="${1:?Provide a fresh output directory}"
 fw="$(cd "${2:?Provide the charging-disabled firmware build output}" && pwd)"
 ki="${KICAD_CLI:-kicad-cli}"
 py="${H44_PYTHON:-python3}"
-"$py" -B "$hardware/qualification.py" v0.7.5 --require technical_cam_review
+"$py" -B "$hardware/qualification.py" v0.7.6 --require technical_cam_review
 "$py" "$hardware/../firmware/integrated_receipt.py" "$fw"
 mkdir -p "$(dirname "$requested")"
 destination="$(cd "$(dirname "$requested")" && pwd)/$(basename "$requested")"
@@ -16,7 +16,7 @@ out="$(mktemp -d "${destination}.building.XXXXXX")"
 trap 'status=$?; if (( status != 0 )); then printf "Package stopped. Inspect %s\n" "$out" >&2; fi' EXIT
 mkdir "$out"/{Bare-PCB,PCBA,Mechanical,Firmware,KiCad,Verification}
 cp "$root"/kicad/*.kicad_{pcb,sch,pro,sym} "$root"/kicad/*-lib-table "$out/KiCad/"
-cp -R "$root"/kicad/{Integrated.pretty,Hojicha44.3dshapes} "$out/KiCad/"
+cp -R "$root"/kicad/{Integrated.pretty,Hojicha44.pretty,Hojicha44.3dshapes} "$out/KiCad/"
 cp "$root/stackup.json" "$out/Bare-PCB/"
 cp "$root"/assembly/{PROTOTYPE,SOURCING,JLCPCB-ORDER,FIRST-ARTICLE,TRAVELLER,AVL-REVIEW,PROGRAMMING}.md "$out/"
 cp "$hardware/spec/qualification.json" "$out/Verification/"
@@ -24,7 +24,7 @@ cp "$hardware/spec/integrated-battery-enquiry.md" "$out/Verification/"
 mkdir "$out/Verification/v0.7.2"
 cp "$root/evidence/PRE-FAB-VERIFICATION.md" "$root"/evidence/fault-sweep*.txt \
    "$root"/evidence/{guard-limits,mechanical-fit,packaging,battery-clearance}.json "$out/Verification/v0.7.2/"
-cp -R "$root"/evidence/{v0.7.3,v0.7.4,v0.7.5} "$out/Verification/"
+cp -R "$root"/evidence/{v0.7.3,v0.7.4,v0.7.5,v0.7.6} "$out/Verification/"
 cp -R "$root/evidence/v0.7.1" "$out/Verification/"
 cp -R "$hardware/case/print/integrated" "$out/Mechanical/Enclosure"
 cp -R "$hardware/plate/integrated" "$out/Mechanical/Plate"

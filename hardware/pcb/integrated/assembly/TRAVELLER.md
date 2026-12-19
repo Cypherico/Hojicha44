@@ -1,9 +1,9 @@
-# Hojicha44 v0.7.5 assembly traveller
+# Hojicha44 v0.7.6 assembly traveller
 
 Record board hand, revision, serial, assembler, component lots, mask and cap process, paste and stencil, temperatures and inspection results. Technical CAM review is the only currently permitted release activity.
 
 1. Inspect the delivered board against the approved drill and cap maps. Inspect solder lands and slot barrels independently. Verify height, fiducials and paste register.
-2. Load the face-specific verified placements. Fiducials are vision targets. Set SW00–20 aside for indexed bottom-side manual placement. Use the supplied paste registration pair, correct hand and aperture overlay. Support the bottom during the second reflow. Inspect both lands with the socket body positively seated.
+2. Load the face-specific verified placements. Fiducials are vision targets. Set SW00–20 aside for indexed bottom-side manual placement. Use the supplied paste registration pair, correct hand and aperture overlay. Support the bottom during the second reflow. Inspect both lands with the socket body positively seated. Verify every solder-land via cap is flat and wets before using first-article socket placement.
 3. Hand-fit the encoder and slide switch. Seat the switch body as defined in the CAD. After soldering, support the leads locally and catch every offcut. Trim and dress the Würth terminals and any protruding solder to **3.25 mm maximum below PCB top**. Use a flat PCB-top datum bridge with a calibrated 3.25 mm step or a depth indicator. Inspect each of three joints per half for disturbed fillets, debris and damaged barrels. Check both tubs against **1.00 mm minimum at 0.40 mm downward travel** with a depth gauge. Reject excess projection, conductive debris or a loose joint.
 4. Use stereo inspection, SPI and approved X-ray acceptance for the module and Nordic QFN, including cap quality, solder escape and EP coverage. Inspect USB anchors, battery polarity, precision divider and fuse MPN. Record any rework and reinspect.
 5. Check J2 shell and lead engagement with a real inert mate. Assemble and remove both hands with instrumented travel and witness material before qualifying a harness. Measure PCB, gasket and cover surfaces. Log individual tab displacement. The gasket plane comes from the two stacks' force balance, measured with backing and PSA.

@@ -1,0 +1,193 @@
+{
+  "evidence_class": "planning_sensitivity_only",
+  "profiles": {
+    "physical_off_storage": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "physical_off": 10
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 0.4176,
+        "estimated_days": 394.48
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "physical_off": 10
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 0.4176,
+        "estimated_days": 394.48
+      }
+    },
+    "manual_off_light": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 1140.853,
+          "connected_idle": 708.982,
+          "physical_off": 10
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 6.8744,
+        "estimated_days": 23.96
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 858.421,
+          "connected_idle": 548.898,
+          "physical_off": 10
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 5.3491,
+        "estimated_days": 30.8
+      }
+    },
+    "on_overnight": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 1140.853,
+          "connected_idle": 708.982,
+          "advertising": 809.857
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 19.6734,
+        "estimated_days": 8.37
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 858.421,
+          "connected_idle": 548.898,
+          "advertising": 629.913
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 15.2689,
+        "estimated_days": 10.79
+      }
+    },
+    "always_connected_light": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 1140.853,
+          "connected_idle": 708.982
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 18.0594,
+        "estimated_days": 9.12
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 858.421,
+          "connected_idle": 548.898
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 13.9727,
+        "estimated_days": 11.79
+      }
+    },
+    "always_on_heavy": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 1177.359,
+          "connected_idle": 746.424,
+          "advertising": 848.284
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 21.7479,
+        "estimated_days": 7.57
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 894.927,
+          "connected_idle": 586.341,
+          "advertising": 668.341
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 16.8874,
+        "estimated_days": 9.75
+      }
+    },
+    "frequent_reconnection": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 1140.853,
+          "connected_idle": 708.982,
+          "advertising": 809.857,
+          "split_reconnect": 1445.583
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 21.0005,
+        "estimated_days": 7.84
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 858.421,
+          "connected_idle": 548.898,
+          "advertising": 629.913,
+          "split_reconnect": 1111.123
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 16.2441,
+        "estimated_days": 10.14
+      }
+    },
+    "candidate_automatic_sleep": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 1140.853,
+          "connected_idle": 708.982,
+          "automatic_sleep": 237.892
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 10.0583,
+        "estimated_days": 16.38
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 858.421,
+          "connected_idle": 548.898,
+          "automatic_sleep": 237.892
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 8.693,
+        "estimated_days": 18.95
+      }
+    },
+    "candidate_deep_sleep": {
+      "left": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 1140.853,
+          "connected_idle": 708.982,
+          "deep_sleep": 167.405
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 8.865,
+        "estimated_days": 18.58
+      },
+      "right": {
+        "usable_capacity_mah": 164.736,
+        "state_board_current_ua": {
+          "typing": 858.421,
+          "connected_idle": 548.898,
+          "deep_sleep": 167.405
+        },
+        "always_on_pack_penalty_ua": 7.4,
+        "daily_use_mah": 7.4997,
+        "estimated_days": 21.97
+      }
+    }
+  }
+}

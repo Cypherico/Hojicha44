@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 INTEGRATED = ROOT / "hardware/pcb/integrated"
+sys.path.insert(0, str(INTEGRATED))
+from verify_cam import usb_geometry
 
 
 def check(kicad, folder):
@@ -26,6 +28,7 @@ def check(kicad, folder):
              "-o", folder / f"{hand}-DRC.json", pcb),
         ):
             subprocess.run([kicad, *args], check=True)
+        usb_geometry(pcb)
     subprocess.run([sys.executable, "-B", INTEGRATED / "verify.py", boards,
                     "--erc", folder, "--drc", folder], check=True)
 

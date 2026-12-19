@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 
+from key_input_limits import KEYS, PULL_OHM
+
 SECONDS_PER_DAY = 24 * 3600
 HANDS = ("left", "right")
 
@@ -50,7 +52,10 @@ def profile_result(inputs, profile, hand):
         raise ValueError("Each profile must allocate 24 hours")
     contacts = fraction(profile["mean_contact_fraction"], "encoder contact duty", allow_zero=True)
     population = positive(board["encoder_contacts"], "encoder contacts")
-    held_keys_ua = positive(profile["held_keys_mean_rail_ua"], "held key current", allow_zero=True)
+    held_keys = positive(profile["mean_held_keys"], "mean held keys", allow_zero=True)
+    if held_keys > KEYS:
+        raise ValueError("Held-key count exceeds one half")
+    held_keys_ua = held_keys * (rail_v * 1e6 / min(PULL_OHM))
     wake_count = positive(profile["wake_count"], "wake count", allow_zero=True)
     wake_rail_uc = positive(board["wake_incremental_rail_uc"], "wake charge", allow_zero=True)
     wake_efficiency = fraction(board["wake_efficiency"], "wake efficiency")

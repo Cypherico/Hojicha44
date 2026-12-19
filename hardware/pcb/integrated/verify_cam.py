@@ -11,7 +11,6 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "generators"))
 from audit_silk import footprints, split_top
-from gerber_assembly import by_component, plots, via_map
 from design import REVISION
 
 
@@ -35,6 +34,8 @@ CRITICAL_CAM = {
         "guard_vias": {(127.062, 13.0), (128.938, 13.95)},
         "reservoir_paste": {(128.225, 48.00), (129.775, 48.00)},
         "reservoir_vias": {(128.225, 47.307), (129.775, 48.0)},
+        "damper_paste": {(129.65, 26.3875), (129.65, 31.0125)},
+        "damper_vias": {(129.8, 26.6)},
     },
     "Right": {
         "qfn": {(210.6, 43.5), (211.5, 43.5), (212.4, 43.5)},
@@ -46,15 +47,20 @@ CRITICAL_CAM = {
         "guard_vias": {(210.562, 13.0), (212.438, 13.95)},
         "reservoir_paste": {(211.725, 48.0), (213.275, 48.0)},
         "reservoir_vias": {(211.652, 48.073), (213.46, 48.0)},
+        "damper_paste": {(213.3375, 29.2), (217.9625, 29.2)},
+        "damper_vias": {(213.3, 27.8), (215.839, 27.589)},
     },
 }
 PLANE_SAMPLE_MM = 0.05
 
 
 def check_cam(directory, prefix, half, revision=REVISION):
+    from gerber_assembly import by_component, plots
+
     result = {}
     critical = CRITICAL_CAM[half]
     guard_snubber = revision not in {"0.7.3", "0.7.4"}
+    direct_keys = revision not in {"0.7.3", "0.7.4", "0.7.5"}
     for extension, function in GERBERS.items():
         (path,) = directory.glob(f"{prefix}-*.{extension}")
         text = path.read_text()
@@ -75,6 +81,11 @@ def check_cam(directory, prefix, half, revision=REVISION):
                 for key, part in (("guard_paste", "C13"), ("reservoir_paste", "C2")):
                     if not critical[key] <= flashes:
                         raise ValueError((path, f"missing {part} bottom stencil apertures"))
+            if extension == "gbp" and direct_keys:
+                damper = by_component(plots(directory, "gbp"))[f"R_{half[0]}12"]
+                centers = {(round(shape.centroid.x, 5), round(shape.centroid.y, 5)) for shape in damper}
+                if centers != critical["damper_paste"]:
+                    raise ValueError((path, "incorrect R12 bottom stencil apertures"))
     for kind, plating in (("PTH", "Plated"), ("NPTH", "NonPlated")):
         path = directory / f"{prefix}-{kind}.drl"
         text = path.read_text()
@@ -103,6 +114,8 @@ def check_cam(directory, prefix, half, revision=REVISION):
                     raise ValueError((path, "missing Q2 C13 via-in-pad pair"))
                 if not critical["reservoir_vias"] <= points:
                     raise ValueError((path, "missing C2 supply vias"))
+            if direct_keys and not critical["damper_vias"] <= points:
+                raise ValueError((path, "missing damper vias"))
     path = directory / f"{prefix}.d356"
     ipc = path.read_text()
     if not (ipc.rstrip().endswith("999")):
@@ -119,6 +132,15 @@ def check_cam(directory, prefix, half, revision=REVISION):
             for pin, net in enumerate(nets, 1):
                 if not re.search(rf"(?m)^327/{net}\s+C_{half[0]}{ref}\s*-{pin}\s+A04", ipc):
                     raise ValueError((path, f"C{ref} IPC pad absent or incorrect", net, pin))
+    if direct_keys:
+        for pin, net in ((1, "FUSE_OUT"), (2, "PACK_FUSED")):
+            if not re.search(rf"(?m)^327/{net}\s+R_{half[0]}12\s*-{pin}\s+A04", ipc):
+                raise ValueError((path, "R12 IPC pad absent or incorrect", net, pin))
+        for number in range(21):
+            site = f"SW_{half[0]}{number:02d}"
+            for pin, net in ((1, "GND"), (2, f"DIRECT{number:02d}")):
+                if not re.search(rf"(?m)^327/{net}\s+{site}\s*-{pin}\s+A04", ipc):
+                    raise ValueError((path, "Socket IPC pad absent or incorrect", site, net, pin))
     if re.search(r"(?i)nice.?nano|trrs", ipc):
         raise ValueError(path)
     result["critical_export_checks"] = {
@@ -141,6 +163,13 @@ def check_cam(directory, prefix, half, revision=REVISION):
             "reservoir_BOT_paste_mm": sorted(critical["reservoir_paste"]),
             "reservoir_PTH_mm": sorted(critical["reservoir_vias"]),
             "IPC_D_356_C2": {"1": "VBAT", "2": "GND"},
+        })
+    if direct_keys:
+        result["critical_export_checks"].update({
+            "damper_BOT_paste_mm": sorted(critical["damper_paste"]),
+            "damper_PTH_mm": sorted(critical["damper_vias"]),
+            "IPC_D_356_R12": {"1": "FUSE_OUT", "2": "PACK_FUSED"},
+            "IPC_D_356_direct_sockets": 21,
         })
     return result
 
@@ -193,7 +222,7 @@ def usb_geometry(pcb):
                 x, y = x0 + s * (x1 - x0), y0 + s * (y1 - y0)
                 if not any(point_in_polygon(x, y, shape) for shape in ground):
                     data["centerline outside In1 ground projection mm"] += length / n
-    for data in nets.values():
+    for net, data in nets.items():
         lengths = data["segment length totals mm by layer"]
         if not (lengths):
             raise ValueError(f"Missing routed USB traces in {pcb}")
@@ -202,7 +231,7 @@ def usb_geometry(pcb):
         key = "centerline outside In1 ground projection mm"
         data[key] = round(data[key], 3)
         if not (data["via count"] == 0 and data[key] == 0 and set(lengths) == {"F.Cu"}):
-            raise ValueError(data)
+            raise ValueError(f"{pcb.name}: {net} return-path check failed: {data}")
     nets["straight_parallel_sections"] = impedance_sections(strips)
     return nets
 
@@ -238,6 +267,8 @@ def impedance_sections(strips):
 
 
 def check_assembly(stem, directory, half, cam):
+    from gerber_assembly import by_component, plots, via_map
+
     def read_csv(path):
         with path.open(newline="") as stream:
             return list(csv.DictReader(stream))

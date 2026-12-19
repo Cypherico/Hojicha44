@@ -1,5 +1,5 @@
 {
-  "basis": "Screening assumptions. Rail state currents exclude the external encoder pull and pack-side standing losses. Sleep rows are hypothetical pending firmware and measured wake validation.",
+  "basis": "Screening assumptions. Rail state currents exclude the external encoder pull and pack-side standing losses. Direct held keys use the minimum specified pull resistance. Sleep rows remain hypothetical pending measured wake validation.",
   "rail_v": 2.2,
   "pack": {
     "nominal_mah": 260,
@@ -30,13 +30,13 @@
     "deep_sleep": {"left": 18, "right": 18, "efficiency": 0.50}
   },
   "profiles": {
-    "physical_off_storage": {"state_hours": {"physical_off": 24}, "mean_contact_fraction": 0, "held_keys_mean_rail_ua": 0, "wake_count": 0},
-    "manual_off_light": {"state_hours": {"typing": 2, "connected_idle": 6, "physical_off": 16}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 1},
-    "on_overnight": {"state_hours": {"typing": 2, "connected_idle": 6, "advertising": 16}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 2},
-    "always_connected_light": {"state_hours": {"typing": 2, "connected_idle": 22}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 2},
-    "always_on_heavy": {"state_hours": {"typing": 8, "connected_idle": 14, "advertising": 2}, "mean_contact_fraction": 0.8, "held_keys_mean_rail_ua": 12, "wake_count": 4},
-    "frequent_reconnection": {"state_hours": {"typing": 3, "connected_idle": 9, "advertising": 10, "split_reconnect": 2}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 24},
-    "candidate_automatic_sleep": {"state_hours": {"typing": 2, "connected_idle": 5, "automatic_sleep": 17}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 8},
-    "candidate_deep_sleep": {"state_hours": {"typing": 2, "connected_idle": 5, "deep_sleep": 17}, "mean_contact_fraction": 0.5, "held_keys_mean_rail_ua": 0, "wake_count": 12}
+    "physical_off_storage": {"state_hours": {"physical_off": 24}, "mean_contact_fraction": 0, "mean_held_keys": 0, "wake_count": 0},
+    "manual_off_light": {"state_hours": {"typing": 2, "connected_idle": 6, "physical_off": 16}, "mean_contact_fraction": 0.5, "mean_held_keys": 0, "wake_count": 1},
+    "on_overnight": {"state_hours": {"typing": 2, "connected_idle": 6, "advertising": 16}, "mean_contact_fraction": 0.5, "mean_held_keys": 0, "wake_count": 2},
+    "always_connected_light": {"state_hours": {"typing": 2, "connected_idle": 22}, "mean_contact_fraction": 0.5, "mean_held_keys": 0, "wake_count": 2},
+    "always_on_heavy": {"state_hours": {"typing": 8, "connected_idle": 14, "advertising": 2}, "mean_contact_fraction": 0.8, "mean_held_keys": 0.10, "wake_count": 4},
+    "frequent_reconnection": {"state_hours": {"typing": 3, "connected_idle": 9, "advertising": 10, "split_reconnect": 2}, "mean_contact_fraction": 0.5, "mean_held_keys": 0, "wake_count": 24},
+    "candidate_automatic_sleep": {"state_hours": {"typing": 2, "connected_idle": 5, "automatic_sleep": 17}, "mean_contact_fraction": 0.5, "mean_held_keys": 0, "wake_count": 8},
+    "candidate_deep_sleep": {"state_hours": {"typing": 2, "connected_idle": 5, "deep_sleep": 17}, "mean_contact_fraction": 0.5, "mean_held_keys": 0, "wake_count": 12}
   }
 }

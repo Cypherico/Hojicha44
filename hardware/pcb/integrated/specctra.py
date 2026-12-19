@@ -161,7 +161,7 @@ def import_ses(path, board, *, selected=None):
         code = nets[net_name]
         for item_type, item in split_top(block):
             if "(type fix)" in item:
-                continue  # existing fixed matrix copper is already in the KiCad board
+                continue  # existing fixed copper is already in the KiCad board
             if item_type == "wire":
                 match = re.search(r'\(path\s+"?([\w.]+)"?\s+([\d.]+)\s+([\s\d.-]+)\)', item)
                 if match is None:

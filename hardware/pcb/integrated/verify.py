@@ -163,6 +163,9 @@ def read_pins(dts, prop):
 def check_direct_firmware(dts, directory, half):
     found = {}
     combo = re.search(r"(?ms)^\tcombined_scan: kscan_composite \{(.*?)^\t\};", dts)
+    matrix = re.search(r"(?ms)^\tkscan0: kscan0 \{(.*?)^\t\};", dts)
+    if (matrix and 'status = "disabled";' not in matrix[1]):
+        raise ValueError(f"{directory}: legacy electrical scanner is enabled")
     if (not combo or 'zmk,kscan = &combined_scan;' not in dts
             or not combo[1].lstrip().startswith('compatible = "zmk,kscan-composite";')
             or 'rows = < 0x5 >;' not in combo[1] or 'columns = < 0x6 >;' not in combo[1]

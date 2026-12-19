@@ -17,7 +17,7 @@ sys.path.extend(str(ROOT / folder) for folder in
 from check_archive import verify as verify_archive
 from power_budget import calculate
 from qualification import integrated, read_register
-from verify import check_hardware, check_matrix
+from verify import check_direct, check_hardware, check_matrix
 from verify_cam import check_assembly, check_cam
 
 
@@ -173,7 +173,19 @@ class IntegratedFiles(unittest.TestCase):
         current = ROOT / "hardware/pcb/integrated/kicad"
         for hand in ("Left", "Right"):
             with self.subTest(hand=hand):
-                self.assertEqual(len(check_hardware(current, hand)), 15)
+                self.assertEqual(len(check_hardware(current, hand)), 26)
+
+    def test_direct_switch_cannot_share_another_key_input(self):
+        board = ROOT / "hardware/pcb/integrated/kicad/Hojicha44-Integrated-Left.xml"
+        xml = ET.parse(board)
+        pads = {(n.get("ref"), n.get("pin")): net.get("name")
+                for net in xml.findall("./nets/net") for n in net.findall("node")}
+        mpns = {node.get("ref"): node.findtext("./fields/field[@name='MPN']")
+                for node in xml.findall("./components/comp")}
+        check_direct("Left", pads, mpns)
+        pads["SW_L02", "2"] = "/DIRECT01"
+        with self.assertRaisesRegex(ValueError, "incorrect direct-input endpoints"):
+            check_direct("Left", pads, mpns)
 
     def test_corrupted_cam_header(self):
         path = self.cam / f"{self.stem.name}-F_Cu.gtl"

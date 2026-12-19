@@ -36,7 +36,9 @@ jobs:
             environment) PYTHONOPTIMIZE=2 python -B tests/integrated_verification_checks.py ;;
             *) exit 2 ;;
           esac
-      - run: python -B hardware/release_candidate.py --static --candidate v0.7.5
+      - run: python -B hardware/pcb/integrated/key_input_limits.py
+      - run: python -B hardware/release_candidate.py --static --candidate v0.7.6
+      - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.5/Hojicha44-v0.7.5-engineering-CAM.zip
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip
 
   integrated_kicad:

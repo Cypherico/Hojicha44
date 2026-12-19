@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "hardware/pcb/integrated"), str(ROOT / "firmware")]
 from integrated_receipt import verify
 from verify_cam import check_assembly, check_cam
-from verify import check_firmware, check_hardware
+from verify import check_direct_firmware, check_firmware, check_hardware
 
 
 def rejects(action, reason, error):
@@ -81,6 +81,21 @@ def firmware_negative(normal, bench, scratch):
     rejects(lambda: verify(mixed), "checksum manifest differs", ValueError)
 
 
+def check_sleep_characterization(candidate, package):
+    for half in ("Left", "Right"):
+        build = candidate / "build/mac_left" / f"hojicha44_{half.lower()}" / "zephyr"
+        config = set((build / ".config").read_text().splitlines())
+        required = {"CONFIG_ZMK_SLEEP=y", "CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000",
+                    "CONFIG_HOJICHA44_CHARGING_DISABLED=y"}
+        if not required <= config or "CONFIG_ZMK_KSCAN_DIRECT_POLLING=y" in config:
+            raise ValueError(f"{half}: unexpected sleep characterization configuration")
+        pins, _ = check_direct_firmware((build / "zephyr.dts").read_text(), build, half)
+        circuit = check_hardware(package / "KiCad", half)
+        if pins != {net: pin for net, pin in circuit.items() if net.startswith("DIRECT")}:
+            raise ValueError(f"{half}: sleep characterization wiring differs from PCB")
+    print("Verified both 15-minute characterization wake maps with charging disabled")
+
+
 def gpio_negative(normal, package, scratch):
     firmware = scratch / "modified-gpio"
     firmware.mkdir()
@@ -127,6 +142,14 @@ def cam_negative(package, scratch):
             rejects(lambda: check_cam(c12, stem.name, half),
                     f"C{number} IPC pad absent or incorrect", ValueError)
 
+        for ref, net, error in ((f"R_{half[0]}12", "FUSE_OUT", "R12 IPC pad absent or incorrect"),
+                                (f"SW_{half[0]}00", "DIRECT00", "Socket IPC pad absent or incorrect")):
+            changed, count = re.subn(rf"(?m)^(327/){net}(\s+{ref}\s*-)", r"\g<1>GND\2", modified)
+            if count != 1:
+                raise AssertionError(f"{ref} IPC negative fixture is stale")
+            (c12 / ipc.name).write_text(changed)
+            rejects(lambda: check_cam(c12, stem.name, half), error, ValueError)
+
         positions = assembly / f"{half}-positions.csv"
         original = positions.read_text()
         reference = f"SW_{half[0]}00"
@@ -158,6 +181,7 @@ if __name__ == "__main__":
     verify(normal)
     if sleep:
         candidate, = sleep
+        check_sleep_characterization(candidate, package)
         rejects(lambda: verify(candidate), "Manufacturing package requires charging disabled", ValueError)
     with tempfile.TemporaryDirectory() as scratch:
         firmware_negative(normal, bench, Path(scratch))

@@ -1,0 +1,504 @@
+{
+  "Left": {
+    "usb_draft_geometry": {
+      "USB_DP": {
+        "segment length totals mm by layer": {
+          "F.Cu": 13.617
+        },
+        "via count": 0,
+        "centerline outside In1 ground projection mm": 0.0
+      },
+      "USB_DM": {
+        "segment length totals mm by layer": {
+          "F.Cu": 14.26
+        },
+        "via count": 0,
+        "centerline outside In1 ground projection mm": 0.0
+      },
+      "straight_parallel_sections": [
+        {
+          "overlap_mm": 2.907,
+          "gap_mm": 0.916,
+          "widths_mm": [
+            0.17,
+            0.15
+          ],
+          "unmasked_approx_ohms": 96.0
+        },
+        {
+          "overlap_mm": 2.522,
+          "gap_mm": 0.245,
+          "widths_mm": [
+            0.17,
+            0.17
+          ],
+          "unmasked_approx_ohms": 88.2
+        },
+        {
+          "overlap_mm": 1.239,
+          "gap_mm": 0.75,
+          "widths_mm": [
+            0.15,
+            0.15
+          ],
+          "unmasked_approx_ohms": 99.6
+        },
+        {
+          "overlap_mm": 1.118,
+          "gap_mm": 0.257,
+          "widths_mm": [
+            0.17,
+            0.17
+          ],
+          "unmasked_approx_ohms": 88.7
+        },
+        {
+          "overlap_mm": 0.793,
+          "gap_mm": 1.35,
+          "widths_mm": [
+            0.15,
+            0.15
+          ],
+          "unmasked_approx_ohms": 99.6
+        },
+        {
+          "overlap_mm": 0.793,
+          "gap_mm": 0.35,
+          "widths_mm": [
+            0.15,
+            0.15
+          ],
+          "unmasked_approx_ohms": 98.0
+        },
+        {
+          "overlap_mm": 0.518,
+          "gap_mm": 0.64,
+          "widths_mm": [
+            0.17,
+            0.15
+          ],
+          "unmasked_approx_ohms": 95.9
+        }
+      ]
+    },
+    "exported_CAM": {
+      "Hojicha44-Integrated-Left-F_Cu.gtl": "Copper,L1,Top",
+      "Hojicha44-Integrated-Left-In1_Cu.g1": "Copper,L2,Inr",
+      "Hojicha44-Integrated-Left-In2_Cu.g2": "Copper,L3,Inr",
+      "Hojicha44-Integrated-Left-B_Cu.gbl": "Copper,L4,Bot",
+      "Hojicha44-Integrated-Left-F_Mask.gts": "Soldermask,Top",
+      "Hojicha44-Integrated-Left-B_Mask.gbs": "Soldermask,Bot",
+      "Hojicha44-Integrated-Left-F_Silkscreen.gto": "Legend,Top",
+      "Hojicha44-Integrated-Left-B_Silkscreen.gbo": "Legend,Bot",
+      "Hojicha44-Integrated-Left-F_Paste.gtp": "Paste,Top",
+      "Hojicha44-Integrated-Left-B_Paste.gbp": "Paste,Bot",
+      "Hojicha44-Integrated-Left-Edge_Cuts.gm1": "Profile,NP",
+      "Hojicha44-Integrated-Left-PTH.drl": {
+        "T1": 0.25,
+        "T2": 0.6,
+        "T3": 0.8,
+        "T4": 1.0,
+        "T5": 1.6
+      },
+      "Hojicha44-Integrated-Left-NPTH.drl": {
+        "T1": 0.65,
+        "T2": 1.9,
+        "T3": 3.05,
+        "T4": 3.2,
+        "T5": 3.45
+      },
+      "critical_export_checks": {
+        "qfn_PTH_mm": [
+          [
+            125.6,
+            43.5
+          ],
+          [
+            125.6,
+            44.5
+          ],
+          [
+            126.5,
+            44.5
+          ]
+        ],
+        "bypass_ground_PTH_mm": [
+          119.725,
+          15.325
+        ],
+        "bypass_TOP_paste_mm": [
+          [
+            119.725,
+            14.5
+          ],
+          [
+            121.275,
+            14.5
+          ]
+        ],
+        "IPC_D_356_C11": {
+          "1": "BAT_ON",
+          "2": "GND"
+        },
+        "vddio_BOT_paste_mm": [
+          [
+            125.725,
+            36.4
+          ],
+          [
+            127.275,
+            36.4
+          ]
+        ],
+        "vddio_PTH_mm": [
+          [
+            125.725,
+            37.5
+          ],
+          [
+            127.14,
+            36.8
+          ]
+        ],
+        "IPC_D_356_C12": {
+          "1": "VDD",
+          "2": "GND"
+        },
+        "guard_BOT_paste_mm": [
+          [
+            127.225,
+            13.475
+          ],
+          [
+            128.775,
+            13.475
+          ]
+        ],
+        "guard_PTH_mm": [
+          [
+            127.062,
+            13.0
+          ],
+          [
+            128.938,
+            13.95
+          ]
+        ],
+        "IPC_D_356_C13": {
+          "1": "GUARDED",
+          "2": "SOURCES"
+        },
+        "reservoir_BOT_paste_mm": [
+          [
+            128.225,
+            48.0
+          ],
+          [
+            129.775,
+            48.0
+          ]
+        ],
+        "reservoir_PTH_mm": [
+          [
+            128.225,
+            47.307
+          ],
+          [
+            129.775,
+            48.0
+          ]
+        ],
+        "IPC_D_356_C2": {
+          "1": "VBAT",
+          "2": "GND"
+        },
+        "damper_BOT_paste_mm": [
+          [
+            129.65,
+            26.3875
+          ],
+          [
+            129.65,
+            31.0125
+          ]
+        ],
+        "damper_PTH_mm": [
+          [
+            129.8,
+            26.6
+          ]
+        ],
+        "IPC_D_356_R12": {
+          "1": "FUSE_OUT",
+          "2": "PACK_FUSED"
+        },
+        "IPC_D_356_direct_sockets": 21
+      }
+    },
+    "checked_assembly": {
+      "bom_parts": 60,
+      "smt_parts": 37,
+      "manual_through_hole": [
+        "ENC_L1",
+        "SW_LPWR1"
+      ],
+      "fiducials_in_machine_data": 3,
+      "manual_bottom_sockets": 21,
+      "mapped_fill_cap_vias": 147,
+      "via_sites_intersecting_paste": 59
+    }
+  },
+  "Right": {
+    "usb_draft_geometry": {
+      "USB_DP": {
+        "segment length totals mm by layer": {
+          "F.Cu": 13.617
+        },
+        "via count": 0,
+        "centerline outside In1 ground projection mm": 0.0
+      },
+      "USB_DM": {
+        "segment length totals mm by layer": {
+          "F.Cu": 14.26
+        },
+        "via count": 0,
+        "centerline outside In1 ground projection mm": 0.0
+      },
+      "straight_parallel_sections": [
+        {
+          "overlap_mm": 2.907,
+          "gap_mm": 0.916,
+          "widths_mm": [
+            0.17,
+            0.15
+          ],
+          "unmasked_approx_ohms": 96.0
+        },
+        {
+          "overlap_mm": 2.522,
+          "gap_mm": 0.245,
+          "widths_mm": [
+            0.17,
+            0.17
+          ],
+          "unmasked_approx_ohms": 88.2
+        },
+        {
+          "overlap_mm": 1.239,
+          "gap_mm": 0.75,
+          "widths_mm": [
+            0.15,
+            0.15
+          ],
+          "unmasked_approx_ohms": 99.6
+        },
+        {
+          "overlap_mm": 1.118,
+          "gap_mm": 0.257,
+          "widths_mm": [
+            0.17,
+            0.17
+          ],
+          "unmasked_approx_ohms": 88.7
+        },
+        {
+          "overlap_mm": 0.793,
+          "gap_mm": 0.35,
+          "widths_mm": [
+            0.15,
+            0.15
+          ],
+          "unmasked_approx_ohms": 98.0
+        },
+        {
+          "overlap_mm": 0.793,
+          "gap_mm": 1.35,
+          "widths_mm": [
+            0.15,
+            0.15
+          ],
+          "unmasked_approx_ohms": 99.6
+        },
+        {
+          "overlap_mm": 0.518,
+          "gap_mm": 0.64,
+          "widths_mm": [
+            0.17,
+            0.15
+          ],
+          "unmasked_approx_ohms": 95.9
+        }
+      ]
+    },
+    "exported_CAM": {
+      "Hojicha44-Integrated-Right-F_Cu.gtl": "Copper,L1,Top",
+      "Hojicha44-Integrated-Right-In1_Cu.g1": "Copper,L2,Inr",
+      "Hojicha44-Integrated-Right-In2_Cu.g2": "Copper,L3,Inr",
+      "Hojicha44-Integrated-Right-B_Cu.gbl": "Copper,L4,Bot",
+      "Hojicha44-Integrated-Right-F_Mask.gts": "Soldermask,Top",
+      "Hojicha44-Integrated-Right-B_Mask.gbs": "Soldermask,Bot",
+      "Hojicha44-Integrated-Right-F_Silkscreen.gto": "Legend,Top",
+      "Hojicha44-Integrated-Right-B_Silkscreen.gbo": "Legend,Bot",
+      "Hojicha44-Integrated-Right-F_Paste.gtp": "Paste,Top",
+      "Hojicha44-Integrated-Right-B_Paste.gbp": "Paste,Bot",
+      "Hojicha44-Integrated-Right-Edge_Cuts.gm1": "Profile,NP",
+      "Hojicha44-Integrated-Right-PTH.drl": {
+        "T1": 0.25,
+        "T2": 0.6,
+        "T3": 0.8,
+        "T4": 1.0,
+        "T5": 1.6
+      },
+      "Hojicha44-Integrated-Right-NPTH.drl": {
+        "T1": 0.65,
+        "T2": 1.9,
+        "T3": 3.05,
+        "T4": 3.2,
+        "T5": 3.45
+      },
+      "critical_export_checks": {
+        "qfn_PTH_mm": [
+          [
+            210.6,
+            43.5
+          ],
+          [
+            211.5,
+            43.5
+          ],
+          [
+            212.4,
+            43.5
+          ]
+        ],
+        "bypass_ground_PTH_mm": [
+          213.45,
+          12.725
+        ],
+        "bypass_TOP_paste_mm": [
+          [
+            214.5,
+            12.725
+          ],
+          [
+            214.5,
+            14.275
+          ]
+        ],
+        "IPC_D_356_C11": {
+          "1": "BAT_ON",
+          "2": "GND"
+        },
+        "vddio_BOT_paste_mm": [
+          [
+            209.115,
+            38.2
+          ],
+          [
+            210.665,
+            38.2
+          ]
+        ],
+        "vddio_PTH_mm": [
+          [
+            209.114,
+            39.166
+          ],
+          [
+            212.2,
+            38.8
+          ]
+        ],
+        "IPC_D_356_C12": {
+          "1": "VDD",
+          "2": "GND"
+        },
+        "guard_BOT_paste_mm": [
+          [
+            210.725,
+            13.475
+          ],
+          [
+            212.275,
+            13.475
+          ]
+        ],
+        "guard_PTH_mm": [
+          [
+            210.562,
+            13.0
+          ],
+          [
+            212.438,
+            13.95
+          ]
+        ],
+        "IPC_D_356_C13": {
+          "1": "GUARDED",
+          "2": "SOURCES"
+        },
+        "reservoir_BOT_paste_mm": [
+          [
+            211.725,
+            48.0
+          ],
+          [
+            213.275,
+            48.0
+          ]
+        ],
+        "reservoir_PTH_mm": [
+          [
+            211.652,
+            48.073
+          ],
+          [
+            213.46,
+            48.0
+          ]
+        ],
+        "IPC_D_356_C2": {
+          "1": "VBAT",
+          "2": "GND"
+        },
+        "damper_BOT_paste_mm": [
+          [
+            213.3375,
+            29.2
+          ],
+          [
+            217.9625,
+            29.2
+          ]
+        ],
+        "damper_PTH_mm": [
+          [
+            213.3,
+            27.8
+          ],
+          [
+            215.839,
+            27.589
+          ]
+        ],
+        "IPC_D_356_R12": {
+          "1": "FUSE_OUT",
+          "2": "PACK_FUSED"
+        },
+        "IPC_D_356_direct_sockets": 21
+      }
+    },
+    "checked_assembly": {
+      "bom_parts": 60,
+      "smt_parts": 37,
+      "manual_through_hole": [
+        "ENC_R1",
+        "SW_RPWR1"
+      ],
+      "fiducials_in_machine_data": 3,
+      "manual_bottom_sockets": 21,
+      "mapped_fill_cap_vias": 146,
+      "via_sites_intersecting_paste": 61
+    }
+  }
+}

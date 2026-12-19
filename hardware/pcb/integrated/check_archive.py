@@ -57,6 +57,9 @@ def verify(files, current=False):
             or engineering["signoff"] != "technical_cam_review_only"
             or qualification["release_gates"]["technical_cam_review"] != "permitted_with_exceptions"):
         raise ValueError("CAM archive and release gates disagree")
+    if engineering["source_revision"] not in {"v0.7.3", "v0.7.4", "v0.7.5"} and (
+            engineering.get("source_worktree_dirty") is not False):
+        raise ValueError("CAM archive was issued from uncommitted engineering inputs")
     if current and engineering["source_sha256"] != inputs():
         raise ValueError("Engineering receipt differs from the current source tree")
     build = json.loads(files["Firmware/BUILD-RECEIPT.json"])
