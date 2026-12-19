@@ -106,6 +106,16 @@ def inspect(directory, variant, target, tools):
     charging_symbol = re.search(r"(?m)\scharge_step(?:\.[^\s]+)?$", symbols)
     require(bool(charging_symbol) == (policy != SAFE_POLICY),
             f"{build}: executable charging worker disagrees with Kconfig")
+    sleep = "CONFIG_ZMK_SLEEP=y" in config
+    require(sleep == ("#define CONFIG_ZMK_SLEEP 1" in compiled),
+            f"{build}: compiled sleep policy disagrees with Kconfig")
+    sleep_timeout = None
+    if sleep:
+        timeouts = [line for line in config if line.startswith("CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=")]
+        require(len(timeouts) == 1, f"{build}: sleep timeout missing or ambiguous")
+        sleep_timeout = int(timeouts[0].split("=", 1)[1])
+        require(sleep_timeout > 0 and f"#define CONFIG_ZMK_IDLE_SLEEP_TIMEOUT {sleep_timeout}" in compiled,
+                f"{build}: compiled sleep timeout differs")
     reset = target == "settings_reset"
     require(("CONFIG_ZMK_SETTINGS_RESET_ON_START=y" in config) == reset, f"{build}: reset role mismatch")
     dts = (zephyr / "zephyr.dts").read_text()
@@ -125,7 +135,7 @@ def inspect(directory, variant, target, tools):
         "variant": variant, "target": target, "board": "hojicha44_integrated",
         "programmer": "SWD nRF52840",
         "programmer_half": target.removeprefix("hojicha44_") if not reset else "either",
-        "policy": policy,
+        "policy": policy, "sleep_enabled": sleep, "sleep_timeout_ms": sleep_timeout,
         "image": str(image.relative_to(directory)), "hex_sha256": sha(image),
         "resolved_build_files": {str(path.relative_to(build)): sha(path) for path in inputs},
     }
@@ -173,10 +183,16 @@ def create(directory, workspace):
     require(targets, f"{directory}: no compiled targets")
     policies = {entry["policy"] for entry in targets}
     require(policies in ({SAFE_POLICY}, {BENCH_POLICY}), "Build mixes or uses unapproved charger profiles")
+    sleep_modes = {(entry["sleep_enabled"], entry["sleep_timeout_ms"]) for entry in targets}
+    require(len(sleep_modes) == 1, "Build mixes sleep profiles")
+    sleep, _ = sleep_modes.pop()
+    require(not sleep or policies == {SAFE_POLICY}, "Sleep trials must use charging-disabled firmware")
+    purpose = ("sleep_characterization" if sleep else
+               "simulator_only" if policies == {BENCH_POLICY} else "charging_disabled")
     return {
         "source": source, "dependencies": dependencies(workspace),
         "toolchain": toolchain_evidence(tools),
-        "purpose": "simulator_only" if policies == {BENCH_POLICY} else "charging_disabled",
+        "purpose": purpose,
         "targets": targets,
     }
 
@@ -207,6 +223,8 @@ def verify(directory):
     require(verified == declared["targets"], "Build receipt differs from resolved builds")
     require(all(entry["policy"] == SAFE_POLICY for entry in verified),
             "Engineering package accepts only disabled-charging images")
+    require(not any(entry["sleep_enabled"] for entry in verified),
+            "Engineering package excludes sleep characterization images")
     expected = "".join(f"{entry['hex_sha256']}  {entry['image']}\n" for entry in verified)
     require((directory / "SHA256SUMS").read_text() == expected, "Firmware checksum manifest differs")
 
