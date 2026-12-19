@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -113,10 +114,11 @@ def cam_negative(package, scratch):
                 (c12 / source.name).symlink_to(source.resolve())
         modified = ipc.read_text()
         for number in (2, 12, 13):
-            needle = f"C_{half[0]}{number} -1"
-            if needle not in modified:
+            changed, count = re.subn(
+                rf"(?m)^(327/\S+\s+C_{half[0]}{number}\s*-)1(?=\s)", r"\g<1>3", modified)
+            if count != 1:
                 raise AssertionError(f"C{number} IPC negative fixture is stale")
-            (c12 / ipc.name).write_text(modified.replace(needle, f"C_{half[0]}{number} -3", 1))
+            (c12 / ipc.name).write_text(changed)
             rejects(lambda: check_cam(c12, stem.name, half),
                     f"C{number} IPC pad absent or incorrect", ValueError)
 
