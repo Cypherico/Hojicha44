@@ -22,6 +22,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          fetch-depth: 0 # Archived engineering and firmware receipts name ancestor commits.
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
@@ -38,6 +39,9 @@ jobs:
           esac
       - run: python -B hardware/pcb/integrated/key_input_limits.py
       - run: python -B hardware/release_candidate.py --static --candidate-from-register
+      - if: matrix.mode == 'normal'
+        run: python -B hardware/pcb/integrated/check_released_candidate.py
+      - run: python -OOB tests/released_candidate_checks.py
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.5/Hojicha44-v0.7.5-engineering-CAM.zip
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip
 
