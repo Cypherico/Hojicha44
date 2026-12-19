@@ -36,8 +36,8 @@ jobs:
             environment) PYTHONOPTIMIZE=2 python -B tests/integrated_verification_checks.py ;;
             *) exit 2 ;;
           esac
-      - run: python -B hardware/release_candidate.py --static --candidate v0.7.4
-      - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.3/Hojicha44-v0.7.3-engineering-CAM.zip
+      - run: python -B hardware/release_candidate.py --static --candidate v0.7.5
+      - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip
 
   integrated_kicad:
     runs-on: ubuntu-latest
@@ -64,6 +64,10 @@ jobs:
           persist-credentials: false
       - name: Fetch pinned ZMK and West revisions
         run: |
+          # The checkout action's temporary Git config is gone in this
+          # step. The SDK container runs under a different UID than checkout.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" rev-parse --verify HEAD
           workspace="$RUNNER_TEMP/hojicha-west"
           mkdir -p "$workspace"
           cp -R firmware/config "$workspace/config"
@@ -99,6 +103,13 @@ jobs:
             exit 1
           fi
           grep -q 'requires a reviewed firmware/qualified_pack.h' "$RUNNER_TEMP/qualified.log"
+          HOJICHA44_INTEGRATED_CONF="$GITHUB_WORKSPACE/firmware/experimental/sleep.conf" \
+            bash firmware/build_integrated.sh "$H44_WEST" "$RUNNER_TEMP/sleep" mac_left
+          if python3 -B firmware/integrated_receipt.py "$RUNNER_TEMP/sleep" > "$RUNNER_TEMP/sleep-validation.log" 2>&1; then
+            echo 'Sleep characterization build was accepted for manufacturing'
+            exit 1
+          fi
+          grep -q 'Manufacturing package requires charging disabled' "$RUNNER_TEMP/sleep-validation.log"
       - name: Upload verified charging-disabled SWD images
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

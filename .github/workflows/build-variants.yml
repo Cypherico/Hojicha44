@@ -23,25 +23,3 @@ jobs:
       shield: hojicha44_left
       variant: ${{ matrix.variant }}
       artifact: variant-${{ matrix.variant }}-left
-
-  integrated:
-    name: Compile integrated carrier variants and SWD recovery
-    runs-on: ubuntu-latest
-    container:
-      image: zmkfirmware/zmk-build-arm:stable@sha256:edb1c953438c6f720ddb79c3762f3972013b7fbbaf4fff3592fc869983e7afc5
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - name: Fetch pinned dependencies
-        run: |
-          workspace=$(mktemp -d)
-          cp -R firmware/config "$workspace/config"
-          echo "WEST_WORKSPACE=$workspace" >> "$GITHUB_ENV"
-          cd "$workspace"
-          west init -l config
-          west update --fetch-opt=--filter=tree:0
-          west zephyr-export
-      - name: Build both halves and check the hardware pin map
-        run: |
-          bash firmware/build_integrated.sh "$WEST_WORKSPACE" out/ci-integrated
-          python3 hardware/pcb/integrated/verify.py hardware/pcb/integrated/kicad \
-            --firmware out/ci-integrated
