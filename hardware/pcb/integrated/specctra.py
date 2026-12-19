@@ -143,7 +143,7 @@ def export_dsn(path, text, fixed_count):
       (wiring {" ".join(wires)}))\n''')
 
 
-def import_ses(path, board):
+def import_ses(path, board, *, selected=None):
     objects = []
     nets = {name: code for code, name in re.findall(r'^\s*\(net (\d+) "([^"]+)"\)$', board, re.M)}
     # Use the session's explicit Specctra scale.
@@ -156,8 +156,8 @@ def import_ses(path, board):
             continue
         name = re.match(r'\(net\s+(?:"([^"]+)"|([^\s()]+))', block)
         net_name = name[1] or name[2]
-        if re.fullmatch(r"/KEY\d{2}", net_name):
-            continue  # fixed switch-to-diode copper is already in the board
+        if selected and not selected(net_name):
+            continue
         code = nets[net_name]
         for item_type, item in split_top(block):
             if "(type fix)" in item:

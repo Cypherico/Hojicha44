@@ -14,6 +14,15 @@ from design import GPIO, PARTS, REVISION
 VARIANTS = ("mac_left", "mac_right", "win_left", "win_right")
 
 
+MATRIX_GPIO = {
+    "ROW0": (46, 0, 22), "ROW1": (48, 0, 24), "ROW2": (47, 1, 0),
+    "ROW3": (27, 0, 11), "COL0": (56, 1, 4), "COL1": (57, 1, 6),
+    "COL2": (41, 0, 17), "COL3": (44, 0, 20), "COL4": (4, 1, 11),
+    "COL5": (6, 1, 13), **{net: pin for net, pin in GPIO.items() if not net.startswith("DIRECT")},
+}
+MATRIX_REVISIONS = {"0.7.3", "0.7.4", "0.7.5"}
+
+
 def check_hardware(folder, half, revision=REVISION):
     stem = folder / f"Hojicha44-Integrated-{half}"
     xml = ET.parse(stem.with_suffix(".xml"))
@@ -94,10 +103,31 @@ def check_hardware(folder, half, revision=REVISION):
     for pin, net in (("1", "/PACK_FUSED"), ("2", "/BAT_ON")):
         if not (pads[f"SW_{half[0]}PWR1", pin] == net):
             raise ValueError((half, pin, net))
-    check_matrix(half, schematic, mpns)
-    return {net[1:]: GPIO[net[1:]][1:] for (ref, pin), net in pads.items()
-            if ref == f"U_{half[0]}1" and net[1:] in GPIO and GPIO[net[1:]][0] == int(pin)}
+    gpio = MATRIX_GPIO if revision in MATRIX_REVISIONS else GPIO
+    scanner = check_matrix if revision in MATRIX_REVISIONS else check_direct
+    scanner(half, schematic, mpns)
+    mapped = {net[1:]: gpio[net[1:]][1:] for (ref, pin), net in pads.items()
+              if ref == f"U_{half[0]}1" and net[1:] in gpio and gpio[net[1:]][0] == int(pin)}
+    if mapped.keys() != gpio.keys():
+        raise ValueError(f"{half}: radio pin mapping incomplete")
+    return mapped
 
+
+def check_direct(half, pads, mpns):
+    hand = half[0]
+    switches = {ref for ref in mpns if re.fullmatch(r"SW_[LR]\d+", ref)}
+    if switches != {f"SW_{hand}{i:02d}" for i in range(21)}:
+        raise ValueError(f"{half}: incorrect direct-input inventory")
+    if any(re.fullmatch(r"D_[LR]\d+", ref) for ref in mpns):
+        raise ValueError(f"{half}: obsolete matrix diode")
+    for i in range(21):
+        ref = f"SW_{hand}{i:02d}"
+        if (mpns[ref] != "CPG135001S30" or pads.get((ref, "1")) != "/GND"
+                or pads.get((ref, "2")) != f"/DIRECT{i:02d}"):
+            raise ValueError(f"{half}: incorrect direct-input wiring at {ref}")
+        nodes = {key for key, net in pads.items() if net == f"/DIRECT{i:02d}"}
+        if nodes != {(ref, "2"), (f"U_{hand}1", str(GPIO[f"DIRECT{i:02d}"][0]))}:
+            raise ValueError(f"{half}: incorrect direct-input endpoints for {ref}")
 
 
 def check_matrix(half, pads, mpns):
@@ -130,6 +160,39 @@ def read_pins(dts, prop):
             for port, pin, flags in re.findall(r"&gpio([01]) (0x[\da-f]+) (0x[\da-f]+)", line)]
 
 
+def check_direct_firmware(dts, directory, half):
+    found = {}
+    combo = re.search(r"(?ms)^\tcombined_scan: kscan_composite \{(.*?)^\t\};", dts)
+    if (not combo or 'zmk,kscan = &combined_scan;' not in dts
+            or not combo[1].lstrip().startswith('compatible = "zmk,kscan-composite";')
+            or 'rows = < 0x5 >;' not in combo[1] or 'columns = < 0x6 >;' not in combo[1]
+            or 'wakeup-source;' not in combo[1]
+            or re.search(r"kscan = < &kscan0 >", combo[1])):
+        raise ValueError(f"{directory}: incorrect active composite scanner")
+    children = re.findall(r"(?s)\bkscan = < &(\w+) >;\s*row-offset = < 0x([\da-f]+) >;", combo[1])
+    if set(children) != {("enc_push_kscan", "4"), *((f"direct_row{n}", str(n)) for n in range(4))}:
+        raise ValueError(f"{directory}: incorrect direct scanner row offsets")
+    transform = re.search(r"(?ms)^\tdefault_transform: transform \{(.*?)^\t\};", dts)
+    wanted_offset = "col-offset = < 0x6 >;"
+    if (not transform or (wanted_offset in transform[1]) != (half == "Right")
+            or re.findall(r"col-offset = [^;]+;", transform[1]) != ([wanted_offset] if half == "Right" else [])):
+        raise ValueError(f"{directory}: incorrect handed key offset")
+    for row, count in enumerate((6, 6, 6, 3)):
+        scan = re.search(rf"(?ms)^\tdirect_row{row}: direct_row{row} \{{(.*?)^\t\}};", dts)
+        if (not scan or 'compatible = "zmk,kscan-gpio-direct";' not in scan[1]
+                or 'wakeup-source;' not in scan[1] or 'status = "disabled";' in scan[1]):
+            raise ValueError(f"{directory}: inactive direct scanner row {row}")
+        pins = read_pins(scan[1], "input-gpios")
+        if len(pins) != count or any(mode != 0x11 for _, _, mode in pins):
+            raise ValueError(f"{directory}: incorrect direct-input pull-up or polarity")
+        for column, (port, pin, _) in enumerate(pins):
+            found[f"DIRECT{row * 6 + column:02d}"] = port, pin
+    encoder = re.search(r"(?ms)^\tenc_push_kscan: kscan_enc_push \{(.*?)^\t\};", dts)
+    if not encoder:
+        raise ValueError(f"{directory}: missing encoder push scanner")
+    return found, encoder[1]
+
+
 def check_firmware(directory, half, connected):
     dts = (directory / "zephyr.dts").read_text()
     config = set((directory / ".config").read_text().splitlines())
@@ -150,17 +213,23 @@ def check_firmware(directory, half, connected):
         raise ValueError(directory)
     if not ("CONFIG_USB_SELF_POWERED=y" not in config):
         raise ValueError(directory)
-    matrix = re.search(r"(?ms)^\s*kscan0: kscan0 \{(.*?)^\s*\};", dts)
-    if (not matrix or 'compatible = "zmk,kscan-gpio-matrix";' not in matrix[1]
-            or 'diode-direction = "col2row";' not in matrix[1]):
-        raise ValueError(f"{directory}: compiled matrix diode direction must be col2row")
-    found = {}
-    for prefix, prop, flags in (("ROW", "row-gpios", 0x20), ("COL", "col-gpios", 0),
-                                ("ENC_A", "a-gpios", 0), ("ENC_B", "b-gpios", 0),
-                                ("ENC_SW", "input-gpios", 1)):
-        node = local if prefix in ("ENC_A", "ENC_B") else matrix[1] if prefix in ("ROW", "COL") else dts
+    inputs = []
+    if "DIRECT00" in connected:
+        found, encoder = check_direct_firmware(dts, directory, half)
+        if "CONFIG_ZMK_KSCAN_DIRECT_POLLING=y" in config:
+            raise ValueError(f"{directory}: direct keys must use interrupts")
+    else:
+        matrix = re.search(r"(?ms)^\s*kscan0: kscan0 \{(.*?)^\s*\};", dts)
+        if (not matrix or 'compatible = "zmk,kscan-gpio-matrix";' not in matrix[1]
+                or 'diode-direction = "col2row";' not in matrix[1]):
+            raise ValueError(f"{directory}: compiled matrix diode direction must be col2row")
+        inputs.extend((("ROW", matrix[1], "row-gpios", 0x20), ("COL", matrix[1], "col-gpios", 0)))
+        found, encoder = {}, dts
+    inputs.extend((("ENC_A", local, "a-gpios", 0), ("ENC_B", local, "b-gpios", 0),
+                   ("ENC_SW", encoder, "input-gpios", 1)))
+    for prefix, node, prop, flags in inputs:
         for index, (port, pin, mode) in enumerate(read_pins(node, prop)):
-            if not (mode == flags):
+            if mode != flags:
                 raise ValueError((directory, prop, mode))
             found[prefix if prefix.startswith("ENC") else f"{prefix}{index}"] = port, pin
     pair = re.search(r"(?s)pmic_default: pmic_default \{.*?psels = < (0x[\da-f]+) >, < (0x[\da-f]+) >;", dts)
@@ -195,8 +264,6 @@ def main():
     args = parser.parse_args()
     for half in ("Left", "Right"):
         connected = check_hardware(args.boards, half)
-        if not (connected.keys() == GPIO.keys()):
-            raise ValueError(f"{half}: radio pin mapping incomplete")
         if args.firmware:
             builds = args.firmware / "build"
             expected = {builds / variant / f"hojicha44_{half.lower()}" / "zephyr"

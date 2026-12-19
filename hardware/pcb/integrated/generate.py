@@ -157,13 +157,10 @@ def schematic(half, directory, parts):
     for i in range(21):
         row, col = divmod(i, 6)
         x, y = round(35.56 + col * 57.15, 2), round(170.18 + row * 22.86, 2)
-        sw, diode = f"SW_{tag}{i:02d}", f"D_{tag}{i:02d}"
+        sw = f"SW_{tag}{i:02d}"
         s.place("SW_Push", sw, f"K{i:02d}", footprint_id(":".join(carrier.FP_SRC["SW"]), sw),
                 x, y, mpn="CPG135001S30")
-        s.place("1N4001", diode, "1N4148W", footprint_id(":".join(carrier.FP_SRC["DIODE"])),
-                x + 15.24, y, mpn="1N4148W-7-F")
-        connect(s, "SW_Push", (x, y), {"1": f"COL{col}", "2": f"KEY{i:02d}"})
-        connect(s, "1N4001", (x + 15.24, y), {"1": f"ROW{row}", "2": f"KEY{i:02d}"})
+        connect(s, "SW_Push", (x, y), {"1": "GND", "2": f"DIRECT{i:02d}"})
     for sym, ident, value, kind, at, nets in (
         ("RotaryEncoder_Switch", f"ENC_{tag}1", "E33-VT6C2-M45T", "ENC", (304.8, 260.35),
          {"A": "ENC_A", "B": "ENC_B", "C": "GND", "S1": "ENC_SW", "S2": "GND"}),
@@ -252,35 +249,6 @@ def with_nets(footprint_text, nets):
     return footprint_text
 
 
-def matrix_copper(seed, nodes, tag, trunk_anchor):
-    """Keep local switch traces and the matrix trunks outside the new power bay."""
-    old_to_new = {}
-    for code, number in re.findall(rf'^\s*\(net (\d+) "Net-\(D_{tag}(\d{{2}})-A\)"\)$', seed, re.M):
-        old_to_new[code] = nodes[f"D_{tag}{number}"]["2"][0]
-    if not (len(old_to_new) == 21):
-        raise ValueError('Legacy matrix mapping must contain all 21 switches')
-    local = set(old_to_new)
-    new_nets = {name: code for pins in nodes.values() for code, name in pins.values()}
-    if trunk_anchor:
-        for code, name in re.findall(rf'^\s*\(net (\d+) "(/(?:ROW|COL)\d)_{tag}"\)$', seed, re.M):
-            old_to_new[code] = new_nets[name]
-    x, y = trunk_anchor or (0, 0)
-    # 180-degree enclosure symmetry does not mirror the handed SMT layouts.
-    # Keep a larger rectangle on both ends than the component courtyards.
-    bay = (x - 20, y - 26, x + 26, y + 33)
-    for kind, item in audit.split_top(seed):
-        if kind in {"segment", "via"}:
-            net = re.search(r"\(net (\d+)\)", item)
-            if net and net[1] in old_to_new:
-                if net[1] not in local:
-                    points = [(float(px), float(py)) for px, py in re.findall(
-                        r"\((?:at|start|end) ([-.\d]+) ([-.\d]+)\)", item)]
-                    xs, ys = zip(*points)
-                    if min(xs) < bay[2] and max(xs) > bay[0] and min(ys) < bay[3] and max(ys) > bay[1]:
-                        continue
-                yield item[:net.start(1)] + old_to_new[net[1]] + item[net.end(1):]
-
-
 def match_symbol(block, components, ref):
     comp = components[ref]
     value = comp.findtext("value")
@@ -292,7 +260,7 @@ def match_symbol(block, components, ref):
     return block.rstrip()[:-1] + identity + ")"
 
 
-def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks):
+def board(half, directory, name, xml, parts, session, direct_session):
     tag = half[0]
     seed = SEED / f"Hojicha44-{half}.kicad_pcb"
     original = seed.read_text()
@@ -316,7 +284,7 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
         for node in net.findall("node"):
             by_ref.setdefault(node.get("ref"), {})[node.get("pin")] = (code, netname)
 
-    retained = re.compile(rf"(?:SW_{tag}(?:\d{{2}}|PWR1)|D_{tag}\d{{2}}|ENC_{tag}1|FID_{tag}[123]|MT_{tag}[12])$")
+    retained = re.compile(rf"(?:SW_{tag}(?:\d{{2}}|PWR1)|ENC_{tag}1|FID_{tag}[123]|MT_{tag}[12])$")
     kept = [(ref, x, y, rot, block) for ref, x, y, rot, block in audit.footprints(seed)
             if retained.fullmatch(ref) and ref != f"FID_{tag}2"]
     blocks = [match_symbol(with_nets(instance_id(block, ref), by_ref.get(ref, {})), components, ref)
@@ -390,17 +358,22 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
     edges = [block for kind, block in audit.split_top(original)
              if kind == "gr_line" and '(layer "Edge.Cuts")' in block]
     outfile = directory / (name + ".kicad_pcb")
-    fixed_copper = list(matrix_copper(original, by_ref, tag, (mx, -my) if reuse_trunks else None))
-    board_text = head + "\n".join(edges + blocks + fixed_copper) + "\n)\n"
+    board_text = head + "\n".join(edges + blocks) + "\n)\n"
     dsn = directory / (name + ".dsn")
-    route_start = import_ses(router_seed, board_text) if router_seed else board_text
-    export_dsn(dsn, route_start, fixed_count=len(fixed_copper))
     if session:
-        board_text = import_ses(session, board_text)
+        board_text = import_ses(session, board_text, selected=lambda net: not re.match(r"/(?:ROW|COL|KEY)\d", net))
         board_text = add_vddio_bypass(board_text, half, by_ref)
         board_text = add_guard_snubber(board_text, half, by_ref)
         board_text = add_vbat_reservoir(board_text, half, by_ref)
         board_text = add_guard_damper(board_text, half, by_ref)
+        # Export only after the retained power and high-speed nets have
+        # been added. They stay locked during the direct-input reroute.
+        retained_routes = sum(kind in {"segment", "via"} for kind, _ in audit.split_top(board_text))
+        export_dsn(dsn, board_text, fixed_count=retained_routes)
+        board_text = import_ses(direct_session, board_text,
+                                selected=lambda net: net.startswith("/DIRECT") or net == "/GND")
+    else:
+        export_dsn(dsn, board_text, fixed_count=0)
     perimeter = " ".join(f"(xy {x} {y})" for x, y in outline(audit.split_top(board_text)))
     ground = next(net.get("code") for net in xml.findall("./nets/net") if net.get("name") == "/GND")
     zone = f'''(zone (net {ground}) (net_name "/GND") (layer "In1.Cu")
@@ -518,8 +491,8 @@ def main():
     routing.add_argument("--sessions", type=Path, help="directory of routed Specctra sessions, defaults to checked-in routing")
     routing.add_argument("--unrouted", action="store_true",
                          help="export an unrouted intermediate instead of importing the routed sessions")
-    ap.add_argument("--router-seed", type=Path, help="directory of Specctra sessions to continue routing")
-    ap.add_argument("--reuse-trunks", action="store_true", help="reuse legacy matrix trunks outside the power bay")
+    ap.add_argument("--direct-sessions", type=Path, default=HERE / "routing/direct",
+                    help="directory of routed switch-input and ground Specctra sessions")
     ap.add_argument("--half", choices=("Left", "Right"))
     args = ap.parse_args()
     args.output = args.output or HERE / "kicad"
@@ -544,8 +517,8 @@ def main():
         ps = parts_for(half)
         name, netlist = schematic(half, args.output, ps)
         session = args.sessions / f"{name}.ses" if args.sessions else None
-        router_seed = args.router_seed / f"{name}.ses" if args.router_seed else None
-        board(half, args.output, name, netlist, ps, session, router_seed, args.reuse_trunks)
+        direct_session = args.direct_sessions / f"{name}.ses"
+        board(half, args.output, name, netlist, ps, session, direct_session)
 
 
 if __name__ == "__main__":

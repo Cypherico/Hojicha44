@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/martinchen/Desktop/Project/kbd-remediation/out/v076/board2/Hojicha44-Integrated-Left.kicad_sch</source>
-    <date>2026-12-19T08:49:38</date>
+    <source>/Users/martinchen/Desktop/Project/kbd-remediation/out/v076/final/Hojicha44-Integrated-Left.kicad_sch</source>
+    <date>2026-12-19T08:56:18</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -38,7 +38,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e52de063-6f83-46e7-8e30-07206a23d13c</tstamps>
+      <tstamps>403f3e18-0f9d-4d50-aa25-9e66af103e75</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -62,7 +62,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>34ab3ebc-7078-4aa6-8e9c-757bdf54b123</tstamps>
+      <tstamps>66c1097c-5630-456e-b5be-04c4b49253f9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -86,7 +86,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>60cc8ebc-8db2-44b4-9927-7e60659b76cf</tstamps>
+      <tstamps>c2e47e4e-7a00-4ab7-bfec-c81c84ab7abe</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -110,7 +110,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1bbdfcd7-a655-4956-be30-fc1c051fe7c4</tstamps>
+      <tstamps>e4174cae-f94c-4505-b1d0-28f7970ca1f5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -134,7 +134,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>08e124db-e672-4d66-9bb5-3a31fbb6e75b</tstamps>
+      <tstamps>14d2b7c2-c9cc-4a91-8717-2cba6fc37c6c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -158,7 +158,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>cd3a48fe-91a1-4208-915a-df4e99265d66</tstamps>
+      <tstamps>62afe404-3b57-47f3-a8b9-68a4f7fbf90b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -182,7 +182,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c19f4d59-b245-41b6-8ac7-e3dca5ced681</tstamps>
+      <tstamps>4ff33a82-2663-45d1-a869-1ae844a08f65</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -206,7 +206,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>184fa707-1c8f-4d1b-9d9b-3bb2f6cdfee6</tstamps>
+      <tstamps>a6181db2-a735-4044-b347-e4abf785a14e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -230,7 +230,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>772faca8-3153-4afd-891a-cb3f9cc2eea9</tstamps>
+      <tstamps>5452d345-bfb8-4dcf-92c9-4407923ff014</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -254,7 +254,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2dc6871f-cc7e-44e5-b965-cf30841b79ec</tstamps>
+      <tstamps>1c919170-abc3-4bac-a34f-d75134ac1921</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -278,7 +278,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e92f3ef3-8b16-4c20-b287-76314a16292e</tstamps>
+      <tstamps>c768fde5-5160-4707-a7d1-f446c2a4d1a9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -302,7 +302,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1c9c0f7d-f0f9-4b2b-a4c6-85532661efeb</tstamps>
+      <tstamps>b36b68d3-c6bc-466d-8435-4e5fef57f80c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -326,7 +326,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>4f15e6bb-983f-4cf8-a86b-2ba90917a935</tstamps>
+      <tstamps>973903ea-b4e2-4d0c-ae3e-7f8ed22e98be</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -350,7 +350,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>04327249-4eb9-4cab-baf3-c47bc9db8e40</tstamps>
+      <tstamps>797c9c9f-3b3b-41b5-b901-3db6c455d67b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -374,559 +374,13 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>15432df0-d935-4200-a05f-14ba4cb00baa</tstamps>
+      <tstamps>52f2126a-17d7-4d04-8f9c-5e3cef28d129</tstamps>
       <units>
         <unit name="A">
           <pins>
             <pin num="1"/>
             <pin num="2"/>
             <pin num="3"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L00">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>84cb0410-3917-418a-98e1-eaae9602c5ca</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L01">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>ceb4e924-3a58-43b9-9f56-e396aee4a910</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L02">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>1ad96aaf-eca4-47f8-9ccb-997a8efa251b</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L03">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>aaf62964-f07b-40ba-97c0-f0590ab11bb1</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L04">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>84055815-ef3a-400a-a754-d4e1cab12e9b</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L05">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>d28f1e23-526f-46f3-ad1a-a5d4fdfc6e1a</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L06">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>d1425c01-a3bf-4641-b34b-d86f8194256a</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L07">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>f015047a-8357-4591-88c7-d10bbdfdc872</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L08">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>7e791302-383e-4d70-9185-058e7d1af050</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L09">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>75fc208e-eadc-4315-8c41-df15b849b5c3</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L10">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>c750665a-9b23-45a3-80b4-dd707a5b8978</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L11">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>aba3311b-279e-4fa8-8bb6-ec2db103b6dc</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L12">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>a3eb5fb5-23ce-4d8c-a4af-0c9ef38bb265</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L13">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>d4e7bf80-999e-4a09-a9dd-13f9b5afa305</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L14">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>a667f9bd-1635-4747-805a-53f1e08a4094</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L15">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>1a56fe75-c133-4a01-b249-2b45b1a81122</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L16">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>1617c25a-d8db-4c97-8ab9-3cacaf862ea0</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L17">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>a543db55-5bdf-43d5-9a89-db1b39b88752</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L18">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>1189e4f1-a381-473d-87b5-c876342f77a4</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L19">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>f6c02fc4-c852-4f67-af7b-638a39d5d7a7</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
-    <comp ref="D_L20">
-      <value>1N4148W</value>
-      <footprint>Integrated:D_SOD-123</footprint>
-      <fields>
-        <field name="MPN">1N4148W-7-F</field>
-        <field name="Footprint">Integrated:D_SOD-123</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Diode" part="1N4001" description="50V 1A General Purpose Rectifier Diode, DO-41"/>
-      <property name="MPN" value="1N4148W-7-F"/>
-      <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
-      <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
-      <property name="ki_keywords" value="diode"/>
-      <property name="ki_fp_filters" value="D*DO?41*"/>
-      <sheetpath names="/" tstamps="/"/>
-      <tstamps>2cc19d12-c2ad-484a-acd2-5c3975f55334</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
           </pins>
         </unit>
       </units>
@@ -947,7 +401,7 @@
       <property name="ki_keywords" value="rotary switch encoder switch push button"/>
       <property name="ki_fp_filters" value="RotaryEncoder*Switch*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6365b4b4-e514-4796-8529-292e588a0fe1</tstamps>
+      <tstamps>8e07da93-0220-4438-98d0-72564d47b25c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -977,7 +431,7 @@
       <property name="ki_keywords" value="fiducial marker"/>
       <property name="ki_fp_filters" value="Fiducial*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7dcf3678-b0d9-4b7f-9488-e47f254f781a</tstamps>
+      <tstamps>c57a1ba5-883b-4e31-967d-3e4f4a8a080d</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -1001,7 +455,7 @@
       <property name="ki_keywords" value="fiducial marker"/>
       <property name="ki_fp_filters" value="Fiducial*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>785f2e9a-ac32-4962-ac1a-151239ea13ac</tstamps>
+      <tstamps>38bb84d8-b424-4588-b96f-804cc9bba913</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -1025,7 +479,7 @@
       <property name="ki_keywords" value="fiducial marker"/>
       <property name="ki_fp_filters" value="Fiducial*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>89b6e9de-fbb0-44d0-ae79-0a225633bb58</tstamps>
+      <tstamps>b8d63ec3-2828-43a4-8815-d798de29a24c</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -1046,7 +500,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dd1dbb17-f415-431b-be1b-20230d726962</tstamps>
+      <tstamps>a6e0855e-5514-400f-8321-2e97a56b2c70</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1070,7 +524,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f091e3d3-589c-47e6-ad01-a00f2c5ffab3</tstamps>
+      <tstamps>37e076c5-00fd-4538-aeb2-780b6e20488f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1109,7 +563,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>57cc8256-5b54-47a0-b138-84f422575510</tstamps>
+      <tstamps>7f558cb4-ddb2-426b-9fb6-77b30f117ae8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1136,7 +590,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>c4485c77-336b-4022-ab66-afa4835aba10</tstamps>
+      <tstamps>8f2896cf-c521-48d4-8d04-e0fa52516f23</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1163,7 +617,7 @@
       <property name="ki_keywords" value="mounting hole"/>
       <property name="ki_fp_filters" value="MountingHole*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d7229a5b-f671-40c1-9408-e5f3d3fe3266</tstamps>
+      <tstamps>95ab42ba-e3e5-4889-9f08-7442483b6a31</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -1187,7 +641,7 @@
       <property name="ki_keywords" value="mounting hole"/>
       <property name="ki_fp_filters" value="MountingHole*"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>285c0ca6-35c8-44dc-a059-9b606e83f7e3</tstamps>
+      <tstamps>d783a42a-3250-46bc-879a-ae37d0f627f2</tstamps>
       <units>
         <unit name="A">
           <pins/>
@@ -1208,7 +662,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>74a0ff09-72d3-46de-97e0-5efb13e2d3fb</tstamps>
+      <tstamps>e58a1aa3-9a17-45ea-a375-79c079aeab7e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1233,7 +687,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ec93fbb6-e496-42c7-8694-1ad402918481</tstamps>
+      <tstamps>36991b74-2bf3-4dea-9255-eb7f88cf6d5b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1258,7 +712,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>ca11a4d0-8c09-4609-a44f-4a5ec8d52569</tstamps>
+      <tstamps>085f2508-9378-4d06-9f71-ffb395343553</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1282,7 +736,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5eb36391-c429-4909-bcb0-f00ebd85693a</tstamps>
+      <tstamps>41a30e74-d319-4ca9-9d3a-9e1c22f2a558</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1306,7 +760,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>43385cd2-e60a-4f2d-9f1f-bb1e63e4d2f0</tstamps>
+      <tstamps>7abe58bf-7363-4507-a574-07ca88a4a1a9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1330,7 +784,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>38201e46-63ea-446b-b0da-104266cfe267</tstamps>
+      <tstamps>f47339ba-2bb1-46f0-892f-2c6aa9f0b0d3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1354,7 +808,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e2cab4b5-cbae-4e82-aa82-69ce3bda6d00</tstamps>
+      <tstamps>2ced4e53-20ac-4cd5-9874-0f38e0d65a3b</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1378,7 +832,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>0f04843a-7bcb-4f2b-9d33-36a442fa9e63</tstamps>
+      <tstamps>b4a6c3d4-1e5f-49dd-8993-7fa66a3cf5aa</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1402,7 +856,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>25d683a3-0673-4b9b-acef-952560593681</tstamps>
+      <tstamps>b8875b89-23fe-4ec2-9f5c-348814f15f79</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1426,7 +880,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6a749ea9-7320-4289-855c-0b6cb0898e8b</tstamps>
+      <tstamps>d8d1e978-bccb-4bfb-ace9-c014133261c8</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1450,7 +904,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>dbc400ab-d766-4983-b39a-e6c8586ec4b7</tstamps>
+      <tstamps>fadd9eb4-f130-41cb-a3cf-63f7fed77798</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1474,7 +928,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>030074ad-5aff-41d6-888d-aeb70ebd44fe</tstamps>
+      <tstamps>379bf12f-0d6e-47f6-a465-1a526a5af762</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1498,7 +952,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f700f6dc-d225-470e-ae4e-a5758ad80c66</tstamps>
+      <tstamps>1e91346c-d26a-4bfe-a4de-ab8af34186a9</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1522,7 +976,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>31b8916b-6aff-4d52-b52a-69b191882ca1</tstamps>
+      <tstamps>756ea46f-22c1-4b8c-a050-49064982e17e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1547,7 +1001,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f955506f-c36f-456c-abb7-2166bb330258</tstamps>
+      <tstamps>a58170bd-3b94-4020-bb78-9da1c53fbd5e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1572,7 +1026,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f67eb3b1-3252-408b-9466-b340904b9c9d</tstamps>
+      <tstamps>80160ad9-65de-46e9-81b4-8be4f25536bb</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1597,7 +1051,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d7bc7dcb-0454-48fa-afc5-4c52b22ad7b7</tstamps>
+      <tstamps>2bedb5e2-fc0e-4ec7-a6e9-181a907d749f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1622,7 +1076,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>7045e859-e75b-473d-a006-515c3370c1f5</tstamps>
+      <tstamps>fdcfa599-ee7d-40d2-a893-39fd6e20b996</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1647,7 +1101,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>1056ba76-22ac-468b-8804-9385dcf5a61c</tstamps>
+      <tstamps>a021f496-8eb8-4b3d-b29e-736d048411f3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1672,7 +1126,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e3a0f5c7-7f77-4544-ab33-ee60b3dd9b59</tstamps>
+      <tstamps>e7f15702-d307-44a9-9672-f6941d27f4c1</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1697,7 +1151,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>20b3fa85-298f-436f-a5e7-b666c4f993d9</tstamps>
+      <tstamps>9be78d76-dc98-4c24-8601-de99ec7feca3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1722,7 +1176,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>03aa763e-6397-441d-8fec-76e14916b5ce</tstamps>
+      <tstamps>1d0137f6-fa75-4987-8674-988539909e16</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1747,7 +1201,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>af7857c5-e5bd-4018-b902-833f1cc0e289</tstamps>
+      <tstamps>312e829d-91b1-449e-8cf5-6fa2035a41ed</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1772,7 +1226,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d4dad38a-e3c3-4e40-8223-241d9be7a37a</tstamps>
+      <tstamps>7c210de9-7873-419e-ae91-e1bd9b6de8ed</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1797,7 +1251,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6ab373be-536e-4eb5-b08a-198f17bea3ac</tstamps>
+      <tstamps>93e15b67-d01f-47ce-9618-ace807dab159</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1822,7 +1276,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>87f47a06-1bff-4930-8c56-cfb495a6304b</tstamps>
+      <tstamps>37b2eb04-e6e7-453b-a4c8-f3b1a8303ec7</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1847,7 +1301,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>f0c9828f-0912-4be4-adb9-f909490bbf7d</tstamps>
+      <tstamps>546049c5-e491-4431-8dbe-2faf1325d3e2</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1872,7 +1326,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3fff637c-a8af-47b8-8a41-1b437f5149b6</tstamps>
+      <tstamps>acbda7b8-8140-487b-8246-d63b7fed42a2</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1897,7 +1351,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>fdb14ba5-bae3-40c7-bc9f-81338b0fa342</tstamps>
+      <tstamps>4eca01d6-dffa-4de0-ab37-fc62abd0c21e</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1922,7 +1376,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>5980c459-2ac3-4cf2-a28a-2c38401c605e</tstamps>
+      <tstamps>d372ecf2-dcee-4d95-8fd8-1e68aae87595</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1947,7 +1401,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>662e0399-75ba-4c48-ab38-b367ed187384</tstamps>
+      <tstamps>9de33109-1da8-4d95-8766-85709e20d815</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1972,7 +1426,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>b6a346ac-6145-4d79-8886-9afb18454cfe</tstamps>
+      <tstamps>77e44343-abbd-4f04-85d2-9939d5ea18a6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1997,7 +1451,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>142874d0-0d90-433e-b03c-c4b3cab803ff</tstamps>
+      <tstamps>a32919b4-51f5-4df2-8966-1c50bb0db1a4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2022,7 +1476,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>797e99e3-89a7-479f-afea-bc1f0a3bf7d0</tstamps>
+      <tstamps>13d39ee6-b4db-46ac-b74b-f6b10cc9c0c5</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2047,7 +1501,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2bf91754-4a28-4d88-b0b7-66cdb66fa4bf</tstamps>
+      <tstamps>acae630a-8f58-46d2-8303-81583a0ca2d4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2072,7 +1526,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="ki_keywords" value="switch single-pole double-throw spdt ON-ON"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>6ad89bf3-196c-4733-a88c-2a52395f033f</tstamps>
+      <tstamps>694734ef-7c50-469f-9b47-8ca5bf9903ce</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2098,7 +1552,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>312b568d-70a1-4a6c-9e52-994172a1b31d</tstamps>
+      <tstamps>c9011147-d7c9-44a2-a15c-f2edead84d6d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2122,7 +1576,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3a73b17a-4d1d-4451-a11d-faa829445c7a</tstamps>
+      <tstamps>5259e048-3c45-42bf-8179-fe88754968d6</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2146,7 +1600,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>975b1848-e1a0-4e41-b8cb-5416c5948f59</tstamps>
+      <tstamps>78592b2e-c81e-4230-bfb1-0bda219da2cd</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2170,7 +1624,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e77f4f57-1ba8-4ea4-aeee-abac8cec1a08</tstamps>
+      <tstamps>fe99d7b5-1fa7-46a9-8805-d6675e5bc3d4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2194,7 +1648,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>3533cdfc-2141-432e-9162-1c0fd0cfca61</tstamps>
+      <tstamps>66c7f3c2-f589-4678-a7bd-88f348101c01</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2218,7 +1672,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>8af44d51-66a6-4da0-bdce-d680ab4da9a3</tstamps>
+      <tstamps>f601b1d4-9c93-470a-9c20-c177b31a09cd</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2242,7 +1696,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>2687a26c-fba3-4e69-a3f3-959ef294ba86</tstamps>
+      <tstamps>d0875c1c-3ec1-4178-9e55-4d5acb1d8541</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2266,7 +1720,7 @@
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <property name="exclude_from_bom"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a0a3711a-4e00-4555-bed8-03b0bafba084</tstamps>
+      <tstamps>67d3b289-6970-4f0a-9a79-1c61325cc30f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2289,7 +1743,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>e683198c-a8a7-42d1-a629-4b28974570fa</tstamps>
+      <tstamps>8a3465af-3f86-476d-a7b1-c1ea4d620fff</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2372,7 +1826,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>a971fb8a-3226-4b50-8053-580e582e91d2</tstamps>
+      <tstamps>21db3c61-3cbe-492c-a502-b8836f27fcb4</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2427,7 +1881,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>d2aca934-6ac1-4298-8d46-5fde1d77c6d1</tstamps>
+      <tstamps>cf472452-c456-4bce-96c3-06f6fdb1065c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2457,7 +1911,7 @@
       <property name="Sheetname" value="Hojicha44-Integrated-Left"/>
       <property name="Sheetfile" value="Hojicha44-Integrated-Left.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
-      <tstamps>efed96ee-f008-44ee-a70d-ca4e58e42ec1</tstamps>
+      <tstamps>7342f11d-2ad3-4579-920e-ea2989c10bbc</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2491,26 +1945,6 @@
         <pin num="C" name="C" type="passive"/>
         <pin num="S1" name="S1" type="passive"/>
         <pin num="S2" name="S2" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="Diode" part="1N4001">
-      <description>50V 1A General Purpose Rectifier Diode, DO-41</description>
-      <docs>http://www.vishay.com/docs/88503/1n4001.pdf</docs>
-      <footprints>
-        <fp>D*DO?41*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">D</field>
-        <field name="Value">1N4001</field>
-        <field name="Footprint">Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</field>
-        <field name="Datasheet">http://www.vishay.com/docs/88503/1n4001.pdf</field>
-        <field name="Description">50V 1A General Purpose Rectifier Diode, DO-41</field>
-        <field name="Sim.Device">D</field>
-        <field name="Sim.Pins">1=K 2=A</field>
-      </fields>
-      <pins>
-        <pin num="1" name="K" type="passive"/>
-        <pin num="2" name="A" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Integrated" part="C1">
@@ -3038,9 +2472,9 @@
         <pin num="1" name="GND" type="passive"/>
         <pin num="2" name="GND" type="passive"/>
         <pin num="3" name="3" type="passive"/>
-        <pin num="4" name="COL4" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
         <pin num="5" name="5" type="passive"/>
-        <pin num="6" name="COL5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
         <pin num="7" name="7" type="passive"/>
         <pin num="8" name="ENC_A" type="passive"/>
         <pin num="9" name="9" type="passive"/>
@@ -3058,10 +2492,10 @@
         <pin num="21" name="21" type="passive"/>
         <pin num="22" name="22" type="passive"/>
         <pin num="23" name="23" type="passive"/>
-        <pin num="24" name="24" type="passive"/>
-        <pin num="25" name="25" type="passive"/>
+        <pin num="24" name="DIRECT18" type="passive"/>
+        <pin num="25" name="DIRECT19" type="passive"/>
         <pin num="26" name="26" type="passive"/>
-        <pin num="27" name="ROW3" type="passive"/>
+        <pin num="27" name="DIRECT20" type="passive"/>
         <pin num="28" name="VDD" type="power_in"/>
         <pin num="29" name="29" type="passive"/>
         <pin num="30" name="VDD" type="power_in"/>
@@ -3070,19 +2504,19 @@
         <pin num="33" name="GND" type="passive"/>
         <pin num="34" name="USB_DM" type="passive"/>
         <pin num="35" name="USB_DP" type="passive"/>
-        <pin num="36" name="36" type="passive"/>
-        <pin num="37" name="37" type="passive"/>
-        <pin num="38" name="38" type="passive"/>
-        <pin num="39" name="39" type="passive"/>
+        <pin num="36" name="DIRECT12" type="passive"/>
+        <pin num="37" name="DIRECT13" type="passive"/>
+        <pin num="38" name="DIRECT14" type="passive"/>
+        <pin num="39" name="DIRECT15" type="passive"/>
         <pin num="40" name="RESET" type="passive"/>
-        <pin num="41" name="COL2" type="passive"/>
-        <pin num="42" name="42" type="passive"/>
-        <pin num="43" name="43" type="passive"/>
-        <pin num="44" name="COL3" type="passive"/>
-        <pin num="45" name="45" type="passive"/>
-        <pin num="46" name="ROW0" type="passive"/>
-        <pin num="47" name="ROW2" type="passive"/>
-        <pin num="48" name="ROW1" type="passive"/>
+        <pin num="41" name="DIRECT16" type="passive"/>
+        <pin num="42" name="DIRECT17" type="passive"/>
+        <pin num="43" name="DIRECT06" type="passive"/>
+        <pin num="44" name="DIRECT07" type="passive"/>
+        <pin num="45" name="DIRECT08" type="passive"/>
+        <pin num="46" name="DIRECT09" type="passive"/>
+        <pin num="47" name="DIRECT10" type="passive"/>
+        <pin num="48" name="DIRECT11" type="passive"/>
         <pin num="49" name="49" type="passive"/>
         <pin num="50" name="50" type="passive"/>
         <pin num="51" name="SWDIO" type="passive"/>
@@ -3090,12 +2524,12 @@
         <pin num="53" name="SWDCLK" type="passive"/>
         <pin num="54" name="ENC_SW" type="passive"/>
         <pin num="55" name="GND" type="passive"/>
-        <pin num="56" name="COL0" type="passive"/>
-        <pin num="57" name="COL1" type="passive"/>
-        <pin num="58" name="58" type="passive"/>
-        <pin num="59" name="59" type="passive"/>
-        <pin num="60" name="60" type="passive"/>
-        <pin num="61" name="61" type="passive"/>
+        <pin num="56" name="DIRECT00" type="passive"/>
+        <pin num="57" name="DIRECT01" type="passive"/>
+        <pin num="58" name="DIRECT02" type="passive"/>
+        <pin num="59" name="DIRECT03" type="passive"/>
+        <pin num="60" name="DIRECT04" type="passive"/>
+        <pin num="61" name="DIRECT05" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="Integrated" part="TP1">
@@ -3271,9 +2705,6 @@
     <library logical="Device">
       <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
     </library>
-    <library logical="Diode">
-      <uri>${KICAD10_SYMBOL_DIR}/Diode.kicad_sym</uri>
-    </library>
     <library logical="Integrated">
       <uri>${KIPRJMOD}/Integrated.kicad_sym</uri>
     </library>
@@ -3308,70 +2739,115 @@
       <node ref="J_L1" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
       <node ref="U_L2" pin="24" pinfunction="CC2_24" pintype="passive"/>
     </net>
-    <net code="5" name="/COL0" class="Default">
-      <node ref="SW_L00" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L06" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L12" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L18" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U_L1" pin="56" pinfunction="COL0_56" pintype="passive"/>
+    <net code="5" name="/DIRECT00" class="Default">
+      <node ref="SW_L00" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="56" pinfunction="DIRECT00_56" pintype="passive"/>
     </net>
-    <net code="6" name="/COL1" class="Default">
-      <node ref="SW_L01" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L07" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L13" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L19" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U_L1" pin="57" pinfunction="COL1_57" pintype="passive"/>
+    <net code="6" name="/DIRECT01" class="Default">
+      <node ref="SW_L01" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="57" pinfunction="DIRECT01_57" pintype="passive"/>
     </net>
-    <net code="7" name="/COL2" class="Default">
-      <node ref="SW_L02" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L08" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L14" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L20" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U_L1" pin="41" pinfunction="COL2_41" pintype="passive"/>
+    <net code="7" name="/DIRECT02" class="Default">
+      <node ref="SW_L02" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="58" pinfunction="DIRECT02_58" pintype="passive"/>
     </net>
-    <net code="8" name="/COL3" class="Default">
-      <node ref="SW_L03" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L09" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L15" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U_L1" pin="44" pinfunction="COL3_44" pintype="passive"/>
+    <net code="8" name="/DIRECT03" class="Default">
+      <node ref="SW_L03" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="59" pinfunction="DIRECT03_59" pintype="passive"/>
     </net>
-    <net code="9" name="/COL4" class="Default">
-      <node ref="SW_L04" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L10" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L16" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U_L1" pin="4" pinfunction="COL4_4" pintype="passive"/>
+    <net code="9" name="/DIRECT04" class="Default">
+      <node ref="SW_L04" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="60" pinfunction="DIRECT04_60" pintype="passive"/>
     </net>
-    <net code="10" name="/COL5" class="Default">
-      <node ref="SW_L05" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L11" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="SW_L17" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="U_L1" pin="6" pinfunction="COL5_6" pintype="passive"/>
+    <net code="10" name="/DIRECT05" class="Default">
+      <node ref="SW_L05" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="61" pinfunction="DIRECT05_61" pintype="passive"/>
     </net>
-    <net code="11" name="/ENC_A" class="Default">
+    <net code="11" name="/DIRECT06" class="Default">
+      <node ref="SW_L06" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="43" pinfunction="DIRECT06_43" pintype="passive"/>
+    </net>
+    <net code="12" name="/DIRECT07" class="Default">
+      <node ref="SW_L07" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="44" pinfunction="DIRECT07_44" pintype="passive"/>
+    </net>
+    <net code="13" name="/DIRECT08" class="Default">
+      <node ref="SW_L08" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="45" pinfunction="DIRECT08_45" pintype="passive"/>
+    </net>
+    <net code="14" name="/DIRECT09" class="Default">
+      <node ref="SW_L09" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="46" pinfunction="DIRECT09_46" pintype="passive"/>
+    </net>
+    <net code="15" name="/DIRECT10" class="Default">
+      <node ref="SW_L10" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="47" pinfunction="DIRECT10_47" pintype="passive"/>
+    </net>
+    <net code="16" name="/DIRECT11" class="Default">
+      <node ref="SW_L11" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="48" pinfunction="DIRECT11_48" pintype="passive"/>
+    </net>
+    <net code="17" name="/DIRECT12" class="Default">
+      <node ref="SW_L12" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="36" pinfunction="DIRECT12_36" pintype="passive"/>
+    </net>
+    <net code="18" name="/DIRECT13" class="Default">
+      <node ref="SW_L13" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="37" pinfunction="DIRECT13_37" pintype="passive"/>
+    </net>
+    <net code="19" name="/DIRECT14" class="Default">
+      <node ref="SW_L14" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="38" pinfunction="DIRECT14_38" pintype="passive"/>
+    </net>
+    <net code="20" name="/DIRECT15" class="Default">
+      <node ref="SW_L15" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="39" pinfunction="DIRECT15_39" pintype="passive"/>
+    </net>
+    <net code="21" name="/DIRECT16" class="Default">
+      <node ref="SW_L16" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="41" pinfunction="DIRECT16_41" pintype="passive"/>
+    </net>
+    <net code="22" name="/DIRECT17" class="Default">
+      <node ref="SW_L17" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="42" pinfunction="DIRECT17_42" pintype="passive"/>
+    </net>
+    <net code="23" name="/DIRECT18" class="Default">
+      <node ref="SW_L18" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="24" pinfunction="DIRECT18_24" pintype="passive"/>
+    </net>
+    <net code="24" name="/DIRECT19" class="Default">
+      <node ref="SW_L19" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="25" pinfunction="DIRECT19_25" pintype="passive"/>
+    </net>
+    <net code="25" name="/DIRECT20" class="Default">
+      <node ref="SW_L20" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U_L1" pin="27" pinfunction="DIRECT20_27" pintype="passive"/>
+    </net>
+    <net code="26" name="/ENC_A" class="Default">
       <node ref="ENC_L1" pin="A" pinfunction="A_A" pintype="passive"/>
       <node ref="R_L8" pin="2" pinfunction="ENC_A_2" pintype="passive"/>
       <node ref="U_L1" pin="8" pinfunction="ENC_A_8" pintype="passive"/>
     </net>
-    <net code="12" name="/ENC_B" class="Default">
+    <net code="27" name="/ENC_B" class="Default">
       <node ref="ENC_L1" pin="B" pinfunction="B_B" pintype="passive"/>
       <node ref="R_L9" pin="2" pinfunction="ENC_B_2" pintype="passive"/>
       <node ref="U_L1" pin="11" pinfunction="ENC_B_11" pintype="passive"/>
     </net>
-    <net code="13" name="/ENC_SW" class="Default">
+    <net code="28" name="/ENC_SW" class="Default">
       <node ref="ENC_L1" pin="S1" pinfunction="S1_S1" pintype="passive"/>
       <node ref="R_L10" pin="2" pinfunction="ENC_SW_2" pintype="passive"/>
       <node ref="U_L1" pin="54" pinfunction="ENC_SW_54" pintype="passive"/>
     </net>
-    <net code="14" name="/FUSE_OUT" class="Default">
+    <net code="29" name="/FUSE_OUT" class="Default">
       <node ref="F_L1" pin="2" pinfunction="FUSE_OUT_2" pintype="passive"/>
       <node ref="R_L12" pin="1" pinfunction="FUSE_OUT_1" pintype="passive"/>
     </net>
-    <net code="15" name="/GATE" class="Default">
+    <net code="30" name="/GATE" class="Default">
       <node ref="Q_L1" pin="1" pinfunction="GATE_1" pintype="passive"/>
       <node ref="Q_L2" pin="1" pinfunction="GATE_1" pintype="passive"/>
       <node ref="U_L3" pin="8" pinfunction="GATE_8" pintype="passive"/>
     </net>
-    <net code="16" name="/GND" class="Default">
+    <net code="31" name="/GND" class="Default">
       <node ref="C_L1" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="C_L10" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="C_L11" pin="2" pinfunction="GND_2" pintype="passive"/>
@@ -3397,6 +2873,27 @@
       <node ref="J_L2" pin="4" pinfunction="GND_4" pintype="passive"/>
       <node ref="R_L3" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="R_L5" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="SW_L00" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L01" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L02" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L03" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L04" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L05" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L06" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L07" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L08" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L09" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L10" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L12" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L13" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L14" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L15" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L16" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L17" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L18" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L19" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="SW_L20" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="TP_L3" pin="1" pinfunction="GND_1" pintype="passive"/>
       <node ref="U_L1" pin="1" pinfunction="GND_1" pintype="passive"/>
       <node ref="U_L1" pin="15" pinfunction="GND_15" pintype="passive"/>
@@ -3412,208 +2909,91 @@
       <node ref="U_L3" pin="4" pinfunction="GND_4" pintype="passive"/>
       <node ref="U_L4" pin="2" pinfunction="GND_2" pintype="passive"/>
     </net>
-    <net code="17" name="/GUARDED" class="Default">
+    <net code="32" name="/GUARDED" class="Default">
       <node ref="C_L13" pin="1" pinfunction="GUARDED_1" pintype="passive"/>
       <node ref="DS_L1" pin="1" pinfunction="GUARDED_1" pintype="passive"/>
       <node ref="Q_L2" pin="3" pinfunction="GUARDED_3" pintype="passive"/>
       <node ref="R_L11" pin="1" pinfunction="GUARDED_1" pintype="passive"/>
     </net>
-    <net code="18" name="/GUARD_EN" class="Default">
+    <net code="33" name="/GUARD_EN" class="Default">
       <node ref="R_L4" pin="2" pinfunction="GUARD_EN_2" pintype="passive"/>
       <node ref="U_L3" pin="5" pinfunction="SHDN_5" pintype="passive"/>
     </net>
-    <net code="19" name="/KEY00" class="Default">
-      <node ref="D_L00" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L00" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="20" name="/KEY01" class="Default">
-      <node ref="D_L01" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L01" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="21" name="/KEY02" class="Default">
-      <node ref="D_L02" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L02" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="22" name="/KEY03" class="Default">
-      <node ref="D_L03" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L03" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="23" name="/KEY04" class="Default">
-      <node ref="D_L04" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L04" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="24" name="/KEY05" class="Default">
-      <node ref="D_L05" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L05" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="25" name="/KEY06" class="Default">
-      <node ref="D_L06" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L06" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="26" name="/KEY07" class="Default">
-      <node ref="D_L07" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L07" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="27" name="/KEY08" class="Default">
-      <node ref="D_L08" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L08" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="28" name="/KEY09" class="Default">
-      <node ref="D_L09" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L09" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="29" name="/KEY10" class="Default">
-      <node ref="D_L10" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L10" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="30" name="/KEY11" class="Default">
-      <node ref="D_L11" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L11" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="31" name="/KEY12" class="Default">
-      <node ref="D_L12" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L12" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="32" name="/KEY13" class="Default">
-      <node ref="D_L13" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L13" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="33" name="/KEY14" class="Default">
-      <node ref="D_L14" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L14" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="34" name="/KEY15" class="Default">
-      <node ref="D_L15" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L15" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="35" name="/KEY16" class="Default">
-      <node ref="D_L16" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L16" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="36" name="/KEY17" class="Default">
-      <node ref="D_L17" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L17" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="37" name="/KEY18" class="Default">
-      <node ref="D_L18" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L18" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="38" name="/KEY19" class="Default">
-      <node ref="D_L19" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L19" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="39" name="/KEY20" class="Default">
-      <node ref="D_L20" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="SW_L20" pin="2" pinfunction="2_2" pintype="passive"/>
-    </net>
-    <net code="40" name="/NTC" class="Default">
+    <net code="34" name="/NTC" class="Default">
       <node ref="J_L2" pin="3" pinfunction="NTC_3" pintype="passive"/>
       <node ref="U_L2" pin="18" pinfunction="NTC_18" pintype="passive"/>
     </net>
-    <net code="41" name="/OV" class="Default">
+    <net code="35" name="/OV" class="Default">
       <node ref="R_L2" pin="2" pinfunction="OV_2" pintype="passive"/>
       <node ref="R_L3" pin="1" pinfunction="OV_1" pintype="passive"/>
       <node ref="U_L3" pin="3" pinfunction="OV_3" pintype="passive"/>
     </net>
-    <net code="42" name="/PACK_FUSED" class="Default">
+    <net code="36" name="/PACK_FUSED" class="Default">
       <node ref="R_L12" pin="2" pinfunction="PACK_FUSED_2" pintype="passive"/>
       <node ref="SW_LPWR1" pin="1" pinfunction="A_1" pintype="passive"/>
     </net>
-    <net code="43" name="/PACK_POS" class="Default">
+    <net code="37" name="/PACK_POS" class="Default">
       <node ref="F_L1" pin="1" pinfunction="PACK_POS_1" pintype="passive"/>
       <node ref="J_L2" pin="1" pinfunction="PACK_POS_1" pintype="passive"/>
     </net>
-    <net code="44" name="/RESET" class="Default">
+    <net code="38" name="/RESET" class="Default">
       <node ref="TP_L5" pin="1" pinfunction="RESET_1" pintype="passive"/>
       <node ref="U_L1" pin="40" pinfunction="RESET_40" pintype="passive"/>
     </net>
-    <net code="45" name="/ROW0" class="Default">
-      <node ref="D_L00" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L01" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L02" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L03" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L04" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L05" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="U_L1" pin="46" pinfunction="ROW0_46" pintype="passive"/>
-    </net>
-    <net code="46" name="/ROW1" class="Default">
-      <node ref="D_L06" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L07" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L08" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L09" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L10" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L11" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="U_L1" pin="48" pinfunction="ROW1_48" pintype="passive"/>
-    </net>
-    <net code="47" name="/ROW2" class="Default">
-      <node ref="D_L12" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L13" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L14" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L15" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L16" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L17" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="U_L1" pin="47" pinfunction="ROW2_47" pintype="passive"/>
-    </net>
-    <net code="48" name="/ROW3" class="Default">
-      <node ref="D_L18" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L19" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="D_L20" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="U_L1" pin="27" pinfunction="ROW3_27" pintype="passive"/>
-    </net>
-    <net code="49" name="/SCL" class="Default">
+    <net code="39" name="/SCL" class="Default">
       <node ref="R_L7" pin="1" pinfunction="SCL_1" pintype="passive"/>
       <node ref="U_L1" pin="19" pinfunction="SCL_19" pintype="passive"/>
       <node ref="U_L2" pin="14" pinfunction="SCL_14" pintype="passive"/>
     </net>
-    <net code="50" name="/SDA" class="Default">
+    <net code="40" name="/SDA" class="Default">
       <node ref="R_L6" pin="1" pinfunction="SDA_1" pintype="passive"/>
       <node ref="U_L1" pin="16" pinfunction="SDA_16" pintype="passive"/>
       <node ref="U_L2" pin="13" pinfunction="SDA_13" pintype="passive"/>
     </net>
-    <net code="51" name="/SHPHLD" class="Default">
+    <net code="41" name="/SHPHLD" class="Default">
       <node ref="TP_L7" pin="1" pinfunction="SHPHLD_1" pintype="passive"/>
       <node ref="U_L2" pin="15" pinfunction="SHPHLD_15" pintype="passive"/>
     </net>
-    <net code="52" name="/SOURCES" class="Default">
+    <net code="42" name="/SOURCES" class="Default">
       <node ref="C_L13" pin="2" pinfunction="SOURCES_2" pintype="passive"/>
       <node ref="Q_L1" pin="2" pinfunction="SOURCES_2" pintype="passive"/>
       <node ref="Q_L2" pin="2" pinfunction="SOURCES_2" pintype="passive"/>
     </net>
-    <net code="53" name="/SWDCLK" class="Default">
+    <net code="43" name="/SWDCLK" class="Default">
       <node ref="TP_L2" pin="1" pinfunction="SWDCLK_1" pintype="passive"/>
       <node ref="U_L1" pin="53" pinfunction="SWDCLK_53" pintype="passive"/>
     </net>
-    <net code="54" name="/SWDIO" class="Default">
+    <net code="44" name="/SWDIO" class="Default">
       <node ref="TP_L1" pin="1" pinfunction="SWDIO_1" pintype="passive"/>
       <node ref="U_L1" pin="51" pinfunction="SWDIO_51" pintype="passive"/>
     </net>
-    <net code="55" name="/USB_DM" class="Default">
+    <net code="45" name="/USB_DM" class="Default">
       <node ref="J_L1" pin="A7" pinfunction="USB_DM_A7" pintype="passive"/>
       <node ref="J_L1" pin="B7" pinfunction="USB_DM_B7" pintype="passive"/>
       <node ref="U_L1" pin="34" pinfunction="USB_DM_34" pintype="passive"/>
       <node ref="U_L4" pin="3" pinfunction="USB_DM_3" pintype="passive"/>
       <node ref="U_L4" pin="4" pinfunction="USB_DM_4" pintype="passive"/>
     </net>
-    <net code="56" name="/USB_DP" class="Default">
+    <net code="46" name="/USB_DP" class="Default">
       <node ref="J_L1" pin="A6" pinfunction="USB_DP_A6" pintype="passive"/>
       <node ref="J_L1" pin="B6" pinfunction="USB_DP_B6" pintype="passive"/>
       <node ref="U_L1" pin="35" pinfunction="USB_DP_35" pintype="passive"/>
       <node ref="U_L4" pin="1" pinfunction="USB_DP_1" pintype="passive"/>
       <node ref="U_L4" pin="6" pinfunction="USB_DP_6" pintype="passive"/>
     </net>
-    <net code="57" name="/UV" class="Default">
+    <net code="47" name="/UV" class="Default">
       <node ref="R_L1" pin="2" pinfunction="UV_2" pintype="passive"/>
       <node ref="R_L2" pin="1" pinfunction="UV_1" pintype="passive"/>
       <node ref="U_L3" pin="2" pinfunction="UV_2" pintype="passive"/>
     </net>
-    <net code="58" name="/VBAT" class="Default">
+    <net code="48" name="/VBAT" class="Default">
       <node ref="C_L2" pin="1" pinfunction="VBAT_1" pintype="passive"/>
       <node ref="R_L11" pin="2" pinfunction="VBAT_2" pintype="passive"/>
       <node ref="TP_L6" pin="1" pinfunction="VBAT_1" pintype="passive"/>
       <node ref="U_L2" pin="19" pinfunction="VBAT_19" pintype="passive"/>
       <node ref="U_L3" pin="7" pinfunction="VOUT_7" pintype="passive"/>
     </net>
-    <net code="59" name="/VBUS" class="Default">
+    <net code="49" name="/VBUS" class="Default">
       <node ref="C_L1" pin="1" pinfunction="VBUS_1" pintype="passive"/>
       <node ref="J_L1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
       <node ref="J_L1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
@@ -3622,12 +3002,12 @@
       <node ref="U_L2" pin="21" pinfunction="VBUS_21" pintype="passive"/>
       <node ref="U_L4" pin="5" pinfunction="VBUS_5" pintype="passive"/>
     </net>
-    <net code="60" name="/VBUS_SENSE" class="Default">
+    <net code="50" name="/VBUS_SENSE" class="Default">
       <node ref="C_L6" pin="1" pinfunction="VBUS_SENSE_1" pintype="passive"/>
       <node ref="U_L1" pin="32" pinfunction="VBUS_SENSE_32" pintype="power_in"/>
       <node ref="U_L2" pin="22" pinfunction="VBUSOUT_22" pintype="power_out"/>
     </net>
-    <net code="61" name="/VDD" class="Default">
+    <net code="51" name="/VDD" class="Default">
       <node ref="C_L10" pin="1" pinfunction="VDD_1" pintype="passive"/>
       <node ref="C_L12" pin="1" pinfunction="VDD_1" pintype="passive"/>
       <node ref="C_L5" pin="1" pinfunction="VDD_1" pintype="passive"/>
@@ -3645,165 +3025,132 @@
       <node ref="U_L2" pin="1" pinfunction="VOUT1_1" pintype="power_out"/>
       <node ref="U_L2" pin="12" pinfunction="VDDIO_12" pintype="passive"/>
     </net>
-    <net code="62" name="/VSET1" class="Default">
+    <net code="52" name="/VSET1" class="Default">
       <node ref="R_L5" pin="1" pinfunction="VSET1_1" pintype="passive"/>
       <node ref="U_L2" pin="17" pinfunction="VSET1_17" pintype="passive"/>
     </net>
-    <net code="63" name="/VSYS" class="Default">
+    <net code="53" name="/VSYS" class="Default">
       <node ref="C_L3" pin="1" pinfunction="VSYS_1" pintype="passive"/>
       <node ref="C_L4" pin="1" pinfunction="VSYS_1" pintype="passive"/>
       <node ref="TP_L8" pin="1" pinfunction="VSYS_1" pintype="passive"/>
       <node ref="U_L2" pin="20" pinfunction="VSYS_20" pintype="power_out"/>
       <node ref="U_L2" pin="4" pinfunction="PVDD_4" pintype="passive"/>
     </net>
-    <net code="64" name="unconnected-(J_L1-PadA8)" class="Default">
+    <net code="54" name="unconnected-(J_L1-PadA8)" class="Default">
       <node ref="J_L1" pin="A8" pinfunction="A8_A8" pintype="passive+no_connect"/>
     </net>
-    <net code="65" name="unconnected-(J_L1-PadB8)" class="Default">
+    <net code="55" name="unconnected-(J_L1-PadB8)" class="Default">
       <node ref="J_L1" pin="B8" pinfunction="B8_B8" pintype="passive+no_connect"/>
     </net>
-    <net code="66" name="unconnected-(J_L2-PadMP)" class="Default">
+    <net code="56" name="unconnected-(J_L2-PadMP)" class="Default">
       <node ref="J_L2" pin="MP" pinfunction="MP_MP" pintype="passive+no_connect"/>
     </net>
-    <net code="67" name="unconnected-(SW_LPWR1-C-Pad3)" class="Default">
+    <net code="57" name="unconnected-(SW_LPWR1-C-Pad3)" class="Default">
       <node ref="SW_LPWR1" pin="3" pinfunction="C_3" pintype="passive+no_connect"/>
     </net>
-    <net code="68" name="unconnected-(U_L1-Pad3)" class="Default">
+    <net code="58" name="unconnected-(U_L1-Pad3)" class="Default">
       <node ref="U_L1" pin="3" pinfunction="3_3" pintype="passive+no_connect"/>
     </net>
-    <net code="69" name="unconnected-(U_L1-Pad5)" class="Default">
+    <net code="59" name="unconnected-(U_L1-Pad4)" class="Default">
+      <node ref="U_L1" pin="4" pinfunction="4_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U_L1-Pad5)" class="Default">
       <node ref="U_L1" pin="5" pinfunction="5_5" pintype="passive+no_connect"/>
     </net>
-    <net code="70" name="unconnected-(U_L1-Pad7)" class="Default">
+    <net code="61" name="unconnected-(U_L1-Pad6)" class="Default">
+      <node ref="U_L1" pin="6" pinfunction="6_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U_L1-Pad7)" class="Default">
       <node ref="U_L1" pin="7" pinfunction="7_7" pintype="passive+no_connect"/>
     </net>
-    <net code="71" name="unconnected-(U_L1-Pad9)" class="Default">
+    <net code="63" name="unconnected-(U_L1-Pad9)" class="Default">
       <node ref="U_L1" pin="9" pinfunction="9_9" pintype="passive+no_connect"/>
     </net>
-    <net code="72" name="unconnected-(U_L1-Pad10)" class="Default">
+    <net code="64" name="unconnected-(U_L1-Pad10)" class="Default">
       <node ref="U_L1" pin="10" pinfunction="10_10" pintype="passive+no_connect"/>
     </net>
-    <net code="73" name="unconnected-(U_L1-Pad12)" class="Default">
+    <net code="65" name="unconnected-(U_L1-Pad12)" class="Default">
       <node ref="U_L1" pin="12" pinfunction="12_12" pintype="passive+no_connect"/>
     </net>
-    <net code="74" name="unconnected-(U_L1-Pad13)" class="Default">
+    <net code="66" name="unconnected-(U_L1-Pad13)" class="Default">
       <node ref="U_L1" pin="13" pinfunction="13_13" pintype="passive+no_connect"/>
     </net>
-    <net code="75" name="unconnected-(U_L1-Pad14)" class="Default">
+    <net code="67" name="unconnected-(U_L1-Pad14)" class="Default">
       <node ref="U_L1" pin="14" pinfunction="14_14" pintype="passive+no_connect"/>
     </net>
-    <net code="76" name="unconnected-(U_L1-Pad17)" class="Default">
+    <net code="68" name="unconnected-(U_L1-Pad17)" class="Default">
       <node ref="U_L1" pin="17" pinfunction="17_17" pintype="passive+no_connect"/>
     </net>
-    <net code="77" name="unconnected-(U_L1-Pad18)" class="Default">
+    <net code="69" name="unconnected-(U_L1-Pad18)" class="Default">
       <node ref="U_L1" pin="18" pinfunction="18_18" pintype="passive+no_connect"/>
     </net>
-    <net code="78" name="unconnected-(U_L1-Pad20)" class="Default">
+    <net code="70" name="unconnected-(U_L1-Pad20)" class="Default">
       <node ref="U_L1" pin="20" pinfunction="20_20" pintype="passive+no_connect"/>
     </net>
-    <net code="79" name="unconnected-(U_L1-Pad21)" class="Default">
+    <net code="71" name="unconnected-(U_L1-Pad21)" class="Default">
       <node ref="U_L1" pin="21" pinfunction="21_21" pintype="passive+no_connect"/>
     </net>
-    <net code="80" name="unconnected-(U_L1-Pad22)" class="Default">
+    <net code="72" name="unconnected-(U_L1-Pad22)" class="Default">
       <node ref="U_L1" pin="22" pinfunction="22_22" pintype="passive+no_connect"/>
     </net>
-    <net code="81" name="unconnected-(U_L1-Pad23)" class="Default">
+    <net code="73" name="unconnected-(U_L1-Pad23)" class="Default">
       <node ref="U_L1" pin="23" pinfunction="23_23" pintype="passive+no_connect"/>
     </net>
-    <net code="82" name="unconnected-(U_L1-Pad24)" class="Default">
-      <node ref="U_L1" pin="24" pinfunction="24_24" pintype="passive+no_connect"/>
-    </net>
-    <net code="83" name="unconnected-(U_L1-Pad25)" class="Default">
-      <node ref="U_L1" pin="25" pinfunction="25_25" pintype="passive+no_connect"/>
-    </net>
-    <net code="84" name="unconnected-(U_L1-Pad26)" class="Default">
+    <net code="74" name="unconnected-(U_L1-Pad26)" class="Default">
       <node ref="U_L1" pin="26" pinfunction="26_26" pintype="passive+no_connect"/>
     </net>
-    <net code="85" name="unconnected-(U_L1-Pad29)" class="Default">
+    <net code="75" name="unconnected-(U_L1-Pad29)" class="Default">
       <node ref="U_L1" pin="29" pinfunction="29_29" pintype="passive+no_connect"/>
     </net>
-    <net code="86" name="unconnected-(U_L1-Pad31)" class="Default">
+    <net code="76" name="unconnected-(U_L1-Pad31)" class="Default">
       <node ref="U_L1" pin="31" pinfunction="31_31" pintype="passive+no_connect"/>
     </net>
-    <net code="87" name="unconnected-(U_L1-Pad36)" class="Default">
-      <node ref="U_L1" pin="36" pinfunction="36_36" pintype="passive+no_connect"/>
-    </net>
-    <net code="88" name="unconnected-(U_L1-Pad37)" class="Default">
-      <node ref="U_L1" pin="37" pinfunction="37_37" pintype="passive+no_connect"/>
-    </net>
-    <net code="89" name="unconnected-(U_L1-Pad38)" class="Default">
-      <node ref="U_L1" pin="38" pinfunction="38_38" pintype="passive+no_connect"/>
-    </net>
-    <net code="90" name="unconnected-(U_L1-Pad39)" class="Default">
-      <node ref="U_L1" pin="39" pinfunction="39_39" pintype="passive+no_connect"/>
-    </net>
-    <net code="91" name="unconnected-(U_L1-Pad42)" class="Default">
-      <node ref="U_L1" pin="42" pinfunction="42_42" pintype="passive+no_connect"/>
-    </net>
-    <net code="92" name="unconnected-(U_L1-Pad43)" class="Default">
-      <node ref="U_L1" pin="43" pinfunction="43_43" pintype="passive+no_connect"/>
-    </net>
-    <net code="93" name="unconnected-(U_L1-Pad45)" class="Default">
-      <node ref="U_L1" pin="45" pinfunction="45_45" pintype="passive+no_connect"/>
-    </net>
-    <net code="94" name="unconnected-(U_L1-Pad49)" class="Default">
+    <net code="77" name="unconnected-(U_L1-Pad49)" class="Default">
       <node ref="U_L1" pin="49" pinfunction="49_49" pintype="passive+no_connect"/>
     </net>
-    <net code="95" name="unconnected-(U_L1-Pad50)" class="Default">
+    <net code="78" name="unconnected-(U_L1-Pad50)" class="Default">
       <node ref="U_L1" pin="50" pinfunction="50_50" pintype="passive+no_connect"/>
     </net>
-    <net code="96" name="unconnected-(U_L1-Pad52)" class="Default">
+    <net code="79" name="unconnected-(U_L1-Pad52)" class="Default">
       <node ref="U_L1" pin="52" pinfunction="52_52" pintype="passive+no_connect"/>
     </net>
-    <net code="97" name="unconnected-(U_L1-Pad58)" class="Default">
-      <node ref="U_L1" pin="58" pinfunction="58_58" pintype="passive+no_connect"/>
-    </net>
-    <net code="98" name="unconnected-(U_L1-Pad59)" class="Default">
-      <node ref="U_L1" pin="59" pinfunction="59_59" pintype="passive+no_connect"/>
-    </net>
-    <net code="99" name="unconnected-(U_L1-Pad60)" class="Default">
-      <node ref="U_L1" pin="60" pinfunction="60_60" pintype="passive+no_connect"/>
-    </net>
-    <net code="100" name="unconnected-(U_L1-Pad61)" class="Default">
-      <node ref="U_L1" pin="61" pinfunction="61_61" pintype="passive+no_connect"/>
-    </net>
-    <net code="101" name="unconnected-(U_L2-GPIO0-Pad7)" class="Default">
+    <net code="80" name="unconnected-(U_L2-GPIO0-Pad7)" class="Default">
       <node ref="U_L2" pin="7" pinfunction="GPIO0_7" pintype="passive+no_connect"/>
     </net>
-    <net code="102" name="unconnected-(U_L2-GPIO1-Pad8)" class="Default">
+    <net code="81" name="unconnected-(U_L2-GPIO1-Pad8)" class="Default">
       <node ref="U_L2" pin="8" pinfunction="GPIO1_8" pintype="passive+no_connect"/>
     </net>
-    <net code="103" name="unconnected-(U_L2-GPIO2-Pad9)" class="Default">
+    <net code="82" name="unconnected-(U_L2-GPIO2-Pad9)" class="Default">
       <node ref="U_L2" pin="9" pinfunction="GPIO2_9" pintype="passive+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(U_L2-GPIO3-Pad10)" class="Default">
+    <net code="83" name="unconnected-(U_L2-GPIO3-Pad10)" class="Default">
       <node ref="U_L2" pin="10" pinfunction="GPIO3_10" pintype="passive+no_connect"/>
     </net>
-    <net code="105" name="unconnected-(U_L2-GPIO4-Pad11)" class="Default">
+    <net code="84" name="unconnected-(U_L2-GPIO4-Pad11)" class="Default">
       <node ref="U_L2" pin="11" pinfunction="GPIO4_11" pintype="passive+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(U_L2-LED0-Pad25)" class="Default">
+    <net code="85" name="unconnected-(U_L2-LED0-Pad25)" class="Default">
       <node ref="U_L2" pin="25" pinfunction="LED0_25" pintype="passive+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(U_L2-LED1-Pad26)" class="Default">
+    <net code="86" name="unconnected-(U_L2-LED1-Pad26)" class="Default">
       <node ref="U_L2" pin="26" pinfunction="LED1_26" pintype="passive+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(U_L2-LED2-Pad27)" class="Default">
+    <net code="87" name="unconnected-(U_L2-LED2-Pad27)" class="Default">
       <node ref="U_L2" pin="27" pinfunction="LED2_27" pintype="passive+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(U_L2-LSOUT1-Pad29)" class="Default">
+    <net code="88" name="unconnected-(U_L2-LSOUT1-Pad29)" class="Default">
       <node ref="U_L2" pin="29" pinfunction="LSOUT1_29" pintype="passive+no_connect"/>
     </net>
-    <net code="110" name="unconnected-(U_L2-LSOUT2-Pad31)" class="Default">
+    <net code="89" name="unconnected-(U_L2-LSOUT2-Pad31)" class="Default">
       <node ref="U_L2" pin="31" pinfunction="LSOUT2_31" pintype="passive+no_connect"/>
     </net>
-    <net code="111" name="unconnected-(U_L2-SW2-Pad5)" class="Default">
+    <net code="90" name="unconnected-(U_L2-SW2-Pad5)" class="Default">
       <node ref="U_L2" pin="5" pinfunction="SW2_5" pintype="passive+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U_L2-VOUT2-Pad32)" class="Default">
+    <net code="91" name="unconnected-(U_L2-VOUT2-Pad32)" class="Default">
       <node ref="U_L2" pin="32" pinfunction="VOUT2_32" pintype="passive+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U_L3-FAULT-Pad6)" class="Default">
+    <net code="92" name="unconnected-(U_L3-FAULT-Pad6)" class="Default">
       <node ref="U_L3" pin="6" pinfunction="FAULT_6" pintype="passive+no_connect"/>
     </net>
   </nets>

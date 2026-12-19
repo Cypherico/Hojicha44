@@ -20,13 +20,18 @@ C = "Capacitor_SMD:C_0603_1608Metric"
 TP = "TestPoint:TestPoint_Pad_D1.0mm"
 # Raytac MDBT50Q module-frame copper exclusions, applied on all four layers.
 RADIO_EXCLUSIONS = ((-2.3, -3.95, -0.7, -2.75), (-6.2, -7.80, 6.2, -4.0))
-GPIO = {
-    "ROW0": (46, 0, 22), "ROW1": (48, 0, 24), "ROW2": (47, 1, 0),
-    "ROW3": (27, 0, 11), "COL0": (56, 1, 4), "COL1": (57, 1, 6),
-    "COL2": (41, 0, 17), "COL3": (44, 0, 20), "COL4": (4, 1, 11),
-    "COL5": (6, 1, 13), "ENC_A": (8, 1, 15), "ENC_B": (11, 0, 2),
-    "ENC_SW": (54, 0, 10), "SDA": (16, 0, 27), "SCL": (19, 0, 26),
-}
+# Raytac MDBT50Q-1MV2 rev L, pin assignment pp. 14–17.
+# Low-frequency inputs preserve the radio limits and the legacy logical 4x6 layout.
+DIRECT_PINS = (
+    (56, 1, 4), (57, 1, 6), (58, 1, 7), (59, 1, 5), (60, 1, 3), (61, 1, 1),
+    (43, 0, 21), (44, 0, 20), (45, 0, 23), (46, 0, 22), (47, 1, 0), (48, 0, 24),
+    (36, 0, 14), (37, 0, 13), (38, 0, 16), (39, 0, 15), (41, 0, 17), (42, 0, 19),
+    (24, 0, 8), (25, 1, 8), (27, 0, 11),
+)
+GPIO = {f"DIRECT{i:02d}": pin for i, pin in enumerate(DIRECT_PINS)}
+GPIO.update({"ENC_A": (8, 1, 15), "ENC_B": (11, 0, 2), "ENC_SW": (54, 0, 10),
+             "SDA": (16, 0, 27), "SCL": (19, 0, 26)})
+
 
 
 def pins(*nets):
