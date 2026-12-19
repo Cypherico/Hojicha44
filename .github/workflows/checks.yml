@@ -28,7 +28,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - run: python3 hardware/release_candidate.py --static
+      - run: npm test
+      - run: python3 tests/release_checks.py --archived-v068
+      - run: python3 hardware/release_candidate.py --static --candidate-from-register
       - run: python3 tests/case_stl_checks.py
       - run: python3 tests/power_bias_checks.py
 

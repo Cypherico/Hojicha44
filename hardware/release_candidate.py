@@ -75,7 +75,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review-bundle", action="store_true",
                         help="package verified fabrication and firmware for review, without presentation renders")
-    parser.add_argument("--candidate", help="Explicit design revision (defaults to historical carrier)")
+    candidate = parser.add_mutually_exclusive_group()
+    candidate.add_argument("--candidate", help="Explicit design revision (defaults to historical carrier)")
+    candidate.add_argument("--candidate-from-register", action="store_true",
+                           help="use the integrated development candidate from the register")
     parser.add_argument("--static", action="store_true", help="verify committed fabrication manifests only")
     parser.add_argument("--firmware", type=Path)
     parser.add_argument("--firmware-build-log", type=Path)
@@ -86,6 +89,10 @@ def main():
 
     tag = "v" + make_release.spec_version()
     qualification = read_register()
+    if args.candidate_from_register:
+        args.candidate = qualification["integrated_development"]["candidate"]
+        if args.candidate == tag:
+            raise ValueError("The integrated revision cannot select the historical carrier")
     if args.candidate and args.candidate != tag:
         gates = integrated(qualification, args.candidate)
         command = [sys.executable, "hardware/pcb/integrated/verify.py",

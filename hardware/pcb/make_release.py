@@ -539,7 +539,13 @@ def manifest_value(lines, key):
     return None
 
 
-def verify_release(reldir, with_manifest=True):
+# The archived v0.6.8 CAM was cut from a blocked working-tree candidate.
+# Its exact receipt is preserved, but that working tree cannot be recreated
+# from the receipt's Git revision alone.
+ARCHIVED_V068_MANIFEST = "42438ef3481af90f9073a0ed1c26b47aeccaa637ad3fdd511559ddf3dd05bc40"
+
+
+def verify_release(reldir, with_manifest=True, *, archived_v068=False):
     """with_manifest=True (--check/CI): hashes + commit currency + scope.
     with_manifest=False (mid-build): structure only, manifest not written yet."""
     bad = []
@@ -659,7 +665,11 @@ def verify_release(reldir, with_manifest=True):
                     bad.append(
                         f"{half} board hash {got} != manifest {want} "
                         f"(board changed since the cut)")
-        if local_digest is not None and local_digest != working_design_digest():
+        if archived_v068:
+            if (spec_version() != "0.6.8" or
+                    sha256(os.path.join(reldir, "MANIFEST.txt")) != ARCHIVED_V068_MANIFEST):
+                bad.append("historical v0.6.8 receipt differs from the archived manifest")
+        elif local_digest is not None and local_digest != working_design_digest():
             bad.append("local working design changed since fabrication export")
         if local_digest is not None and manifest_value(lines, "fabrication status") != (
                 "local engineering candidate, fabrication blocked"):

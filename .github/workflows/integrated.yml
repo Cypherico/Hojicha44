@@ -37,7 +37,7 @@ jobs:
             *) exit 2 ;;
           esac
       - run: python -B hardware/pcb/integrated/key_input_limits.py
-      - run: python -B hardware/release_candidate.py --static --candidate v0.7.6
+      - run: python -B hardware/release_candidate.py --static --candidate-from-register
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.5/Hojicha44-v0.7.5-engineering-CAM.zip
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip
 
@@ -52,7 +52,9 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" \
             --volume "$PWD:/workspace:ro" --workdir /workspace --entrypoint /bin/bash \
             ghcr.io/kicad/kicad:10.0.6-amd64-full@sha256:269c61b625c12f817f0ca1d7d1a23c30843118993090f5af0039f487f03b666d \
-            -ec 'export XDG_CONFIG_HOME="$(mktemp -d)" XDG_CACHE_HOME="$(mktemp -d)"
+            -ec 'export XDG_CONFIG_HOME="$(mktemp -d)" XDG_CACHE_HOME="$(mktemp -d)" XDG_DATA_HOME="$(mktemp -d)"
+                 mkdir -p "$XDG_CONFIG_HOME/kicad/10.0"
+                 cp /usr/share/kicad/template/{sym-lib-table,fp-lib-table} "$XDG_CONFIG_HOME/kicad/10.0/"
                  python3 -B tests/integrated_fresh_kicad.py'
 
   firmware:
@@ -89,15 +91,15 @@ jobs:
           python3 -B firmware/integrated_receipt.py "$RUNNER_TEMP/ordinary"
           python3 -B hardware/pcb/integrated/verify.py hardware/pcb/integrated/kicad --firmware "$RUNNER_TEMP/ordinary"
       - name: Verify simulator and live-pack policy separation
-        if: github.event_name == 'workflow_dispatch'
         run: |
           printf 'CONFIG_HOJICHA44_BENCH_CHARGING=y\n' > "$RUNNER_TEMP/bench.conf"
           HOJICHA44_INTEGRATED_CONF="$RUNNER_TEMP/bench.conf" \
             bash firmware/build_integrated.sh "$H44_WEST" "$RUNNER_TEMP/simulator" mac_left
-          if python3 -B firmware/integrated_receipt.py "$RUNNER_TEMP/simulator"; then
+          if python3 -B firmware/integrated_receipt.py "$RUNNER_TEMP/simulator" > "$RUNNER_TEMP/simulator-validation.log" 2>&1; then
             echo 'Simulator verification accepted a manufacturing package'
             exit 1
           fi
+          grep -q 'Manufacturing package requires charging disabled' "$RUNNER_TEMP/simulator-validation.log"
           printf 'CONFIG_HOJICHA44_QUALIFIED_CHARGING=y\n' > "$RUNNER_TEMP/qualified.conf"
           if HOJICHA44_INTEGRATED_CONF="$RUNNER_TEMP/qualified.conf" \
             bash firmware/build_integrated.sh "$H44_WEST" "$RUNNER_TEMP/qualified" mac_left > "$RUNNER_TEMP/qualified.log" 2>&1; then
