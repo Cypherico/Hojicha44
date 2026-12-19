@@ -178,6 +178,24 @@ def read_pins(dts, prop):
             for port, pin, flags in re.findall(r"&gpio([01]) (0x[\da-f]+) (0x[\da-f]+)", line)]
 
 
+def check_key_transform(dts, directory, half):
+    transform = re.search(r"(?ms)^\tdefault_transform: transform \{(.*?)^\t\};", dts)
+    required = ["rows = < 0x5 >;", "columns = < 0xc >;"]
+    if (not transform or "zmk,matrix-transform = &default_transform;" not in dts
+            or any(field not in transform[1] for field in required)):
+        raise ValueError(f"{directory}: incorrect default key transform")
+    offset = ["col-offset = < 0x6 >;"] if half == "Right" else []
+    if re.findall(r"col-offset = [^;]+;", transform[1]) != offset:
+        raise ValueError(f"{directory}: incorrect handed key offset")
+    mapping = re.search(r"\bmap = < ([^>]+) >;", transform[1])
+    # 36 finger keys and six thumb switches. Four positions are reserved
+    # in the thumb row for layout variants, with two encoder presses below.
+    expected = [row * 256 + column for row, width in enumerate((12, 12, 12, 10))
+                for column in range(width)] + [0x400, 0x406]
+    if not mapping or [int(cell, 16) for cell in mapping[1].split()] != expected:
+        raise ValueError(f"{directory}: changed logical key or encoder position")
+
+
 def check_direct_firmware(dts, directory, half):
     found = {}
     combo = re.search(r"(?ms)^\tcombined_scan: kscan_composite \{(.*?)^\t\};", dts)
@@ -193,11 +211,7 @@ def check_direct_firmware(dts, directory, half):
     children = re.findall(r"(?s)\bkscan = < &(\w+) >;\s*row-offset = < 0x([\da-f]+) >;", combo[1])
     if set(children) != {("enc_push_kscan", "4"), *((f"direct_row{n}", str(n)) for n in range(4))}:
         raise ValueError(f"{directory}: incorrect direct scanner row offsets")
-    transform = re.search(r"(?ms)^\tdefault_transform: transform \{(.*?)^\t\};", dts)
-    wanted_offset = "col-offset = < 0x6 >;"
-    if (not transform or (wanted_offset in transform[1]) != (half == "Right")
-            or re.findall(r"col-offset = [^;]+;", transform[1]) != ([wanted_offset] if half == "Right" else [])):
-        raise ValueError(f"{directory}: incorrect handed key offset")
+    check_key_transform(dts, directory, half)
     for row, count in enumerate((6, 6, 6, 3)):
         scan = re.search(rf"(?ms)^\tdirect_row{row}: direct_row{row} \{{(.*?)^\t\}};", dts)
         if (not scan or 'compatible = "zmk,kscan-gpio-direct";' not in scan[1]

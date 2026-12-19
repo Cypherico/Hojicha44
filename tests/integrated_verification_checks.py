@@ -18,7 +18,7 @@ from check_archive import verify as verify_archive
 from power_budget import calculate
 from qualification import integrated, read_register
 from guard_limits import dc_fault_sensitivity
-from verify import check_direct, check_hardware, check_matrix, check_radio_exclusions
+from verify import check_direct, check_hardware, check_key_transform, check_matrix, check_radio_exclusions
 from verify_cam import check_assembly, check_cam
 
 
@@ -73,6 +73,20 @@ class CandidateTests(unittest.TestCase):
             path.write_text('{"candidate":"v0.7.3","candidate":"v0.6.8"}')
             with self.assertRaisesRegex(ValueError, "duplicate qualification key"):
                 read_register(path)
+
+
+class KeyTransformTests(unittest.TestCase):
+    def test_swapped_encoder_position_and_wrong_half_are_rejected(self):
+        mapping = " ".join(hex(row << 8 | col) for row, width in enumerate((12, 12, 12, 10))
+                           for col in range(width))
+        valid = ("zmk,matrix-transform = &default_transform;\n"
+                 "\tdefault_transform: transform {\n\t\trows = < 0x5 >;\n"
+                 f"\t\tcolumns = < 0xc >;\n\t\tmap = < {mapping} 0x400 0x406 >;\n\t}};")
+        check_key_transform(valid, "fixture", "Left")
+        with self.assertRaisesRegex(ValueError, "changed logical key"):
+            check_key_transform(valid.replace("0x400 0x406", "0x406 0x400"), "fixture", "Left")
+        with self.assertRaisesRegex(ValueError, "incorrect handed key offset"):
+            check_key_transform(valid, "fixture", "Right")
 
 
 class GuardCoordinationTests(unittest.TestCase):
