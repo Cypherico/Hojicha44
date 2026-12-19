@@ -17,7 +17,8 @@ sys.path.extend(str(ROOT / folder) for folder in
 from check_archive import verify as verify_archive
 from power_budget import calculate
 from qualification import integrated, read_register
-from verify import check_direct, check_hardware, check_matrix
+from guard_limits import dc_fault_sensitivity
+from verify import check_direct, check_hardware, check_matrix, check_radio_exclusions
 from verify_cam import check_assembly, check_cam
 
 
@@ -72,6 +73,18 @@ class CandidateTests(unittest.TestCase):
             path.write_text('{"candidate":"v0.7.3","candidate":"v0.6.8"}')
             with self.assertRaisesRegex(ValueError, "duplicate qualification key"):
                 read_register(path)
+
+
+class GuardCoordinationTests(unittest.TestCase):
+    def test_resistive_fault_has_no_clearing_guarantee(self):
+        cases = dc_fault_sensitivity()
+        partial = [case for case in cases if case["fault_ohm"] == 10]
+        self.assertEqual(len(cases), 12)
+        self.assertTrue(all(case["below_lowest_specified_overload_test_current"] for case in partial))
+        self.assertGreater(max(case["max_fault_W"] for case in partial), 1)
+        hard = [case for case in cases if case["fault_ohm"] == .05]
+        self.assertGreater(max(case["max_R11_W"] for case in hard), 1)
+        self.assertGreater(max(case["max_R12_W"] for case in hard), 5)
 
 
 class PowerBudgetTests(unittest.TestCase):
@@ -186,6 +199,15 @@ class IntegratedFiles(unittest.TestCase):
         pads["SW_L02", "2"] = "/DIRECT01"
         with self.assertRaisesRegex(ValueError, "incorrect direct-input endpoints"):
             check_direct("Left", pads, mpns)
+
+    def test_antenna_keepout_requires_every_copper_layer_and_all_copper_types(self):
+        board = ROOT / "hardware/pcb/integrated/kicad/Hojicha44-Integrated-Left.kicad_pcb"
+        valid = board.read_text()
+        check_radio_exclusions(valid, "Left")
+        for invalid in (valid.replace(' "In1.Cu" "In2.Cu")', ' "In2.Cu")', 1),
+                        valid.replace("(copperpour not_allowed)", "(copperpour allowed)", 1)):
+            with self.assertRaisesRegex(ValueError, "antenna exclusion"):
+                check_radio_exclusions(invalid, "Left")
 
     def test_corrupted_cam_header(self):
         path = self.cam / f"{self.stem.name}-F_Cu.gtl"

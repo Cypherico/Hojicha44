@@ -1,0 +1,198 @@
+{
+  "v0.7.1_guard_V": {
+    "UV trip": [
+      2.51619,
+      2.7412
+    ],
+    "UV recover": [
+      2.61883,
+      2.91332
+    ],
+    "OV trip": [
+      4.22426,
+      4.61388
+    ],
+    "OV recover": [
+      3.94883,
+      4.43265
+    ]
+  },
+  "v0.7.2_guard_V": {
+    "UV trip": [
+      2.60109,
+      2.73554
+    ],
+    "UV recover": [
+      2.70718,
+      2.9073
+    ],
+    "OV trip": [
+      4.29087,
+      4.5093
+    ],
+    "OV recover": [
+      4.0111,
+      4.33218
+    ]
+  },
+  "worst_case_UV_reserve_above_2p5V_V": 0.10109,
+  "resistor_corner_including_aging_fraction": 0.003625,
+  "resistor_drift_sensitivity_at_0p5pct_V": {
+    "UV trip": [
+      2.58424,
+      2.75339
+    ],
+    "UV recover": [
+      2.68965,
+      2.92627
+    ],
+    "OV trip": [
+      4.26054,
+      4.54138
+    ],
+    "OV recover": [
+      3.98275,
+      4.363
+    ]
+  },
+  "engineering_transient_bounds": {
+    "startup_capacitor_max_J": 4.55994e-05,
+    "C11_stored_energy_at_16V_J": 1.3568e-06,
+    "C13_stored_energy_at_16V_J": 1.3568e-06,
+    "harness_inductance_energy_at_unfiltered_short_J": 7.228441705322168e-07,
+    "short_initial_upper_A_guards_on": {
+      "before_R11": 1.7004048582995954,
+      "after_R11": 0.7320899424786474
+    },
+    "R12_short_initial_W": {
+      "before_R11": 4.250323722729435,
+      "after_R11": 0.7878548553012323
+    },
+    "R11_short_initial_W": 1.7509672192306978,
+    "R11_energy_J_for_illustrative_0.2s": 0.3501934438461396,
+    "datasheet_25C_fuse_max_s_at_300pct": 0.2,
+    "note": "Stored and initial energy bounds do not predict clearing or repetitive SOA. The 0.2 s table row at 25 C cannot be applied as a clearing time at the calculated current."
+  },
+  "closed_fuse_dc_sensitivities": [
+    {
+      "fuse_ohm_assumption": 0.4,
+      "fault_before_R11": false,
+      "fault_ohm": 0.05,
+      "max_A": 0.786959,
+      "max_R11_W": 2.023268,
+      "max_R12_W": 0.926585,
+      "max_fault_W": 0.030965,
+      "below_lowest_specified_overload_test_current": false
+    },
+    {
+      "fuse_ohm_assumption": 0.4,
+      "fault_before_R11": false,
+      "fault_ohm": 10.0,
+      "max_A": 0.274743,
+      "max_R11_W": 0.249429,
+      "max_R12_W": 0.114589,
+      "max_fault_W": 0.754839,
+      "below_lowest_specified_overload_test_current": true
+    },
+    {
+      "fuse_ohm_assumption": 0.4,
+      "fault_before_R11": true,
+      "fault_ohm": 0.05,
+      "max_A": 2.028986,
+      "max_R11_W": 0.0,
+      "max_R12_W": 6.05167,
+      "max_fault_W": 0.205839,
+      "below_lowest_specified_overload_test_current": false
+    },
+    {
+      "fuse_ohm_assumption": 0.4,
+      "fault_before_R11": true,
+      "fault_ohm": 10.0,
+      "max_A": 0.349418,
+      "max_R11_W": 0.0,
+      "max_R12_W": 0.184951,
+      "max_fault_W": 1.220927,
+      "below_lowest_specified_overload_test_current": true
+    },
+    {
+      "fuse_ohm_assumption": 0.8,
+      "fault_before_R11": false,
+      "fault_ohm": 0.05,
+      "max_A": 0.73209,
+      "max_R11_W": 1.750967,
+      "max_R12_W": 0.803125,
+      "max_fault_W": 0.026798,
+      "below_lowest_specified_overload_test_current": false
+    },
+    {
+      "fuse_ohm_assumption": 0.8,
+      "fault_before_R11": false,
+      "fault_ohm": 10.0,
+      "max_A": 0.267738,
+      "max_R11_W": 0.236923,
+      "max_R12_W": 0.108841,
+      "max_fault_W": 0.716834,
+      "below_lowest_specified_overload_test_current": true
+    },
+    {
+      "fuse_ohm_assumption": 0.8,
+      "fault_before_R11": true,
+      "fault_ohm": 0.05,
+      "max_A": 1.700405,
+      "max_R11_W": 0.0,
+      "max_R12_W": 4.250324,
+      "max_fault_W": 0.144569,
+      "below_lowest_specified_overload_test_current": false
+    },
+    {
+      "fuse_ohm_assumption": 0.8,
+      "fault_before_R11": true,
+      "fault_ohm": 10.0,
+      "max_A": 0.338164,
+      "max_R11_W": 0.0,
+      "max_R12_W": 0.173285,
+      "max_fault_W": 1.143551,
+      "below_lowest_specified_overload_test_current": true
+    },
+    {
+      "fuse_ohm_assumption": 1.1,
+      "fault_before_R11": false,
+      "fault_ohm": 0.05,
+      "max_A": 0.69571,
+      "max_R11_W": 1.581268,
+      "max_R12_W": 0.726035,
+      "max_fault_W": 0.024201,
+      "below_lowest_specified_overload_test_current": false
+    },
+    {
+      "fuse_ohm_assumption": 1.1,
+      "fault_before_R11": false,
+      "fault_ohm": 10.0,
+      "max_A": 0.262713,
+      "max_R11_W": 0.228151,
+      "max_R12_W": 0.10481,
+      "max_fault_W": 0.690184,
+      "below_lowest_specified_overload_test_current": true
+    },
+    {
+      "fuse_ohm_assumption": 1.1,
+      "fault_before_R11": true,
+      "fault_ohm": 0.05,
+      "max_A": 1.516245,
+      "max_R11_W": 0.0,
+      "max_R12_W": 3.379531,
+      "max_fault_W": 0.11495,
+      "below_lowest_specified_overload_test_current": false
+    },
+    {
+      "fuse_ohm_assumption": 1.1,
+      "fault_before_R11": true,
+      "fault_ohm": 10.0,
+      "max_A": 0.330189,
+      "max_R11_W": 0.0,
+      "max_R12_W": 0.165245,
+      "max_fault_W": 1.090246,
+      "below_lowest_specified_overload_test_current": true
+    }
+  ]
+}

@@ -57,6 +57,35 @@ def transient_bounds():
     }
 
 
+def dc_fault_sensitivity():
+    """Hold the fuse closed to screen dissipation before clearing.
+
+    This is deliberately a sensitivity sweep, not a guarantee of pack or fuse
+    resistance. Derive transient survival from the time-current/thermal curves
+    and current/voltage waveforms on the assembled board.
+    """
+    fuse_rating_a = 0.200
+    results = []
+    for fuse_ohm, before_filter, fault_ohm in product(
+            (0.40, 0.80, 1.10), (False, True), (0.05, 10.0)):
+        combinations = []
+        for pack_v, r11, r12 in product((2.75, 4.20), (3.267, 3.333), (1.47, 1.53)):
+            # Minimum 50 mΩ assumed pack/lead plus 100 mΩ switch. Excluding
+            # MOSFET on-resistance raises the envelope for path dissipation.
+            load_r11 = 0 if before_filter else r11
+            current = pack_v / (0.05 + fuse_ohm + 0.10 + r12 + load_r11 + fault_ohm)
+            combinations.append((current, current**2 * load_r11, current**2 * r12,
+                                 current**2 * fault_ohm))
+        peaks = [round(max(values), 6) for values in zip(*combinations)]
+        results.append({
+            "fuse_ohm_assumption": fuse_ohm, "fault_before_R11": before_filter,
+            "fault_ohm": fault_ohm, "max_A": peaks[0], "max_R11_W": peaks[1],
+            "max_R12_W": peaks[2], "max_fault_W": peaks[3],
+            "below_lowest_specified_overload_test_current": peaks[0] < 2 * fuse_rating_a,
+        })
+    return results
+
+
 def main():
     before = divider_bounds((715_000, 68_100, 100_000), 0.0145)
     # KOA RN73H 0.1% initial, ±25 ppm/K over 45 K, 0.05% solder-heat
@@ -73,7 +102,8 @@ def main():
                       "worst_case_UV_reserve_above_2p5V_V": round(after["UV trip"][0] - 2.5, 5),
                       "resistor_corner_including_aging_fraction": tolerance,
                       "resistor_drift_sensitivity_at_0p5pct_V": larger_drift,
-                      "engineering_transient_bounds": transient_bounds()}, indent=2))
+                      "engineering_transient_bounds": transient_bounds(),
+                      "closed_fuse_dc_sensitivities": dc_fault_sensitivity()}, indent=2))
 
 
 if __name__ == "__main__":

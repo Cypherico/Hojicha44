@@ -23,11 +23,27 @@ MATRIX_GPIO = {
 MATRIX_REVISIONS = {"0.7.3", "0.7.4", "0.7.5"}
 
 
+def check_radio_exclusions(board, half):
+    # Independent of the generator's placement and rule serialization.
+    zones = [item for kind, item in split_top(board) if kind == "zone" and "(keepout" in item]
+    if len(zones) != 2:
+        raise ValueError(f"{half}: missing or unexpected antenna exclusions")
+    for zone in zones:
+        fields = dict(split_top(zone))
+        layers = set(re.findall(r'"([^"]+)"', fields.get("layers", "")))
+        copper = dict(split_top(fields["keepout"]))
+        if (layers != {"F.Cu", "In1.Cu", "In2.Cu", "B.Cu"} or
+                any(copper.get(feature) != f"({feature} not_allowed)"
+                    for feature in ("tracks", "vias", "pads", "copperpour"))):
+            raise ValueError(f"{half}: antenna exclusion permits copper or misses a layer")
+
+
 def check_hardware(folder, half, revision=REVISION):
     stem = folder / f"Hojicha44-Integrated-{half}"
     xml = ET.parse(stem.with_suffix(".xml"))
+    board = stem.with_suffix(".kicad_pcb").read_text()
     if xml.findtext("./design/sheet/title_block/rev") != revision or not re.search(
-            rf'\(rev "{re.escape(revision)}"\)', stem.with_suffix(".kicad_pcb").read_text()):
+            rf'\(rev "{re.escape(revision)}"\)', board):
         raise ValueError(f"{half}: PCB or schematic revision differs from {revision}")
     expected_parts = {part.ref: part.mpn for part in PARTS if not part.ref.startswith("TP")}
     if revision in {"0.7.3", "0.7.4", "0.7.5"}:
@@ -106,6 +122,8 @@ def check_hardware(folder, half, revision=REVISION):
     gpio = MATRIX_GPIO if revision in MATRIX_REVISIONS else GPIO
     scanner = check_matrix if revision in MATRIX_REVISIONS else check_direct
     scanner(half, schematic, mpns)
+    if revision not in MATRIX_REVISIONS:
+        check_radio_exclusions(board, half)
     mapped = {net[1:]: gpio[net[1:]][1:] for (ref, pin), net in pads.items()
               if ref == f"U_{half[0]}1" and net[1:] in gpio and gpio[net[1:]][0] == int(pin)}
     if mapped.keys() != gpio.keys():
