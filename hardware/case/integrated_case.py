@@ -55,10 +55,14 @@ def check_half(args, half):
         bypass = cq.Solid.makeBox(2.45, 0.95, 0.90, (-1.225, -0.475, 0))
         models["C11"] = bypass.rotate((0, 0, 0), (0, 0, 1), turn).translate((x, y, 0))
 
-    if "C12" in refs:
-        x, y, turn = refs["C12"]
-        c12 = cq.Solid.makeBox(2.30, 1.10, 1.0, (-1.15, -0.55, -P.PCB_THICK_MAX - 1.0))
-        models["C12"] = c12.rotate((0, 0, 0), (0, 0, 1), turn).translate((x, y, 0))
+    backside = {ref.replace(f"_{half[0]}", "") for ref, _, _, _, block in footprints(board)
+                if '(layer "B.Cu")' in block.split('(property "Reference"')[0]}
+    for ref in ("C2", "C12", "C13"):
+        if ref in backside:
+            x, y, turn = refs[ref]
+            height = 1.05 if ref == "C2" else 1.0
+            underside = cq.Solid.makeBox(2.30, 1.10, height, (-1.15, -0.55, -P.PCB_THICK_MAX - height))
+            models[ref] = underside.rotate((0, 0, 0), (0, 0, 1), turn).translate((x, y, 0))
 
     x, y, turn = refs["J1"]
     if not (turn == 180):

@@ -25,6 +25,9 @@ from placement import courtyard, place_near
 # C12 is placed against the two per-hand PMIC routes. Coordinates are
 # native KiCad millimetres, with capacitor pad 1 on the left.
 VDDIO_BYPASS = {"Left": (126.50, -36.40), "Right": (209.89, -38.20)}
+# C13 is under Q2 to reuse its drain via and limit snubber loop length.
+GUARD_SNUBBER = {"Left": (128.00, -13.475), "Right": (211.50, -13.475)}
+VBAT_RESERVOIR = {"Left": (129.00, -48.0), "Right": (212.50, -48.0)}
 
 LAYERS = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")
 SEED = PCB / "kicad"
@@ -338,6 +341,13 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
         target = mx + dx, -my + dy
         if part.ref == f"C_{tag}12":
             x, y = VDDIO_BYPASS[half]
+        elif part.ref == f"C_{tag}13":
+            x, y = GUARD_SNUBBER[half]
+        elif part.ref == f"C_{tag}2":
+            x, y = VBAT_RESERVOIR[half]
+            # Preserve the other placements that use the original top-side
+            # courtyard as a reservation while reusing the routed session.
+            occupied.append(courtyard(footprint("Capacitor_SMD:C_0603_1608Metric"), x, y, part.angle))
         elif part.ref in fixed:
             x, y = target
             occupied.append(courtyard(src, x, y, part.angle))
@@ -384,6 +394,8 @@ def board(half, directory, name, xml, parts, session, router_seed, reuse_trunks)
     if session:
         board_text = import_ses(session, board_text)
         board_text = add_vddio_bypass(board_text, half, by_ref)
+        board_text = add_guard_snubber(board_text, half, by_ref)
+        board_text = add_vbat_reservoir(board_text, half, by_ref)
     perimeter = " ".join(f"(xy {x} {y})" for x, y in outline(audit.split_top(board_text)))
     ground = next(net.get("code") for net in xml.findall("./nets/net") if net.get("name") == "/GND")
     zone = f'''(zone (net {ground}) (net_name "/GND") (layer "In1.Cu")
@@ -418,6 +430,52 @@ def add_vddio_bypass(board, half, by_ref):
     trace(tap, pad_vdd, vdd)
     trace(pad_gnd, ground, gnd)
     return board.rstrip()[:-1] + "\n".join(objects) + "\n)\n"
+
+
+def add_guard_snubber(board, half, by_ref):
+    x, y = GUARD_SNUBBER[half]
+    guarded, sources = (by_ref[f"C_{half[0]}13"][pin][0] for pin in ("1", "2"))
+    # Tap the FET lands directly to eliminate the top-side source spur.
+    drain_via = (x - .938, -13.0)
+    source_via = (x + .938, -13.95)
+    records = [f'(via (at {source_via[0]} {source_via[1]}) (size 0.56) (drill 0.25) '
+               f'(layers "F.Cu" "B.Cu") (net {sources}))']
+    for start, end, net in (
+        (drain_via, (x - .775, y), guarded),
+        (source_via, (x + .775, y), sources),
+    ):
+        records.append(f'(segment (start {start[0]:.3f} {start[1]:.3f}) (end {end[0]:.3f} {end[1]:.3f}) '
+                       f'(width 0.25) (layer "B.Cu") (net {net}))')
+    return board.rstrip()[:-1] + "\n".join(records) + "\n)\n"
+
+
+def add_vbat_reservoir(board, half, by_ref):
+    # Use the original VBAT pin escape and top ground branch. Keep the
+    # taller hold-up capacitor below the plate in its existing XY pocket.
+    if half == "Left":
+        vbat_via, ground_via = (128.225, -47.307), (129.775, -48.0)
+    else:
+        vbat_via, ground_via = (211.652, -48.073), (213.46, -48.0)
+    vbat, gnd = (by_ref[f"C_{half[0]}2"][pin][0] for pin in ("1", "2"))
+    x, y = VBAT_RESERVOIR[half]
+    # Remove the old top capacitor stub, which now ends in bare copper.
+    old_pad = x - .775, y
+    stub = [block for kind, block in audit.split_top(board) if kind == "segment"
+            and '(layer "F.Cu")' in block and f'(net {vbat})' in block and
+            {tuple(map(float, xy)) for xy in re.findall(
+                r"\((?:start|end) ([-.\d]+) ([-.\d]+)\)", block)} == {old_pad, vbat_via}]
+    if len(stub) != 1:
+        raise ValueError(f"{half}: old VBAT capacitor trace does not match the routed session")
+    board = board.replace(stub[0], "", 1)
+    records = [f'(via (at {ground_via[0]} {ground_via[1]}) (size 0.56) (drill 0.25) '
+               f'(layers "F.Cu" "B.Cu") (net {gnd}))']
+    for start, end, net in (
+        (vbat_via, (x - .775, y), vbat),
+        (ground_via, (x + .775, y), gnd),
+    ):
+        records.append(f'(segment (start {start[0]:.3f} {start[1]:.3f}) (end {end[0]:.3f} {end[1]:.3f}) '
+                       f'(width 0.25) (layer "B.Cu") (net {net}))')
+    return board.rstrip()[:-1] + "\n".join(records) + "\n)\n"
 
 
 def main():

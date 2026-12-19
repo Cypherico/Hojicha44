@@ -6,7 +6,7 @@
   "pilot": "blocked",
   "public_distribution": "blocked",
   "integrated_development": {
-    "candidate": "v0.7.4",
+    "candidate": "v0.7.5",
     "first_article_fabrication": "blocked",
     "controlled_powered_bringup": "blocked",
     "complete_sample_assembly": "blocked",
@@ -60,7 +60,7 @@
       "INT-PCB": "Archive clean ERC, complete schematic-to-PCB parity, all-layer antenna rules and full-severity unrouted/DRC reports for each final board.",
       "INT-USB": "Verify 90 ohm coupon and port mating; verify suspend current, no-battery USB resume and IEC connector ESD. CC clamps are routed on both halves.",
       "INT-RF": "Obtain Raytac layout appraisal for the inboard 7.45 mm opening. Validate installed BLE with magnets, battery surrogate, metal switches, USB cable and hands in both orientations and link roles.",
-      "INT-GUARD": "Measure guard trip and recovery under load, Q1/Q2 VDS (engineering limit 16 V), VGS, fuse clearing and contact survival from -20 to +60 C. Compare waveforms and temperatures against MOSFET SOA, clamp, pack, resistor, switch and laminate limits. Keep high-energy testing under an approved simulator fixture procedure.",
+      "INT-GUARD": "Establish actual Q2 snubber loop inductance and C2 effective capacitance before powering battery faults. Measure guard trip and recovery under load, both VBAT pins, Q1/Q2 VDS (engineering limit 16 V), VGS, fuse clearing and contact survival from -20 to +60 C. Compare waveforms and temperatures against MOSFET SOA, clamp, pack, resistor, switch and laminate limits. Keep high-energy testing under an approved simulator fixture procedure.",
       "INT-CAM": "Confirm the actual fabricator CAM preview and drill/slot treatment for both halves, including no changes to RF, outline or USB geometry. The repository validation already checks Gerbers, drills, paste, placements and BOM.",
       "INT-BENCH": "Use a four-quadrant current-limited battery simulator and a controlled USB source. Establish safe startup, power sequencing and SWD target reference before application execution.",
       "INT-PACK": "Obtain the signed maximum protected, factory-NTC, keyed pack drawing, temperature limits, pulse capability, expansion and lot-specific safety/transport evidence.",

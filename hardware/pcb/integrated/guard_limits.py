@@ -30,7 +30,7 @@ def divider_bounds(resistors, tolerance):
 
 
 def transient_bounds():
-    capacitance = 2.2e-6 * 1.10
+    capacitance = 4.7e-6 * 1.10
     vbat = 4.20
     l_lead = 500e-9
     clearing_table_s = 0.2
@@ -43,6 +43,7 @@ def transient_bounds():
     return {
         "startup_capacitor_max_J": 0.5 * capacitance * vbat**2,
         "C11_stored_energy_at_16V_J": 0.5 * 10.6e-9 * 16**2,
+        "C13_stored_energy_at_16V_J": 0.5 * 10.6e-9 * 16**2,
         "harness_inductance_energy_at_unfiltered_short_J": 0.5 * l_lead * peak_unfiltered**2,
         "short_initial_upper_A_guards_on": {"before_R11": peak_unfiltered, "after_R11": peak_filtered},
         "R11_short_initial_W": peak_filtered**2 * 3.30 * 0.99,

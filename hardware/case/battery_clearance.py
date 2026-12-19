@@ -111,11 +111,12 @@ def moving_geometry(half, path=None):
             shapes.append(Obstacle(ref, center.buffer(math.hypot(3.95, 1.80) / 2 + XY_MARGIN),
                                    -P.PCB_THICK_MAX - 1.40))
             continue
-        elif re.fullmatch(r"C_[LR]12", ref) and '(layer "B.Cu")' in block:
-            # GRM188R71C104KA01D maximum body (1.7 x 0.9 x 0.9)
+        elif re.fullmatch(r"C_[LR](?:2|1[23])", ref) and '(layer "B.Cu")' in block:
+            # Use the maximum body height (C2 is the larger part)
             # plus 0.10 mm solder/standoff and a conservative terminal outline.
+            height = 1.05 if ref.endswith(("L2", "R2")) else 1.0
             plan = translate(rotate(box(-1.15, -.55, 1.15, .55), angle, origin=(0, 0)), x, -y)
-            shapes.append(Obstacle(ref, plan.buffer(XY_MARGIN), -P.PCB_THICK_MAX - 1.0))
+            shapes.append(Obstacle(ref, plan.buffer(XY_MARGIN), -P.PCB_THICK_MAX - height))
             continue
         elif ref.startswith("ENC_"):
             depth = 3.70

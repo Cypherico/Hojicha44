@@ -21,9 +21,12 @@ def check_hardware(folder, half, revision=REVISION):
             rf'\(rev "{re.escape(revision)}"\)', stem.with_suffix(".kicad_pcb").read_text()):
         raise ValueError(f"{half}: PCB or schematic revision differs from {revision}")
     expected_parts = {part.ref: part.mpn for part in PARTS if not part.ref.startswith("TP")}
-    if revision == "0.7.3":
-        # Historical negative fixtures are checked against their own revision.
-        expected_parts.pop("C12")
+    if revision in {"0.7.3", "0.7.4"}:
+        # Historical negative fixtures retain the original guard and reservoir.
+        expected_parts.pop("C13")
+        expected_parts["C2"] = "GRM188R61A225KE34D"
+        if revision == "0.7.3":
+            expected_parts.pop("C12")
     mpns = {node.get("ref"): node.findtext("./fields/field[@name='MPN']")
             for node in xml.findall("./components/comp")}
     for ref, mpn in expected_parts.items():
@@ -74,6 +77,9 @@ def check_hardware(folder, half, revision=REVISION):
     }
     if revision != "0.7.3":
         critical["C12"] = {1: "VDD", 2: "GND"}
+    if revision not in {"0.7.3", "0.7.4"}:
+        critical["C13"] = {1: "GUARDED", 2: "SOURCES"}
+        critical["C2"] = {1: "VBAT", 2: "GND"}
     for part, expected in critical.items():
         prefix, number = re.fullmatch(r"(\D+)(\d+)", part).groups()
         ref = f"{prefix}_{half[0]}{number}"

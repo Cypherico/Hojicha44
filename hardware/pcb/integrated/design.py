@@ -1,7 +1,7 @@
 """Component and pin authority for the integrated Hojicha44 carriers."""
 from dataclasses import dataclass
 
-REVISION = "0.7.4"
+REVISION = "0.7.5"
 
 
 @dataclass(frozen=True)
@@ -41,6 +41,7 @@ PMIC_PINS = (
 
 GUARD_DIVIDER_OHM = (715_000, 64_900, 100_000)
 GUARD_BYPASS_NF = 10
+GUARD_SNUBBER_NF = 10
 
 # Offsets in native KiCad coordinates from the former MCU anchor. A
 # negative Y offset places a part farther north. Both ports face north.
@@ -88,10 +89,11 @@ PARTS = (
     Part("R9", "RC0603FR-0768KL", R, pins("VDD", "ENC_B"), (-9, 18)),
     Part("R10", "RC0603FR-0768KL", R, pins("VDD", "ENC_SW"), (-9, 20)),
     # Isolate the charger and the guard's VOUT sense from a short negative
-    # pulse at the FET drain. C2 remains the Nordic reference 2.2 μF.
+    # pulse at the FET drain. C2 adds hold-up during guard turn-off.
     Part("R11", "CRCW20103R30FKEFHP", "Resistor_SMD:R_2010_5025Metric", pins("GUARDED", "VBAT"), (10.0, 22.0)),
     Part("C1", "GRM188R61E105KA12D", C, pins("VBUS", "GND"), (9.5, -5.0)),
-    Part("C2", "GRM188R61A225KE34D", C, pins("VBAT", "GND"), (11, -16)),
+    Part("C2", "GRM188C81C475KE11D", "Integrated:C_0603_1608Metric_Back",
+         pins("VBAT", "GND"), (11, -16)),
     Part("C3", "GRM188R61C106MA73D", C, pins("VSYS", "GND"), (13.7, -13.5), 90),
     Part("C4", "GRM188R61C106MA73D", C, pins("VSYS", "GND"), (13.7, -11.5)),
     Part("C5", "GRM188R61C106MA73D", C, pins("VDD", "GND"), (6.5, -9.0)),
@@ -102,6 +104,9 @@ PARTS = (
     # Local VDDIO bypass. Its underside routes are in generate.py.
     Part("C12", "GRM188R71C104KA01D", "Integrated:C_0603_1608Metric_Back",
          pins("VDD", "GND"), (0, 0)),
+    # Provide a local displacement-current path across Q2 at turn-off.
+    Part("C13", "GRM1885C1H103JA01J", "Integrated:C_0603_1608Metric_Back",
+         pins("GUARDED", "SOURCES"), (0, 0)),
     # Clamp lead inductance at guard turn-off in either polarity.
     Part("DS2", "PESD5V0S1BA,115", "Diode_SMD:D_SOD-323", pins("BAT_ON", "GND"), (13, 15), 90),
     # Local charge storage slows BAT_ON ringing before the TVS conducts.

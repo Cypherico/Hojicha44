@@ -31,6 +31,10 @@ CRITICAL_CAM = {
         "bypass_paste": {(119.725, 14.5), (121.275, 14.5)},
         "vddio_paste": {(125.725, 36.40), (127.275, 36.40)},
         "vddio_vias": {(125.725, 37.50), (127.14, 36.80)},
+        "guard_paste": {(127.225, 13.475), (128.775, 13.475)},
+        "guard_vias": {(127.062, 13.0), (128.938, 13.95)},
+        "reservoir_paste": {(128.225, 48.00), (129.775, 48.00)},
+        "reservoir_vias": {(128.225, 47.307), (129.775, 48.0)},
     },
     "Right": {
         "qfn": {(210.6, 43.5), (211.5, 43.5), (212.4, 43.5)},
@@ -38,6 +42,10 @@ CRITICAL_CAM = {
         "bypass_paste": {(214.5, 12.725), (214.5, 14.275)},
         "vddio_paste": {(209.115, 38.20), (210.665, 38.20)},
         "vddio_vias": {(209.114, 39.166), (212.20, 38.80)},
+        "guard_paste": {(210.725, 13.475), (212.275, 13.475)},
+        "guard_vias": {(210.562, 13.0), (212.438, 13.95)},
+        "reservoir_paste": {(211.725, 48.0), (213.275, 48.0)},
+        "reservoir_vias": {(211.652, 48.073), (213.46, 48.0)},
     },
 }
 PLANE_SAMPLE_MM = 0.05
@@ -46,6 +54,7 @@ PLANE_SAMPLE_MM = 0.05
 def check_cam(directory, prefix, half, revision=REVISION):
     result = {}
     critical = CRITICAL_CAM[half]
+    guard_snubber = revision not in {"0.7.3", "0.7.4"}
     for extension, function in GERBERS.items():
         (path,) = directory.glob(f"{prefix}-*.{extension}")
         text = path.read_text()
@@ -62,6 +71,10 @@ def check_cam(directory, prefix, half, revision=REVISION):
             key, part = ("bypass_paste", "C11") if extension == "gtp" else ("vddio_paste", "C12")
             if not critical[key] <= flashes:
                 raise ValueError((path, f"missing {part} stencil apertures"))
+            if extension == "gbp" and guard_snubber:
+                for key, part in (("guard_paste", "C13"), ("reservoir_paste", "C2")):
+                    if not critical[key] <= flashes:
+                        raise ValueError((path, f"missing {part} bottom stencil apertures"))
     for kind, plating in (("PTH", "Plated"), ("NPTH", "NonPlated")):
         path = directory / f"{prefix}-{kind}.drl"
         text = path.read_text()
@@ -85,6 +98,11 @@ def check_cam(directory, prefix, half, revision=REVISION):
                 raise ValueError((path, "missing 0.25 mm vias"))
             if revision != "0.7.3" and not critical["vddio_vias"] <= points:
                 raise ValueError((path, "missing C12 supply vias"))
+            if guard_snubber:
+                if not critical["guard_vias"] <= points:
+                    raise ValueError((path, "missing Q2 C13 via-in-pad pair"))
+                if not critical["reservoir_vias"] <= points:
+                    raise ValueError((path, "missing C2 supply vias"))
     path = directory / f"{prefix}.d356"
     ipc = path.read_text()
     if not (ipc.rstrip().endswith("999")):
@@ -96,6 +114,11 @@ def check_cam(directory, prefix, half, revision=REVISION):
         for net, pin in (("VDD", 1), ("GND", 2)):
             if not re.search(rf"(?m)^327/{net}\s+C_{half[0]}12\s*-{pin}\s+A04", ipc):
                 raise ValueError((path, "C12 IPC pad absent or incorrect", net, pin))
+    if guard_snubber:
+        for ref, nets in (("13", ("GUARDED", "SOURCES")), ("2", ("VBAT", "GND"))):
+            for pin, net in enumerate(nets, 1):
+                if not re.search(rf"(?m)^327/{net}\s+C_{half[0]}{ref}\s*-{pin}\s+A04", ipc):
+                    raise ValueError((path, f"C{ref} IPC pad absent or incorrect", net, pin))
     if re.search(r"(?i)nice.?nano|trrs", ipc):
         raise ValueError(path)
     result["critical_export_checks"] = {
@@ -109,6 +132,15 @@ def check_cam(directory, prefix, half, revision=REVISION):
             "vddio_BOT_paste_mm": sorted(critical["vddio_paste"]),
             "vddio_PTH_mm": sorted(critical["vddio_vias"]),
             "IPC_D_356_C12": {"1": "VDD", "2": "GND"},
+        })
+    if guard_snubber:
+        result["critical_export_checks"].update({
+            "guard_BOT_paste_mm": sorted(critical["guard_paste"]),
+            "guard_PTH_mm": sorted(critical["guard_vias"]),
+            "IPC_D_356_C13": {"1": "GUARDED", "2": "SOURCES"},
+            "reservoir_BOT_paste_mm": sorted(critical["reservoir_paste"]),
+            "reservoir_PTH_mm": sorted(critical["reservoir_vias"]),
+            "IPC_D_356_C2": {"1": "VBAT", "2": "GND"},
         })
     return result
 
