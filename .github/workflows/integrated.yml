@@ -42,6 +42,7 @@ jobs:
       - if: matrix.mode == 'normal'
         run: python -B hardware/pcb/integrated/check_released_candidate.py
       - run: python -OOB tests/released_candidate_checks.py
+      - run: python -OOB tests/protection_review_checks.py
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.5/Hojicha44-v0.7.5-engineering-CAM.zip
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip
 
@@ -105,6 +106,7 @@ jobs:
           bash firmware/build_integrated.sh "$H44_WEST" "$RUNNER_TEMP/ordinary"
           python3 -B firmware/integrated_receipt.py "$RUNNER_TEMP/ordinary"
           python3 -B hardware/pcb/integrated/verify.py hardware/pcb/integrated/kicad --firmware "$RUNNER_TEMP/ordinary"
+          python3 -OOB tests/integrated_keymap_behavior.py "$RUNNER_TEMP/ordinary"
       - name: Verify simulator and live-pack policy separation
         run: |
           printf 'CONFIG_HOJICHA44_BENCH_CHARGING=y\n' > "$RUNNER_TEMP/bench.conf"

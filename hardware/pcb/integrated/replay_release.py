@@ -16,7 +16,7 @@ from qualification import integrated, read_register
 VOLATILE_CAM = re.compile(
     r"(?:%TF\.CreationDate,[^*]+\*%|"
     r"G04 Created by KiCad \(PCBNEW [\d.]+\) date [^*]+\*|"
-    r"; DRILL file KiCad [\d.]+ date \S+)"
+    r"; #@! TF\.CreationDate,[^\r\n]+|; DRILL file KiCad [\d.]+ date \S+)"
 )
 
 
