@@ -23,3 +23,22 @@ All three candidates need a signed drawing and qualification of the exact finish
 Quote the same protected, isolated-NTC, keyed and polarity-tested finished assemblies for LP302040 or an equivalent smaller-footprint 200–220 mAh pack in the alternate pocket. Request a signed fresh finished maximum of 48.00 × 22.50 × 3.20 mm, including every local layer and lead exit, plus the stated lifetime expansion separately. The CAD trial gives 0.68 mm after the existing tolerances and provisional growth, 0.13 mm above the 0.55 mm criterion. Its largest admissible fresh thickness is 3.33 mm, which is a limit rather than a procurement target. The nominal shallow build remains limited to 3.03 mm and prefers 2.80 mm.
 
 LiPol lists a 3.20 mm protected 200 mAh configuration with standard 50 mm leads. The other supplier's preliminary 220 mAh drawing with 100 mm standard leads gives an unqualified nominal 3.00 mm thickness. Confirm the exact supplier, variants and finished thermistor geometry. A shorter body can increase the required inward lead segment. Quote minimum and maximum wire lengths only after the inert harness check for each hand. Request lead length samples and lot-dimensional data alongside any other proposal. [LiPol protected-pack listing](https://www.lipobatteries.net/product/3-7v-multipurpose-rechargeable-standard-lipo-batteries-lp302040-200mah-0-74wh/) · [FPBattery preliminary LP302040 data](https://www.fpbattery.com/wp-content/uploads/2024/06/fpbattery-302040-3.7V-220mAh-Lithium-Polymer-Battery-Specification.pdf)
+
+## Lifetime acceptance for either bay
+
+Use maximum dimensions for the completed, protected harness assembly at drawing inspection conditions. Lifetime bounds must cover any remaining swelling plus the worst temperature and state of charge that occurs in service. Report aged XY dimensions as well as Z, including the tab, PCM and NTC exit region.
+
+| Parameter | Shallow bay | Separate deeper trial |
+| --- | ---: | ---: |
+| Aged body footprint including supplier-applied materials | 48.00 × 22.50 mm max | 48.00 × 22.50 mm max |
+| Fresh finished thickness at 0.30 mm additional growth | 3.03 mm max | 3.33 mm max |
+| Fresh thickness target for the enquiry | ≤2.80 mm | ≤3.20 mm |
+| Fresh finished thickness plus additional lifetime growth | ≤3.33 mm | ≤3.63 mm |
+| Installed inert gauge including 1.00 mm stack allowance | 4.03 mm | 4.33 mm |
+| Residual air with a 3.20 mm fresh pack and 0.30 mm growth | 0.38 mm, fails | 0.68 mm, passes the model |
+
+The installed allowance covers 0.25 mm enclosure insulation, 0.20 mm separate enclosure attachment, 0.25 mm vertical manufacturing variation and the provisional 0.30 mm additional growth. Supplier-applied layers belong within the finished drawing. If growth is already included in a guaranteed aged dimension, compare that aged dimension directly with the fourth row. Additional growth beyond the stated assumption reduces acceptable fresh thickness one-for-one. The enclosure still needs at least 0.55 mm air at full 0.40 mm travel.
+
+Quote a detached inert connector and lead surrogate before freezing wire length. The nominal CAD floor routes are 67.96 mm left and 70.60 mm right before the upward transition and mating segment. Submit min/max insulated wire diameter, exit tangent, bundle arrangement, termination drawing, bend radius and pull rating. Fit must be verified with the mated housing and closed/loaded case on both hands. Do not use 50 mm stock leads or finalize a nominal 90 mm harness from the plan-view route.
+
+LP252030 and LP252038 are the preferred shallow enquiries, with exact finished parts and capacity to be offered by the supplier. LP302040 remains the preferred deeper comparison if the 3.20 mm stock protected body can incorporate a factory NTC and qualified lead exit within the reviewed tolerance. Keep the deeper case provisional until a pack passes these conditions. The thicker, wider Jauch LP333437JU and LP402535JU drawings already exceed the XY width and aged thickness envelopes. [LP333437JU drawing](https://endrich-prod.open4business.de/site/content/download/74885/file/636968.pdf?version=1) · [LP402535JU drawing](https://www.jauch.com/downloadfile/5bf529b2ebd307d30f2b05b31218ec2f5/370mah_-_lp402535ju_1s1p_2_wire_50mm.pdf)

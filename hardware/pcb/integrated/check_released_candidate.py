@@ -148,7 +148,7 @@ def verify_outer_digest(path, candidate):
 def main():
     register = read_register()
     candidate = register["integrated_development"]["candidate"]
-    integrated(register, candidate)
+    integrated(register, candidate, require_actions=True)
     name = f"Hojicha44-{candidate}-engineering-CAM"
     path = ROOT / "hardware/pcb/releases" / candidate / f"{name}.zip"
     verify_outer_digest(path, candidate)

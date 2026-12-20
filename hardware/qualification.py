@@ -67,7 +67,23 @@ def blockers_for(entries, key):
     return items
 
 
-def integrated(register, candidate, root=ROOT):
+def verify_blocker_actions(data, root):
+    actions = data.get("blocker_actions", {})
+    expected = {code for gate in data["audit_holds"]
+                for code in blockers_for(data["audit_holds"], gate)}
+    if actions.keys() != expected:
+        raise ValueError("Each open audit hold requires an owner and closure record")
+    for code, row in actions.items():
+        if (set(row) != {"severity", "owner", "evidence", "action", "closure"}
+                or not all(isinstance(value, str) and value.strip() for value in row.values())
+                or row["severity"] not in {"critical", "major", "minor"}):
+            raise ValueError(f"{code}: invalid blocker ownership or acceptance record")
+        evidence = (root / row["evidence"]).resolve()
+        if not evidence.is_relative_to(root.resolve()) or not evidence.is_file():
+            raise ValueError(f"{code}: blocker evidence is unavailable")
+
+
+def integrated(register, candidate, root=ROOT, *, require_actions=False):
     data = register["integrated_development"]
     if data.get("candidate") != candidate or candidate == register.get("candidate"):
         raise ValueError(f"{candidate}: expected the explicit current integrated candidate")
@@ -112,6 +128,8 @@ def integrated(register, candidate, root=ROOT):
             if gates[requirement] != allowed:
                 raise ValueError(f"{gate}: prerequisite {requirement} is held")
         verify_evidence(evidence[gate], gate, candidate, root)
+    if require_actions or "blocker_actions" in data:
+        verify_blocker_actions(data, root)
     return gates
 
 

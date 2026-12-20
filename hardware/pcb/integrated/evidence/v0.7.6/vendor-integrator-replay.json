@@ -1,0 +1,487 @@
+{
+  "model_sha256": "35184db61364bea945a449b6cb81ea470888904f9a6809f5e32e9fed6101001d",
+  "cases": [
+    {
+      "case": "reverse_while_on -20 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00101263, timestep = 2.5e-18: trouble with node \"vin_vmeas_0\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": true,
+          "metrics_if_found": {
+            "low": 1.01645,
+            "high": 4.0993,
+            "q1_vds": 7.08256,
+            "q2_vds": 10.9201,
+            "fet_vgs": 6.0
+          },
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb -20 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00101263, timestep = 2.5e-18: trouble with node \"vin_vmeas_0\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": true,
+          "metrics_if_found": {
+            "low": -1.55113e-08,
+            "high": 3.70289,
+            "q1_vds": 5.47875,
+            "q2_vds": 8.20637,
+            "fet_vgs": 6.0
+          },
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100036, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100036, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100036, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100051, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100047, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"cell_power\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100046, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"cell_power\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100046, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100051, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100046, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100036, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100036, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100036, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100039, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100051, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100053, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100051, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100039, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "intermittent +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100425, timestep = 2.5e-18: trouble with node \"q1_power\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.0010045, timestep = 2.5e-18: trouble with node \"fet_vds\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "contact_open +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; time = 0.00100476, timestep = 2.5e-18: trouble with node \"switch_terminal\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; time = 0.0010048, timestep = 2.5e-18: trouble with node \"switch_terminal\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "energized_vbat_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100092, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.00100071, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "absent_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "off_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "downstream_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "guard_output_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    },
+    {
+      "case": "inrush +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "solver": {
+        "original": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.000999, timestep = 2.5e-18: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        },
+        "trapezoidal": {
+          "converged": false,
+          "metrics_if_found": {},
+          "stderr": "doAnalyses: TRAN:  Timestep too small; time = 0.000999, timestep = 2.5e-18: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n"
+        }
+      }
+    }
+  ],
+  "method": "unchanged manufacturer subcircuit and board; only integration method changed; diagnostic replay of originally failed cases",
+  "converged": {
+    "original": 0,
+    "trapezoidal": 2
+  }
+}

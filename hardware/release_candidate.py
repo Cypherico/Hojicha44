@@ -94,7 +94,7 @@ def main():
         if args.candidate == tag:
             raise ValueError("The integrated revision cannot select the historical carrier")
     if args.candidate and args.candidate != tag:
-        gates = integrated(qualification, args.candidate)
+        gates = integrated(qualification, args.candidate, require_actions=args.candidate_from_register)
         command = [sys.executable, "hardware/pcb/integrated/verify.py",
                    "hardware/pcb/integrated/kicad"]
         if args.static:

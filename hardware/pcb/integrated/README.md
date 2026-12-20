@@ -6,6 +6,11 @@ The stock nice!nano limits access to charger and thermistor configuration. A sta
 
 **v0.7.6 technical CAM review only.** Both boards add a pulse-rated R12 ahead of the battery disconnect and 21 direct socket-to-GPIO routes. The [engineering record](evidence/v0.7.6/CHANGES.md) includes bounded transient results, remaining vendor-model aborts, logic margins and assembly changes. Follow the [qualification register](../../spec/qualification.json) for ordering, assembly and power holds. Earlier runs remain archived by revision.
 
+The [external enquiry and staged inspection plan](assembly/ENQUIRY.md) and
+[governing blocker register](../../spec/qualification.json) apply to the
+unchanged issued archive. The [USB update feasibility record](assembly/USB-UPDATE-REVIEW.md)
+keeps the experimental updater separate from the current SWD service flow.
+
 ## Design and assembly
 
 - [Electrical component and pin authority](design.py), [KiCad generator](generate.py), [KiCad projects](kicad/) and [firmware board](../../../firmware/boards/arm/hojicha44_integrated/). The generators use the v0.6.8 PCB for outline, fixed switch and encoder geometry. The integrated board uses its own switch routes. The integrated PCB uses four layers and an inner ground pour. The QFN perimeter lands match Nordic’s configuration 2 reference CAM and both exposed pads have three direct GND vias. The assembly shop must confirm the fill, cap and stencil process.

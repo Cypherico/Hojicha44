@@ -162,6 +162,197 @@
         "M7",
         "M8"
       ]
+    },
+    "blocker_actions": {
+      "G1": {
+        "severity": "critical",
+        "owner": "Independent electrical reviewer",
+        "evidence": "hardware/pcb/integrated/evidence/v0.7.6/PROTECTION-REVIEW.md",
+        "action": "Review Q2 and clamp waveforms, parasitics and hot SOA.",
+        "closure": "VDS ≤16 V and VGS within ±8 V per device with uncertainty and SOA evidence."
+      },
+      "G2": {
+        "severity": "critical",
+        "owner": "Independent electrical reviewer",
+        "evidence": "hardware/pcb/integrated/evidence/v0.7.6/refined-16nh.json",
+        "action": "Measure both protected VBAT nodes at reversal and recovery.",
+        "closure": "−0.30 to +4.65 V at both nodes, including probe uncertainty."
+      },
+      "G3": {
+        "severity": "critical",
+        "owner": "Independent electrical reviewer",
+        "evidence": "hardware/pcb/integrated/evidence/v0.7.6/vendor-integrator-replay.json",
+        "action": "Resolve the vendor hot-model limitation against measured traces.",
+        "closure": "All limiting physical cases dispositioned and failed model cases retained."
+      },
+      "G4": {
+        "severity": "critical",
+        "owner": "Independent electrical reviewer",
+        "evidence": "hardware/pcb/integrated/evidence/v0.7.6/PROTECTION-REVIEW.md",
+        "action": "Resolve sustained sub-trip heating and validate fuse and resistor timing.",
+        "closure": "Acceptable local temperature or verified cutoff across credible fault resistance and repetition."
+      },
+      "G5": {
+        "severity": "critical",
+        "owner": "Electrical qualification lab",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Test UV trip and recovery with the qualified pack or controlled simulator.",
+        "closure": "Trip 2.601–2.736 V, recovery 2.707–2.907 V at BAT_ON, no chatter or unsafe charge."
+      },
+      "D1": {
+        "severity": "major",
+        "owner": "Assembler",
+        "evidence": "hardware/pcb/integrated/assembly/TRAVELLER.md",
+        "action": "Return first-print stencil and indexed socket placement photos for both hands.",
+        "closure": "All 21 backside sockets seated on both correct lands per hand, confirmed by inspection."
+      },
+      "D2": {
+        "severity": "major",
+        "owner": "Fabricator",
+        "evidence": "hardware/pcb/integrated/assembly/JLCPCB-ORDER.md",
+        "action": "Overlay all 147 left and 146 right via treatments.",
+        "closure": "Signed Type VII cap/planarity disposition and coupon or cross-section."
+      },
+      "D3": {
+        "severity": "major",
+        "owner": "Fabricator",
+        "evidence": "hardware/pcb/integrated/assembly/JLCPCB-ORDER.md",
+        "action": "Return actual finished stack, impedance prediction and coupon proposal.",
+        "closure": "Board ≤1.32 mm and coupon 81–99 Ω, with no unreviewed data changes."
+      },
+      "D4": {
+        "severity": "major",
+        "owner": "Assembler and sourcing owner",
+        "evidence": "hardware/pcb/integrated/assembly/SOURCING.md",
+        "action": "Return available exact MPNs, package checks and planned lots.",
+        "closure": "Traceable parts and independent approval before any substitution."
+      },
+      "E1": {
+        "severity": "major",
+        "owner": "Electrical qualification lab",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Check startup, regulated rail, USB-only transitions and both layout variants.",
+        "closure": "VDD 2.09–2.31 V steady and ≥2.00 V once started, no instability."
+      },
+      "E2": {
+        "severity": "major",
+        "owner": "Radio supplier and RF lab",
+        "evidence": "hardware/pcb/integrated/evidence/v0.7.6/rf-packaging.json",
+        "action": "Review keepout with Raytac and measure enclosure-level RF and ESD.",
+        "closure": "Approved antenna layout and validated link behavior with enclosure, inert pack, cable and magnets."
+      },
+      "E3": {
+        "severity": "major",
+        "owner": "Electrical qualification lab",
+        "evidence": "hardware/pcb/integrated/evidence/v0.7.6/direct-input-limits.json",
+        "action": "Measure simultaneous direct-key transitions at rail and temperature corners.",
+        "closure": "At least 100 mV receiver margin including noise; qualify actual socket temperature range."
+      },
+      "F1": {
+        "severity": "major",
+        "owner": "Firmware test owner",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Cold-start both hands, test USB/BT HID and recovery roles.",
+        "closure": "Correct boot and input events on all eight configurations."
+      },
+      "F2": {
+        "severity": "critical",
+        "owner": "Firmware test owner",
+        "evidence": "hardware/pcb/integrated/assembly/PROGRAMMING.md",
+        "action": "Verify programmed image identity and read charger state before use.",
+        "closure": "Issued charging-disabled image, correct hand and charger disabled readback."
+      },
+      "F3": {
+        "severity": "critical",
+        "owner": "Electrical qualification lab",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Exercise charger status, NTC open/short, source loss and watchdog.",
+        "closure": "No charge outside the reviewed profile, correct reset and fault latching."
+      },
+      "F4": {
+        "severity": "critical",
+        "owner": "Electrical qualification lab",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Exercise USB removal, suspend, resume, resets and failed communications.",
+        "closure": "No unintended charging or loss of safe rail state across both roles."
+      },
+      "F7": {
+        "severity": "major",
+        "owner": "Firmware owner",
+        "evidence": "hardware/pcb/integrated/assembly/PROGRAMMING.md",
+        "action": "Qualify signed field update and interrupted recovery before user distribution.",
+        "closure": "Wrong-hand and interrupted updates rejected or recoverable with safe charging state."
+      },
+      "F8": {
+        "severity": "major",
+        "owner": "Firmware test owner",
+        "evidence": "hardware/pcb/integrated/assembly/PROGRAMMING.md",
+        "action": "Test both power orders, pairing, bond clearing and normal reconnection.",
+        "closure": "No lost, repeated or stuck keys in the approved BLE tests."
+      },
+      "M1": {
+        "severity": "major",
+        "owner": "Assembler",
+        "evidence": "hardware/pcb/integrated/assembly/TRAVELLER.md",
+        "action": "Measure finished switch lead projection including solder.",
+        "closure": "≤3.25 mm and ≥1.00 mm modeled-to-measured full-travel clearance."
+      },
+      "M2": {
+        "severity": "critical",
+        "owner": "Battery supplier and mechanical reviewer",
+        "evidence": "hardware/spec/integrated-battery-enquiry.md",
+        "action": "Return keyed mating drawing, wire tolerances, lead exit and bend radius.",
+        "closure": "Inert mated harness clears full travel, with no strain, abrasion or polarity ambiguity."
+      },
+      "M3": {
+        "severity": "major",
+        "owner": "Mechanical test owner",
+        "evidence": "hardware/pcb/integrated/assembly/TRAVELLER.md",
+        "action": "Measure gasket rest plane, force and compressed thickness.",
+        "closure": "Full 0.40 mm travel and ≥0.55 mm residual pack air at the worst loaded condition."
+      },
+      "M4": {
+        "severity": "critical",
+        "owner": "Battery supplier and mechanical reviewer",
+        "evidence": "hardware/spec/integrated-battery-enquiry.md",
+        "action": "Obtain signed PCM/NTC/lead drawing, aged maximum and lot qualification.",
+        "closure": "Exact finished pack and aged profile fit a reviewed bay and pass electrical/transport requirements."
+      },
+      "M5": {
+        "severity": "major",
+        "owner": "Mechanical test owner",
+        "evidence": "hardware/pcb/integrated/evidence/v0.7.6/mechanical-fit.json",
+        "action": "Verify real USB shell, component envelope and tooling fit.",
+        "closure": "All controlled surfaces and gasket motion clear with tolerance applied."
+      },
+      "M6": {
+        "severity": "major",
+        "owner": "Mechanical test owner",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Install the complete inert gauge and remove it for switch-service trials.",
+        "closure": "No gauge contact, wire pinch, damage or decrease in allowed travel."
+      },
+      "M7": {
+        "severity": "major",
+        "owner": "Mechanical test owner",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Exercise connector insertion, repeated servicing and magnet retention.",
+        "closure": "No cracking, pad lift, cover loss or intermittent controls."
+      },
+      "M8": {
+        "severity": "major",
+        "owner": "Product validation owner",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Evaluate accepted gasket and switch lots across ergonomics, stiffness and sound checks.",
+        "closure": "Document accepted physical assemblies and manufacturing tolerances."
+      },
+      "S1": {
+        "severity": "critical",
+        "owner": "Compliance owner",
+        "evidence": "hardware/pcb/integrated/assembly/FIRST-ARTICLE.md",
+        "action": "Complete EMC, radio, battery, labeling and traceability review.",
+        "closure": "Signed compliance and product controls before distribution."
+      }
     }
   },
   "blockers": {

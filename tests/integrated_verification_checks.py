@@ -75,6 +75,21 @@ class CandidateTests(unittest.TestCase):
                 read_register(path)
 
 
+class BlockerRegisterTests(unittest.TestCase):
+    def test_requires_action_record_and_rejects_unreviewable_evidence(self):
+        register = read_register()
+        design = register["integrated_development"]
+        candidate = design["candidate"]
+        integrated(register, candidate, require_actions=True)
+        record = design["blocker_actions"].pop("G4")
+        with self.assertRaisesRegex(ValueError, "owner and closure record"):
+            integrated(register, candidate, require_actions=True)
+        design["blocker_actions"]["G4"] = record
+        record["evidence"] = "../unreviewable.json"
+        with self.assertRaisesRegex(ValueError, "blocker evidence is unavailable"):
+            integrated(register, candidate, require_actions=True)
+
+
 class KeyTransformTests(unittest.TestCase):
     def test_swapped_encoder_position_and_wrong_half_are_rejected(self):
         mapping = " ".join(hex(row << 8 | col) for row, width in enumerate((12, 12, 12, 10))
