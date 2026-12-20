@@ -43,6 +43,11 @@ jobs:
         run: python -B hardware/pcb/integrated/check_released_candidate.py
       - run: python -OOB tests/released_candidate_checks.py
       - run: python -OOB tests/protection_review_checks.py
+      - name: Verify USB update flash-budget feasibility
+        if: matrix.mode == 'normal'
+        run: |
+          python -m pip install intelhex==2.3.0
+          python -OOB tests/usb_update_flash_checks.py
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.5/Hojicha44-v0.7.5-engineering-CAM.zip
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip
 
