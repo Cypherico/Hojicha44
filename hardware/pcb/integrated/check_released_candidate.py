@@ -2,6 +2,7 @@
 """Independently inspect the committed CAM package for the active candidate."""
 import io
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -26,7 +27,9 @@ ISSUED_ARCHIVES = {"v0.7.6": "f52c7cf9a6a3c28f51a79d0b8c2b1279b2aa8d539a1edf205f
 DESIGN_FILES = ("firmware/", "hardware/case/", "hardware/layout/", "hardware/plate/",
                 "hardware/pcb/integrated/kicad/", "hardware/pcb/integrated/footprints/",
                 "hardware/pcb/integrated/routing/", "hardware/pcb/integrated/stackup.json",
-                "hardware/pcb/integrated/design.py", "hardware/pcb/integrated/generate.py")
+                "hardware/pcb/integrated/design.py", "hardware/pcb/integrated/generate.py",
+                "hardware/pcb/integrated/specctra.py", "hardware/pcb/kicad/",
+                "hardware/spec/layout.yaml", "hardware/spec/electronics.yaml")
 
 
 def snapshot(commit, paths):
@@ -43,6 +46,25 @@ def snapshot(commit, paths):
     with tarfile.open(fileobj=io.BytesIO(data)) as archive:
         return {member.name: digest(archive.extractfile(member).read())
                 for member in archive if member.isfile()}
+
+
+def verify_firmware_receipt(build, expected_dependencies):
+    if build["dependencies"] != expected_dependencies:
+        raise ValueError("Archived firmware dependency lock differs from reviewed source")
+    for target in build["targets"]:
+        reset = target["target"] == "settings_reset"
+        half = "either" if reset else target["target"].removeprefix("hojicha44_")
+        if (target["board"], target["programmer"], target["programmer_half"]) != (
+                "hojicha44_integrated", "SWD nRF52840", half):
+            raise ValueError("Archived firmware board or programming identity differs")
+        expected_files = {"zephyr/.config", "zephyr/include/generated/autoconf.h",
+                          "zephyr/zephyr.dts", "zephyr/zmk.elf", "CMakeCache.txt"}
+        if not reset:
+            expected_files.add("input.keymap")
+        resolved = target["resolved_build_files"]
+        if set(resolved) != expected_files or any(
+                not re.fullmatch(r"[a-f0-9]{64}", sha) for sha in resolved.values()):
+            raise ValueError("Archived firmware receipt lacks exact resolved-build evidence")
 
 
 def verify_sources(files, candidate, register):
@@ -65,6 +87,9 @@ def verify_sources(files, candidate, register):
         raise ValueError("Archived firmware source inventory differs from its Git commit")
     if firmware["sources"] != {name: sha for name, sha in source.items() if name.startswith("firmware/")}:
         raise ValueError("Archived firmware belongs to different engineering inputs")
+    lock = subprocess.check_output(
+        ["git", "show", f'{firmware["commit"]}:firmware/integrated-west-lock.json'], cwd=ROOT)
+    verify_firmware_receipt(json.loads(files["Firmware/BUILD-RECEIPT.json"]), json.loads(lock))
     if (digest(files["Verification/qualification.json"]) != source["hardware/spec/qualification.json"]
             or integrated(json.loads(files["Verification/qualification.json"]), candidate)
             != integrated(register, candidate)):
@@ -114,7 +139,9 @@ def verify_outer_digest(path, candidate):
     actual = digest(path.read_bytes())
     if checksums(path.with_suffix(".zip.sha256").read_text()) != {path.name: actual}:
         raise ValueError("Released archive differs from its SHA-256 sidecar")
-    if candidate in ISSUED_ARCHIVES and actual != ISSUED_ARCHIVES[candidate]:
+    if candidate not in ISSUED_ARCHIVES:
+        raise ValueError("Current candidate lacks an independently pinned issued archive")
+    if actual != ISSUED_ARCHIVES[candidate]:
         raise ValueError("Archive differs from the originally issued binary package")
 
 

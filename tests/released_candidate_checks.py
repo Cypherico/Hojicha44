@@ -10,7 +10,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "hardware/pcb/integrated"))
 from check_archive import inventory, verify
-from check_released_candidate import verify_mechanical, verify_outer_digest, verify_sources
+from check_released_candidate import (verify_firmware_receipt, verify_mechanical,
+                                     verify_outer_digest, verify_sources)
 from qualification import read_register
 
 
@@ -63,6 +64,17 @@ class ReleasedArchiveChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside this checkout|source inventory differs"):
             verify_sources(self.files, self.candidate, self.register)
 
+    def test_firmware_receipt_rejects_bad_hand_or_dependency(self):
+        build = json.loads(self.files["Firmware/BUILD-RECEIPT.json"])
+        dependencies = dict(build["dependencies"])
+        verify_firmware_receipt(build, dependencies)
+        build["targets"][0]["programmer_half"] = "either"
+        with self.assertRaisesRegex(ValueError, "programming identity"):
+            verify_firmware_receipt(build, dependencies)
+        build["dependencies"].clear()
+        with self.assertRaisesRegex(ValueError, "dependency lock"):
+            verify_firmware_receipt(build, dependencies)
+
     def test_substitution_with_recomputed_sidecar(self):
         with TemporaryDirectory() as scratch:
             path = Path(scratch) / "candidate.zip"
@@ -70,6 +82,8 @@ class ReleasedArchiveChecks(unittest.TestCase):
                 archive.writestr("substitute.txt", "substitute")
             sha = hashlib.sha256(path.read_bytes()).hexdigest()
             path.with_suffix(".zip.sha256").write_text(f"{sha}  {path.name}\n")
+            with self.assertRaisesRegex(ValueError, "independently pinned"):
+                verify_outer_digest(path, "v999.0.0")
             with self.assertRaisesRegex(ValueError, "originally issued"):
                 verify_outer_digest(path, "v0.7.6")
 

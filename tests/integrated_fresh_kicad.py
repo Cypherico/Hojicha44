@@ -36,6 +36,11 @@ def check(kicad, folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kicad", default="kicad-cli")
+    parser.add_argument("--output", type=Path, help="preserve fresh boards for archive replay")
     args = parser.parse_args()
-    with TemporaryDirectory() as scratch:
-        check(args.kicad, Path(scratch))
+    if args.output:
+        args.output.mkdir()
+        check(args.kicad, args.output)
+    else:
+        with TemporaryDirectory() as scratch:
+            check(args.kicad, Path(scratch))
