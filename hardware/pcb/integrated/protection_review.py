@@ -15,6 +15,12 @@ BASE_OHM = 0.05 + 0.10 + 1.47   # pack/lead, power switch and R12
 R11_MIN_OHM = 3.267
 RATED_FUSE_A = .200
 OVERLOAD_TEST_A = .400
+SHUNT_OHM = .33
+SHUNT_TOLERANCE = .01
+# ADI LTC4368 Rev C, electrical characteristics with VOUT = VIN.
+# The hard short row at 12 V uses a different test condition.
+FORWARD_SENSE_V = (.040, .060)
+REVERSE_SENSE_V = (.042, .058)
 
 
 def power_under_limit(series_ohm, limit_a):
@@ -28,20 +34,33 @@ def power_under_limit(series_ohm, limit_a):
 
 def dc_screen():
     cases = []
+    shunt_low = SHUNT_OHM * (1 - SHUNT_TOLERANCE)
+    shunt_high = SHUNT_OHM * (1 + SHUNT_TOLERANCE)
+    forward_max = FORWARD_SENSE_V[1] / shunt_low
     thresholds = {"fuse_rated_current": RATED_FUSE_A,
                   "lowest_published_overload_test_current": OVERLOAD_TEST_A,
-                  # LTC4368-1 Rev C, forward sense comparator 42..58 mV.
-                  "proposed_breaker_max_trip": .058 / (.33 * .99)}
+                  "proposed_forward_breaker_max_trip": forward_max}
     for fuse_r, series_r11 in product((.40, 1.10), (0, R11_MIN_OHM)):
         resistance = BASE_OHM + fuse_r + series_r11
         cases.append({"assumed_fuse_ohm": fuse_r, "downstream_of_R11": bool(series_r11),
                       "maximum_sustained_fault_sensitivity": {
                           name: power_under_limit(resistance, ceiling)
                           for name, ceiling in thresholds.items()}})
-    return {"cases": cases, "breaker_trip_A": [round(.042 / (.33 * 1.01), 6),
-                                                 round(thresholds["proposed_breaker_max_trip"], 6)],
-            "breaker_note": "Idealized threshold only; sub-threshold heating remains and startup current "
-                            "and transient timing require independent review."}
+    return {"cases": cases,
+            "breaker_trip_A": {
+                direction: [round(low / shunt_high, 6), round(high / shunt_low, 6)]
+                for direction, (low, high) in (("forward", FORWARD_SENSE_V),
+                                               ("reverse", REVERSE_SENSE_V))},
+            "breaker_note": "Near-equal VIN/VOUT only. Omitting the shunt from series damping "
+                            "conservatively raises local fault power. Startup, large voltage "
+                            "differential and dynamic timing require separate review."}
+
+
+def hotspot_thermal_limit(fault_watts, ambient_c, limit_c):
+    """Maximum steady hotspot-to-ambient K/W for an assumed material limit."""
+    if fault_watts <= 0 or ambient_c >= limit_c:
+        raise ValueError("A positive heat source and a temperature allowance are required")
+    return (limit_c - ambient_c) / fault_watts
 
 
 def reconcile(bounded, vendor):
@@ -94,5 +113,10 @@ if __name__ == "__main__":
     parser.add_argument("bounded", type=Path)
     parser.add_argument("vendor", type=Path)
     args = parser.parse_args()
-    print(json.dumps({"dc": dc_screen(), "sweep": reconcile(
+    dc = dc_screen()
+    worst = dc["cases"][0]["maximum_sustained_fault_sensitivity"]
+    thermal = {name: round(hotspot_thermal_limit(case["fault_W"], 60, 85), 2)
+               for name, case in worst.items()}
+    print(json.dumps({"dc": dc, "illustrative_hotspot_K_per_W_at_60C_for_85C": thermal,
+                      "sweep": reconcile(
         json.loads(args.bounded.read_text()), json.loads(args.vendor.read_text()))}, indent=2))

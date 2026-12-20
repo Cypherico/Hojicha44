@@ -1,0 +1,482 @@
+{
+  "scope": "Numerical diagnosis and transistor-only sensitivity using the archived gate command",
+  "simulator": "ngspice-47 : Circuit level simulation program",
+  "model_sha256": {
+    "DMN2056U": "35184db61364bea945a449b6cb81ea470888904f9a6809f5e32e9fed6101001d",
+    "DMN3023L": "c3b721d56bfa433d4acc97de76a4e03c07b713dcdd218a3d058e4ce413e47691"
+  },
+  "baseline": {
+    "bounded_status": {
+      "converged_no_screen_violation": 36,
+      "qualification_hold": 63
+    },
+    "vendor_status": {
+      "converged_no_screen_violation": 27,
+      "qualification_hold": 41,
+      "model_failure": 31
+    },
+    "hold_reasons": {
+      "pack pulse requires time/energy limit": 42,
+      "reconnect pulse requires pack characterization": 6,
+      "requires actual fuse clearing and guard SOA test": 12,
+      "inrush pulse requires pack characterization": 3
+    },
+    "vendor_abort_temperature_C": {
+      "-20": 2,
+      "60": 29
+    }
+  },
+  "on_resistance_spot_checks": [
+    {
+      "part": "DMN2056U",
+      "temperature_C": 25,
+      "gate_V": 2.5,
+      "drain_A": 3.1,
+      "datasheet_max_ohm_at_25C": 0.045,
+      "status": "converged",
+      "metrics": {
+        "rds_ohm": 0.03226385
+      }
+    },
+    {
+      "part": "DMN2056U",
+      "temperature_C": 60,
+      "gate_V": 2.5,
+      "drain_A": 3.1,
+      "datasheet_max_ohm_at_25C": 0.045,
+      "status": "converged",
+      "metrics": {
+        "rds_ohm": 0.03406835
+      }
+    },
+    {
+      "part": "DMN3023L",
+      "temperature_C": 25,
+      "gate_V": 2.5,
+      "drain_A": 2.5,
+      "datasheet_max_ohm_at_25C": 0.068,
+      "status": "converged",
+      "metrics": {
+        "rds_ohm": 0.04958271
+      }
+    },
+    {
+      "part": "DMN3023L",
+      "temperature_C": 60,
+      "gate_V": 2.5,
+      "drain_A": 2.5,
+      "datasheet_max_ohm_at_25C": 0.068,
+      "status": "converged",
+      "metrics": {
+        "rds_ohm": 0.0517464
+      }
+    }
+  ],
+  "cases": [
+    {
+      "case": "reverse_insert +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Warning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Warning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Warning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Warning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Warning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Warning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_insert +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Warning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100046, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.001001, timestep = 2.5e-18: trouble with node \"cap_i\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100045, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100094, timestep = 2.5e-18: trouble with node \"pack_sw\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100042, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100045, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.0010008, timestep = 2.5e-18: trouble with node \"pack_sw\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100051, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100045, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100107, timestep = 2.5e-18: trouble with node \"cl_power\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"cell_power\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100055, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100114, timestep = 2.5e-18: trouble with node \"cl_power\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"cell_power\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100049, timestep = 2.5e-18: trouble with node \"cell_power\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100112, timestep = 2.5e-18: trouble with node \"cap_i\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100051, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100044, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100105, timestep = 2.5e-18: trouble with node \"cl_power\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100039, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100103, timestep = 2.5e-18: trouble with node \"cl_power\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 4 us / 0.1 ohm / 2.0 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.0010005, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.001001, timestep = 2.5e-18: trouble with node \"vin\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 4 us / 0.1 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.0010005, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.001001, timestep = 2.5e-18: trouble with node \"vin\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 5 us / 0.1 ohm / 2.0 uF / 300 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100057, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100109, timestep = 2.5e-18: trouble with node \"cl_power\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 8 us / 0.05 ohm / 2.0 uF / 500 nH / C11 9.4 nF, loop 10 nH / C13 9.4 nF, loop 8 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100052, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100053, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100116, timestep = 2.5e-18: trouble with node \"cl_power\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 12 us / 0.05 ohm / 3.3 uF / 500 nH / C11 9.4 nF, loop 15 nH / C13 9.4 nF, loop 8 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100053, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100053, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100117, timestep = 2.5e-18: trouble with node \"cap_i\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "reverse_while_on_no_usb +60 C 5 us / 0.05 ohm / 5.2 uF / 300 nH / C11 10.6 nF, loop 2 nH / C13 10.6 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100048, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100054, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100107, timestep = 2.5e-18: trouble with node \"cl_power\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "intermittent +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100425, timestep = 2.5e-18: trouble with node \"q1_power\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.0010042, timestep = 2.5e-18: trouble with node \"q2_power\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.0010042, timestep = 2.5e-18: trouble with x1.xdevice:nmos-instance m.x1.xdevice.m1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "contact_open +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; time = 0.00100476, timestep = 2.5e-18: trouble with node \"switch_terminal\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; time = 0.0010048, timestep = 2.5e-18: trouble with node \"switch_terminal\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; time = 0.00100501, timestep = 2.5e-18: trouble with node \"x1.xdevice.12\"\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "energized_vbat_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100092, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.00100091, timestep = 2.5e-18: trouble with node \"exposure\"\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "diagnostic_only",
+        "metrics": {
+          "low": 0.0349931,
+          "high": 4.08669,
+          "reverse": -0.0196746,
+          "discharge": -0.701151,
+          "final_i": -0.70115,
+          "final_v": 0.0349951,
+          "exposure": 0.0201561,
+          "width": 0.0409993,
+          "clamp_energy": 0.0,
+          "pack_energy": 0.120819,
+          "q1_vds": 0.0148754,
+          "q2_vds": 0.0148678,
+          "q1_energy": 0.000427473,
+          "q2_energy": 0.000427255,
+          "fet_vds": 0.0148754,
+          "fet_vgs": 6.0,
+          "fet_i": 0.700902,
+          "fet_energy": 0.000854728,
+          "input_tvs_energy": 0.0,
+          "fet_power_peak": 0.0208471,
+          "bypass_stress_v": 4.14944,
+          "bypass_peak_a": 0.0953642
+        },
+        "limit_violations": []
+      }
+    },
+    {
+      "case": "absent_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "off_usb +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\nWarning: singular matrix:  check node x1.1\n\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "downstream_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "diagnostic_only",
+        "metrics": {
+          "low": 0.035003,
+          "high": 0.035003,
+          "reverse": -0.701149,
+          "discharge": -0.701149,
+          "final_i": -0.701149,
+          "final_v": 0.035003,
+          "exposure": 0.0206476,
+          "width": 0.042,
+          "clamp_energy": 0.0,
+          "pack_energy": 0.123683,
+          "q1_vds": 0.0148753,
+          "q2_vds": 0.0148678,
+          "q1_energy": 0.000437898,
+          "q2_energy": 0.000437675,
+          "fet_vds": 0.0148753,
+          "fet_vgs": 6.0,
+          "fet_i": 0.7009,
+          "fet_energy": 0.000875573,
+          "input_tvs_energy": 0.0,
+          "fet_power_peak": 0.020847,
+          "bypass_stress_v": 2.39805,
+          "bypass_peak_a": 2.43561e-10
+        },
+        "limit_violations": []
+      }
+    },
+    {
+      "case": "guard_output_short +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "Note: Starting dynamic gmin stepping\nNote: Dynamic gmin stepping completed\ndoAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; initial timepoint: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    },
+    {
+      "case": "inrush +60 C 2 us / 0.2 ohm / 3.3 uF / 100 nH / C11 10 nF, loop 3 nH / C13 9.4 nF, loop 2 nH",
+      "original_error": "doAnalyses: TRAN:  Timestep too small; time = 0.000999, timestep = 2.5e-18: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted\n",
+      "unchanged_KLU": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.000999, timestep = 2.5e-18: trouble with x1:dlim-instance d.x1.d1\n\n\nrun simulation(s) aborted"
+      },
+      "alternate_SPARSE": {
+        "status": "model_failure",
+        "error": "doAnalyses: TRAN:  Timestep too small; time = 0.000999, timestep = 2.5e-18: trouble with x1.xdevice:dlim-instance d.x1.xdevice.d1\n\n\nrun simulation(s) aborted"
+      }
+    }
+  ],
+  "statuses": {
+    "unchanged_KLU": {
+      "model_failure": 29
+    },
+    "alternate_SPARSE": {
+      "model_failure": 27,
+      "diagnostic_only": 2
+    }
+  }
+}
