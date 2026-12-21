@@ -48,6 +48,10 @@ jobs:
         run: |
           python -m pip install intelhex==2.3.0
           python -OOB tests/usb_update_flash_checks.py
+      - if: matrix.mode == 'normal'
+        run: |
+          python -OOB tests/battery_bay_tolerance_checks.py
+          python -B hardware/pcb/integrated/export_handoff.py "$RUNNER_TEMP/hojicha-external-review"
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.5/Hojicha44-v0.7.5-engineering-CAM.zip
       - run: python -B hardware/pcb/integrated/check_archive.py hardware/pcb/releases/v0.7.4/Hojicha44-v0.7.4-engineering-CAM.zip
 

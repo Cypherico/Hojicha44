@@ -51,3 +51,18 @@ To repeat the transistor comparison in a KLU-enabled ngspice 47 environment, dow
 ```sh
 python -B hardware/pcb/integrated/screen_guard_models.py /path/to/DMN2056U.spice.txt /path/to/DMN3023L.spice.txt hardware/pcb/integrated/evidence/v0.7.6/{bounded,vendor-replay}.json out/guard-model-screen.json
 ```
+
+## Independent reviewer return items
+
+Review **Hojicha44 v0.7.6**, with the issued cut and archive digest identified in the accompanying handoff receipt. Return the preferred disposition, the evidence behind it and each unresolved item with an owner. A review of the analysis is separate from authorization to route a revision or run a powered fixture.
+
+| Open item | Required evidence and acceptance |
+| --- | --- |
+| Local heat and coverage | Map the pack leads, connector/crimps, switch, fuse and shunt, pre-R11 and post-R11 copper, and USB-fed paths on both halves. Mark each site's sensor, independent interruption path, or containment. Record a material or pack temperature limit with its source. An uncovered location requires documented containment or a design change. |
+| Latency and residual energy | Bound the delay from heat onset through thermal transfer, sensor threshold, latch propagation, gate turn-off and residual current decay. At each fault site compare the measured peak temperature and energy with the lowest applicable limit, including uncertainty. Use the local integral of voltage × current through cutoff and decay. Account for discharge from capacitors and inductors still coupled to the fault and any sustained USB or battery feed. Avoid adding stored energy again if it is already captured by the measured integral. A ≤16 V drain screen alone does not establish thermal or SOA margin. |
+| Single-point failures | Review a failed-short FET, common gate stuck on, latch stuck enabled, missing or failed sensor supply, open/shorted shunt or sensing leads, and an interrupted NTC or PCM path. For each, identify which independent means can stop battery and USB energy or contain it at the fault site. Require a deliberate reset after thermal trip and a safe response if the initiating fault persists. |
+| Electrical tolerances | Provide a min/max ledger for comparator, shunt and TCR, switch and connector drops, C2 biased capacitance, clamp tolerance, PCB/harness inductance and semiconductor SOA. Require C2 ≥2 µF for the existing-model envelope, VDS ≤16 V per device, VGS within ±8 V and both protected VBAT nodes within −0.30 to +4.65 V, including probe uncertainty. Separately justify repetitive energy, fuse clearing and each part's temperature limit. |
+| Startup, charge and recovery | Return a state and timing matrix for battery-only, USB-only and both sources, including PCM open, low input voltage, hot insertion, intermittent mating, removal, reverse fault and USB-held output after trip. Verify worst-case normal inrush and charge current neither latch the breaker nor defeat shutdown. For each transition define the intended reset condition and show reset or power cycling cannot silently restart into a persistent thermal fault. |
+| Consumption | Budget VIN/VOUT/SENSE bias, dividers, gate and clamp leakage, sensor and latch, plus pack PCM separately. Show the physical switch removes relevant board paths with USB both present and absent, and specify an uncertainty-bounded ≤10 µA board-OFF check relative to the actual fixture. Report worst-case standby draw and any effects on pack recovery or shipping life. |
+
+Reconcile every unresolved row in the linked sweep records. A cold numerical recovery and two converged alternate-model shorts remain diagnostic evidence. Before seeking permission for a fixture, return its limits, stop conditions, instruments and uncertainty budget along with the signed review.
