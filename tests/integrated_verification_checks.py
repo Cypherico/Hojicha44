@@ -61,6 +61,21 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "prerequisite battery_simulator_operation"):
             integrated(self.data, self.tag)
 
+    def test_metadata_and_digest_cannot_approve_bare_fabrication(self):
+        candidate = self.current
+        gate = "bare_pcb_fabrication"
+        candidate["release_gates"][gate] = "qualified"
+        candidate["first_article_fabrication"] = "qualified"
+        candidate["audit_holds"][gate] = []
+        candidate["blockers"]["first_article_fabrication"] = []
+        path = Path("hardware/pcb/integrated/assembly/ENQUIRY.md")
+        candidate["approval_evidence"] = {gate: {
+            "candidate": self.tag, "reviewed_by": "Fixture Reviewer", "path": str(path),
+            "sha256": hashlib.sha256((ROOT / path).read_bytes()).hexdigest(),
+        }}
+        with self.assertRaisesRegex(ValueError, "separately reviewed release authorization"):
+            integrated(self.data, self.tag)
+
     def test_missing_bare_board_hold_reason(self):
         self.current["audit_holds"]["bare_pcb_fabrication"] = []
         self.current["blockers"]["first_article_fabrication"] = []

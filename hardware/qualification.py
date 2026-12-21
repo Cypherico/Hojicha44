@@ -1,6 +1,5 @@
 """Validate the integrated release register without inferring physical approval."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -45,18 +44,6 @@ def read_register(path=REGISTER):
         return data
 
     return json.loads(path.read_text(), object_pairs_hook=unique_keys)
-
-
-def verify_evidence(record, gate, revision, root):
-    if set(record) != {"candidate", "reviewed_by", "path", "sha256"} or record["candidate"] != revision:
-        raise ValueError(f"{gate}: approval evidence must identify the exact candidate")
-    if not isinstance(record["reviewed_by"], str) or not record["reviewed_by"].strip():
-        raise ValueError(f"{gate}: missing independent reviewer")
-    path = (root / record["path"]).resolve()
-    if not path.is_relative_to(root.resolve()) or not path.is_file():
-        raise ValueError(f"{gate}: evidence file missing or outside repository")
-    if hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
-        raise ValueError(f"{gate}: evidence checksum mismatch")
 
 
 def blockers_for(entries, key):
@@ -127,7 +114,9 @@ def integrated(register, candidate, root=ROOT, *, require_actions=False):
             allowed = "permitted_with_exceptions" if requirement == "technical_cam_review" else "qualified"
             if gates[requirement] != allowed:
                 raise ValueError(f"{gate}: prerequisite {requirement} is held")
-        verify_evidence(evidence[gate], gate, candidate, root)
+        # The integrated register is a hold tracker. A name, file and hash
+        # supplied by that same register cannot confer independent approval.
+        raise ValueError(f"{gate}: physical approval requires a separately reviewed release authorization")
     if require_actions or "blocker_actions" in data:
         verify_blocker_actions(data, root)
     return gates

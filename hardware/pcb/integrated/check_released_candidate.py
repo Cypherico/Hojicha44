@@ -90,10 +90,15 @@ def verify_sources(files, candidate, register):
     lock = subprocess.check_output(
         ["git", "show", f'{firmware["commit"]}:firmware/integrated-west-lock.json'], cwd=ROOT)
     verify_firmware_receipt(json.loads(files["Firmware/BUILD-RECEIPT.json"]), json.loads(lock))
+    issued_register = json.loads(files["Verification/qualification.json"])
     if (digest(files["Verification/qualification.json"]) != source["hardware/spec/qualification.json"]
-            or integrated(json.loads(files["Verification/qualification.json"]), candidate)
-            != integrated(register, candidate)):
+            or integrated(issued_register, candidate) != integrated(register, candidate)):
         raise ValueError("Archived qualification differs from the governing register")
+    issued_holds = issued_register["integrated_development"]
+    current_holds = register["integrated_development"]
+    for key in ("audit_holds", "blockers"):
+        if issued_holds[key] != current_holds[key]:
+            raise ValueError(f"Current {key} differs from the issued candidate holds")
     return source
 
 

@@ -1,4 +1,5 @@
 """Negative controls for the active engineering archive, including rehashed edits."""
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -56,6 +57,13 @@ class ReleasedArchiveChecks(unittest.TestCase):
         verify(self.files)
         with self.assertRaisesRegex(ValueError, "Enclosure files differ"):
             verify_mechanical(self.files, self.receipt["source_sha256"])
+
+    def test_open_hold_cannot_disappear_from_current_register(self):
+        register = copy.deepcopy(self.register)
+        current = register["integrated_development"]
+        current["audit_holds"]["bare_pcb_fabrication"].remove("G4")
+        with self.assertRaisesRegex(ValueError, "differs from the issued candidate holds"):
+            verify_sources(self.files, self.candidate, register)
 
     def test_claimed_different_source(self):
         receipt = dict(self.receipt)
