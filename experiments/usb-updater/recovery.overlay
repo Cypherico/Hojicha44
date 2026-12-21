@@ -1,0 +1,7 @@
+/ {
+    chosen {
+        /* Leave the native CDC ACM device to MCUboot. */
+        /delete-property/ zephyr,uart-mcumgr;
+        zephyr,code-partition = &boot_partition;
+    };
+};
