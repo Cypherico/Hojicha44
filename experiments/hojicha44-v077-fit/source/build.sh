@@ -25,5 +25,7 @@ for h in Left Right; do
 done
 "$py" "$src/harness.py" "$out" | tee "$out/Verification/harness.log"
 "$py" "$src/protection.py" "$out"
+"$py" "$src/stress.py" "$out"
+"$py" "$src/charger_overlap.py" "$out"
 "$py" "$src/budget.py" "$out"
 "$py" "$src/seal.py" "$out"

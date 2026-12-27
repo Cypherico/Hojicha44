@@ -17,7 +17,7 @@
 
 **Use the plate STEP for machining.** The DXF only defines through profiles and a PORON reference layer. A flat DXF cut alone misses underside pockets. The plate STL is a visualization and mesh check. All units are mm in the common mechanical frame (+Y toward USB, PCB top Z = 0). The bare KiCad substrate STEP is an export intermediate. Use the finished-max STEP for fit. Wire-space STEP files are overlapping swept gauges, never print or machine them as parts. The inert gauges use a local origin and are placed by source/verify_fit.py.
 
-**Battery gate remains open.** Read [the protection study](Battery/Protection.md) and [unsigned OEM envelope](Battery/H44-BAT-01.svg). The pack cutoff exists in the model and supplier requirements only. The routed keyboard has the original electrical BOM and board-side protection. The simulated 100 Ω fault persists. No binding supplier reply, physical test, thermal shutdown or independent qualification exists for this combination. No email was sent.
+**Battery gate remains open.** Read [the protection study](Battery/Protection.md) and [unsigned OEM envelope](Battery/H44-BAT-01.svg). The pack cutoff exists in the model and supplier requirements only. The routed keyboard has the original electrical BOM and board-side protection. The 100 Ω fault persists. A 45 Ω fault with the simulated charger enabled can also evade detection. The additional 40 stress runs reproduce hazards. Passing the regression tests means these hazards were observed. No binding supplier reply, physical test, thermal shutdown or independent qualification exists for this combination. No email was sent.
 
 ## Evidence in the full review bundle
 

@@ -43,6 +43,22 @@ demand(
     data["startup_summary"]["max_total_above_slow_s"] < 16e-3, "startup susceptibility"
 )
 demand("HOLD" in (root / "README.md").read_text(), "missing hold")
+stress = root / "Battery/stress"
+logic = json.loads((stress / "results.json").read_text())
+guard = json.loads((stress / "guard.json").read_text())
+demand(len(logic) == 28 and len(guard) == 12, "incomplete fault study")
+for key, values in logic.items():
+    demand((stress / (key + ".cir")).is_file(), key)
+    if key.endswith("_pulsed"):
+        demand(values["heat"] > 0.45 and values["enabled"] == 1, "timer reset control")
+for row in guard:
+    if row["charger_limit_mA"] == 46:
+        demand(
+            -row["imin"] < 0.009 / 0.153 and row["localw"] > 0.22,
+            "charger masking control",
+        )
+    else:
+        demand(-row["imax"] > 0.011 / 0.147, "uncharged control")
 items = []
 for f in sorted(root.rglob("*")):
     if (
