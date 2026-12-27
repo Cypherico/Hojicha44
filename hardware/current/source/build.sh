@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run from an unmodified v0.7.6 integrated hardware tree. Outputs are experimental.
+# Build the current development design from the pinned integrated inputs.
 set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 py=${PYTHON:-python3}

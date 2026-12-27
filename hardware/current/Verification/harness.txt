@@ -1,0 +1,12 @@
+Left waypoints LINESTRING (81.5970343966603 -25.3587046952168, 90 -17, 95.5 -17, 96.5 -16.5, 109.5 -3.5, 125 -3.5, 128 -2) length 55.70924431961668 clearance to joints 1.6895644173547613
+floor occupied 0.0
+Left Hojicha44-Integrated-Left-tub [0.0, 0.0, 0.0, 0.0, 0.0]
+Left Hojicha44-Integrated-Left-PCB-finished-max [0.0, 0.0, 0.0, 0.0, 0.0]
+Left Hojicha44-Left-plate [0.0, 0.0, 0.0, 0.0, 0.0]
+nominal broken-line + R2 centreline from 48 mm body end to mating datum 69.24742962679626
+Right waypoints LINESTRING (237.90296560333968 -25.3587046952168, 236 -23, 236 -19, 234.5 -17.5, 228.5 -17.5, 217 -6.5, 215.5 -6.5, 213 -5, 211 -4.5, 210 -3.5, 206.5 -2.5, 201.5 -0.1000000000000001) length 48.14325579775118 clearance to joints 1.5371988791719389
+floor occupied 0.0
+Right Hojicha44-Integrated-Right-tub [0.0, 0.0, 0.0, 0.0, 0.0]
+Right Hojicha44-Integrated-Right-PCB-finished-max [0.0, 0.0, 0.0, 0.0, 0.0]
+Right Hojicha44-Right-plate [0.0, 0.0, 0.0, 0.0, 0.0]
+nominal broken-line + R2 centreline from 48 mm body end to mating datum 62.18144110493077

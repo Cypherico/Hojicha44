@@ -1,0 +1,254 @@
+{
+  "1us_late_continuous": {
+    "energy": 0.000480264,
+    "endcurrent": -4.2e-10,
+    "peakcs": 0.0411327,
+    "ontime": 0.000625776,
+    "heat": 1.72924e-18,
+    "finalheat": 1.72924e-18,
+    "enabled": 0.0
+  },
+  "1us_late_pulsed": {
+    "energy": 0.0159037,
+    "endcurrent": -0.00417866,
+    "peakcs": 0.0411327,
+    "ontime": 0.031,
+    "heat": 0.512201,
+    "finalheat": 0.51853,
+    "enabled": 1.0
+  },
+  "1us_late_stuck": {
+    "energy": 0.0237934,
+    "endcurrent": -0.279814,
+    "peakcs": 0.041134,
+    "ontime": 0.000625817,
+    "heat": 0.76753,
+    "finalheat": 0.76753,
+    "enabled": 0.0
+  },
+  "1us_late_shunt_short": {
+    "energy": 0.024266,
+    "endcurrent": -0.28258,
+    "peakcs": 2.8258e-05,
+    "ontime": 0.031,
+    "heat": 0.782777,
+    "finalheat": 0.782777,
+    "enabled": 1.0
+  },
+  "1us_late_usb_after_trip": {
+    "energy": 0.0127909,
+    "endcurrent": -3.298e-10,
+    "peakcs": 0.0173245,
+    "ontime": 0.0242515,
+    "heat": 0.409159,
+    "finalheat": 0.0406766,
+    "enabled": 0.0
+  },
+  "1us_late_usb_masked": {
+    "energy": 0.0101507,
+    "endcurrent": -0.0431411,
+    "peakcs": 0.00634174,
+    "ontime": 0.031,
+    "heat": 0.327442,
+    "finalheat": 0.327442,
+    "enabled": 1.0
+  },
+  "1us_late_no_usb": {
+    "energy": 0.00666263,
+    "endcurrent": -4.2e-10,
+    "peakcs": 0.0120028,
+    "ontime": 0.0242515,
+    "heat": 0.212929,
+    "finalheat": 7.26905e-18,
+    "enabled": 0.0
+  },
+  "1us_early_continuous": {
+    "energy": 0.000288375,
+    "endcurrent": -4.2e-10,
+    "peakcs": 0.0427944,
+    "ontime": 0.000376067,
+    "heat": 1.72924e-18,
+    "finalheat": 1.72924e-18,
+    "enabled": 0.0
+  },
+  "1us_early_pulsed": {
+    "energy": 0.015891,
+    "endcurrent": -0.00417863,
+    "peakcs": 0.0427944,
+    "ontime": 0.031,
+    "heat": 0.511791,
+    "finalheat": 0.518116,
+    "enabled": 1.0
+  },
+  "1us_early_stuck": {
+    "energy": 0.0237744,
+    "endcurrent": -0.279702,
+    "peakcs": 0.0427959,
+    "ontime": 0.000376067,
+    "heat": 0.766917,
+    "finalheat": 0.766917,
+    "enabled": 0.0
+  },
+  "1us_early_shunt_short": {
+    "energy": 0.024266,
+    "endcurrent": -0.28258,
+    "peakcs": 2.8258e-05,
+    "ontime": 0.031,
+    "heat": 0.782777,
+    "finalheat": 0.782777,
+    "enabled": 1.0
+  },
+  "1us_early_usb_after_trip": {
+    "energy": 0.00898485,
+    "endcurrent": -3.298e-10,
+    "peakcs": 0.0180278,
+    "ontime": 0.0162515,
+    "heat": 0.282294,
+    "finalheat": 0.0406766,
+    "enabled": 0.0
+  },
+  "1us_early_usb_masked": {
+    "energy": 0.0101496,
+    "endcurrent": -0.0431361,
+    "peakcs": 0.00659982,
+    "ontime": 0.031,
+    "heat": 0.327406,
+    "finalheat": 0.327406,
+    "enabled": 1.0
+  },
+  "1us_early_no_usb": {
+    "energy": 0.00446374,
+    "endcurrent": -4.2e-10,
+    "peakcs": 0.0124912,
+    "ontime": 0.0162515,
+    "heat": 0.139634,
+    "finalheat": 7.26905e-18,
+    "enabled": 0.0
+  },
+  "0.25us_late_continuous": {
+    "energy": 0.000479882,
+    "endcurrent": -4.2e-10,
+    "peakcs": 0.0411327,
+    "ontime": 0.000625277,
+    "heat": 1.72924e-18,
+    "finalheat": 1.72924e-18,
+    "enabled": 0.0
+  },
+  "0.25us_late_pulsed": {
+    "energy": 0.0159038,
+    "endcurrent": -0.00417866,
+    "peakcs": 0.0411327,
+    "ontime": 0.031,
+    "heat": 0.512201,
+    "finalheat": 0.518562,
+    "enabled": 1.0
+  },
+  "0.25us_late_stuck": {
+    "energy": 0.0237934,
+    "endcurrent": -0.279814,
+    "peakcs": 0.041134,
+    "ontime": 0.000625277,
+    "heat": 0.76753,
+    "finalheat": 0.76753,
+    "enabled": 0.0
+  },
+  "0.25us_late_shunt_short": {
+    "energy": 0.024266,
+    "endcurrent": -0.28258,
+    "peakcs": 2.8258e-05,
+    "ontime": 0.031,
+    "heat": 0.782777,
+    "finalheat": 0.782777,
+    "enabled": 1.0
+  },
+  "0.25us_late_usb_after_trip": {
+    "energy": 0.0127904,
+    "endcurrent": -3.298e-10,
+    "peakcs": 0.0173245,
+    "ontime": 0.0242504,
+    "heat": 0.409143,
+    "finalheat": 0.0406766,
+    "enabled": 0.0
+  },
+  "0.25us_late_usb_masked": {
+    "energy": 0.0101507,
+    "endcurrent": -0.0431411,
+    "peakcs": 0.00634174,
+    "ontime": 0.031,
+    "heat": 0.327442,
+    "finalheat": 0.327442,
+    "enabled": 1.0
+  },
+  "0.25us_late_no_usb": {
+    "energy": 0.00666234,
+    "endcurrent": -4.2e-10,
+    "peakcs": 0.0120028,
+    "ontime": 0.0242504,
+    "heat": 0.21292,
+    "finalheat": 7.26905e-18,
+    "enabled": 0.0
+  },
+  "0.25us_early_continuous": {
+    "energy": 0.000287817,
+    "endcurrent": -4.2e-10,
+    "peakcs": 0.0427944,
+    "ontime": 0.00037534,
+    "heat": 1.72924e-18,
+    "finalheat": 1.72924e-18,
+    "enabled": 0.0
+  },
+  "0.25us_early_pulsed": {
+    "energy": 0.0158911,
+    "endcurrent": -0.00417863,
+    "peakcs": 0.0427944,
+    "ontime": 0.031,
+    "heat": 0.511792,
+    "finalheat": 0.518148,
+    "enabled": 1.0
+  },
+  "0.25us_early_stuck": {
+    "energy": 0.0237744,
+    "endcurrent": -0.279702,
+    "peakcs": 0.0427959,
+    "ontime": 0.00037534,
+    "heat": 0.766917,
+    "finalheat": 0.766917,
+    "enabled": 0.0
+  },
+  "0.25us_early_shunt_short": {
+    "energy": 0.024266,
+    "endcurrent": -0.28258,
+    "peakcs": 2.8258e-05,
+    "ontime": 0.031,
+    "heat": 0.782777,
+    "finalheat": 0.782777,
+    "enabled": 1.0
+  },
+  "0.25us_early_usb_after_trip": {
+    "energy": 0.00898431,
+    "endcurrent": -3.298e-10,
+    "peakcs": 0.0180278,
+    "ontime": 0.0162504,
+    "heat": 0.282278,
+    "finalheat": 0.0406766,
+    "enabled": 0.0
+  },
+  "0.25us_early_usb_masked": {
+    "energy": 0.0101496,
+    "endcurrent": -0.0431361,
+    "peakcs": 0.00659982,
+    "ontime": 0.031,
+    "heat": 0.327406,
+    "finalheat": 0.327406,
+    "enabled": 1.0
+  },
+  "0.25us_early_no_usb": {
+    "energy": 0.00446342,
+    "endcurrent": -4.2e-10,
+    "peakcs": 0.0124912,
+    "ontime": 0.0162504,
+    "heat": 0.139625,
+    "finalheat": 7.26905e-18,
+    "enabled": 0.0
+  }
+}

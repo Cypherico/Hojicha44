@@ -1,0 +1,77 @@
+Hojicha44 integrated guard energized_partial_short, -20 C, 2 us
+Vcell cell 0 4.2
+Rpack cell rlead 3.1369999999999996
+Llead rlead connector 500n
+Rfuse connector fuse_out 0.4
+Ldamped fuse_out damp_pin 10n
+Rdamped damp_pin pack_sw 1.47
+Rswitch pack_sw vin 0.1
+Sfault vbat 0 fault_command 0 fault
+Vfault fault_command 0 PWL(0 0 1m 0 1.001m 1)
+.model fault SW(Ron=45 Roff=1e12 Vt=.5 Vh=.05)
+Rbias vin 0 879900
+Llocal vin c11_esr 3n
+Rlocal c11_esr c11 0.030
+C11 c11 0 10.6n
+* PESD5V0S1BA high-side screen: 10 V at 1 A, 14 V at 12 A.
+* Include the specified 45 pF maximum at zero bias.
+Rtv_leak vin 0 1000meg
+Ctv vin 0 45p
+Ltv vin tv_series 5n
+Rtv tv_series tv_sense 50m
+Vtv tv_sense tv 0
+Btv tv 0 I={sgn(v(tv))*max(0,(abs(v(tv))-9.64)/0.364)}
+* ADI VIN reverse protection draws current; stylized 250uA positive bias.
+Biq vin 0 I=250u*tanh(v(vin))
+Vgate gate common 6
+Vsense1 vin d1 0
+Vsense2 guarded d2 0
+* Low RDS corner screens maximum fault current. The low-battery
+* supply case uses the higher datasheet RDS bound at 1.5 V gate drive.
+S1 d1 common gate common channel
+S2 d2 common gate common channel
+.model channel SW(Ron=0.016059999999999998 Roff=100meg Vt=1.0 Vh=0.03)
+D1 common d1 body
+D2 common d2 body
+.model body D(Is=1n Rs=0.073 N=1.13 Cjo=223p Bv=20)
+Lsnubber d2 cs_esr 2n
+Rsnubber cs_esr cs_body 0.10
+C13 cs_body common 10.6n
+Dclamp 0 clamp clamp_model
+Vclamp clamp guarded 0
+.model clamp_model D(Is=10u Rs=0.16 N=1.03 Cjo=150p Bv=20)
+Rfilter guarded vbat 3.3329999999999997
+Rshort guarded 0 1000000000000.0
+Cbat vbat 0 5.17u
+* The CV source cannot push past 4.10 V. A finite PMIC battery input load
+* keeps the absent-battery node well conditioned above the CV setpoint.
+Bchg 0 vbat I={ 1 * max(0,min(46m,(4.1-v(vbat))*10)) }
+Rpmic vbat 0 1meg
+Rload vbat 0 220
+Bexp exposure 0 V=i(Vcell)^2
+Bwidth width 0 V=u(abs(i(Vcell))-0.260)
+Bclamp cl_power 0 V=max(0,-v(guarded))*max(0,i(Vclamp))
+Bcell cell_power 0 V=abs(v(cell)*i(Vcell))
+Bvds1 q1_vds 0 V=abs(v(d1,common))
+Bvds2 q2_vds 0 V=abs(v(d2,common))
+Bq1 q1_power 0 V=abs(v(d1,common)*i(Vsense1))
+Bq2 q2_power 0 V=abs(v(d2,common)*i(Vsense2))
+Bvds fet_vds 0 V=max(v(q1_vds),v(q2_vds))
+Bvgs fet_vgs 0 V=abs(v(gate,common))
+Bfet fet_i 0 V=max(abs(i(Vsense1)),abs(i(Vsense2)))
+Bfetp fet_power 0 V=abs(v(d1,common)*i(Vsense1))+abs(v(d2,common)*i(Vsense2))
+Bcapv cap_v 0 V=abs(v(c11))
+Bcapi cap_i 0 V={abs(i(Llocal))}
+Btvp tv_power 0 V=abs(v(tv)*i(Vtv))
+.options method=gear reltol=.002
+
+.temp -20
+
+Blocal loss 0 V=v(vbat)^2/45
+.tran 1u 27m 0 2u
+.meas tran imin MIN i(Vcell) FROM=2m TO=27m
+.meas tran imax MAX i(Vcell) FROM=2m TO=27m
+.meas tran localw AVG v(loss) FROM=2m TO=27m
+.meas tran vinmin MIN v(vin) FROM=2m TO=27m
+.meas tran vbatmin MIN v(vbat) FROM=2m TO=27m
+.end

@@ -1,5 +1,7 @@
 # Hojicha44 integrated hardware development
 
+**[Current hardware · v0.7.7-fit](../../current/README.md)** includes the revised boards, matching enclosure and battery study. This directory supplies the v0.7.6 baseline and release tooling.
+
 The v0.7.2 engineering carrier replaces both nice!nano sockets and their module rework with a soldered Raytac MDBT50Q-1MV2 and Nordic nPM1304-QEAA per half. It preserves the v0.6.8 key/encoder positions, Choc sockets, polycarbonate gasket plate, separate USB-C ports and wireless split. TRRS stays absent. The [qualification register](../../spec/qualification.json) identifies separate conditions for bare PCB fabrication, unpowered PCBA and controlled bring-up. Live-cell operation remains blocked.
 
 The stock nice!nano limits access to charger and thermistor configuration. A standalone charger alongside the Raytac would still need a separate regulator, source selection and battery reporting. The nPM1304 combines those functions with hardware thermistor monitoring and maintains the nRF52840 and ZMK software architecture. This trades module-level replacement and USB recovery for an SMT assembly and factory SWD fixture. Early parts and code should be checked against Nordic’s PMIC errata before power-on. [Nordic reference circuits](https://docs.nordicsemi.com/r/bundle/ps_npm1304/page/chapters/hw_layout/pegasus_ref_circuitry/frontpage.html) · [Nordic errata](https://docs.nordicsemi.com/r/bundle/errata_npm1304_rev1/)

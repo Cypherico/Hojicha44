@@ -1,6 +1,6 @@
-# Hojicha44 0.7.7-fit  /  Engineering candidate  /  HOLD
+# Hojicha44 0.7.7-fit  /  Current hardware design  /  HOLD
 
-27 December 2026 · Based on the direct-input integrated carrier at bf7a0fe43e60c9e5402871077a6ce2a4c155a3aa in kbd-remediation. This is a separate experiment. The issued v0.7.6 and main v0.7.2 trees retain their original release status. No fabrication, PCBA, flashing, power or live-cell approval is granted. No marketing files are involved.
+27 December 2026 · Based on the direct-input integrated carrier at bf7a0fe43e60c9e5402871077a6ce2a4c155a3aa. This is the development design on main. The last issued engineering archive remains v0.7.6. No fabrication, PCBA, flashing, power or live-cell approval is granted.
 
 ## Fit changes
 
@@ -28,13 +28,15 @@
 
 ## Rebuild
 
-Use the v0.7.6 checkout root. The source-only experiment includes the same build scripts, envelope and supplier requirements as the full archive. Set PYTHON to the CadQuery environment (tested with Python 3.12, CadQuery 2.5.2, Shapely 2.2.0, NumPy, SciPy and trimesh). Use KiCad 10.0.6 with stock models and ngspice 47. The script checks input hashes before creating a fresh directory. Example for this Mac follows.
+Run from the repository root. Edit the generators in source/ and keep the pinned v0.7.6 inputs intact. The generated KiCad and mechanical snapshots here are for direct inspection. The complete build writes a separate review directory with fresh CAM, assembly and verification files. Set PYTHON to the CadQuery environment (tested with Python 3.12, CadQuery 2.5.2, Shapely 2.2.0, NumPy, SciPy and trimesh). Use KiCad 10.0.6 with stock models and ngspice 47. The script checks input hashes before creating a fresh directory. Example for this Mac follows.
 
 ```sh
-export PYTHON="$PWD/../kbd/hardware/case/.venv/bin/python"
+export PYTHON="$PWD/hardware/case/.venv/bin/python"
 export KICAD_CLI=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 export KICAD10_3DMODEL_DIR=/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels
-bash experiments/hojicha44-v077-fit/source/build.sh "$PWD/out/new-fit-review"
+npm run hardware:build -- "$PWD/out/new-fit-review"
 ```
+
+After reviewing a successful build, refresh the tracked design with `python3 hardware/current/source/snapshot.py out/new-fit-review`. Run `npm run hardware:check` from the repository root to verify inputs, the snapshot and recorded fault controls. The quick check uses Python 3.12 and the standard library. It does not rerun KiCad or ngspice.
 
 The reproduction target is matching geometry, nets and passing checks. KiCad timestamps, IDs and absolute paths can differ. The original qualification register is unchanged.

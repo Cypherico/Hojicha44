@@ -1,0 +1,774 @@
+{
+  "260mAh 2uA PCM": {
+    "evidence_class": "planning_sensitivity_only",
+    "profiles": {
+      "physical_off_storage": {
+        "left": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 0.4176,
+          "estimated_days": 394.48
+        },
+        "right": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 0.4176,
+          "estimated_days": 394.48
+        }
+      },
+      "manual_off_light": {
+        "left": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 6.8744,
+          "estimated_days": 23.96
+        },
+        "right": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 5.3491,
+          "estimated_days": 30.8
+        }
+      },
+      "on_overnight": {
+        "left": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "advertising": 809.857
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 19.6734,
+          "estimated_days": 8.37
+        },
+        "right": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "advertising": 629.913
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 15.2689,
+          "estimated_days": 10.79
+        }
+      },
+      "always_connected_light": {
+        "left": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 18.0594,
+          "estimated_days": 9.12
+        },
+        "right": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 13.9727,
+          "estimated_days": 11.79
+        }
+      },
+      "always_on_heavy": {
+        "left": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 1177.359,
+            "connected_idle": 746.424,
+            "advertising": 848.284
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 21.7479,
+          "estimated_days": 7.57
+        },
+        "right": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 894.927,
+            "connected_idle": 586.341,
+            "advertising": 668.341
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 16.8874,
+          "estimated_days": 9.75
+        }
+      },
+      "frequent_reconnection": {
+        "left": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "advertising": 809.857,
+            "split_reconnect": 1445.583
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 21.0005,
+          "estimated_days": 7.84
+        },
+        "right": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "advertising": 629.913,
+            "split_reconnect": 1111.123
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 16.2441,
+          "estimated_days": 10.14
+        }
+      },
+      "candidate_automatic_sleep": {
+        "left": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "automatic_sleep": 237.892
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 10.0583,
+          "estimated_days": 16.38
+        },
+        "right": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "automatic_sleep": 237.892
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 8.693,
+          "estimated_days": 18.95
+        }
+      },
+      "candidate_deep_sleep": {
+        "left": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "deep_sleep": 167.405
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 8.865,
+          "estimated_days": 18.58
+        },
+        "right": {
+          "usable_capacity_mah": 164.736,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "deep_sleep": 167.405
+          },
+          "always_on_pack_penalty_ua": 7.4,
+          "daily_use_mah": 7.4997,
+          "estimated_days": 21.97
+        }
+      }
+    }
+  },
+  "150mAh 8uA PCM": {
+    "evidence_class": "planning_sensitivity_only",
+    "profiles": {
+      "physical_off_storage": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 0.5616,
+          "estimated_days": 169.23
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 0.5616,
+          "estimated_days": 169.23
+        }
+      },
+      "manual_off_light": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 7.0184,
+          "estimated_days": 13.54
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 5.4931,
+          "estimated_days": 17.3
+        }
+      },
+      "on_overnight": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "advertising": 809.857
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 19.8174,
+          "estimated_days": 4.8
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "advertising": 629.913
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 15.4129,
+          "estimated_days": 6.17
+        }
+      },
+      "always_connected_light": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 18.2034,
+          "estimated_days": 5.22
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 14.1167,
+          "estimated_days": 6.73
+        }
+      },
+      "always_on_heavy": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1177.359,
+            "connected_idle": 746.424,
+            "advertising": 848.284
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 21.8919,
+          "estimated_days": 4.34
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 894.927,
+            "connected_idle": 586.341,
+            "advertising": 668.341
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 17.0314,
+          "estimated_days": 5.58
+        }
+      },
+      "frequent_reconnection": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "advertising": 809.857,
+            "split_reconnect": 1445.583
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 21.1445,
+          "estimated_days": 4.49
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "advertising": 629.913,
+            "split_reconnect": 1111.123
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 16.3881,
+          "estimated_days": 5.8
+        }
+      },
+      "candidate_automatic_sleep": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "automatic_sleep": 237.892
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 10.2023,
+          "estimated_days": 9.32
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "automatic_sleep": 237.892
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 8.837,
+          "estimated_days": 10.75
+        }
+      },
+      "candidate_deep_sleep": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "deep_sleep": 167.405
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 9.009,
+          "estimated_days": 10.55
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "deep_sleep": 167.405
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 7.6437,
+          "estimated_days": 12.43
+        }
+      }
+    }
+  },
+  "100mAh 8uA PCM": {
+    "evidence_class": "planning_sensitivity_only",
+    "profiles": {
+      "physical_off_storage": {
+        "left": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 0.5616,
+          "estimated_days": 112.82
+        },
+        "right": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 0.5616,
+          "estimated_days": 112.82
+        }
+      },
+      "manual_off_light": {
+        "left": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 7.0184,
+          "estimated_days": 9.03
+        },
+        "right": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 5.4931,
+          "estimated_days": 11.53
+        }
+      },
+      "on_overnight": {
+        "left": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "advertising": 809.857
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 19.8174,
+          "estimated_days": 3.2
+        },
+        "right": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "advertising": 629.913
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 15.4129,
+          "estimated_days": 4.11
+        }
+      },
+      "always_connected_light": {
+        "left": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 18.2034,
+          "estimated_days": 3.48
+        },
+        "right": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 14.1167,
+          "estimated_days": 4.49
+        }
+      },
+      "always_on_heavy": {
+        "left": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 1177.359,
+            "connected_idle": 746.424,
+            "advertising": 848.284
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 21.8919,
+          "estimated_days": 2.89
+        },
+        "right": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 894.927,
+            "connected_idle": 586.341,
+            "advertising": 668.341
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 17.0314,
+          "estimated_days": 3.72
+        }
+      },
+      "frequent_reconnection": {
+        "left": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "advertising": 809.857,
+            "split_reconnect": 1445.583
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 21.1445,
+          "estimated_days": 3.0
+        },
+        "right": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "advertising": 629.913,
+            "split_reconnect": 1111.123
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 16.3881,
+          "estimated_days": 3.87
+        }
+      },
+      "candidate_automatic_sleep": {
+        "left": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "automatic_sleep": 237.892
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 10.2023,
+          "estimated_days": 6.21
+        },
+        "right": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "automatic_sleep": 237.892
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 8.837,
+          "estimated_days": 7.17
+        }
+      },
+      "candidate_deep_sleep": {
+        "left": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "deep_sleep": 167.405
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 9.009,
+          "estimated_days": 7.03
+        },
+        "right": {
+          "usable_capacity_mah": 63.36,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "deep_sleep": 167.405
+          },
+          "always_on_pack_penalty_ua": 13.4,
+          "daily_use_mah": 7.6437,
+          "estimated_days": 8.29
+        }
+      }
+    }
+  },
+  "150mAh 20uA PCM": {
+    "evidence_class": "planning_sensitivity_only",
+    "profiles": {
+      "physical_off_storage": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 0.8496,
+          "estimated_days": 111.86
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 0.8496,
+          "estimated_days": 111.86
+        }
+      },
+      "manual_off_light": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 7.3064,
+          "estimated_days": 13.01
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "physical_off": 10
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 5.7811,
+          "estimated_days": 16.44
+        }
+      },
+      "on_overnight": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "advertising": 809.857
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 20.1054,
+          "estimated_days": 4.73
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "advertising": 629.913
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 15.7009,
+          "estimated_days": 6.05
+        }
+      },
+      "always_connected_light": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 18.4914,
+          "estimated_days": 5.14
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 14.4047,
+          "estimated_days": 6.6
+        }
+      },
+      "always_on_heavy": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1177.359,
+            "connected_idle": 746.424,
+            "advertising": 848.284
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 22.1799,
+          "estimated_days": 4.28
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 894.927,
+            "connected_idle": 586.341,
+            "advertising": 668.341
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 17.3194,
+          "estimated_days": 5.49
+        }
+      },
+      "frequent_reconnection": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "advertising": 809.857,
+            "split_reconnect": 1445.583
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 21.4325,
+          "estimated_days": 4.43
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "advertising": 629.913,
+            "split_reconnect": 1111.123
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 16.6761,
+          "estimated_days": 5.7
+        }
+      },
+      "candidate_automatic_sleep": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "automatic_sleep": 237.892
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 10.4903,
+          "estimated_days": 9.06
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "automatic_sleep": 237.892
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 9.125,
+          "estimated_days": 10.42
+        }
+      },
+      "candidate_deep_sleep": {
+        "left": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 1140.853,
+            "connected_idle": 708.982,
+            "deep_sleep": 167.405
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 9.297,
+          "estimated_days": 10.22
+        },
+        "right": {
+          "usable_capacity_mah": 95.04,
+          "state_board_current_ua": {
+            "typing": 858.421,
+            "connected_idle": 548.898,
+            "deep_sleep": 167.405
+          },
+          "always_on_pack_penalty_ua": 25.4,
+          "daily_use_mah": 7.9317,
+          "estimated_days": 11.98
+        }
+      }
+    }
+  }
+}

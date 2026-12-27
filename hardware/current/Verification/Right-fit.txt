@@ -1,0 +1,82 @@
+board XY swept radius .57 and Z +/- .4 [0.0, 0.0]
+plate XY swept radius .57 and Z +/- .4 [0.0, 0.0]
+pad 336.3 -1.57 1.0
+pad 336.3 3.201 1.0
+pad 301.25 -1.57 1.0
+pad 301.25 3.201 1.0
+pad 263.38 -1.57 1.0
+pad 263.38 3.201 1.0
+pad 224.68 -1.57 1.0
+pad 224.68 3.201 1.0
+pad 185.05 -1.57 1.0
+pad 185.05 3.201 1.0
+pad 182.65 -1.57 1.0
+pad 182.65 3.201 1.0
+pad 203.56 -1.57 1.0
+pad 203.56 3.201 1.0
+pad 275.43 -1.57 1.0
+pad 275.43 3.201 1.0
+J2 plate before/after, encoder margin 5.3625 0.6999999999999886 2.7749999999999995
+J2 swept case [0.0, 0.0]
+6.0 x 3.5 insertion [0.0, 0.0]
+USB nominal PCB gap 0.2749999999999986
+USB plus .20 [0.0, 0.0]
+USB x,y,z .4 plus .15 [0.0, 0.0]
+J1 vs plate [0.0]
+J1(-0.4, -0.4, -0.4) [0.0, 0.0]
+J1(-0.4, -0.4, 0.4) [0.0, 0.0]
+J1(-0.4, 0.4, -0.4) [0.0, 0.0]
+J1(-0.4, 0.4, 0.4) [0.0, 0.0]
+J1(0.4, -0.4, -0.4) [0.0, 0.0]
+J1(0.4, -0.4, 0.4) [0.0, 0.0]
+J1(0.4, 0.4, -0.4) [0.0, 0.0]
+J1(0.4, 0.4, 0.4) [0.0, 0.0]
+J2 vs plate [0.0]
+J2(-0.4, -0.4, -0.4) [0.0, 0.0]
+J2(-0.4, -0.4, 0.4) [0.0, 0.0]
+J2(-0.4, 0.4, -0.4) [0.0, 0.0]
+J2(-0.4, 0.4, 0.4) [0.0, 0.0]
+J2(0.4, -0.4, -0.4) [0.0, 0.0]
+J2(0.4, -0.4, 0.4) [0.0, 0.0]
+J2(0.4, 0.4, -0.4) [0.0, 0.0]
+J2(0.4, 0.4, 0.4) [0.0, 0.0]
+U1 vs plate [0.0]
+U1(-0.4, -0.4, -0.4) [0.0, 0.0]
+U1(-0.4, -0.4, 0.4) [0.0, 0.0]
+U1(-0.4, 0.4, -0.4) [0.0, 0.0]
+U1(-0.4, 0.4, 0.4) [0.0, 0.0]
+U1(0.4, -0.4, -0.4) [0.0, 0.0]
+U1(0.4, -0.4, 0.4) [0.0, 0.0]
+U1(0.4, 0.4, -0.4) [0.0, 0.0]
+U1(0.4, 0.4, 0.4) [0.0, 0.0]
+U4 vs plate [0.0]
+U4(-0.4, -0.4, -0.4) [0.0, 0.0]
+U4(-0.4, -0.4, 0.4) [0.0, 0.0]
+U4(-0.4, 0.4, -0.4) [0.0, 0.0]
+U4(-0.4, 0.4, 0.4) [0.0, 0.0]
+U4(0.4, -0.4, -0.4) [0.0, 0.0]
+U4(0.4, -0.4, 0.4) [0.0, 0.0]
+U4(0.4, 0.4, -0.4) [0.0, 0.0]
+U4(0.4, 0.4, 0.4) [0.0, 0.0]
+C10 nominal 1.20 installed + .15 stack [0.0]
+F1 nominal 1.20 installed + .15 stack [0.0]
+DS2 nominal 1.20 installed + .15 stack [0.0]
+U3 nominal 1.20 installed + .15 stack [0.0]
+DS1 nominal 1.20 installed + .15 stack [0.0]
+C4 nominal 1.20 installed + .15 stack [0.0]
+R5 nominal 1.20 installed + .15 stack [0.0]
+R11 nominal 1.20 installed + .15 stack [0.0]
+Q2 nominal 1.20 installed + .15 stack [0.0]
+C1 nominal 1.20 installed + .15 stack [0.0]
+U2 nominal 1.20 installed + .15 stack [0.0]
+C11 nominal 1.20 installed + .15 stack [0.0]
+C6 nominal 1.20 installed + .15 stack [0.0]
+Q1 nominal 1.20 installed + .15 stack [0.0]
+C3 nominal 1.20 installed + .15 stack [0.0]
+R4 nominal 1.20 installed + .15 stack [0.0]
+installed inert gauge [0.0, 0.0]
+limiting component (-1.7200000000000002, 'PCB') air 0.5499999999999994
+eight matched magnet pairs, 1.60 mm webs
+1 mm plate erosion test connected, thinnest cut-to-perimeter 1.67
+control old ledge overlap at +Y and -Z 0.46969651730566797
+DONE Right

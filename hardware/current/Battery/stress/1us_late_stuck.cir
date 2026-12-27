@@ -1,0 +1,30 @@
+H44 OEM PCM timing target / 1us_late_stuck / no electrothermal or inductive model
+Vbat cell 0 4.2
+Rballast cell supply 2.94
+Sdis supply wire en 0 cut
+.model cut SW(Ron=.001 Roff=1e10 Vt=.5 Vh=.01)
+Rboard wire pin 2.02
+Rload pin neg 1000
+Rshunt neg 0 .147
+Sfault pin local cmd 0 cut
+Vfault cmd 0 PWL(0 0 1m 0 1.0001m 1)
+Rfault local neg 10
+Bpower watt 0 V=v(local,neg)^2/10
+Bfast 0 fast I=(v(neg)>.033 ? 1 : -v(fast)/1e-6)
+Cfast fast 0 1
+Bslow 0 slow I=(v(neg)>.011 ? 1 : -v(slow)/1e-6)
+Cslow slow 0 1
+Btrip 0 memory I=(max(v(fast)/375u,v(slow)/24m)>1 ? 1 : 0)
+Clatch memory 0 1
+Rinit memory 0 1e9
+Ben en 0 V=(v(memory)<250u ? 1 : 0)
+Rstuck supply wire .001
+.tran 1u 32m 0 1u
+.meas tran energy INTEG v(watt)
+.meas tran endcurrent FIND i(Vbat) AT=31m
+.meas tran peakcs MAX v(neg)
+.meas tran ontime INTEG v(en) FROM=1m TO=32m
+.meas tran heat AVG v(watt) FROM=2m TO=32m
+.meas tran finalheat AVG v(watt) FROM=30m TO=32m
+.meas tran enabled FIND v(en) AT=31.9m
+.end

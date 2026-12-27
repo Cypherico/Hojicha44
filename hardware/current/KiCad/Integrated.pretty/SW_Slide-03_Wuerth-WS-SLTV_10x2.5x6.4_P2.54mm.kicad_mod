@@ -1,0 +1,139 @@
+(footprint "SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Wuerth, WS-SLTV, 450301014042, https://www.we-online.com/components/products/datasheet/450301014042.pdf")
+	(tags "switch single-pole opposite-side-connection double-throw SPDT würth wurth")
+	(property "Reference" "REF**"
+		(at -3 2.54 0)
+		(layer "F.SilkS")
+		(uuid "fbf3bfba-cf1e-4fba-b930-c5405cab5fc1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_Slide-03_Wuerth-WS-SLTV_10x2.5x6.4_P2.54mm"
+		(at 0 -3.81 0)
+		(layer "F.Fab")
+		(uuid "bb0777cd-5be3-4e4d-86d3-4354cc0839e8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "083e80aa-5ac3-4256-a473-ddab00d72477")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "df9d3f4a-5fa4-4087-bac3-26701f39d64e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -5.11 1.36)
+		(end 5.11 -1.36)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "3b1ace49-487c-4631-b82d-eb733901c200")
+	)
+	(fp_rect
+		(start -5.25 1.5)
+		(end 5.25 -1.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f4b6dd88-a95d-4d76-ab01-cb7f56e443c7")
+	)
+	(fp_rect
+		(start -5 1.25)
+		(end 5 -1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4c4416b3-f7ad-47f2-ba45-3dc79ee9330f")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -2.54 0)
+		(layer "F.Fab")
+		(uuid "eb912118-0954-4079-9cc5-97f9571ee283")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.5 1.5)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3e51c9d7-9278-430e-bf90-dfff47303529")
+	)
+	(pad "2" thru_hole circle
+		(at -2.54 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "531f7720-9d9a-4106-adba-2fb8b171b787")
+	)
+	(pad "3" thru_hole circle
+		(at 2.54 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "0b70b8e4-3659-476b-b0e7-2e3e10f1a12c")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/Hojicha44.3dshapes/ws-sltv-envelope.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

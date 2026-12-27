@@ -1,0 +1,85 @@
+{
+  "half": "Left",
+  "units": "mm, mechanical +Y toward USB",
+  "plate": "1.2mm PC",
+  "gap": 1.0,
+  "poron": {
+    "spec": {
+      "material_candidate": "Rogers PORON 4701-30, nominal 320 kg/m\u00b3",
+      "top_total_free_mm": 1.25,
+      "bottom_total_free_mm": 3.1875,
+      "top_seated_target_mm": 1.0,
+      "bottom_seated_target_mm": 2.55,
+      "includes_adhesive_and_backing": true,
+      "all_dimensions_are_targets": true,
+      "order_hold": "Measure stack force versus displacement and qualify PSA, part numbers and travel before ordering"
+    },
+    "pad": [
+      6.5,
+      2.6
+    ],
+    "faces": [
+      "top",
+      "bottom"
+    ],
+    "center": "tab root + 2.8 outward"
+  },
+  "tabs": [
+    {
+      "x": -14.0,
+      "y": -5.52,
+      "angle": 180.0,
+      "width": 10.0,
+      "protrusion": 5.0
+    },
+    {
+      "x": 19.19,
+      "y": 49.97,
+      "angle": 109.56,
+      "width": 10.0,
+      "protrusion": 5.0
+    },
+    {
+      "x": 56.12,
+      "y": 60.0,
+      "angle": 90.0,
+      "width": 10.0,
+      "protrusion": 5.0
+    },
+    {
+      "x": 95.05,
+      "y": 57.81,
+      "angle": 94.76,
+      "width": 10.0,
+      "protrusion": 5.0
+    },
+    {
+      "x": 131.65,
+      "y": 40.57,
+      "angle": 0.0,
+      "width": 10.0,
+      "protrusion": 5.0
+    },
+    {
+      "x": 134.11,
+      "y": 3.57,
+      "angle": 12.14,
+      "width": 10.0,
+      "protrusion": 5.0
+    },
+    {
+      "x": 117.28,
+      "y": -57.92,
+      "angle": -118.61,
+      "width": 10.0,
+      "protrusion": 5.0
+    },
+    {
+      "x": 44.54,
+      "y": -32.54,
+      "angle": -99.68,
+      "width": 10.0,
+      "protrusion": 5.0
+    }
+  ]
+}

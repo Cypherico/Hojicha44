@@ -1,0 +1,6 @@
+# Preserve the exact reviewed CAD exports and footprint libraries.
+*.step binary
+*.stl binary
+*.wrl binary
+*.kicad_mod binary
+*.csv -text whitespace=cr-at-eol

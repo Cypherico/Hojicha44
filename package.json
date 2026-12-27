@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "hardware:build": "bash hardware/current/source/build.sh",
+    "hardware:check": "python3 -B hardware/current/source/check_current.py",
     "test": "node tests/spec_checks.cjs"
   },
   "keywords": [],

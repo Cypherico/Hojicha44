@@ -1,0 +1,358 @@
+{
+  "status": "COMPUTATIONAL SCREEN ONLY - BLOCKED",
+  "OCD_A": [
+    0.058823529411764705,
+    0.07482993197278912
+  ],
+  "SCD_and_OCC_A_magnitude": [
+    0.17647058823529413,
+    0.22448979591836737
+  ],
+  "bolted_4.30V_ideal_source_CS_V_without_ballast": 4.3,
+  "with_ballast_CS_V": 0.2127061105722599,
+  "max_4.30V_bolted_A": 1.3929381276320052,
+  "unbounded_below_OCD_W_at_4.20": 0.3142857142857143,
+  "extra_drop_46mA_V_excluding_FETs": 0.147798,
+  "guard_V": {
+    "UV trip": [
+      2.5743,
+      2.76406
+    ],
+    "UV recover": [
+      2.67931,
+      2.93761
+    ],
+    "OV trip": [
+      4.24265,
+      4.56055
+    ],
+    "OV recover": [
+      3.96602,
+      4.38142
+    ]
+  },
+  "10ohm_4.2V_examples": [
+    {
+      "v": 4.2,
+      "scale": 0.98,
+      "site": "lead",
+      "fault_ohm": 10,
+      "pack_A": 0.3197076958209637,
+      "local_W": 1.0221301076714986,
+      "class_if_in_spec": "SCD",
+      "max_detector_s": 0.000375,
+      "conditional_energy_J": 0.0006388313172946866,
+      "ballast_W": 0.30050625165542055
+    },
+    {
+      "v": 4.2,
+      "scale": 0.98,
+      "site": "before_R11",
+      "fault_ohm": 10,
+      "pack_A": 0.27801681339776263,
+      "local_W": 0.7729334853184637,
+      "class_if_in_spec": "SCD",
+      "max_detector_s": 0.000375,
+      "conditional_energy_J": 0.00048308342832403985,
+      "ballast_W": 0.2272424446836283
+    },
+    {
+      "v": 4.2,
+      "scale": 0.98,
+      "site": "after_R11",
+      "fault_ohm": 10,
+      "pack_A": 0.2285838685098509,
+      "local_W": 0.522505849429288,
+      "class_if_in_spec": "SCD",
+      "max_detector_s": 0.000375,
+      "conditional_energy_J": 0.000326566155893305,
+      "ballast_W": 0.1536167197322107
+    }
+  ],
+  "no_trip_control": {
+    "v": 4.2,
+    "scale": 0.98,
+    "site": "lead",
+    "fault_ohm": 100,
+    "pack_A": 0.04072253410512231,
+    "local_W": 0.16583247839428497,
+    "class_if_in_spec": "NO ASSURED TRIP",
+    "max_detector_s": null,
+    "conditional_energy_J": null,
+    "ballast_W": 0.004875474864791978
+  },
+  "DC_corner_count": 384,
+  "startup": [
+    {
+      "temp_C": -20,
+      "cap_uF": 2.2,
+      "lead_nH": 100,
+      "source_ohm": 0.05,
+      "peak": -0.491277,
+      "tfast": 1.95647e-05,
+      "tslow": 4.46897e-05,
+      "finalv": 4.04297
+    },
+    {
+      "temp_C": -20,
+      "cap_uF": 2.2,
+      "lead_nH": 100,
+      "source_ohm": 0.5,
+      "peak": -0.466558,
+      "tfast": 2.00397e-05,
+      "tslow": 4.55397e-05,
+      "finalv": 4.03491
+    },
+    {
+      "temp_C": -20,
+      "cap_uF": 2.2,
+      "lead_nH": 500,
+      "source_ohm": 0.05,
+      "peak": -0.488081,
+      "tfast": 1.97949e-05,
+      "tslow": 4.4447e-05,
+      "finalv": 4.04297
+    },
+    {
+      "temp_C": -20,
+      "cap_uF": 2.2,
+      "lead_nH": 500,
+      "source_ohm": 0.5,
+      "peak": -0.464007,
+      "tfast": 2.0139e-05,
+      "tslow": 4.5639e-05,
+      "finalv": 4.03491
+    },
+    {
+      "temp_C": -20,
+      "cap_uF": 5.17,
+      "lead_nH": 100,
+      "source_ohm": 0.05,
+      "peak": -0.496515,
+      "tfast": 4.64969e-05,
+      "tslow": 0.000104622,
+      "finalv": 4.04297
+    },
+    {
+      "temp_C": -20,
+      "cap_uF": 5.17,
+      "lead_nH": 100,
+      "source_ohm": 0.5,
+      "peak": -0.471338,
+      "tfast": 4.65025e-05,
+      "tslow": 0.000107065,
+      "finalv": 4.03491
+    },
+    {
+      "temp_C": -20,
+      "cap_uF": 5.17,
+      "lead_nH": 500,
+      "source_ohm": 0.05,
+      "peak": -0.493373,
+      "tfast": 4.68368e-05,
+      "tslow": 0.000104489,
+      "finalv": 4.04297
+    },
+    {
+      "temp_C": -20,
+      "cap_uF": 5.17,
+      "lead_nH": 500,
+      "source_ohm": 0.5,
+      "peak": -0.468911,
+      "tfast": 4.67763e-05,
+      "tslow": 0.000107339,
+      "finalv": 4.03491
+    },
+    {
+      "temp_C": 25,
+      "cap_uF": 2.2,
+      "lead_nH": 100,
+      "source_ohm": 0.05,
+      "peak": -0.490581,
+      "tfast": 1.97628e-05,
+      "tslow": 4.43253e-05,
+      "finalv": 4.04273
+    },
+    {
+      "temp_C": 25,
+      "cap_uF": 2.2,
+      "lead_nH": 100,
+      "source_ohm": 0.5,
+      "peak": -0.465921,
+      "tfast": 2.00783e-05,
+      "tslow": 4.55783e-05,
+      "finalv": 4.03466
+    },
+    {
+      "temp_C": 25,
+      "cap_uF": 2.2,
+      "lead_nH": 500,
+      "source_ohm": 0.05,
+      "peak": -0.487585,
+      "tfast": 1.98668e-05,
+      "tslow": 4.45188e-05,
+      "finalv": 4.04273
+    },
+    {
+      "temp_C": 25,
+      "cap_uF": 2.2,
+      "lead_nH": 500,
+      "source_ohm": 0.5,
+      "peak": -0.463516,
+      "tfast": 1.97132e-05,
+      "tslow": 4.57757e-05,
+      "finalv": 4.03466
+    },
+    {
+      "temp_C": 25,
+      "cap_uF": 5.17,
+      "lead_nH": 100,
+      "source_ohm": 0.05,
+      "peak": -0.495792,
+      "tfast": 4.6901e-05,
+      "tslow": 0.000104464,
+      "finalv": 4.04273
+    },
+    {
+      "temp_C": 25,
+      "cap_uF": 5.17,
+      "lead_nH": 100,
+      "source_ohm": 0.5,
+      "peak": -0.470674,
+      "tfast": 4.68194e-05,
+      "tslow": 0.000107382,
+      "finalv": 4.03466
+    },
+    {
+      "temp_C": 25,
+      "cap_uF": 5.17,
+      "lead_nH": 500,
+      "source_ohm": 0.05,
+      "peak": -0.492847,
+      "tfast": 4.67012e-05,
+      "tslow": 0.000104353,
+      "finalv": 4.04273
+    },
+    {
+      "temp_C": 25,
+      "cap_uF": 5.17,
+      "lead_nH": 500,
+      "source_ohm": 0.5,
+      "peak": -0.46828,
+      "tfast": 4.66067e-05,
+      "tslow": 0.000107169,
+      "finalv": 4.03466
+    },
+    {
+      "temp_C": 60,
+      "cap_uF": 2.2,
+      "lead_nH": 100,
+      "source_ohm": 0.05,
+      "peak": -0.490464,
+      "tfast": 2.00753e-05,
+      "tslow": 4.50128e-05,
+      "finalv": 4.03842
+    },
+    {
+      "temp_C": 60,
+      "cap_uF": 2.2,
+      "lead_nH": 100,
+      "source_ohm": 0.5,
+      "peak": -0.465846,
+      "tfast": 2.01297e-05,
+      "tslow": 4.61922e-05,
+      "finalv": 4.03001
+    },
+    {
+      "temp_C": 60,
+      "cap_uF": 2.2,
+      "lead_nH": 500,
+      "source_ohm": 0.05,
+      "peak": -0.487578,
+      "tfast": 1.99576e-05,
+      "tslow": 4.5172e-05,
+      "finalv": 4.03842
+    },
+    {
+      "temp_C": 60,
+      "cap_uF": 2.2,
+      "lead_nH": 500,
+      "source_ohm": 0.5,
+      "peak": -0.463422,
+      "tfast": 1.99129e-05,
+      "tslow": 4.59754e-05,
+      "finalv": 4.03001
+    },
+    {
+      "temp_C": 60,
+      "cap_uF": 5.17,
+      "lead_nH": 100,
+      "source_ohm": 0.05,
+      "peak": -0.495683,
+      "tfast": 4.70739e-05,
+      "tslow": 0.000105574,
+      "finalv": 4.03842
+    },
+    {
+      "temp_C": 60,
+      "cap_uF": 5.17,
+      "lead_nH": 100,
+      "source_ohm": 0.5,
+      "peak": -0.470612,
+      "tfast": 4.67583e-05,
+      "tslow": 0.000108258,
+      "finalv": 4.03001
+    },
+    {
+      "temp_C": 60,
+      "cap_uF": 5.17,
+      "lead_nH": 500,
+      "source_ohm": 0.05,
+      "peak": -0.493053,
+      "tfast": 4.67863e-05,
+      "tslow": 0.000105376,
+      "finalv": 4.03842
+    },
+    {
+      "temp_C": 60,
+      "cap_uF": 5.17,
+      "lead_nH": 500,
+      "source_ohm": 0.5,
+      "peak": -0.468429,
+      "tfast": 4.67399e-05,
+      "tslow": 0.00010824,
+      "finalv": 4.03001
+    }
+  ],
+  "startup_summary": {
+    "max_peak_A": 0.496515,
+    "max_total_above_fast_s": 4.70739e-05,
+    "max_total_above_slow_s": 0.000108258
+  },
+  "logic": {
+    "lead_short": {
+      "energy": 5.42626e-05,
+      "endcurrent": -4.2e-10,
+      "peakcs": 0.193603,
+      "ontime": 0.000625776
+    },
+    "ten_ohm": {
+      "energy": 0.000480264,
+      "endcurrent": -4.2e-10,
+      "peakcs": 0.0411327,
+      "ontime": 0.000625776
+    },
+    "twenty": {
+      "energy": 0.0134611,
+      "endcurrent": -4.2e-10,
+      "peakcs": 0.024979,
+      "ontime": 0.0242515
+    },
+    "subtrip": {
+      "energy": 0.00490195,
+      "endcurrent": -0.0437418,
+      "peakcs": 0.00643005,
+      "ontime": 0.031
+    }
+  }
+}

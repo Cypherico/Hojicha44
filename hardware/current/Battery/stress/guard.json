@@ -1,0 +1,122 @@
+[
+  {
+    "temperature_C": -20,
+    "cell_V": 3.6,
+    "charger_limit_mA": 0,
+    "imin": -0.0787771,
+    "imax": -0.0787771,
+    "localw": 0.191224,
+    "vinmin": 3.19769,
+    "vbatmin": 2.93344
+  },
+  {
+    "temperature_C": -20,
+    "cell_V": 3.6,
+    "charger_limit_mA": 46,
+    "imin": -0.0412813,
+    "imax": -0.0412813,
+    "localw": 0.234883,
+    "vinmin": 3.38918,
+    "vbatmin": 3.25111
+  },
+  {
+    "temperature_C": -20,
+    "cell_V": 4.2,
+    "charger_limit_mA": 0,
+    "imin": -0.0918703,
+    "imax": -0.0918703,
+    "localw": 0.260303,
+    "vinmin": 3.73082,
+    "vbatmin": 3.42252
+  },
+  {
+    "temperature_C": -20,
+    "cell_V": 4.2,
+    "charger_limit_mA": 46,
+    "imin": -0.0543742,
+    "imax": -0.0543742,
+    "localw": 0.310867,
+    "vinmin": 3.92231,
+    "vbatmin": 3.74019
+  },
+  {
+    "temperature_C": 25,
+    "cell_V": 3.6,
+    "charger_limit_mA": 0,
+    "imin": -0.0787634,
+    "imax": -0.0787634,
+    "localw": 0.191121,
+    "vinmin": 3.19776,
+    "vbatmin": 2.93265
+  },
+  {
+    "temperature_C": 25,
+    "cell_V": 3.6,
+    "charger_limit_mA": 46,
+    "imin": -0.0412772,
+    "imax": -0.0412772,
+    "localw": 0.234821,
+    "vinmin": 3.3892,
+    "vbatmin": 3.25068
+  },
+  {
+    "temperature_C": 25,
+    "cell_V": 4.2,
+    "charger_limit_mA": 0,
+    "imin": -0.0918531,
+    "imax": -0.0918531,
+    "localw": 0.260163,
+    "vinmin": 3.73091,
+    "vbatmin": 3.4216
+  },
+  {
+    "temperature_C": 25,
+    "cell_V": 4.2,
+    "charger_limit_mA": 46,
+    "imin": -0.0543668,
+    "imax": -0.0543668,
+    "localw": 0.310775,
+    "vinmin": 3.92235,
+    "vbatmin": 3.73964
+  },
+  {
+    "temperature_C": 60,
+    "cell_V": 3.6,
+    "charger_limit_mA": 0,
+    "imin": -0.0794865,
+    "imax": -0.0794865,
+    "localw": 0.190588,
+    "vinmin": 3.19406,
+    "vbatmin": 2.92856
+  },
+  {
+    "temperature_C": 60,
+    "cell_V": 3.6,
+    "charger_limit_mA": 46,
+    "imin": -0.0420079,
+    "imax": -0.0420079,
+    "localw": 0.234271,
+    "vinmin": 3.38547,
+    "vbatmin": 3.24687
+  },
+  {
+    "temperature_C": 60,
+    "cell_V": 4.2,
+    "charger_limit_mA": 0,
+    "imin": -0.0925736,
+    "imax": -0.0925736,
+    "localw": 0.259526,
+    "vinmin": 3.72723,
+    "vbatmin": 3.41741
+  },
+  {
+    "temperature_C": 60,
+    "cell_V": 4.2,
+    "charger_limit_mA": 46,
+    "imin": -0.0550949,
+    "imax": -0.0550949,
+    "localw": 0.310126,
+    "vinmin": 3.91863,
+    "vbatmin": 3.73573
+  }
+]
