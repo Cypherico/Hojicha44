@@ -1,0 +1,17 @@
+Subject — Drawing request for a thin 1S pack with a low-current protection module and four-wire harness
+
+Hello,
+
+Can you provide a controlled drawing and a feasibility response for a factory-assembled 3.7 V rechargeable pouch pack for a compact keyboard? Please start with LP252038, or quote a shorter LP252030 if the protection electronics need more room. We are requesting engineering information and inert mechanical samples only.
+
+Please review the attached H44-BAT-01 revision A. We need the complete finished fresh maximum to be at most 48.00 × 22.50 × 3.03 mm. We strongly prefer 2.80 mm maximum thickness. Include every factory layer, local high spot, weld, sensor, exit and protector. Please report guaranteed additional growth by state of charge, temperature, storage and age, and any change in plan dimensions. Identify your measurement force and conditions. Include a signed drawing, cross sections, STEP model, inspection procedure and a traceable orderable part number.
+
+Can you supply a 10 kΩ floating NTC, B25/50 3380 K, separately insulated from both power terminals? Please include its tolerance, resistance table, attachment, thermal lag and failure behavior. Return a pin-numbered drawing of both faces of the keyed JST SHR-04V-S-B harness, including crimps and lead colors. Specify minimum bend radius, pull limits, insulation and wire size. A trial flat bundle has 2.8 × 1.1 mm available. The connector must thread through a radiused 7.30 × 4.30 mm opening. Please dimension every protrusion and the mated wire exit.
+
+For inert mockups with the exit fixed at our maximum envelope end, please quote left 80 and 90 mm, right 75 and 85 mm, all ±2 mm from the body exit to the connector mating datum. These lengths are trials. Identify your datum and compensate for a shorter pack or a different exit. We will confirm slack and routing before freezing the harness.
+
+Please assess a factory protection module upstream of both leads. We are investigating 59–75 mA discharge trip with detection within 24 ms and 176–225 mA short detection within 375 µs, followed by interruption within a further 250 µs. Report guaranteed behavior across voltage, temperature, ageing and weak overloads. Can you independently inhibit repeated restart, unsafe depleted-cell charging and thermal faults? State single-fault coverage and what happens under charger backfeed. Identify any thresholds you cannot guarantee. Please supply actual FET, shunt, resistor, thermal protection and controller data, current/time curves, leakage, allowed pulse envelope, output impedance and recovery conditions. An ordinary ampere-range protector alone will not meet the requirement.
+
+Please evaluate compatibility with a provisional 4.10 V, 46 mA charger, 4.6 mA termination, 5–40 °C and a lower-current alternative. Specify all permitted tolerances, precharge and discharge limits. Include the exact assembly's safety and transport evidence, test summary, SDS, lot control and price and lead time for dummy assemblies and 100 and 500 units. Please do not ship live cells or start production.
+
+Thank you.

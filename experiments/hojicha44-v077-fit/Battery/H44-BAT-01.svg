@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1188 840">
+<title>Hojicha44 finished pack interface H44-BAT-01 / A / unsigned</title>
+<defs><marker id="a" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0L8 4L0 8Z" fill="#1a4647"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#153638;font-size:17px}.dim{stroke:#1a4647;stroke-width:1.5;fill:none;marker-start:url(#a);marker-end:url(#a)}.ext{stroke:#729394;stroke-width:1.2;fill:none}.sub{font-weight:bold;font-size:19px}.num{font-size:20px;font-weight:bold}.tag{font-size:15px;letter-spacing:2px;fill:#8a3c22}</style>
+<rect width="1188" height="840" fill="white"/>
+<rect x="24" y="24" width="1140" height="792" fill="none" stroke="#1a4647" stroke-width="2"/>
+<text x="56" y="65" class="tag">HOJICHA44    /    OEM INTERFACE    /    H44-BAT-01    /    REV A</text>
+<text x="56" y="108" style="font-size:32px;font-weight:bold">Finished pack and harness envelope</text>
+<text x="1130" y="66" text-anchor="end" class="tag">UNSIGNED   /   REQUEST FOR DRAWING</text>
+<text x="1130" y="105" text-anchor="end">All dimensions in mm  ·  Do not scale</text>
+<path stroke="#729394" stroke-width="1.2" fill="none" d="M24 132H1164M732 132V707M24 707H1164"/>
+<rect x="126" y="218" width="480" height="225" rx="2" stroke="#1a4647" stroke-width="2.5" fill="#ebf4f0"/>
+<path d="M606 305.5h45v50h-45" fill="#fae5cc" stroke="#9b542c" stroke-width="2" stroke-dasharray="5 3"/>
+<path stroke="#729394" stroke-width="1.2" fill="none" d="M126 210V161 M606 210V161 M116 218H70 M116 443H70 M606 296V257 M651 296V257"/>
+<path stroke="#1a4647" stroke-width="1.5" fill="none" marker-start="url(#a)" marker-end="url(#a)" d="M126 181H606 M88 218V443 M606 272H651"/>
+<text x="366" y="173" class="num" text-anchor="middle">48.00 MAX</text>
+<text transform="translate(74,330) rotate(-90)" class="num" text-anchor="middle">22.50 MAX</text>
+<text x="628" y="253" text-anchor="middle">4.50</text>
+<text x="366" y="308" text-anchor="middle" class="sub">Protected 1S assembly</text>
+<text x="366" y="339" text-anchor="middle">Include all tabs, welds, PCM, NTC and wrap</text>
+<text x="366" y="369" text-anchor="middle">No compression or folding to meet limits</text>
+<path d="M616 331H702M650 342L685 392V410" fill="none" stroke="#9b542c" stroke-width="1.8"/>
+<text x="695" y="435" text-anchor="end" style="font-size:14px">Exit</text>
+<text x="126" y="480">Centred short-edge lead zone  ·  4.50 × 5.00 × 1.35 high</text>
+<rect x="126" y="549" width="480" height="30.3" fill="#ebf4f0" stroke="#1a4647" stroke-width="2"/>
+<path d="M606 565.8h45v13.5h-45" stroke="#9b542c" fill="#fae5cc"/>
+<path stroke="#729394" stroke-width="1.2" fill="none" d="M116 549H70 M116 579.3H70"/><path stroke="#1a4647" stroke-width="1.5" fill="none" marker-start="url(#a)" marker-end="url(#a)" d="M88 549V579.3"/>
+<text x="126" y="534" class="num">2.80 preferred  /  3.03 absolute fresh maximum</text>
+<text x="126" y="618">Fresh maximum + guaranteed growth ≤ 3.33 at every point.</text>
+<text x="126" y="645">Declared growth budget 0.30. Report thickness at the lead exit.</text>
+<text x="126" y="672">Bottom of exit zone aligned to the pocket floor in the fit gauge.</text>
+<text x="764" y="180" class="sub">Factory harness</text>
+<text x="764" y="219">JST SHR-04V-S-B to SM04B-SRSS-TB</text>
+<text x="764" y="247">Logical board contacts in mating order</text>
+<g style="font-weight:bold"><text x="764" y="289">1    Protected pack positive</text><text x="764" y="319">2    Pack return</text><text x="764" y="349">3    Isolated NTC</text><text x="764" y="379">4    Separate NTC return</text></g>
+<text x="764" y="419">Supply both keyed face views and pin 1.</text>
+<text x="764" y="448">Confirm polarity by continuity on a dummy.</text>
+<text x="764" y="477">State AWG, minimum bend, pull and slack.</text>
+<path stroke="#729394" stroke-width="1.2" fill="none" d="M764 507H1128"/>
+<text x="764" y="546" class="sub">Supplier return required</text>
+<text x="764" y="582">Dimension body, plug and wire transitions.</text>
+<text x="764" y="611">Include tolerances and profile sections.</text>
+<text x="764" y="640">Declare SOC, temperature and test force.</text>
+<text x="764" y="669">Provide STEP and signed controlled print.</text>
+<text x="56" y="748" class="tag">OEM PART AND REVISION</text>
+<text x="465" y="748" class="tag">APPROVED BY OEM</text>
+<text x="893" y="748" class="tag">DATE</text>
+<path stroke="#729394" stroke-width="1.2" fill="none" d="M56 790H410M465 790H840M893 790H1126"/>
+</svg>
